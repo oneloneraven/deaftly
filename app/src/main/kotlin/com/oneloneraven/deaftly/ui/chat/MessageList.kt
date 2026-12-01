@@ -3,18 +3,14 @@ package com.oneloneraven.deaftly.ui.chat
 import android.content.ClipData
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -32,7 +28,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
@@ -45,7 +40,6 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
@@ -67,9 +61,9 @@ private const val QUOTE_SIZE_RATIO = 0.8f
 private const val QUOTE_MAX_LINES = 3
 private const val LABEL_TRACKING = 0.04f
 private const val LIVE_KEY = "live"
-private val BarWidth = 4.dp
-private val DividerHeight = 1.dp
 private val QuoteIndent = 12.dp
+private val TagCorner = 8.dp
+private val TagRim = 1.dp
 
 @Composable
 fun MessageList(
@@ -105,31 +99,50 @@ fun MessageList(
     LazyColumn(
         modifier = modifier.semantics { isTraversalGroup = true },
         state = listState,
-        contentPadding = PaddingValues(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space8),
+        contentPadding = PaddingValues(vertical = Deaftly.spacing.space8),
         verticalArrangement = Arrangement.Bottom,
     ) {
         itemsIndexed(conversation.messages, key = { _, message -> message.id }) { index, message ->
-            if (index > 0) MessageDivider()
-            ScriptMessage(message, conversation, ScriptSide(textSize, message.author.isOnRight(sidesSwapped)), actions, editable(message))
+            val run =
+                conversation.messages
+                    .getOrNull(index - 1)
+                    ?.author
+                    .runFrom(message.author)
+            ScriptMessage(
+                message,
+                conversation,
+                ScriptSide(textSize, message.author.isOnRight(sidesSwapped), run),
+                actions,
+                editable(message),
+            )
         }
         if (live) {
             item(key = LIVE_KEY) {
-                if (count > 0) MessageDivider()
-                LiveLine(liveText, count, conversation, textSize, ParticipantId.B.isOnRight(sidesSwapped))
+                val run =
+                    conversation.messages
+                        .lastOrNull()
+                        ?.author
+                        .runFrom(ParticipantId.B)
+                LiveLine(liveText, count, conversation, ScriptSide(textSize, ParticipantId.B.isOnRight(sidesSwapped), run))
             }
         }
     }
 }
 
+private enum class Run { First, Start, Continues }
+
+private fun ParticipantId?.runFrom(author: ParticipantId): Run =
+    when (this) {
+        null -> Run.First
+        author -> Run.Continues
+        else -> Run.Start
+    }
+
 private data class ScriptSide(
     val textSize: ChatTextSize,
     val onRight: Boolean,
+    val run: Run,
 )
-
-@Composable
-private fun MessageDivider() {
-    Box(Modifier.fillMaxWidth().height(DividerHeight).background(Deaftly.colors.line))
-}
 
 @Composable
 private fun ScriptMessage(
@@ -139,7 +152,7 @@ private fun ScriptMessage(
     actions: MessageActions,
     editable: Boolean,
 ) {
-    val (textSize, onRight) = side
+    val onRight = side.onRight
     var menuOpen by remember { mutableStateOf(false) }
     val commands = rememberMessageCommands(message, actions, editable)
     val menuLabel = stringResource(R.string.chat_message_actions)
@@ -151,8 +164,7 @@ private fun ScriptMessage(
         ScriptLine(
             message = message,
             author = author,
-            textSize = textSize,
-            onRight = onRight,
+            side = side,
             modifier =
                 Modifier
                     .pointerInput(editable) {
@@ -187,16 +199,14 @@ private fun LiveLine(
     text: String,
     index: Int,
     conversation: Conversation,
-    textSize: ChatTextSize,
-    onRight: Boolean,
+    side: ScriptSide,
 ) {
     val author = conversation.participant(ParticipantId.B).labelled()
     val said = stringResource(R.string.chat_message_from, author.displayName.orEmpty(), text)
     ScriptLine(
         message = Message(index, ParticipantId.B, RichText.spans(text.trim()), voiceTyped = true),
         author = author,
-        textSize = textSize,
-        onRight = onRight,
+        side = side,
         modifier =
             Modifier.semantics(mergeDescendants = true) {
                 contentDescription = said
@@ -210,55 +220,65 @@ private fun LiveLine(
 private fun ScriptLine(
     message: Message,
     author: Participant,
-    textSize: ChatTextSize,
-    onRight: Boolean,
+    side: ScriptSide,
     modifier: Modifier,
     pending: Boolean = false,
 ) {
+    val (textSize, onRight, run) = side
     val colours = author.colour.colours()
     val align = if (onRight) TextAlign.End else TextAlign.Start
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .height(IntrinsicSize.Min)
-                .padding(vertical = Deaftly.spacing.space8),
-        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
+    val gap =
+        when (run) {
+            Run.First -> 0.dp
+            Run.Start -> Deaftly.spacing.space20
+            Run.Continues -> Deaftly.spacing.space8
+        }
+    Column(
+        modifier = Modifier.padding(top = gap).then(modifier).fillMaxWidth(),
+        horizontalAlignment = if (onRight) Alignment.End else Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
     ) {
-        if (!onRight) SpeakerBar(colours.strong)
+        if (run != Run.Continues) NameTag(author.displayName.orEmpty(), colours, onRight)
         Column(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Deaftly.spacing.space16),
             horizontalAlignment = if (onRight) Alignment.End else Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
         ) {
-            NameLabel(author.displayName.orEmpty(), colours.label, align)
             message.quote?.let { QuoteLine(it.text, textSize, align, onRight) }
             MessageText(message, textSize, align, pending)
             if (message.edited) EditedLabel(align)
         }
-        if (onRight) SpeakerBar(colours.strong)
     }
 }
 
 @Composable
-private fun SpeakerBar(colour: Color) {
-    Box(Modifier.width(BarWidth).fillMaxHeight().background(colour, RoundedCornerShape(BarWidth / 2)))
-}
-
-@Composable
-private fun NameLabel(
+private fun NameTag(
     name: String,
-    colour: Color,
-    align: TextAlign,
+    colours: ParticipantColours,
+    onRight: Boolean,
 ) {
+    val shape =
+        if (onRight) {
+            RoundedCornerShape(topStart = TagCorner, bottomStart = TagCorner)
+        } else {
+            RoundedCornerShape(topEnd = TagCorner, bottomEnd = TagCorner)
+        }
     Text(
         text = name.uppercase(),
-        color = colour,
+        color = colours.onStrong,
         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = LABEL_TRACKING.em),
-        fontWeight = FontWeight.Medium,
-        textAlign = align,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
+        modifier =
+            Modifier
+                .background(colours.strong, shape)
+                .border(TagRim, colours.label, shape)
+                .padding(
+                    start = if (onRight) Deaftly.spacing.space10 else Deaftly.spacing.space16,
+                    end = if (onRight) Deaftly.spacing.space16 else Deaftly.spacing.space10,
+                    top = Deaftly.spacing.space4,
+                    bottom = Deaftly.spacing.space4,
+                ),
     )
 }
 

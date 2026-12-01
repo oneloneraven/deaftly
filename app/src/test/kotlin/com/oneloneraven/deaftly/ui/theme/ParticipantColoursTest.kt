@@ -46,7 +46,20 @@ class ParticipantColoursTest {
     }
 
     @Test
-    fun theNameLabelMeetsFourPointFiveToOneOnTheGroundInBothThemes() {
+    fun theNameTagTextMeetsFourPointFiveToOneInBothThemes() {
+        val failures =
+            listOf(false, true)
+                .flatMap { dark ->
+                    ColourRole.entries.map { role ->
+                        val colours = role.colours(dark)
+                        "$role dark=$dark" to contrast(colours.onStrong, colours.strong)
+                    }
+                }.filter { (_, ratio) -> ratio < WcagContrast.AA_NORMAL_TEXT }
+        assertTrue(failures.isEmpty(), "Below 4.5:1: $failures")
+    }
+
+    @Test
+    fun theLabelColourMeetsFourPointFiveToOneOnTheGroundInBothThemes() {
         val failures =
             listOf(false to LightDeaftlyColors.ground, true to DarkDeaftlyColors.ground)
                 .flatMap { (dark, ground) ->
