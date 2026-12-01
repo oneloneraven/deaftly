@@ -51,13 +51,18 @@ internal fun rememberHelpTopics(repository: HelpRepository): List<HelpTopic>? {
 fun HelpTopicsScreen(
     repository: HelpRepository,
     onOpen: (slug: String) -> Unit,
-    onBack: () -> Unit,
+    onClose: () -> Unit,
     onFeedback: (FeedbackKind) -> Unit = {},
 ) {
     val topics = rememberHelpTopics(repository)
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
-            DeaftlyTopBar(title = stringResource(R.string.route_help), onNavigate = onBack)
+            DeaftlyTopBar(
+                title = stringResource(R.string.route_help),
+                onNavigate = onClose,
+                navigationIcon = DeaftlyIcons.Close,
+                navigationLabel = stringResource(R.string.close),
+            )
             Column(
                 modifier =
                     Modifier

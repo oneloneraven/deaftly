@@ -52,7 +52,7 @@ private val RowMinHeight = 72.dp
 fun SavedChatsScreen(
     viewModel: SavedChatsViewModel,
     onOpen: (String) -> Unit,
-    onBack: () -> Unit,
+    onClose: () -> Unit,
 ) {
     val chats by viewModel.chats.collectAsStateWithLifecycle()
     val loaded by viewModel.loaded.collectAsStateWithLifecycle()
@@ -62,7 +62,12 @@ fun SavedChatsScreen(
     val dates = remember(locale) { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale) }
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
-            DeaftlyTopBar(title = stringResource(R.string.hub_saved_chats), onNavigate = onBack)
+            DeaftlyTopBar(
+                title = stringResource(R.string.hub_saved_chats),
+                onNavigate = onClose,
+                navigationIcon = DeaftlyIcons.Close,
+                navigationLabel = stringResource(R.string.close),
+            )
             Column(
                 modifier =
                     Modifier

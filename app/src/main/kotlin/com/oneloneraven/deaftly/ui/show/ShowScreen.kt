@@ -11,7 +11,6 @@ import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -61,13 +60,18 @@ private val BarTarget = 48.dp
 private val ChatButtonHeight = 52.dp
 private val ChatButtonBorder = 2.dp
 
+data class ShowActions(
+    val onClose: () -> Unit,
+    val onEdit: () -> Unit,
+    val onContinueAsChat: () -> Unit,
+)
+
 @Composable
 fun ShowScreen(
     text: String,
     highlights: List<HighlightRange>,
     viewModel: ShowViewModel,
-    onClose: () -> Unit,
-    onContinueAsChat: () -> Unit,
+    actions: ShowActions,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     when (val current = state) {
@@ -82,8 +86,7 @@ fun ShowScreen(
                 text,
                 scheme,
                 onCycleScheme = { viewModel.cycle(scheme) },
-                onClose = onClose,
-                onContinueAsChat = onContinueAsChat,
+                actions = actions,
                 highlights = highlights,
                 textSize = current.textSize,
             )
@@ -96,8 +99,7 @@ fun ShowContent(
     text: String,
     scheme: ShowScheme,
     onCycleScheme: () -> Unit,
-    onClose: () -> Unit,
-    onContinueAsChat: () -> Unit,
+    actions: ShowActions,
     highlights: List<HighlightRange> = emptyList(),
     textSize: ShowTextSize = ShowTextSize.Default,
 ) {
@@ -110,9 +112,9 @@ fun ShowContent(
                 .fillMaxSize()
                 .background(colours.background)
                 .safeDrawingPadding()
-                .leaveOnSwipeDown(onClose),
+                .leaveOnSwipeDown(actions.onEdit),
     ) {
-        ShowHeader(scheme, textSize, onCycleScheme, onClose)
+        ShowHeader(scheme, textSize, onCycleScheme, actions)
         ShowMessage(
             text = text,
             colours = colours,
@@ -126,7 +128,7 @@ fun ShowContent(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             OutlinedButton(
-                onClick = onContinueAsChat,
+                onClick = actions.onContinueAsChat,
                 modifier = Modifier.heightIn(min = ChatButtonHeight),
                 border = BorderStroke(ChatButtonBorder, colours.muted),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = colours.text),
@@ -171,27 +173,39 @@ private fun ShowHeader(
     scheme: ShowScheme,
     textSize: ShowTextSize,
     onCycleScheme: () -> Unit,
-    onClose: () -> Unit,
+    actions: ShowActions,
 ) {
     val colours = scheme.colours
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        val barColours = IconButtonDefaults.iconButtonColors(contentColor = colours.muted)
-        IconButton(onClick = onClose, modifier = Modifier.size(BarTarget), colors = barColours) {
-            Icon(DeaftlyIcons.Close, contentDescription = stringResource(R.string.show_close))
+    val barColours = IconButtonDefaults.iconButtonColors(contentColor = colours.muted)
+    val change =
+        stringResource(
+            R.string.show_change_colours,
+            stringResource(scheme.labelRes()),
+            stringResource(scheme.next().labelRes()),
+        )
+    Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+        IconButton(
+            onClick = actions.onClose,
+            modifier = Modifier.align(Alignment.CenterStart).size(BarTarget),
+            colors = barColours,
+        ) {
+            Icon(DeaftlyIcons.Close, contentDescription = stringResource(R.string.close))
         }
-        TextSizeAnnouncement(textSize)
-        val change =
-            stringResource(
-                R.string.show_change_colours,
-                stringResource(scheme.labelRes()),
-                stringResource(scheme.next().labelRes()),
-            )
-        IconButton(onClick = onCycleScheme, modifier = Modifier.size(BarTarget), colors = barColours) {
+        IconButton(
+            onClick = onCycleScheme,
+            modifier = Modifier.align(Alignment.Center).size(BarTarget),
+            colors = barColours,
+        ) {
             Icon(DeaftlyIcons.Contrast, contentDescription = change)
         }
+        IconButton(
+            onClick = actions.onEdit,
+            modifier = Modifier.align(Alignment.CenterEnd).size(BarTarget),
+            colors = barColours,
+        ) {
+            Icon(DeaftlyIcons.Edit, contentDescription = stringResource(R.string.show_edit))
+        }
+        TextSizeAnnouncement(textSize)
     }
 }
 

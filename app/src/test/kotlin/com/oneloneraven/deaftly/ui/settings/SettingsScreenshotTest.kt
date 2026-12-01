@@ -28,7 +28,7 @@ class SettingsScreenshotTest {
         val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green), ShowScheme.YellowOnBlack)
         val templates = FakeTemplateRepository(emptyList(), listOf(Template("a", "A", "Everyday", "Hello", builtIn = true)))
         val viewModel = SettingsViewModel(settings, templates)
-        composeRule.setContent { AppTheme(darkTheme = dark) { SettingsScreen(viewModel, onBack = {}) } }
+        composeRule.setContent { AppTheme(darkTheme = dark) { SettingsScreen(viewModel, onClose = {}) } }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }

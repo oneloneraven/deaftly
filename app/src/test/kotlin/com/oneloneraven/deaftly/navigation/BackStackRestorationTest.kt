@@ -64,7 +64,7 @@ class BackStackRestorationTest {
         composeRule.activityRule.scenario.recreate()
 
         composeRule.onNodeWithText(text(R.string.settings_me_heading)).assertExists()
-        composeRule.onNodeWithContentDescription(text(R.string.back)).assertExists()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).assertExists()
     }
 
     @Test

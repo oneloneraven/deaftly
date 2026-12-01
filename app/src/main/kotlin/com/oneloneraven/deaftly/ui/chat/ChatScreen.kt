@@ -35,12 +35,13 @@ fun ChatScreen(
     viewModel: ChatViewModel,
     onEnd: () -> Unit,
     onInsertTemplate: () -> Unit,
+    exit: ChatExit = ChatExit.End,
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     when (val current = state) {
         ChatUiState.Loading -> Surface(modifier = Modifier.fillMaxSize()) {}
-        is ChatUiState.Ready -> ChatContent(current, viewModel, microphone, onEnd, onInsertTemplate)
+        is ChatUiState.Ready -> ChatContent(current, viewModel, microphone, ChatExits(onEnd, exit), onInsertTemplate)
     }
 }
 
@@ -49,9 +50,10 @@ private fun ChatContent(
     current: ChatUiState.Ready,
     viewModel: ChatViewModel,
     microphone: RuntimePermission,
-    onEnd: () -> Unit,
+    exits: ChatExits,
     onInsertTemplate: () -> Unit,
 ) {
+    val onEnd = exits.onEnd
     var editingParticipants by rememberSaveable { mutableStateOf(false) }
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
     val requestEnd = {
@@ -81,6 +83,7 @@ private fun ChatContent(
             onEditParticipants = { editingParticipants = true },
             onCycleTextSize = viewModel.display::cycleTextSize,
             onSwitchSides = viewModel.display::switchSides,
+            exit = if (current.kept) exits.exit else ChatExit.End,
         ),
     )
     if (editingParticipants) {
@@ -110,6 +113,11 @@ private fun ChatContent(
         )
     }
 }
+
+private class ChatExits(
+    val onEnd: () -> Unit,
+    val exit: ChatExit,
+)
 
 @Composable
 private fun SidesChat(

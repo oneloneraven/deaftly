@@ -24,6 +24,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.oneloneraven.deaftly.AppContainer
 import com.oneloneraven.deaftly.feedback.FeedbackScreen
 import com.oneloneraven.deaftly.feedback.FeedbackViewModel
+import com.oneloneraven.deaftly.ui.chat.ChatExit
 import com.oneloneraven.deaftly.ui.chat.ChatOpening
 import com.oneloneraven.deaftly.ui.chat.ChatScreen
 import com.oneloneraven.deaftly.ui.chat.ChatViewModel
@@ -52,6 +53,7 @@ import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
 import com.oneloneraven.deaftly.ui.share.shareChooser
+import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowScreen
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
 import com.oneloneraven.deaftly.ui.theme.Deaftly
@@ -69,6 +71,10 @@ fun AppNavigation(
         null -> Box(Modifier.fillMaxSize().background(Deaftly.colors.ground))
         else -> AppNavigationHost(container, if (done) Route.Home else Route.FirstRun, shortcut, onShortcutHandled)
     }
+}
+
+private fun NavBackStack<NavKey>.closeModule() {
+    while (size > 1) removeLastOrNull()
 }
 
 @Composable
@@ -115,13 +121,13 @@ private fun AppNavigationHost(
                 homeEntry(container, backStack)
                 entry<Route.Templates> {
                     val viewModel = viewModel<HomeViewModel>(factory = container.homeViewModelFactory)
-                    TemplatesScreen(viewModel, onNavigate = { backStack.add(it) }, onHome = { backStack.removeLastOrNull() })
+                    TemplatesScreen(viewModel, onNavigate = { backStack.add(it) }, onClose = backStack::closeModule)
                 }
                 templateEntries(container, backStack, insertIntoChat)
                 entry<Route.TypeShow> {
                     TypeShowScreen(
                         onShow = { backStack.add(Route.Show(it)) },
-                        onBack = { backStack.removeLastOrNull() },
+                        onClose = backStack::closeModule,
                     )
                 }
                 entry<Route.Show> { route ->
@@ -130,15 +136,19 @@ private fun AppNavigationHost(
                         text = route.text,
                         highlights = route.highlights,
                         viewModel = viewModel,
-                        onClose = { backStack.removeLastOrNull() },
-                        onContinueAsChat = { backStack.add(Route.Chat(listOf(route.text))) },
+                        actions =
+                            ShowActions(
+                                onClose = backStack::closeModule,
+                                onEdit = { backStack.removeLastOrNull() },
+                                onContinueAsChat = { backStack.add(Route.Chat(listOf(route.text))) },
+                            ),
                     )
                 }
                 conversationEntries(container, backStack)
                 entry<Route.Ocr> { OcrEntry(it, container, backStack) }
                 entry<Route.Settings> {
                     val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
-                    SettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
+                    SettingsScreen(viewModel, onClose = backStack::closeModule)
                 }
                 helpEntries(container, backStack)
                 shareEntry(backStack)
@@ -169,7 +179,7 @@ private fun EntryProviderScope<NavKey>.shareEntry(backStack: NavBackStack<NavKey
         val context = LocalContext.current
         ShareScreen(
             onShare = { context.startActivity(shareChooser(it)) },
-            onBack = { backStack.removeLastOrNull() },
+            onClose = backStack::closeModule,
         )
     }
 }
@@ -182,7 +192,7 @@ private fun EntryProviderScope<NavKey>.helpEntries(
         HelpTopicsScreen(
             container.helpRepository,
             onOpen = { backStack.add(Route.HelpPage(it)) },
-            onBack = { backStack.removeLastOrNull() },
+            onClose = backStack::closeModule,
             onFeedback = { backStack.add(Route.Feedback(it)) },
         )
     }
@@ -209,7 +219,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
         SavedChatsScreen(
             viewModel,
             onOpen = { backStack.add(Route.Chat(savedChatId = it)) },
-            onBack = { backStack.removeLastOrNull() },
+            onClose = backStack::closeModule,
         )
     }
     entry<Route.FaceToFace> {
@@ -233,10 +243,12 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             viewModel<ChatViewModel>(
                 factory = container.chatViewModelFactory(ChatOpening(route.messages, route.draft, route.savedChatId, route.heard)),
             )
+        val reopened = route.savedChatId != null
         ChatScreen(
             viewModel,
-            onEnd = { backStack.removeLastOrNull() },
+            onEnd = { if (reopened) backStack.removeLastOrNull() else backStack.closeModule() },
             onInsertTemplate = { backStack.add(Route.TemplatePicker) },
+            exit = if (reopened) ChatExit.Back else ChatExit.End,
         )
     }
 }

@@ -53,13 +53,13 @@ class SettingsScreenTest {
     private val other = Template("b", "B", "Everyday", "Bye", builtIn = true)
     private val edited = other.copy(body = "See you")
     private val templates = FakeTemplateRepository(listOf(edited), listOf(builtIn, other))
-    private var backs = 0
+    private var closes = 0
 
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
         val viewModel = SettingsViewModel(settings, templates)
-        composeRule.setContent { AppTheme { SettingsScreen(viewModel, onBack = { backs++ }) } }
+        composeRule.setContent { AppTheme { SettingsScreen(viewModel, onClose = { closes++ }) } }
         composeRule.waitForIdle()
     }
 
@@ -150,10 +150,10 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun backLeavesTheScreen() {
-        composeRule.onNodeWithContentDescription("Back").performClick()
+    fun closeLeavesTheScreen() {
+        composeRule.onNodeWithContentDescription("Close").performClick()
 
-        assertEquals(1, backs)
+        assertEquals(1, closes)
     }
 
     @Test

@@ -33,7 +33,7 @@ class TemplatesScreenshotTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val templates = if (empty) emptyList() else builtInTemplates(context.resources)
         val viewModel = HomeViewModel(FakeTemplateRepository(templates))
-        composeRule.setContent { AppTheme(darkTheme = dark) { TemplatesScreen(viewModel, onNavigate = {}, onHome = {}) } }
+        composeRule.setContent { AppTheme(darkTheme = dark) { TemplatesScreen(viewModel, onNavigate = {}, onClose = {}) } }
         composeRule.waitForIdle()
         if (scrolledToEnd) composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Add new template"))
         composeRule.waitForIdle()

@@ -45,11 +45,16 @@ fun shareChooser(url: String): Intent =
 @Composable
 fun ShareScreen(
     onShare: (url: String) -> Unit,
-    onBack: () -> Unit,
+    onClose: () -> Unit,
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
-            DeaftlyTopBar(title = stringResource(R.string.route_share), onNavigate = onBack)
+            DeaftlyTopBar(
+                title = stringResource(R.string.route_share),
+                onNavigate = onClose,
+                navigationIcon = DeaftlyIcons.Close,
+                navigationLabel = stringResource(R.string.close),
+            )
             Column(
                 modifier =
                     Modifier

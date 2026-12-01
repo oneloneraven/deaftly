@@ -59,6 +59,7 @@ import com.oneloneraven.deaftly.ui.ocr.OcrCameraContent
 import com.oneloneraven.deaftly.ui.ocr.OcrContent
 import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
+import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowContent
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
@@ -197,7 +198,7 @@ open class WebsiteScreenshotTest {
     fun hub() = shot { HubScreen(onNavigate = {}) }
 
     @Test
-    fun typeAndShow() = shot { TypeShowContent(TextFieldState(MESSAGE), onShow = {}, onBack = {}) }
+    fun typeAndShow() = shot { TypeShowContent(TextFieldState(MESSAGE), onShow = {}, onClose = {}) }
 
     @Test
     fun show() =
@@ -206,8 +207,7 @@ open class WebsiteScreenshotTest {
                 MESSAGE,
                 defaultShowScheme(false),
                 onCycleScheme = {},
-                onClose = {},
-                onContinueAsChat = {},
+                actions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {}),
                 highlights = emptyList(),
                 textSize = ShowTextSize.Large,
             )
@@ -281,7 +281,7 @@ open class WebsiteScreenshotTest {
     fun settings() {
         val settings = FakeSettingsRepository(ChatProfile("Me", ColourRole.Blue), names = EXAMPLE_NAMES)
         val viewModel = SettingsViewModel(settings, FakeTemplateRepository(emptyList(), emptyList()))
-        shot { SettingsScreen(viewModel, onBack = {}) }
+        shot { SettingsScreen(viewModel, onClose = {}) }
     }
 
     @Test

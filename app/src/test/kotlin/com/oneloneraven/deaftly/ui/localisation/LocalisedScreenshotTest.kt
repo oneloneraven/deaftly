@@ -49,7 +49,7 @@ class LocalisedScreenshotTest {
 
     private fun templatesList(dark: Boolean) {
         val viewModel = HomeViewModel(FakeTemplateRepository(templates))
-        capture(dark) { TemplatesScreen(viewModel, onNavigate = {}, onHome = {}) }
+        capture(dark) { TemplatesScreen(viewModel, onNavigate = {}, onClose = {}) }
     }
 
     private fun interpreter(dark: Boolean) {
@@ -61,7 +61,7 @@ class LocalisedScreenshotTest {
     private fun settings(dark: Boolean) {
         val repository = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green), ShowScheme.YellowOnBlack)
         val viewModel = SettingsViewModel(repository, FakeTemplateRepository(templates))
-        capture(dark) { SettingsScreen(viewModel, onBack = {}) }
+        capture(dark) { SettingsScreen(viewModel, onClose = {}) }
     }
 
     @Test

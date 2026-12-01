@@ -31,12 +31,12 @@ class ShareScreenTest {
     val composeRule = createComposeRule()
 
     private val shared = mutableListOf<String>()
-    private var backs = 0
+    private var closes = 0
 
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
-        composeRule.setContent { AppTheme { ShareScreen(onShare = { shared += it }, onBack = { backs++ }) } }
+        composeRule.setContent { AppTheme { ShareScreen(onShare = { shared += it }, onClose = { closes++ }) } }
         composeRule.waitForIdle()
     }
 
@@ -75,10 +75,10 @@ class ShareScreenTest {
     }
 
     @Test
-    fun backNavigatesBack() {
-        composeRule.onNodeWithContentDescription("Back").performClick()
+    fun closeLeavesTheScreen() {
+        composeRule.onNodeWithContentDescription("Close").performClick()
 
-        assertEquals(1, backs)
+        assertEquals(1, closes)
     }
 
     @Test
