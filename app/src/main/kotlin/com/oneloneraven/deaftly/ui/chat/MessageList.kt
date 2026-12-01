@@ -188,7 +188,7 @@ private fun ScriptMessage(
                             }
                     },
         )
-        Box(Modifier.align(if (onRight) Alignment.TopEnd else Alignment.TopStart)) {
+        Box(Modifier.align(if (onRight) Alignment.TopEnd else Alignment.TopStart).padding(horizontal = Deaftly.spacing.space16)) {
             MessageMenu(expanded = menuOpen, commands = commands, onDismiss = { menuOpen = false })
         }
     }
