@@ -101,6 +101,7 @@ fun MessageList(
     LaunchedEffect(liveText) {
         if (live) listState.scrollToItem(lastItem)
     }
+    StayAtEndWhenShrunk(listState, lastItem)
     LazyColumn(
         modifier = modifier.semantics { isTraversalGroup = true },
         state = listState,

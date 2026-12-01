@@ -135,6 +135,20 @@ class ChatScreenVoiceTest {
     }
 
     @Test
+    fun switchingBackToTheHearingPersonWithVoiceOnLeavesNoFieldToType() {
+        showListening()
+        startVoiceTyping()
+        tapName("Sam")
+        composeRule.waitForIdle()
+        composeRule.onNode(isMessageField).performClick()
+
+        tapName("Waiter")
+        composeRule.waitForIdle()
+
+        composeRule.onNode(isMessageField).assertDoesNotExist()
+    }
+
+    @Test
     fun voiceOnHidesTheFieldAndTheOtherButtons() {
         showListening()
         composeRule.onNode(isMessageField).assertIsDisplayed()
