@@ -132,7 +132,7 @@ fun Composer(
             val field: @Composable (Modifier) -> Unit = {
                 MessageField(state, participant.labelled().displayName.orEmpty(), colours.strong, textSize.sp, send, it)
             }
-            if (voice != null) WithMic(mic, field) else field(Modifier)
+            WithMic(mic.takeIf { voice != null }, field)
         }
         if (!voiceOn) {
             FlowRow(
@@ -169,7 +169,7 @@ private fun ComposerMic(
 
 @Composable
 private fun WithMic(
-    mic: @Composable () -> Unit,
+    mic: (@Composable () -> Unit)?,
     content: @Composable (Modifier) -> Unit,
 ) {
     Row(
@@ -178,7 +178,7 @@ private fun WithMic(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         content(Modifier.weight(1f))
-        mic()
+        mic?.invoke()
     }
 }
 
