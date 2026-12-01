@@ -96,7 +96,7 @@ Show offers three high-contrast schemes. The user cycles them on the Show screen
 
 ### Chat colours
 
-Each person in a side by side chat picks a colour. Their messages carry it as a coloured rule and label, so the conversation reads like a script.
+Each person in a side by side chat picks a colour. Their name sits on a solid label in that colour, flush with the screen edge on their side, at the start of each run of their messages, so the conversation reads like a script.
 
 | Colour | Swatch | Text on it |
 |---|---|---|
@@ -107,7 +107,7 @@ Each person in a side by side chat picks a colour. Their messages carry it as a 
 | Blue | `#1961AE` | White |
 | Indigo | `#61007D` | White |
 
-Labels use a darker or lighter version of each colour to stay readable in light and dark themes. See `ParticipantColours.kt`.
+The name label uses the swatch with its text colour above, in both themes. The turn control uses a darker or lighter version of each colour to stay readable in light and dark themes. See `ParticipantColours.kt`.
 
 ## Typography
 

@@ -28,6 +28,7 @@ import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
@@ -144,8 +145,10 @@ class ChatScreenshotTest {
         turn: ParticipantId = ParticipantId.A,
         them: ColourRole = ColourRole.Gold,
         me: ColourRole = ColourRole.Blue,
+        run: Boolean = false,
     ) {
-        val saved = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(scriptConversation(them, me, turn))))
+        val conversation = scriptConversation(them, me, turn).let { if (run) it.append(RichText.spans("Thank you!")) else it }
+        val saved = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(conversation)))
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(textSize = size, sidesSwapped = swapped),
@@ -359,6 +362,12 @@ class ChatScreenshotTest {
     @Test
     @Config(fontScale = 2f)
     fun scriptSwappedLargeFontScale() = script(dark = false, swapped = true, them = ColourRole.Green, me = ColourRole.Indigo)
+
+    @Test
+    fun scriptRunLightTheme() = script(dark = false, run = true)
+
+    @Test
+    fun scriptRunDarkTheme() = script(dark = true, run = true)
 
     @Test
     fun scriptSmallTextLightTheme() = script(dark = false, size = ChatTextSize.Small)
