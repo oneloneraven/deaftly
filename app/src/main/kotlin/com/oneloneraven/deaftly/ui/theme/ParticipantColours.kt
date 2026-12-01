@@ -13,6 +13,7 @@ data class ParticipantColours(
     val strong: Color,
     val onStrong: Color,
     val label: Color,
+    val onLabel: Color,
 )
 
 private class Palette(
@@ -30,8 +31,12 @@ private class Palette(
             strong = Color(container),
             onStrong = Color(onContainer),
             label = Color(if (dark) darkLabel else lightLabel),
+            onLabel = if (dark) DarkOnLabel else LightOnLabel,
         )
 }
+
+private val LightOnLabel = Color(0xFFFFFFFF)
+private val DarkOnLabel = Color(0xFF15151A)
 
 private fun ColourRole.palette(): Palette =
     when (this) {

@@ -87,8 +87,8 @@ class MessageListTest {
         return pixels[x, bounds.center.y.toInt()]
     }
 
-    private val waiter = ColourRole.Gold.colours(dark = false).strong
-    private val sam = ColourRole.Blue.colours(dark = false).strong
+    private val waiter = ColourRole.Gold.colours(dark = false).label
+    private val sam = ColourRole.Blue.colours(dark = false).label
 
     @Test
     fun theNameSitsFlushWithTheScreenEdgeOnEachSpeakersSide() {

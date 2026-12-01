@@ -263,13 +263,13 @@ private fun NameTag(
         }
     Text(
         text = name.uppercase(),
-        color = colours.onStrong,
+        color = colours.onLabel,
         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = LABEL_TRACKING.em),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier =
             Modifier
-                .background(colours.strong, shape)
+                .background(colours.label, shape)
                 .padding(
                     start = if (onRight) Deaftly.spacing.space10 else Deaftly.spacing.space16,
                     end = if (onRight) Deaftly.spacing.space16 else Deaftly.spacing.space10,
