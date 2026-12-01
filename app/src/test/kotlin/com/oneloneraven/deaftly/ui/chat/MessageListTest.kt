@@ -83,12 +83,12 @@ class MessageListTest {
     ): Color {
         val bounds = tags(name)[0].fetchSemanticsNode().boundsInRoot
         val pixels = composeRule.onRoot().captureToImage().toPixelMap()
-        val x = if (onRight) pixels.width - 1 else 0
+        val x = if (onRight) pixels.width - 1 - INSIDE_RIM else INSIDE_RIM
         return pixels[x, bounds.center.y.toInt()]
     }
 
-    private val waiter = ColourRole.Gold.colours(dark = false).label
-    private val sam = ColourRole.Blue.colours(dark = false).label
+    private val waiter = ColourRole.Gold.colours(dark = false).strong
+    private val sam = ColourRole.Blue.colours(dark = false).strong
 
     @Test
     fun theNameSitsFlushWithTheScreenEdgeOnEachSpeakersSide() {
@@ -135,5 +135,6 @@ class MessageListTest {
 
     private companion object {
         const val GAP_PROBE = 10f
+        const val INSIDE_RIM = 4
     }
 }

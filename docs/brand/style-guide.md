@@ -107,7 +107,7 @@ Each person in a side by side chat picks a colour. Their name sits on a solid la
 | Blue | `#1961AE` | White |
 | Indigo | `#61007D` | White |
 
-The name label and the turn control use a darker or lighter version of each colour so they stand out in light and dark themes. On the name label, the name is white in the light theme and `#15151A` in the dark theme. See `ParticipantColours.kt`.
+Some swatches fade into the ground in one theme, so the name label and the turn control's thumb carry a thin rim in a darker or lighter version of each colour, chosen to stand out in light and dark themes. See `ParticipantColours.kt`.
 
 ## Typography
 
