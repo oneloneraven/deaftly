@@ -232,7 +232,7 @@ private fun ScriptLine(
             Run.Continues -> Deaftly.spacing.space8
         }
     Column(
-        modifier = modifier.fillMaxWidth().padding(top = gap),
+        modifier = Modifier.padding(top = gap).then(modifier).fillMaxWidth(),
         horizontalAlignment = if (onRight) Alignment.End else Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
     ) {

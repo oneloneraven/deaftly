@@ -3,15 +3,18 @@ package com.oneloneraven.deaftly.ui.chat
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
@@ -38,6 +41,7 @@ class MessageListTest {
         conversation: Conversation,
         sidesSwapped: Boolean = false,
         liveText: String = "",
+        onEdit: (Int) -> Unit = {},
     ) {
         composeRule.setContent {
             AppTheme {
@@ -45,9 +49,10 @@ class MessageListTest {
                     conversation,
                     ChatTextSize.Medium,
                     sidesSwapped,
-                    MessageActions(onQuote = {}, onDelete = {}, onEdit = {}, onNotYours = {}),
+                    MessageActions(onQuote = {}, onDelete = {}, onEdit = onEdit, onNotYours = {}),
                     Modifier.fillMaxSize(),
                     liveText = liveText,
+                    editable = { true },
                 )
             }
         }
@@ -102,6 +107,18 @@ class MessageListTest {
     }
 
     @Test
+    fun theSpaceBetweenSpeakersIsNotPartOfTheNextMessage() {
+        val edited = mutableListOf<Int>()
+        show(scriptConversation(), onEdit = { edited += it })
+
+        val tagTop = tags("Sam")[0].fetchSemanticsNode().boundsInRoot.top
+        composeRule.onRoot().performTouchInput { click(Offset(centerX, tagTop - GAP_PROBE)) }
+        composeRule.waitForIdle()
+
+        assertEquals(emptyList(), edited)
+    }
+
+    @Test
     fun liveVoiceTypingShowsTheNameWhenTheSpeakerChanges() {
         show(scriptConversation(), liveText = "Of course")
 
@@ -114,5 +131,9 @@ class MessageListTest {
 
         tags("Waiter").assertCountEquals(3)
         composeRule.onNodeWithContentDescription("Waiter: Of course").assertIsDisplayed()
+    }
+
+    private companion object {
+        const val GAP_PROBE = 10f
     }
 }

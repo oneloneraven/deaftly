@@ -59,7 +59,7 @@ class ParticipantColoursTest {
     }
 
     @Test
-    fun theNameLabelMeetsFourPointFiveToOneOnTheGroundInBothThemes() {
+    fun theTurnControlRimMeetsFourPointFiveToOneOnTheGroundInBothThemes() {
         val failures =
             listOf(false to LightDeaftlyColors.ground, true to DarkDeaftlyColors.ground)
                 .flatMap { (dark, ground) ->
