@@ -1,6 +1,8 @@
 package com.oneloneraven.deaftly.ui.typeshow
 
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -32,7 +34,7 @@ class TypeShowScreenTest {
     val composeRule = createComposeRule()
 
     private val shown = mutableListOf<String>()
-    private var backs = 0
+    private var closes = 0
     private val field = TextFieldState()
 
     @Before
@@ -42,7 +44,7 @@ class TypeShowScreenTest {
 
     private fun open() {
         composeRule.setContent {
-            AppTheme { TypeShowContent(field, onShow = { shown += it }, onBack = { backs++ }) }
+            AppTheme { TypeShowContent(field, onShow = { shown += it }, onClose = { closes++ }) }
         }
         composeRule.waitForIdle()
     }
@@ -103,11 +105,12 @@ class TypeShowScreenTest {
     }
 
     @Test
-    fun backNavigates() {
+    fun closeLeavesTheModule() {
         open()
+        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Start typing")).assertExists()
 
-        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onNodeWithContentDescription("Close").performClick()
 
-        assertEquals(1, backs)
+        assertEquals(1, closes)
     }
 }

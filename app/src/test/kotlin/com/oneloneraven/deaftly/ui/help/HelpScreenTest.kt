@@ -78,7 +78,7 @@ class HelpScreenTest {
 
     private fun showTopics() {
         composeRule.setContent {
-            AppTheme { HelpTopicsScreen(repository, onOpen = { opened += it }, onBack = {}, onFeedback = { feedback += it }) }
+            AppTheme { HelpTopicsScreen(repository, onOpen = { opened += it }, onClose = {}, onFeedback = { feedback += it }) }
         }
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) { composeRule.onAllNodesWithText("Quick start").fetchSemanticsNodes().isNotEmpty() }
     }

@@ -37,7 +37,7 @@ class HelpScreenshotTest {
         composeRule.onRoot().captureRoboImage()
     }
 
-    private fun topics(dark: Boolean) = capture(dark, "Quick start") { HelpTopicsScreen(repository, onOpen = {}, onBack = {}) }
+    private fun topics(dark: Boolean) = capture(dark, "Quick start") { HelpTopicsScreen(repository, onOpen = {}, onClose = {}) }
 
     private fun page(dark: Boolean) =
         capture(dark, "Using a template") { HelpPageScreen("templates", repository, onOpenTopic = {}, onBack = {}) }

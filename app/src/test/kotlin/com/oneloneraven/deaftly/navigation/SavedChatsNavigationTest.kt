@@ -35,7 +35,7 @@ class SavedChatsNavigationTest {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) { composeRule.onAllNodesWithText(text(id)).fetchSemanticsNodes().isNotEmpty() }
 
     @Test
-    fun aKeptChatAppearsOnHomeAndReopensWithItsMessages() {
+    fun aKeptChatReopensWithItsMessagesAndBackReturnsToTheListThenCloseToTheHub() {
         val container = (composeRule.activity.application as DeaftlyApplication).container
         runBlocking { container.settingsRepository.setFirstRunDone() }
         composeRule.setContent { AppTheme { AppNavigation(container) } }
@@ -59,5 +59,14 @@ class SavedChatsNavigationTest {
                 composeRule.onAllNodesWithText(text(R.string.hub_saved_chats)).fetchSemanticsNodes().isEmpty()
         }
         composeRule.onNodeWithContentDescription("Me: See you at 6").assertExists()
+        composeRule.onNodeWithContentDescription(text(R.string.chat_end)).assertDoesNotExist()
+
+        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
+        waitFor(R.string.saved_chats_them)
+        composeRule.onNodeWithText("See you at 6").assertExists()
+
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
+        waitFor(R.string.hub_side_by_side)
+        composeRule.onNodeWithText(text(R.string.saved_chats_them)).assertDoesNotExist()
     }
 }

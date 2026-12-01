@@ -91,7 +91,7 @@ class SavedChatsScreenshotTest {
         unreadable: Map<String, Long> = emptyMap(),
     ) {
         val viewModel = SavedChatsViewModel(FakeSavedChatStore(saved, unreadable = unreadable), testWriteScope)
-        composeRule.setContent { AppTheme(darkTheme = dark) { SavedChatsScreen(viewModel, onOpen = {}, onBack = {}) } }
+        composeRule.setContent { AppTheme(darkTheme = dark) { SavedChatsScreen(viewModel, onOpen = {}, onClose = {}) } }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
     }

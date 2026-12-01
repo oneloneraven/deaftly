@@ -32,7 +32,7 @@ class TemplatesEmptyScreenTest {
     fun setUp() {
         composeRule.enableAccessibilityChecks()
         val viewModel = HomeViewModel(FakeTemplateRepository(emptyList()))
-        composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onHome = {}) } }
+        composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onClose = {}) } }
         composeRule.waitForIdle()
     }
 

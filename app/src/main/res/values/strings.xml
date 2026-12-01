@@ -2,11 +2,11 @@
 <resources>
     <string name="app_name">Deaftly</string>
     <string name="back">Back</string>
+    <string name="close">Close</string>
     <string name="wordmark">deaftly</string>
     <string name="sign_language">BSL</string>
     <string name="sign_language_interpreter">%1$s interpreter</string>
     <string name="sign_language_interpreter_indefinite">a %1$s interpreter</string>
-    <string name="route_templates">Templates</string>
     <string name="route_ocr">Read text</string>
     <string name="route_settings">Settings</string>
     <string name="route_help">Help</string>
@@ -47,8 +47,6 @@
     <string name="home_no_results">No templates match \u201c%1$s\u201d</string>
     <string name="home_clear_search">Clear search</string>
     <string name="home_empty">No templates yet</string>
-    <string name="home_type_and_show">Type &amp; show</string>
-    <string name="templates_home">Home</string>
     <string name="hub_welcome">Welcome to Deaftly, an app to help you communicate with hearing people quickly and easily. Choose one of the following options to get started.</string>
     <string name="hub_show_heading">Show</string>
     <string name="hub_chat_heading">Chat</string>
@@ -127,7 +125,7 @@
     <string name="type_show_clear">Clear message</string>
     <string name="type_show_label">Message to show</string>
     <string name="type_show_placeholder">Type your message\u2026</string>
-    <string name="show_close">Close show mode</string>
+    <string name="show_edit">Edit message</string>
     <string name="show_continue_chat">Continue as chat</string>
     <string name="show_change_colours">Change colours. Now %1$s, next %2$s</string>
     <string name="show_scheme_black_on_white">black on white</string>

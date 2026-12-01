@@ -32,11 +32,14 @@ import com.oneloneraven.deaftly.ui.theme.Deaftly
 private val HeaderTarget = 48.dp
 private val DividerWidth = 1.dp
 
+enum class ChatExit { End, Back }
+
 data class ChatHeaderActions(
     val onEnd: () -> Unit,
     val onEditParticipants: () -> Unit,
     val onCycleTextSize: () -> Unit,
     val onSwitchSides: () -> Unit,
+    val exit: ChatExit = ChatExit.End,
 )
 
 @Composable
@@ -57,7 +60,10 @@ fun ChatHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
     ) {
-        DeaftlyIconButton(DeaftlyIcons.Close, stringResource(R.string.chat_end), actions.onEnd)
+        when (actions.exit) {
+            ChatExit.End -> DeaftlyIconButton(DeaftlyIcons.Close, stringResource(R.string.chat_end), actions.onEnd)
+            ChatExit.Back -> DeaftlyIconButton(DeaftlyIcons.Back, stringResource(R.string.back), actions.onEnd)
+        }
         Spacer(Modifier.weight(1f))
         TextSizeButton(textSize, actions.onCycleTextSize)
         DeaftlyIconButton(DeaftlyIcons.SwitchSides, stringResource(R.string.chat_switch_sides), actions.onSwitchSides)

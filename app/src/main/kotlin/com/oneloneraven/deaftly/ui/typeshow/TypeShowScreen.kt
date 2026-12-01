@@ -26,6 +26,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import com.oneloneraven.deaftly.R
@@ -38,29 +39,32 @@ import com.oneloneraven.deaftly.ui.theme.Deaftly
 @Composable
 fun TypeShowScreen(
     onShow: (String) -> Unit,
-    onBack: () -> Unit,
+    onClose: () -> Unit,
 ) {
-    TypeShowContent(rememberTextFieldState(), onShow, onBack)
+    TypeShowContent(rememberTextFieldState(), onShow, onClose)
 }
 
 @Composable
 fun TypeShowContent(
     field: TextFieldState,
     onShow: (String) -> Unit,
-    onBack: () -> Unit,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { if (field.text.isEmpty()) focus.requestFocus() }
     val message = field.text.toString()
-    Surface(modifier = modifier.fillMaxSize()) {
+    val screenName = stringResource(R.string.hub_start_typing)
+    Surface(modifier = modifier.fillMaxSize().semantics { paneTitle = screenName }) {
         Column(modifier = Modifier.safeDrawingPadding().imePadding()) {
             DeaftlyTopBar(
-                title = stringResource(R.string.home_type_and_show),
-                onNavigate = onBack,
+                title = null,
+                onNavigate = onClose,
+                navigationIcon = DeaftlyIcons.Close,
+                navigationLabel = stringResource(R.string.close),
                 trailing = {
                     DeaftlyIconButton(
-                        icon = DeaftlyIcons.Close,
+                        icon = DeaftlyIcons.ClearCircle,
                         contentDescription = stringResource(R.string.type_show_clear),
                         onClick = field::clearText,
                         enabled = message.isNotEmpty(),

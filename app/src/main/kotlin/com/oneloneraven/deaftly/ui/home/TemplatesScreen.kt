@@ -1,7 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,20 +19,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.ui.components.AccentIconButton
-import com.oneloneraven.deaftly.ui.components.BottomDock
-import com.oneloneraven.deaftly.ui.components.SecondaryButton
+import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -43,7 +40,7 @@ import com.oneloneraven.deaftly.ui.theme.Deaftly
 fun TemplatesScreen(
     viewModel: HomeViewModel,
     onNavigate: (Route) -> Unit,
-    onHome: () -> Unit,
+    onClose: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val actions =
@@ -58,14 +55,14 @@ fun TemplatesScreen(
                 viewModel::delete,
             )
         }
-    TemplatesContent(state, actions, onHome)
+    TemplatesContent(state, actions, onClose)
 }
 
 @Composable
 fun TemplatesContent(
     state: HomeUiState,
     actions: HomeActions,
-    onHome: () -> Unit,
+    onClose: () -> Unit,
 ) {
     var optionsFor by rememberSaveable { mutableStateOf<String?>(null) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
@@ -74,9 +71,16 @@ fun TemplatesContent(
     val deletingTemplate = all.firstOrNull { it.id == deleting }
     val listActions = actions.copy(onDelete = { deleting = it })
     val newTemplate = { actions.onNavigate(Route.Editor()) }
-    Surface(modifier = Modifier.fillMaxSize()) {
+    val screenName = stringResource(R.string.hub_use_template)
+    Surface(modifier = Modifier.fillMaxSize().semantics { paneTitle = screenName }) {
         Column(modifier = Modifier.safeDrawingPadding()) {
-            Header(onNewTemplate = newTemplate)
+            DeaftlyTopBar(
+                title = null,
+                onNavigate = onClose,
+                navigationIcon = DeaftlyIcons.Close,
+                navigationLabel = stringResource(R.string.close),
+                trailing = { AccentIconButton(DeaftlyIcons.Plus, stringResource(R.string.home_new_template), onClick = newTemplate) },
+            )
             SearchField(state.query, actions.onQueryChange)
             TemplateList(
                 state,
@@ -85,14 +89,6 @@ fun TemplatesContent(
                 modifier = Modifier.weight(1f),
                 onAddTemplate = newTemplate,
             )
-            BottomDock {
-                SecondaryButton(
-                    text = stringResource(R.string.templates_home),
-                    onClick = onHome,
-                    modifier = Modifier.fillMaxWidth(),
-                    icon = DeaftlyIcons.Home,
-                )
-            }
         }
     }
     if (optionsTemplate != null) {
@@ -142,30 +138,6 @@ private fun DeleteTemplateDialog(
         onConfirm = onConfirm,
         onDismiss = onDismiss,
     )
-}
-
-@Composable
-private fun Header(onNewTemplate: () -> Unit) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = Deaftly.spacing.space24,
-                    top = Deaftly.spacing.space12,
-                    end = Deaftly.spacing.space20,
-                    bottom = Deaftly.spacing.space12,
-                ),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.route_templates),
-            style = MaterialTheme.typography.headlineLarge,
-            color = Deaftly.colors.ink,
-            modifier = Modifier.weight(1f).semantics { heading() },
-        )
-        AccentIconButton(DeaftlyIcons.Plus, stringResource(R.string.home_new_template), onClick = onNewTemplate)
-    }
 }
 
 @Composable

@@ -47,6 +47,8 @@ private const val SHORT = "Hi! I'm deaf. I'd like to check in. My name is Sam. P
 private const val MAX_PAGES = 100
 private val LONG = List(150) { "Could I have the pasta arrabbiata please? I am deaf." }.joinToString(" ")
 
+private val noActions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {})
+
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
@@ -55,6 +57,7 @@ class ShowScreenTest {
     val composeRule = createComposeRule()
 
     private var closes = 0
+    private var edits = 0
     private var chats = 0
     private var scheme by mutableStateOf(ShowScheme.BlackOnWhite)
 
@@ -74,8 +77,7 @@ class ShowScreenTest {
                     text,
                     scheme,
                     onCycleScheme = { scheme = scheme.next() },
-                    onClose = { closes++ },
-                    onContinueAsChat = { chats++ },
+                    actions = ShowActions(onClose = { closes++ }, onEdit = { edits++ }, onContinueAsChat = { chats++ }),
                     highlights = highlights,
                 )
             }
@@ -130,12 +132,23 @@ class ShowScreenTest {
     }
 
     @Test
-    fun closeButtonLeaves() {
+    fun closeButtonClosesTheModule() {
         show(SHORT)
 
-        composeRule.onNodeWithContentDescription("Close show mode").performClick()
+        composeRule.onNodeWithContentDescription("Close").performClick()
 
         assertEquals(1, closes)
+        assertEquals(0, edits)
+    }
+
+    @Test
+    fun editButtonGoesBackToTheMessage() {
+        show(SHORT)
+
+        composeRule.onNodeWithContentDescription("Edit message").performClick()
+
+        assertEquals(1, edits)
+        assertEquals(0, closes)
     }
 
     @Test
@@ -148,21 +161,23 @@ class ShowScreenTest {
     }
 
     @Test
-    fun swipingDownLeaves() {
+    fun swipingDownGoesBackToTheMessage() {
         show(SHORT)
 
         composeRule.onRoot().performTouchInput { swipeDown(startY = height * 0.3f, endY = height * 0.7f) }
 
-        assertEquals(1, closes)
+        assertEquals(1, edits)
+        assertEquals(0, closes)
     }
 
     @Test
-    fun swipingDownLeavesWhenLongTextIsScrolledToTheTop() {
+    fun swipingDownGoesBackWhenLongTextIsScrolledToTheTop() {
         show(LONG)
 
         composeRule.onRoot().performTouchInput { swipeDown(startY = height * 0.3f, endY = height * 0.7f) }
 
-        assertEquals(1, closes)
+        assertEquals(1, edits)
+        assertEquals(0, closes)
     }
 
     @Test
@@ -171,6 +186,7 @@ class ShowScreenTest {
 
         composeRule.onRoot().performTouchInput { swipeUp() }
 
+        assertEquals(0, edits)
         assertEquals(0, closes)
     }
 
@@ -181,7 +197,7 @@ class ShowScreenTest {
         composeRule.setContent {
             AppTheme {
                 Capture { view = it }
-                if (shown) ShowContent(SHORT, ShowScheme.BlackOnWhite, onCycleScheme = {}, onClose = {}, onContinueAsChat = {})
+                if (shown) ShowContent(SHORT, ShowScheme.BlackOnWhite, onCycleScheme = {}, actions = noActions)
             }
         }
         composeRule.waitForIdle()
@@ -201,8 +217,7 @@ class ShowScreenTest {
                     text,
                     ShowScheme.BlackOnWhite,
                     onCycleScheme = {},
-                    onClose = {},
-                    onContinueAsChat = {},
+                    actions = noActions,
                     textSize = ShowTextSize.Large,
                 )
             }
@@ -273,8 +288,7 @@ class ShowScreenTest {
                     SHORT,
                     ShowScheme.BlackOnWhite,
                     onCycleScheme = {},
-                    onClose = {},
-                    onContinueAsChat = {},
+                    actions = noActions,
                     textSize = size,
                 )
             }
@@ -297,7 +311,7 @@ class ShowScreenTest {
         var open by mutableStateOf(true)
         composeRule.setContent {
             CompositionLocalProvider(LocalVolumeKeys provides keys) {
-                AppTheme { if (open) ShowScreen(SHORT, emptyList(), viewModel, onClose = {}, onContinueAsChat = {}) }
+                AppTheme { if (open) ShowScreen(SHORT, emptyList(), viewModel, actions = noActions) }
             }
         }
         composeRule.waitForIdle()

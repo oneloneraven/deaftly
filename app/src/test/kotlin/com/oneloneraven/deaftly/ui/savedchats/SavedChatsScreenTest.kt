@@ -60,7 +60,7 @@ class SavedChatsScreenTest {
 
     private fun show() {
         val viewModel = SavedChatsViewModel(store, testWriteScope)
-        composeRule.setContent { AppTheme { SavedChatsScreen(viewModel, onOpen = { opened += it }, onBack = {}) } }
+        composeRule.setContent { AppTheme { SavedChatsScreen(viewModel, onOpen = { opened += it }, onClose = {}) } }
         composeRule.waitForIdle()
     }
 

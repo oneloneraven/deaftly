@@ -48,14 +48,14 @@ class TemplatesScreenTest {
     val composeRule = createComposeRule()
 
     private val navigated = mutableListOf<Route>()
-    private var homes = 0
+    private var closes = 0
     private val repository = FakeTemplateRepository(homeTemplates)
 
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
         val viewModel = HomeViewModel(repository)
-        composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onHome = { homes++ }) } }
+        composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onClose = { closes++ }) } }
         composeRule.waitForIdle()
     }
 
@@ -152,10 +152,7 @@ class TemplatesScreenTest {
     }
 
     @Test
-    fun theTitleIsAHeadingAndTheNewTemplateButtonOpensTheEditor() {
-        composeRule
-            .onNodeWithText("Templates")
-            .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+    fun theNewTemplateButtonOpensTheEditor() {
         composeRule.onNodeWithContentDescription("New template").performClick()
 
         assertEquals(listOf<Route>(Route.Editor()), navigated)
@@ -191,10 +188,14 @@ class TemplatesScreenTest {
     }
 
     @Test
-    fun theHomeButtonReturnsToTheHub() {
-        composeRule.onNodeWithText("Home").performClick()
+    fun closeReturnsToTheHubAndThereIsNoHomeButtonOrHeading() {
+        composeRule.onNodeWithText("Home").assertDoesNotExist()
+        composeRule.onNodeWithText("Templates").assertDoesNotExist()
+        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Use a template")).assertExists()
 
-        assertEquals(1, homes)
+        composeRule.onNodeWithContentDescription("Close").performClick()
+
+        assertEquals(1, closes)
         assertTrue(navigated.isEmpty())
     }
 

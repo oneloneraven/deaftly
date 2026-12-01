@@ -54,8 +54,7 @@ class ShowScreenshotTest {
                     text,
                     scheme,
                     onCycleScheme = {},
-                    onClose = {},
-                    onContinueAsChat = {},
+                    actions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {}),
                     highlights = highlights,
                     textSize = textSize,
                 )

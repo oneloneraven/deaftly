@@ -281,7 +281,7 @@ class AppNavigationTest {
     }
 
     @Test
-    fun typeAndShowKeepsTheTextAfterReturningFromShowUntilCleared() {
+    fun typeAndShowKeepsTheTextAfterEditingFromShowUntilCleared() {
         composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithText(text(R.string.hub_start_typing)).performClick()
@@ -291,18 +291,43 @@ class AppNavigationTest {
         composeRule.onNodeWithText("Table for two").assertExists()
         composeRule.onNodeWithText(text(R.string.show_hint)).assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
-        composeRule.onNodeWithContentDescription(text(R.string.show_close)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.show_edit)).performClick()
 
         composeRule.onNodeWithText("Table for two").assertExists()
         composeRule.onNodeWithContentDescription(text(R.string.type_show_clear)).performClick()
         composeRule.onNodeWithText(text(R.string.type_show_placeholder)).assertExists()
         composeRule.onNodeWithText(text(R.string.fill_show)).assertIsNotEnabled()
-        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
-        composeRule.onNodeWithText(text(R.string.hub_side_by_side)).assertExists()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
+        assertOnHub()
     }
 
     @Test
-    fun continueAsChatFromShowOpensTheChatWithTheShownMessageAsTheDeafUsersFirstTurn() {
+    fun closingShowFromTypeAndShowReturnsToTheHub() {
+        showApp()
+        composeRule.onNodeWithText(text(R.string.hub_start_typing)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.type_show_label)).performTextInput("Table for two")
+        composeRule.onNodeWithText(text(R.string.fill_show)).performClick()
+
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
+
+        assertOnHub()
+    }
+
+    @Test
+    fun systemBackFromShowReturnsToTheMessage() {
+        showApp()
+        composeRule.onNodeWithText(text(R.string.hub_start_typing)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.type_show_label)).performTextInput("Table for two")
+        composeRule.onNodeWithText(text(R.string.fill_show)).performClick()
+
+        pressSystemBack()
+
+        composeRule.onNodeWithContentDescription(text(R.string.type_show_label)).assertExists()
+        composeRule.onNodeWithText("Table for two").assertExists()
+    }
+
+    @Test
+    fun continueAsChatFromShowOpensTheChatAndEndingItReturnsToTheHub() {
         composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithText(text(R.string.hub_start_typing)).performClick()
@@ -319,7 +344,7 @@ class AppNavigationTest {
         composeRule.onRoot().tryPerformAccessibilityChecks()
         composeRule.onNodeWithContentDescription(text(R.string.chat_end)).performClick()
         composeRule.onNodeWithText(text(R.string.chat_keep_delete)).performClick()
-        composeRule.onNodeWithContentDescription(text(R.string.show_close)).assertExists()
+        assertOnHub()
     }
 
     @Test
@@ -384,13 +409,13 @@ class AppNavigationTest {
     }
 
     @Test
-    fun settingsOpensFromHomeAndBackReturnsHome() {
+    fun settingsOpensFromHomeAndCloseReturnsHome() {
         composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithContentDescription(text(R.string.route_settings)).performClick()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
-        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
 
         composeRule.onNodeWithText(text(R.string.hub_side_by_side)).assertExists()
     }
@@ -481,11 +506,11 @@ class AppNavigationTest {
 
         composeRule.onNodeWithText(text(R.string.hub_start_typing)).performClick()
         composeRule.onNodeWithContentDescription(text(R.string.type_show_label)).assertExists()
-        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
         assertOnHub()
 
         openTemplates()
-        composeRule.onNodeWithText(text(R.string.templates_home)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
         assertOnHub()
 
         composeRule.onNodeWithText(text(R.string.hub_face_to_face)).performClick()
@@ -501,12 +526,12 @@ class AppNavigationTest {
     }
 
     @Test
-    fun theTemplatesScreenHasHomeAndNoSettingsAndSystemBackReturnsToTheHub() {
+    fun theTemplatesScreenHasCloseAndNoSettingsAndSystemBackReturnsToTheHub() {
         composeRule.enableAccessibilityChecks()
         showApp()
         openTemplates()
 
-        composeRule.onNodeWithText(text(R.string.templates_home)).assertExists()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).assertExists()
         composeRule.onNodeWithContentDescription(text(R.string.route_settings)).assertDoesNotExist()
         composeRule.onNodeWithContentDescription(text(R.string.home_new_template)).assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
@@ -518,7 +543,7 @@ class AppNavigationTest {
     }
 
     @Test
-    fun helpOpensTopicsThenAPageThenAnInternalLinkAndBackRetracesEachStep() {
+    fun helpPagesGoBackToTheTopicsAndTheTopicsCloseToTheHub() {
         showApp()
 
         composeRule.onNodeWithText(text(R.string.hub_help)).performClick()
@@ -536,12 +561,21 @@ class AppNavigationTest {
         }
         composeRule.onNodeWithText("Templates").assertExists()
 
+        composeRule.onNodeWithText("Templates").performClick()
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithText("Using a template").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithText("Quick start").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
         assertOnHub()
     }
 
     @Test
-    fun shareOpensThePageAndBackReturnsToTheHub() {
+    fun shareOpensThePageAndCloseReturnsToTheHub() {
         composeRule.enableAccessibilityChecks()
         showApp()
 
@@ -551,7 +585,7 @@ class AppNavigationTest {
         composeRule.onNodeWithText("deaftly.com/download").assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
-        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
         assertOnHub()
 
         composeRule.onNodeWithText(text(R.string.hub_share)).performClick()
@@ -585,7 +619,7 @@ class AppNavigationTest {
     }
 
     @Test
-    fun showingATemplateReturnsToItsFillThenTemplatesThenTheHub() {
+    fun editingFromAShownTemplateReturnsToItsFillAndCloseReturnsToTheHub() {
         val container = appContainer()
         runBlocking { container.templateRepository.add(Template("thanks", "Say thanks", "Everyday", "Thank you very much.")) }
         showApp(container)
@@ -595,11 +629,10 @@ class AppNavigationTest {
         composeRule.onAllNodesWithText("Say thanks")[0].performClick()
         composeRule.onNodeWithText(text(R.string.fill_show)).performClick()
         composeRule.onNodeWithText(text(R.string.show_hint)).assertExists()
-        composeRule.onNodeWithContentDescription(text(R.string.show_close)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.show_edit)).performClick()
         composeRule.onNodeWithText(text(R.string.fill_show)).assertExists()
-        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
-        composeRule.onNodeWithText(text(R.string.home_category_all)).assertExists()
-        composeRule.onNodeWithText(text(R.string.templates_home)).performClick()
+        composeRule.onNodeWithText(text(R.string.fill_show)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
 
         assertOnHub()
     }

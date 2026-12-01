@@ -19,7 +19,7 @@ class ShareScreenshotTest {
     val composeRule = createComposeRule()
 
     private fun capture(dark: Boolean) {
-        composeRule.setContent { AppTheme(darkTheme = dark) { ShareScreen(onShare = {}, onBack = {}) } }
+        composeRule.setContent { AppTheme(darkTheme = dark) { ShareScreen(onShare = {}, onClose = {}) } }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -32,7 +33,7 @@ private const val DOCK_GRADIENT_SOLID_FROM = 0.3f
 
 @Composable
 fun DeaftlyTopBar(
-    title: String,
+    title: String?,
     onNavigate: () -> Unit,
     modifier: Modifier = Modifier,
     navigationIcon: ImageVector = DeaftlyIcons.Back,
@@ -47,17 +48,21 @@ fun DeaftlyTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DeaftlyIconButton(navigationIcon, navigationLabel, onNavigate)
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            color = Deaftly.colors.ink,
-            textAlign = TextAlign.Center,
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .padding(horizontal = Deaftly.spacing.space8)
-                    .semantics { heading() },
-        )
+        if (title != null) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                color = Deaftly.colors.ink,
+                textAlign = TextAlign.Center,
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .padding(horizontal = Deaftly.spacing.space8)
+                        .semantics { heading() },
+            )
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
         if (trailing != null) {
             Row(
                 modifier = Modifier.heightIn(min = BarTarget),

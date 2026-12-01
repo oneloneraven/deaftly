@@ -32,7 +32,7 @@ class TypeShowScreenshotTest {
         dark: Boolean,
     ) {
         composeRule.setContent {
-            AppTheme(darkTheme = dark) { TypeShowContent(TextFieldState(message), onShow = {}, onBack = {}) }
+            AppTheme(darkTheme = dark) { TypeShowContent(TextFieldState(message), onShow = {}, onClose = {}) }
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")

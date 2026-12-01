@@ -49,6 +49,7 @@ import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
+import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.show.labelRes
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
@@ -63,12 +64,17 @@ private val SwatchHeight = 36.dp
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel,
-    onBack: () -> Unit,
+    onClose: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
-            DeaftlyTopBar(title = stringResource(R.string.route_settings), onNavigate = onBack)
+            DeaftlyTopBar(
+                title = stringResource(R.string.route_settings),
+                onNavigate = onClose,
+                navigationIcon = DeaftlyIcons.Close,
+                navigationLabel = stringResource(R.string.close),
+            )
             when (val current = state) {
                 SettingsUiState.Loading -> Unit
                 is SettingsUiState.Ready -> SettingsContent(current, viewModel)
