@@ -294,7 +294,7 @@ class AppNavigationTest {
         composeRule.onNodeWithContentDescription(text(R.string.show_edit)).performClick()
 
         composeRule.onNodeWithText("Table for two").assertExists()
-        composeRule.onNodeWithText(text(R.string.type_show_clear)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.type_show_clear)).performClick()
         composeRule.onNodeWithText(text(R.string.type_show_placeholder)).assertExists()
         composeRule.onNodeWithText(text(R.string.fill_show)).assertIsNotEnabled()
         composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()

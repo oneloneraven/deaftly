@@ -122,7 +122,7 @@
     <string name="ocr_torch_off">Off</string>
     <string name="ocr_status_frozen">Frozen</string>
     <string name="ocr_freeze">Freeze camera</string>
-    <string name="type_show_clear">Clear</string>
+    <string name="type_show_clear">Clear message</string>
     <string name="type_show_label">Message to show</string>
     <string name="type_show_placeholder">Type your message\u2026</string>
     <string name="show_edit">Edit message</string>

@@ -58,7 +58,7 @@ class TypeShowScreenTest {
         input().assertIsFocused()
         composeRule.onNodeWithText("Type your message\u2026").assertExists()
         composeRule.onNodeWithText("Show").assertIsNotEnabled()
-        composeRule.onNodeWithText("Clear").assertIsNotEnabled()
+        composeRule.onNodeWithContentDescription("Clear message").assertIsNotEnabled()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -86,7 +86,7 @@ class TypeShowScreenTest {
         open()
         input().performTextInput("Table for two")
 
-        composeRule.onNodeWithText("Clear").performClick()
+        composeRule.onNodeWithContentDescription("Clear message").performClick()
 
         assertEquals("", field.text.toString())
         composeRule.onNodeWithText("Type your message\u2026").assertExists()
