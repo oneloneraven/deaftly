@@ -7,44 +7,35 @@ import com.oneloneraven.deaftly.core.chat.ColourRole
 
 @Immutable
 data class ParticipantColours(
-    val container: Color,
-    val onContainer: Color,
-    val onContainerMuted: Color,
-    val strong: Color,
-    val onStrong: Color,
-    val label: Color,
+    val fill: Color,
+    val onFill: Color,
 )
 
-private class Palette(
-    val container: Long,
-    val onContainer: Long,
-    val onContainerMuted: Long,
-    val lightLabel: Long,
-    val darkLabel: Long,
-) {
-    fun colours(dark: Boolean) =
-        ParticipantColours(
-            container = Color(container),
-            onContainer = Color(onContainer),
-            onContainerMuted = Color(onContainerMuted),
-            strong = Color(container),
-            onStrong = Color(onContainer),
-            label = Color(if (dark) darkLabel else lightLabel),
-        )
-}
+private val Ink = Color(0xFF15151A)
+private val White = Color(0xFFFFFFFF)
 
-private fun ColourRole.palette(): Palette =
+private fun ColourRole.light(): ParticipantColours =
     when (this) {
-        ColourRole.Red -> Palette(0xFFCD001A, 0xFFFFFFFF, 0xFFFFE3E6, 0xFFCD001A, 0xFFFF6B7C)
-        ColourRole.Orange -> Palette(0xFFEF6A00, 0xFF15151A, 0xFF3A1A00, 0xFFA34600, 0xFFFF9340)
-        ColourRole.Gold -> Palette(0xFFF2CD00, 0xFF15151A, 0xFF4A3A00, 0xFF7A5E00, 0xFFF2CD00)
-        ColourRole.Green -> Palette(0xFF79C300, 0xFF15151A, 0xFF253D00, 0xFF3F6B00, 0xFF92D400)
-        ColourRole.Blue -> Palette(0xFF1961AE, 0xFFFFFFFF, 0xFFE1ECF9, 0xFF1961AE, 0xFF6FA8F0)
-        ColourRole.Indigo -> Palette(0xFF61007D, 0xFFFFFFFF, 0xFFEBCDF5, 0xFF61007D, 0xFFC896E0)
+        ColourRole.Red -> ParticipantColours(Color(0xFFCD001A), White)
+        ColourRole.Orange -> ParticipantColours(Color(0xFFDC6204), Ink)
+        ColourRole.Gold -> ParticipantColours(Color(0xFFB07D02), Ink)
+        ColourRole.Green -> ParticipantColours(Color(0xFF5C9601), Ink)
+        ColourRole.Blue -> ParticipantColours(Color(0xFF1961AE), White)
+        ColourRole.Indigo -> ParticipantColours(Color(0xFF61007D), White)
     }
 
-private val Light = ColourRole.entries.associateWith { it.palette().colours(dark = false) }
-private val Dark = ColourRole.entries.associateWith { it.palette().colours(dark = true) }
+private fun ColourRole.dark(): ParticipantColours =
+    when (this) {
+        ColourRole.Red -> ParticipantColours(Color(0xFFDF262B), White)
+        ColourRole.Orange -> ParticipantColours(Color(0xFFEF6A00), Ink)
+        ColourRole.Gold -> ParticipantColours(Color(0xFFF2CD00), Ink)
+        ColourRole.Green -> ParticipantColours(Color(0xFF79C300), Ink)
+        ColourRole.Blue -> ParticipantColours(Color(0xFF3075C3), White)
+        ColourRole.Indigo -> ParticipantColours(Color(0xFFA251C1), White)
+    }
+
+private val Light = ColourRole.entries.associateWith { it.light() }
+private val Dark = ColourRole.entries.associateWith { it.dark() }
 
 fun ColourRole.colours(dark: Boolean): ParticipantColours = checkNotNull((if (dark) Dark else Light)[this])
 

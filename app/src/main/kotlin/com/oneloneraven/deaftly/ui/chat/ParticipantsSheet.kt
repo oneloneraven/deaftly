@@ -266,7 +266,7 @@ private fun Swatch(
                 .size(SwatchSize)
                 .clip(CircleShape)
                 .alpha(if (takenBy != null) UNAVAILABLE_ALPHA else 1f)
-                .background(colours.container, CircleShape)
+                .background(colours.fill, CircleShape)
                 .border(if (selected) SwatchRing else SwatchOutline, if (selected) c.ink else c.outline, CircleShape)
                 .selectable(selected = selected, enabled = takenBy == null, role = Role.RadioButton, onClick = onClick)
                 .semantics {
@@ -276,7 +276,7 @@ private fun Swatch(
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
-            Icon(DeaftlyIcons.Check, contentDescription = null, modifier = Modifier.size(CheckSize), tint = colours.onContainer)
+            Icon(DeaftlyIcons.Check, contentDescription = null, modifier = Modifier.size(CheckSize), tint = colours.onFill)
         }
     }
 }

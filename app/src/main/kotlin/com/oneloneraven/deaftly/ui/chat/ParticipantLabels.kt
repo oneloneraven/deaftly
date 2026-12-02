@@ -51,10 +51,10 @@ fun ParticipantAvatar(
             modifier
                 .size(
                     with(LocalDensity.current) { size.toDp() },
-                ).background(colours.container, CircleShape)
+                ).background(colours.fill, CircleShape)
                 .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = initial, style = MaterialTheme.typography.labelLarge, color = colours.onContainer)
+        Text(text = initial, style = MaterialTheme.typography.labelLarge, color = colours.onFill)
     }
 }

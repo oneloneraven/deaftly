@@ -3,7 +3,6 @@ package com.oneloneraven.deaftly.ui.chat
 import android.content.ClipData
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,7 +62,6 @@ private const val LABEL_TRACKING = 0.04f
 private const val LIVE_KEY = "live"
 private val QuoteIndent = 12.dp
 private val TagCorner = 8.dp
-private val TagRim = 1.dp
 
 @Composable
 fun MessageList(
@@ -265,14 +263,13 @@ private fun NameTag(
         }
     Text(
         text = name.uppercase(),
-        color = colours.onStrong,
+        color = colours.onFill,
         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = LABEL_TRACKING.em),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier =
             Modifier
-                .background(colours.strong, shape)
-                .border(TagRim, colours.label, shape)
+                .background(colours.fill, shape)
                 .padding(
                     start = if (onRight) Deaftly.spacing.space10 else Deaftly.spacing.space16,
                     end = if (onRight) Deaftly.spacing.space16 else Deaftly.spacing.space10,

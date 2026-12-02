@@ -14,57 +14,55 @@ class ParticipantColoursTest {
         background: Color,
     ) = WcagContrast.contrastRatio(foreground.toArgb(), background.toArgb())
 
+    private val themes = listOf(false to LightDeaftlyColors, true to DarkDeaftlyColors)
+
     @Test
     fun thePaletteOffersSixColours() {
         assertEquals(6, ColourRole.entries.size)
     }
 
     @Test
-    fun everyColourIsDistinct() {
-        assertEquals(
-            ColourRole.entries.size,
-            ColourRole.entries
-                .map { it.colours(dark = false).container }
-                .toSet()
-                .size,
-        )
+    fun everyColourIsDistinctInBothThemes() {
+        themes.forEach { (dark, _) ->
+            assertEquals(
+                ColourRole.entries.size,
+                ColourRole.entries
+                    .map { it.colours(dark).fill }
+                    .toSet()
+                    .size,
+                "dark=$dark",
+            )
+        }
     }
 
     @Test
-    fun bubbleTextMeetsFourPointFiveToOneInEveryColour() {
+    fun textOnEveryFillMeetsFourPointFiveToOneInBothThemes() {
         val failures =
-            ColourRole.entries
-                .flatMap { role ->
-                    val colours = role.colours(dark = false)
-                    listOf(
-                        "$role text" to contrast(colours.onContainer, colours.container),
-                        "$role quote" to contrast(colours.onContainerMuted, colours.container),
-                        "$role send" to contrast(colours.onStrong, colours.strong),
-                    )
-                }.filter { (_, ratio) -> ratio < WcagContrast.AA_NORMAL_TEXT }
-        assertTrue(failures.isEmpty(), "Below 4.5:1: $failures")
-    }
-
-    @Test
-    fun theNameTagTextMeetsFourPointFiveToOneInBothThemes() {
-        val failures =
-            listOf(false, true)
-                .flatMap { dark ->
+            themes
+                .flatMap { (dark, _) ->
                     ColourRole.entries.map { role ->
                         val colours = role.colours(dark)
-                        "$role dark=$dark" to contrast(colours.onStrong, colours.strong)
+                        "$role dark=$dark" to contrast(colours.onFill, colours.fill)
                     }
                 }.filter { (_, ratio) -> ratio < WcagContrast.AA_NORMAL_TEXT }
         assertTrue(failures.isEmpty(), "Below 4.5:1: $failures")
     }
 
     @Test
-    fun theLabelColourMeetsFourPointFiveToOneOnTheGroundInBothThemes() {
+    fun everyFillMeetsThreeToOneOnEachBackgroundInBothThemes() {
         val failures =
-            listOf(false to LightDeaftlyColors.ground, true to DarkDeaftlyColors.ground)
-                .flatMap { (dark, ground) ->
-                    ColourRole.entries.map { role -> "$role dark=$dark" to contrast(role.colours(dark).label, ground) }
-                }.filter { (_, ratio) -> ratio < WcagContrast.AA_NORMAL_TEXT }
-        assertTrue(failures.isEmpty(), "Below 4.5:1: $failures")
+            themes
+                .flatMap { (dark, c) ->
+                    ColourRole.entries.flatMap { role ->
+                        listOf("ground" to c.ground, "surface" to c.surface, "sunken" to c.surfaceSunken).map { (name, background) ->
+                            "$role on $name dark=$dark" to contrast(role.colours(dark).fill, background)
+                        }
+                    }
+                }.filter { (_, ratio) -> ratio < NON_TEXT }
+        assertTrue(failures.isEmpty(), "Below 3:1: $failures")
+    }
+
+    private companion object {
+        const val NON_TEXT = 3.0
     }
 }
