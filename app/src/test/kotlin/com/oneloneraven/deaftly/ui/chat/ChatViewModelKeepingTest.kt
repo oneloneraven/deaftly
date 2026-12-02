@@ -52,7 +52,7 @@ class ChatViewModelKeepingTest {
         silentAudio(),
     )
 
-    private fun ChatViewModel.type(text: String) = drafts.setComposition(Composition().withText(text, text.length, text.length))
+    private fun ChatViewModel.type(text: String) = setDraft(Composition().withText(text, text.length, text.length))
 
     private fun ChatViewModel.conversation(): Conversation = assertIs<ChatUiState.Ready>(state.value).conversation
 

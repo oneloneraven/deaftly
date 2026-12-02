@@ -184,7 +184,7 @@ class ChatScreenEditTest {
     @Test
     fun cancellingRemovesTheBarAndRestoresTheDraft() {
         show(orderingConversation(ParticipantId.A))
-        viewModel.drafts.setComposition(Composition().withText("Half typed", 10, 10))
+        viewModel.setDraft(Composition().withText("Half typed", 10, 10))
         composeRule.waitForIdle()
 
         message(ownMessage).performClick()
@@ -203,7 +203,7 @@ class ChatScreenEditTest {
 
         message(ownMessage).performClick()
         composeRule.waitForIdle()
-        viewModel.drafts.setComposition(Composition().withText("Medium please", 13, 13))
+        viewModel.setDraft(Composition().withText("Medium please", 13, 13))
         composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("Send").performClick()
         composeRule.waitForIdle()

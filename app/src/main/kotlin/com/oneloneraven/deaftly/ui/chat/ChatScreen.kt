@@ -133,7 +133,6 @@ private fun SidesChat(
     val voicePermission = voiceControls.permissionPrompt
     val conversation = current.conversation
     val hearingPersonsTurn = conversation.turn == ParticipantId.B
-    val tail = remember { BubbleTailState() }
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             ChatHeader(current.textSize, headerActions)
@@ -148,18 +147,16 @@ private fun SidesChat(
                     onNotYours = { notice.show(R.string.chat_edit_not_yours) },
                 ),
                 Modifier.weight(1f).fillMaxSize(),
-                liveText = current.voice.live,
                 editable = { it.author == conversation.turn },
+                editingId = current.draft.editing?.messageId,
             )
             Box(contentAlignment = Alignment.Center) {
                 Composer(
                     participant = conversation.activeParticipant,
                     hasSent = conversation.messages.any { it.author == conversation.turn },
                     draft = current.draft,
-                    textSize = current.textSize,
                     actions = composerActions,
-                    modifier = Modifier.padding(horizontal = Deaftly.spacing.space12),
-                    tail = tail,
+                    layout = EntryLayout(current.textSize, conversation.turn.isOnRight(current.sidesSwapped), conversation.entryGap()),
                     voice = current.voice.takeIf { hearingPersonsTurn },
                     voicePermission = voicePermission.takeIf { hearingPersonsTurn },
                 )
@@ -170,7 +167,6 @@ private fun SidesChat(
                 sidesSwapped = current.sidesSwapped,
                 onSelect = viewModel::selectTurn,
                 modifier = Modifier.padding(Deaftly.spacing.space12),
-                tail = tail,
             )
         }
     }

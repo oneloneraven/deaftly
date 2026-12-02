@@ -100,7 +100,6 @@ fun TurnControl(
     sidesSwapped: Boolean,
     onSelect: (ParticipantId) -> Unit,
     modifier: Modifier = Modifier,
-    tail: BubbleTailState? = null,
 ) {
     val active = conversation.turn
     val left = if (sidesSwapped) conversation.participantA else conversation.participantB
@@ -118,9 +117,9 @@ fun TurnControl(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8),
     ) {
-        NameButton(left.labelled(), left.id == active, Alignment.CenterEnd, { choose(left.id) }, Modifier.weight(1f), tail)
+        NameButton(left.labelled(), left.id == active, Alignment.CenterEnd, { choose(left.id) }, Modifier.weight(1f))
         ThumbSwitch(left.labelled(), right.labelled(), active, choose)
-        NameButton(right.labelled(), right.id == active, Alignment.CenterStart, { choose(right.id) }, Modifier.weight(1f), tail)
+        NameButton(right.labelled(), right.id == active, Alignment.CenterStart, { choose(right.id) }, Modifier.weight(1f))
     }
 }
 
@@ -131,10 +130,8 @@ private fun NameButton(
     alignment: Alignment,
     onClick: () -> Unit,
     modifier: Modifier,
-    tail: BubbleTailState? = null,
 ) {
     val ink = Deaftly.colors.ink
-    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     Box(
         modifier =
             modifier
@@ -152,30 +149,8 @@ private fun NameButton(
             color = if (isActive) ink else ink.copy(alpha = INACTIVE_NAME_ALPHA),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            onTextLayout = { layout = it },
-            modifier =
-                if (isActive && tail != null) {
-                    Modifier.onGloballyPositioned { coordinates ->
-                        tail.name = coordinates.boundsInRoot()
-                        tail.tipX =
-                            layout
-                                ?.let { innerLetterCentre(it, innerAtEnd = alignment == Alignment.CenterEnd) }
-                                ?.let { coordinates.localToRoot(Offset(it, 0f)).x }
-                    }
-                } else {
-                    Modifier
-                },
         )
     }
-}
-
-private fun innerLetterCentre(
-    layout: TextLayoutResult,
-    innerAtEnd: Boolean,
-): Float? {
-    val visibleEnd = layout.getLineEnd(0, visibleEnd = true)
-    if (visibleEnd == 0) return null
-    return layout.getBoundingBox(if (innerAtEnd) visibleEnd - 1 else 0).center.x
 }
 
 @Composable

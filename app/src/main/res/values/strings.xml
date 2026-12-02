@@ -190,7 +190,6 @@
     <string name="colour_blue">Blue</string>
     <string name="colour_indigo">Indigo</string>
     <string name="chat_turn_prompt_other">Your turn: type your reply here</string>
-    <string name="chat_turn_prompt_own">Type your message</string>
     <string name="chat_composer_hint">Type here\u2026</string>
     <string name="chat_composer_label">%1$s\u2019s message</string>
     <string name="chat_send">Send</string>
@@ -239,6 +238,8 @@
     <string name="chat_cancel_editing">Cancel editing</string>
     <string name="chat_message_edited">Edited</string>
     <string name="chat_message_edited_description">%1$s, edited</string>
+    <string name="chat_message_editing">Editing</string>
+    <string name="chat_message_being_edited_description">%1$s, being edited</string>
     <string name="chat_quote_remove">Remove quote</string>
     <string name="chat_quote_pending">Quoting: %1$s</string>
     <string name="editor_title_new">New template</string>

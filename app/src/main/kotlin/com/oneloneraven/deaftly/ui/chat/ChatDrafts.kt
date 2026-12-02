@@ -27,8 +27,12 @@ class ChatDrafts(
 
     val all: StateFlow<Map<ParticipantId, Draft>> = drafts
 
-    fun setComposition(composition: Composition) {
-        update { it.copy(composition = composition) }
+    fun setComposition(
+        owner: ParticipantId,
+        composition: Composition,
+    ) {
+        drafts.update { it + (owner to it.getValue(owner).copy(composition = composition)) }
+        persist(owner)
     }
 
     fun insertText(text: String) {
