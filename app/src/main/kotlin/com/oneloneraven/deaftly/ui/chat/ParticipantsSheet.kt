@@ -27,14 +27,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
@@ -54,7 +52,6 @@ private val SwatchSize = 52.dp
 private val SwatchRing = 3.dp
 private val SwatchOutline = 1.5.dp
 private val CheckSize = 24.dp
-private const val UNAVAILABLE_ALPHA = 0.4f
 
 @Composable
 fun ParticipantsSheet(
@@ -83,7 +80,6 @@ fun ColumnScope.ParticipantsSheetContent(
     ) {
         ParticipantSection(
             participant = conversation.participantA,
-            other = conversation.participantB,
             heading = stringResource(R.string.participants_you),
             onChange = onChange,
             firstNameInChats = firstNameInChats,
@@ -91,7 +87,6 @@ fun ColumnScope.ParticipantsSheetContent(
         )
         ParticipantSection(
             participant = conversation.participantB,
-            other = conversation.participantA,
             heading = stringResource(R.string.participants_other),
             onChange = onChange,
         )
@@ -102,7 +97,6 @@ fun ColumnScope.ParticipantsSheetContent(
 @Composable
 private fun ParticipantSection(
     participant: Participant,
-    other: Participant,
     heading: String,
     onChange: (Participant) -> Unit,
     firstNameInChats: String? = null,
@@ -136,7 +130,6 @@ private fun ParticipantSection(
         }
         ColourChoices(
             selected = participant.colour,
-            takenBy = other.labelled(),
             onChoose = { onChange(participant.copy(colour = it)) },
         )
     }
@@ -223,7 +216,6 @@ internal fun LabelledTextField(
 @Composable
 internal fun ColourChoices(
     selected: ColourRole,
-    takenBy: Participant?,
     onChoose: (ColourRole) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
@@ -232,11 +224,9 @@ internal fun ColourChoices(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             ColourRole.entries.forEach { role ->
-                val taken = role == takenBy?.colour
                 Swatch(
                     role = role,
                     selected = role == selected,
-                    takenBy = takenBy?.displayName.takeIf { taken },
                     onClick = { onChoose(role) },
                 )
             }
@@ -253,26 +243,20 @@ internal fun ColourChoices(
 private fun Swatch(
     role: ColourRole,
     selected: Boolean,
-    takenBy: String?,
     onClick: () -> Unit,
 ) {
     val colours = role.colours()
     val c = Deaftly.colors
     val name = role.label()
-    val usedBy = takenBy?.let { stringResource(R.string.participants_colour_used_by, it) }
     Box(
         modifier =
             Modifier
                 .size(SwatchSize)
                 .clip(CircleShape)
-                .alpha(if (takenBy != null) UNAVAILABLE_ALPHA else 1f)
                 .background(colours.fill, CircleShape)
                 .border(if (selected) SwatchRing else SwatchOutline, if (selected) c.ink else c.outline, CircleShape)
-                .selectable(selected = selected, enabled = takenBy == null, role = Role.RadioButton, onClick = onClick)
-                .semantics {
-                    contentDescription = name
-                    if (usedBy != null) stateDescription = usedBy
-                },
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .semantics { contentDescription = name },
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {

@@ -28,7 +28,6 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
@@ -187,14 +186,15 @@ class ChatViewModelTest {
         }
 
     @Test
-    fun aColourAlreadyTakenByTheOtherPersonIsRejected() =
+    fun bothPeopleCanHaveTheSameColour() =
         runTest {
             val viewModel = viewModel()
             collect(viewModel)
 
-            assertFailsWith<IllegalArgumentException> {
-                viewModel.updateParticipant(Participant(ParticipantId.A, ColourRole.Orange))
-            }
+            viewModel.updateParticipant(Participant(ParticipantId.A, ColourRole.Orange))
+
+            assertEquals(ColourRole.Orange, viewModel.conversation().participantA.colour)
+            assertEquals(ColourRole.Orange, viewModel.conversation().participantB.colour)
         }
 
     @Test

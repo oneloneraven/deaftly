@@ -6,11 +6,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
@@ -82,8 +81,6 @@ class ParticipantsSheetTest {
 
     private fun swatches(name: String) = composeRule.onAllNodesWithContentDescription(name)
 
-    private fun hasState(text: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, text)
-
     @Test
     fun offersAnOptionalNameAndEveryColourToBothPeopleAndSaysWhatBlankMeans() {
         show()
@@ -144,12 +141,20 @@ class ParticipantsSheetTest {
     }
 
     @Test
-    fun theColourTheOtherPersonHasIsUnavailableAndSaysWhoUsesIt() {
-        show(Conversation(Participant.defaultA("Alex"), Participant.defaultB("Sam")))
+    fun bothPeopleCanChooseTheSameColour() {
+        show()
 
-        swatches("Orange")[0].assertIsNotEnabled().assert(hasState("Used by Sam"))
-        swatches("Indigo")[1].assertIsNotEnabled().assert(hasState("Used by Alex"))
-        swatches("Green")[0].assertIsEnabled()
+        swatches("Orange")[0].assertIsEnabled().performClick()
+
+        assertEquals(ColourRole.Orange, conversation.participantA.colour)
+        assertEquals(ColourRole.Orange, conversation.participantB.colour)
+        swatches("Orange")[0].assertIsSelected()
+        swatches("Orange")[1].assertIsSelected()
+        ColourRole.entries.forEach { role ->
+            swatches(
+                role.name,
+            ).fetchSemanticsNodes().forEach { assertEquals(null, it.config.getOrNull(SemanticsProperties.StateDescription)) }
+        }
     }
 
     @Test

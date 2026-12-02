@@ -87,7 +87,7 @@ fun FirstRunContent(
                         placeholder = stringResource(R.string.chat_name_me),
                         onValueChange = onName,
                     )
-                    ColourChoices(selected = state.colour, takenBy = null, onChoose = onColour)
+                    ColourChoices(selected = state.colour, onChoose = onColour)
                 }
                 PrivacyNote()
             }

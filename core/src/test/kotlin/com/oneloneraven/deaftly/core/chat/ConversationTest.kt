@@ -13,6 +13,13 @@ class ConversationTest {
     private fun text(value: String) = RichText.spans(value)
 
     @Test
+    fun bothParticipantsCanShareAColour() {
+        val shared = Conversation(Participant(ParticipantId.A, ColourRole.Gold), Participant(ParticipantId.B, ColourRole.Gold))
+
+        assertEquals(shared.participantA.colour, shared.participantB.colour)
+    }
+
+    @Test
     fun startsEmptyOnTheDeafUsersTurn() {
         val conversation = conversation()
         assertTrue(conversation.messages.isEmpty())
@@ -145,13 +152,6 @@ class ConversationTest {
     }
 
     @Test
-    fun participantsMustHaveDifferentColours() {
-        assertFailsWith<IllegalArgumentException> {
-            Conversation(Participant.defaultA(), Participant.defaultB().copy(colour = ColourRole.Indigo))
-        }
-    }
-
-    @Test
     fun withParticipantReplacesOnlyThatSide() {
         val updated = conversation().withParticipant(Participant(ParticipantId.B, ColourRole.Green, "Sam"))
         assertEquals("Me", updated.participantA.name)
@@ -168,13 +168,6 @@ class ConversationTest {
                 .withParticipant(Participant.defaultA("Alex"))
         assertEquals(1, updated.messages.size)
         assertEquals(ParticipantId.B, updated.turn)
-    }
-
-    @Test
-    fun withParticipantRejectsTheOtherSidesColour() {
-        assertFailsWith<IllegalArgumentException> {
-            conversation().withParticipant(Participant(ParticipantId.A, ColourRole.Orange))
-        }
     }
 
     private fun threeMessages() =
