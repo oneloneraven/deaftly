@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { planFromRepo, planReleases } from "./plan-releases.mjs";
+import { mergedPrFromEnv, planFromRepo, planReleases, withMergedPr } from "./plan-releases.mjs";
 import { hasWhatsNewHeading, placeholdersIn, releaseNotes, whatsNewFromPrBody } from "./whats-new.mjs";
 
 const PR_BODY = `Closes #242
@@ -120,4 +120,34 @@ test("a manual release has an empty body", () => {
   assert.deepEqual(planFromRepo({ git, prFor: () => null, bumpInput: "patch" }), [
     { sha: "abc", version: "v1.0.1", pr: null, notes: "- Behind-the-scenes improvements and security updates." },
   ]);
+});
+
+test("the merged PR comes from the event, so a commit GitHub hasn't linked yet still releases", () => {
+  const merged = { sha: "m", number: 9, labels: ["release: minor"], body: "## What's new\n- A change" };
+  const looked = [];
+  const prFor = withMergedPr(sha => {
+    looked.push(sha);
+    return null;
+  }, merged);
+  assert.equal(prFor("m"), merged);
+  assert.deepEqual(looked, []);
+  assert.equal(prFor("older"), null);
+  assert.deepEqual(looked, ["older"]);
+  const [release] = planReleases({ commits: ["m"], latestVersion: "v1.0.0", isTagged: () => false, prFor });
+  assert.equal(release.version, "v1.1.0");
+  assert.equal(release.pr, 9);
+});
+
+test("without an event PR (a manual run) every lookup goes to the API", () => {
+  const found = { number: 1, labels: ["release: patch"], body: "" };
+  const prFor = withMergedPr(() => found, null);
+  assert.equal(prFor("a"), found);
+});
+
+test("the merged PR is read from the workflow's environment, and a manual run has none", () => {
+  assert.deepEqual(
+    mergedPrFromEnv({ MERGE_SHA: "m", PR_NUMBER: "9", PR_LABELS: '["release: patch"]', PR_BODY: "body" }),
+    { sha: "m", number: 9, labels: ["release: patch"], body: "body" },
+  );
+  assert.equal(mergedPrFromEnv({ MERGE_SHA: "", PR_NUMBER: "", PR_LABELS: "", PR_BODY: "" }), null);
 });
