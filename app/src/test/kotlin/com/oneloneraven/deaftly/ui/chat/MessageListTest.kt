@@ -6,10 +6,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -40,7 +42,7 @@ class MessageListTest {
     private fun show(
         conversation: Conversation,
         sidesSwapped: Boolean = false,
-        liveText: String = "",
+        editingId: Int? = null,
         onEdit: (Int) -> Unit = {},
     ) {
         composeRule.setContent {
@@ -51,8 +53,8 @@ class MessageListTest {
                     sidesSwapped,
                     MessageActions(onQuote = {}, onDelete = {}, onEdit = onEdit, onNotYours = {}),
                     Modifier.fillMaxSize(),
-                    liveText = liveText,
                     editable = { true },
+                    editingId = editingId,
                 )
             }
         }
@@ -119,18 +121,16 @@ class MessageListTest {
     }
 
     @Test
-    fun liveVoiceTypingShowsTheNameWhenTheSpeakerChanges() {
-        show(scriptConversation(), liveText = "Of course")
+    fun theMessageBeingEditedIsMarkedInTheScript() {
+        val conversation = scriptConversation()
+        show(conversation, editingId = conversation.messages[1].id)
 
-        tags("Waiter").assertCountEquals(3)
-    }
-
-    @Test
-    fun liveVoiceTypingContinuesTheHearingPersonsRunWithoutTheirName() {
-        show(scriptConversation(turn = ParticipantId.B).append(RichText.spans("Anything else?")), liveText = "Of course")
-
-        tags("Waiter").assertCountEquals(3)
-        composeRule.onNodeWithContentDescription("Waiter: Of course").assertIsDisplayed()
+        composeRule
+            .onNodeWithContentDescription(
+                "Sam: Yes please",
+                substring = true,
+            ).assert(hasContentDescription("being edited", substring = true))
+        composeRule.onAllNodesWithText("EDITING", useUnmergedTree = true).assertCountEquals(1)
     }
 
     private companion object {

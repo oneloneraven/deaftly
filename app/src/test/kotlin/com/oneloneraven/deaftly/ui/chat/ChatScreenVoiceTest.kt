@@ -194,7 +194,7 @@ class ChatScreenVoiceTest {
     }
 
     @Test
-    fun liveTextShowsInTheMessageList() {
+    fun liveTextShowsInTheEntryUnderTheHearingPersonsName() {
         showListening()
 
         startVoiceTyping()

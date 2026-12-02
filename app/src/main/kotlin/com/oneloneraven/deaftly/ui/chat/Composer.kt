@@ -2,19 +2,17 @@ package com.oneloneraven.deaftly.ui.chat
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -28,8 +26,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -40,11 +42,14 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.R
@@ -59,12 +64,9 @@ import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.ParticipantColours
 import com.oneloneraven.deaftly.ui.theme.colours
 
-private val CardBorder = 2.5.dp
-internal val SendWidth = 52.dp
 internal val ControlSize = 48.dp
 private val InputMinHeight = 44.dp
-internal val AccentShape = RoundedCornerShape(14.dp)
-private val ToolbarIcon = 20.dp
+internal val ToolbarIcon = 20.dp
 internal const val DISABLED_ALPHA = 0.4f
 private const val MAX_LINES = 4
 private const val GLYPH_SP = 18
@@ -84,23 +86,19 @@ data class VoicePermissionPrompt(
     val onOpenSettings: () -> Unit,
 )
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Composer(
     participant: Participant,
     hasSent: Boolean,
     draft: Draft,
-    textSize: ChatTextSize,
     actions: ComposerActions,
+    layout: EntryLayout,
     modifier: Modifier = Modifier,
-    tail: BubbleTailState? = null,
     voice: VoiceTypingState? = null,
     voicePermission: VoicePermissionPrompt? = null,
 ) {
     val colours = participant.colour.colours()
     val voiceOn = voice?.on == true
-    val shape = Deaftly.shapes.card as CornerBasedShape
-    val c = Deaftly.colors
     val state = rememberComposerState(participant.id, draft.composition, actions.onChange)
     val canSend = !state.composition.isBlank
     val send = {
@@ -108,85 +106,99 @@ fun Composer(
             actions.onSend()
         }
     }
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .speechBubble(tail, shape, c.surface, colours.fill, CardBorder)
-                .padding(
-                    start = Deaftly.spacing.space12,
-                    end = Deaftly.spacing.space12,
-                    top = Deaftly.spacing.space12,
-                    bottom = Deaftly.spacing.space10,
-                ),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8),
-    ) {
-        val mic: @Composable () -> Unit = { ComposerMic(voice, draft, actions, colours) }
-        when {
-            voiceOn -> WithMic(mic) { PromptLine(DeaftlyIcons.Mic, R.string.chat_voice_on, modifier = it) }
-            voicePermission != null -> VoicePermissionCard(voicePermission)
-            !hasSent -> TurnPrompt(participant.id)
-        }
-        if (!voiceOn) {
-            DraftContext(draft, colours.fill, actions)
-            val field: @Composable (Modifier) -> Unit = {
-                MessageField(state, participant.labelled().displayName.orEmpty(), colours.fill, textSize.sp, send, it)
-            }
-            WithMic(mic.takeIf { voice != null }, field)
-        }
-        if (!voiceOn) {
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
-                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
-                itemVerticalAlignment = Alignment.CenterVertically,
+    val name = participant.labelled().displayName.orEmpty()
+    val textStyle = chatTextStyle(layout.textSize.sp).copy(textAlign = if (layout.onRight) TextAlign.End else TextAlign.Start)
+    val hint =
+        stringResource(
+            if (participant.id == ParticipantId.B &&
+                !hasSent
             ) {
+                R.string.chat_turn_prompt_other
+            } else {
+                R.string.chat_composer_hint
+            },
+        )
+    Column(modifier = modifier.fillMaxWidth()) {
+        EntryLine(name, colours, layout) {
+            DraftContext(draft, layout.textSize, layout.onRight, actions)
+            if (voiceOn) {
+                LiveText(stringResource(R.string.chat_message_from, name, voice.live), voice.live, textStyle)
+            } else {
+                MessageField(state, name, colours.fill, textStyle, send, hint = hint)
+            }
+            voicePermission?.let { VoicePermissionCard(it) }
+        }
+        val mic: (@Composable () -> Unit)? = voice?.let { { ComposerMic(it, draft, actions, colours) } }
+        if (voiceOn) {
+            VoiceBar(colours, mic)
+        } else {
+            EntryToolbar(colours) {
                 FormattingButtons(state, actions, colours)
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                    SendButton(enabled = canSend, onClick = send, container = colours.fill, content = colours.onFill)
-                }
+                Spacer(Modifier.weight(1f))
+                mic?.invoke()
+                SendButton(enabled = canSend, onClick = send, container = colours.fill, content = colours.onFill)
             }
         }
     }
 }
 
+data class EntryLayout(
+    val textSize: ChatTextSize,
+    val onRight: Boolean,
+    val gap: Dp,
+)
+
+@Composable
+private fun EntryLine(
+    name: String,
+    colours: ParticipantColours,
+    layout: EntryLayout,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val align = if (layout.onRight) Alignment.End else Alignment.Start
+    Column(
+        modifier = Modifier.padding(top = layout.gap, bottom = Deaftly.spacing.space8).fillMaxWidth(),
+        horizontalAlignment = align,
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
+    ) {
+        NameTag(name, colours, layout.onRight)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Deaftly.spacing.space16),
+            horizontalAlignment = align,
+            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
+            content = content,
+        )
+    }
+}
+
+@Composable
+private fun LiveText(
+    said: String,
+    text: String,
+    style: TextStyle,
+) {
+    Text(
+        text = text,
+        color = Deaftly.colors.inkSecondary,
+        style = style.copy(fontStyle = FontStyle.Italic),
+        modifier = Modifier.fillMaxWidth().heightIn(min = InputMinHeight).semantics { contentDescription = said },
+    )
+}
+
 @Composable
 private fun ComposerMic(
-    voice: VoiceTypingState?,
+    voice: VoiceTypingState,
     draft: Draft,
     actions: ComposerActions,
     colours: ParticipantColours,
 ) {
     MicButton(
-        on = voice?.on == true,
+        on = voice.on,
         onClick = actions.onToggleVoice,
         container = colours.fill,
         content = colours.onFill,
         enabled = draft.editing == null,
-        unavailable = voice?.unavailable == true,
-    )
-}
-
-@Composable
-private fun WithMic(
-    mic: (@Composable () -> Unit)?,
-    content: @Composable (Modifier) -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        content(Modifier.weight(1f))
-        mic?.invoke()
-    }
-}
-
-@Composable
-private fun TurnPrompt(id: ParticipantId) {
-    PromptLine(
-        DeaftlyIcons.Edit,
-        if (id == ParticipantId.B) R.string.chat_turn_prompt_other else R.string.chat_turn_prompt_own,
+        unavailable = voice.unavailable,
     )
 }
 
@@ -195,12 +207,13 @@ internal fun PromptLine(
     icon: ImageVector,
     @StringRes text: Int,
     modifier: Modifier = Modifier,
+    onRight: Boolean = false,
 ) {
     val c = Deaftly.colors
     Row(
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8),
+        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8, if (onRight) Alignment.End else Alignment.Start),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = c.ink)
         Text(text = stringResource(text), style = MaterialTheme.typography.titleSmall, color = c.ink)
@@ -277,7 +290,7 @@ private fun ToolbarButton(
                 .size(ControlSize)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
                 .clip(Deaftly.shapes.controlSmall)
-                .background(if (selected) colours.fill else c.ground)
+                .background(if (selected) colours.fill else Color.Transparent)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 .semantics(mergeDescendants = true) {
                     contentDescription = label
@@ -301,9 +314,8 @@ internal fun SendButton(
     Box(
         modifier =
             Modifier
-                .size(width = SendWidth, height = ControlSize)
+                .size(ControlSize)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
-                .clip(AccentShape)
                 .background(container)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 .semantics { contentDescription = label },
@@ -318,14 +330,13 @@ internal fun MessageField(
     state: ComposerState,
     owner: String,
     cursor: Color,
-    textSizeSp: Int,
+    textStyle: TextStyle,
     onSend: () -> Unit,
     modifier: Modifier = Modifier,
     hint: String = stringResource(R.string.chat_composer_hint),
 ) {
     val c = Deaftly.colors
     val label = stringResource(R.string.chat_composer_label, owner)
-    val textStyle = chatTextStyle(textSizeSp)
     BasicTextField(
         state = state.field,
         modifier = modifier.fillMaxWidth().heightIn(min = InputMinHeight).semantics { contentDescription = label },

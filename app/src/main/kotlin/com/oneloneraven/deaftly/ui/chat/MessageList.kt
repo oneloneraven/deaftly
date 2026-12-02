@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import android.content.ClipData
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -38,10 +39,9 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.oneloneraven.deaftly.R
@@ -49,7 +49,6 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Message
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
-import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.ParticipantColours
@@ -59,7 +58,6 @@ import kotlinx.coroutines.launch
 private const val QUOTE_SIZE_RATIO = 0.8f
 private const val QUOTE_MAX_LINES = 3
 private const val LABEL_TRACKING = 0.04f
-private const val LIVE_KEY = "live"
 private val QuoteIndent = 12.dp
 private val TagCorner = 8.dp
 
@@ -70,14 +68,13 @@ fun MessageList(
     sidesSwapped: Boolean,
     actions: MessageActions,
     modifier: Modifier = Modifier,
-    liveText: String = "",
     editable: (Message) -> Boolean = { false },
+    editingId: Int? = null,
 ) {
     val listState = rememberLazyListState()
     val count = conversation.messages.size
-    val live = liveText.isNotBlank()
-    val lastItem = if (live) count else count - 1
-    if (count == 0 && !live) {
+    val lastItem = count - 1
+    if (count == 0) {
         Box(modifier, contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(R.string.chat_empty),
@@ -87,11 +84,8 @@ fun MessageList(
         }
         return
     }
-    LaunchedEffect(count, textSize, live) {
+    LaunchedEffect(count, textSize) {
         if (lastItem >= 0) listState.animateScrollToItem(lastItem)
-    }
-    LaunchedEffect(liveText) {
-        if (live) listState.scrollToItem(lastItem)
     }
     StayAtEndWhenShrunk(listState, lastItem)
     LazyColumn(
@@ -111,21 +105,21 @@ fun MessageList(
                 conversation,
                 ScriptSide(textSize, message.author.isOnRight(sidesSwapped), run),
                 actions,
-                editable(message),
+                Editability(allowed = editable(message), active = message.id == editingId),
             )
-        }
-        if (live) {
-            item(key = LIVE_KEY) {
-                val run =
-                    conversation.messages
-                        .lastOrNull()
-                        ?.author
-                        .runFrom(ParticipantId.B)
-                LiveLine(liveText, count, conversation, ScriptSide(textSize, ParticipantId.B.isOnRight(sidesSwapped), run))
-            }
         }
     }
 }
+
+fun Conversation.entryGap(): Dp =
+    when (messages.lastOrNull()?.author.runFrom(turn)) {
+        Run.First -> 0.dp
+        Run.Start -> RunStartGap
+        Run.Continues -> RunContinueGap
+    }
+
+private val RunStartGap = 20.dp
+private val RunContinueGap = 8.dp
 
 private enum class Run { First, Start, Continues }
 
@@ -135,6 +129,11 @@ private fun ParticipantId?.runFrom(author: ParticipantId): Run =
         author -> Run.Continues
         else -> Run.Start
     }
+
+private data class Editability(
+    val allowed: Boolean,
+    val active: Boolean,
+)
 
 private data class ScriptSide(
     val textSize: ChatTextSize,
@@ -148,21 +147,29 @@ private fun ScriptMessage(
     conversation: Conversation,
     side: ScriptSide,
     actions: MessageActions,
-    editable: Boolean,
+    editing: Editability,
 ) {
     val onRight = side.onRight
+    val editable = editing.allowed
+    val beingEdited = editing.active
     var menuOpen by remember { mutableStateOf(false) }
     val commands = rememberMessageCommands(message, actions, editable)
     val menuLabel = stringResource(R.string.chat_message_actions)
     val author = conversation.participant(message.author).labelled()
     val spoken = stringResource(R.string.chat_message_from, author.displayName.orEmpty(), message.plainText)
-    val said = if (message.edited) stringResource(R.string.chat_message_edited_description, spoken) else spoken
+    val said =
+        when {
+            beingEdited -> stringResource(R.string.chat_message_being_edited_description, spoken)
+            message.edited -> stringResource(R.string.chat_message_edited_description, spoken)
+            else -> spoken
+        }
     val description = message.quote?.let { stringResource(R.string.chat_message_quoting, it.text, said) } ?: said
     Box {
         ScriptLine(
             message = message,
             author = author,
             side = side,
+            beingEdited = beingEdited,
             modifier =
                 Modifier
                     .pointerInput(editable) {
@@ -193,34 +200,12 @@ private fun ScriptMessage(
 }
 
 @Composable
-private fun LiveLine(
-    text: String,
-    index: Int,
-    conversation: Conversation,
-    side: ScriptSide,
-) {
-    val author = conversation.participant(ParticipantId.B).labelled()
-    val said = stringResource(R.string.chat_message_from, author.displayName.orEmpty(), text)
-    ScriptLine(
-        message = Message(index, ParticipantId.B, RichText.spans(text.trim()), voiceTyped = true),
-        author = author,
-        side = side,
-        modifier =
-            Modifier.semantics(mergeDescendants = true) {
-                contentDescription = said
-                traversalIndex = index.toFloat()
-            },
-        pending = true,
-    )
-}
-
-@Composable
 private fun ScriptLine(
     message: Message,
     author: Participant,
     side: ScriptSide,
+    beingEdited: Boolean,
     modifier: Modifier,
-    pending: Boolean = false,
 ) {
     val (textSize, onRight, run) = side
     val colours = author.colour.colours()
@@ -228,8 +213,8 @@ private fun ScriptLine(
     val gap =
         when (run) {
             Run.First -> 0.dp
-            Run.Start -> Deaftly.spacing.space20
-            Run.Continues -> Deaftly.spacing.space8
+            Run.Start -> RunStartGap
+            Run.Continues -> RunContinueGap
         }
     Column(
         modifier = Modifier.padding(top = gap).then(modifier).fillMaxWidth(),
@@ -243,14 +228,17 @@ private fun ScriptLine(
             verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
         ) {
             message.quote?.let { QuoteLine(it.text, textSize, align, onRight) }
-            MessageText(message, textSize, align, pending)
-            if (message.edited) EditedLabel(align)
+            MessageText(message, textSize, align, beingEdited)
+            when {
+                beingEdited -> MessageLabel(R.string.chat_message_editing, align)
+                message.edited -> MessageLabel(R.string.chat_message_edited, align)
+            }
         }
     }
 }
 
 @Composable
-private fun NameTag(
+internal fun NameTag(
     name: String,
     colours: ParticipantColours,
     onRight: Boolean,
@@ -280,9 +268,12 @@ private fun NameTag(
 }
 
 @Composable
-private fun EditedLabel(align: TextAlign) {
+private fun MessageLabel(
+    @StringRes text: Int,
+    align: TextAlign,
+) {
     Text(
-        text = stringResource(R.string.chat_message_edited).uppercase(),
+        text = stringResource(text).uppercase(),
         color = Deaftly.colors.inkSecondary,
         style = MaterialTheme.typography.labelSmall.copy(letterSpacing = LABEL_TRACKING.em),
         textAlign = align,
@@ -291,7 +282,7 @@ private fun EditedLabel(align: TextAlign) {
 }
 
 @Composable
-private fun QuoteLine(
+internal fun QuoteLine(
     text: String,
     textSize: ChatTextSize,
     align: TextAlign,
@@ -313,13 +304,13 @@ private fun MessageText(
     message: Message,
     textSize: ChatTextSize,
     align: TextAlign,
-    pending: Boolean,
+    muted: Boolean,
 ) {
     val formatting = rememberChatFormatting()
     Text(
         text = formatting.annotate(message.spans),
-        color = if (pending) Deaftly.colors.inkSecondary else Deaftly.colors.ink,
-        style = chatTextStyle(textSize.sp).let { if (pending) it.copy(fontStyle = FontStyle.Italic) else it },
+        color = if (muted) Deaftly.colors.inkMuted else Deaftly.colors.ink,
+        style = chatTextStyle(textSize.sp),
         textAlign = align,
         modifier = Modifier.fillMaxWidth(),
     )

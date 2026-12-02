@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -49,9 +48,8 @@ internal fun MicButton(
     Box(
         modifier =
             Modifier
-                .size(width = SendWidth, height = ControlSize)
+                .size(ControlSize)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
-                .clip(AccentShape)
                 .background(if (unavailable) c.ground else container)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 .semantics {

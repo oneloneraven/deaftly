@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -27,7 +28,17 @@ fun hintedFieldDecorator(
     val inset = with(density) { ((minHeight - textStyle.lineHeight.toDp()) / 2).coerceAtLeast(0.dp) }
     return remember(isEmpty, hint, textStyle, hintColor, minHeight, inset) {
         TextFieldDecorator { inner ->
-            Box(Modifier.heightIn(min = minHeight).padding(vertical = inset), contentAlignment = Alignment.TopStart) {
+            Box(
+                Modifier.heightIn(min = minHeight).padding(vertical = inset),
+                contentAlignment =
+                    if (textStyle.textAlign ==
+                        TextAlign.End
+                    ) {
+                        Alignment.TopEnd
+                    } else {
+                        Alignment.TopStart
+                    },
+            ) {
                 if (isEmpty) Text(hint, style = textStyle, color = hintColor)
                 inner()
             }
