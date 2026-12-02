@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -67,6 +68,13 @@ class ChatEntryTest {
         assertTrue(tag.top > entryTag("Waiter").top)
         assertTrue(tag.center.x > rootWidth / 2)
         assertTrue(tag.bottom <= field("Sam").top.value * composeRule.density.density)
+    }
+
+    @Test
+    fun theFieldIsFocusedReadyToTypeWhenTheChatOpens() {
+        show(ParticipantId.A)
+
+        composeRule.onNodeWithContentDescription("Sam\u2019s message").assertIsFocused()
     }
 
     @Test

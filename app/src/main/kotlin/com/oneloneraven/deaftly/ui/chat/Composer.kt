@@ -22,10 +22,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -344,9 +348,16 @@ internal fun MessageField(
 ) {
     val c = Deaftly.colors
     val label = stringResource(R.string.chat_composer_label, owner)
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(focus) { focus.requestFocus() }
     BasicTextField(
         state = state.field,
-        modifier = modifier.fillMaxWidth().heightIn(min = InputMinHeight).semantics { contentDescription = label },
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = InputMinHeight)
+                .focusRequester(focus)
+                .semantics { contentDescription = label },
         inputTransformation = state.input,
         outputTransformation = state.output,
         textStyle = textStyle.copy(color = c.ink),
