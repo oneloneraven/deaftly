@@ -65,7 +65,7 @@ class ChatViewModelEditTest {
         return viewModel
     }
 
-    private fun ChatViewModel.type(text: String) = drafts.setComposition(Composition().withText(text, text.length, text.length))
+    private fun ChatViewModel.type(text: String) = setDraft(Composition().withText(text, text.length, text.length))
 
     private fun ChatViewModel.draft(): Draft = assertIs<ChatUiState.Ready>(state.value).draft
 
@@ -105,7 +105,7 @@ class ChatViewModelEditTest {
             val before = viewModel.conversation()
             viewModel.startEdit(2)
 
-            viewModel.drafts.setComposition(
+            viewModel.setDraft(
                 Composition(FormattedText("Medium please", listOf(StyleRange(0, 6, SpanStyle.Italic)))),
             )
             viewModel.send()

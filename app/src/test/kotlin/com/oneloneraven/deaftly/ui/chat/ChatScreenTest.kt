@@ -183,7 +183,7 @@ class ChatScreenTest {
         show()
 
         composeRule.onNodeWithText("No messages yet").assertIsDisplayed()
-        composeRule.onNodeWithText("Type your message").assertIsDisplayed()
+        composeRule.onNodeWithText("Type here\u2026").assertIsDisplayed()
         turnControl().assert(hasState("Alex\u2019s turn"))
     }
 
@@ -270,22 +270,20 @@ class ChatScreenTest {
     }
 
     @Test
-    fun theDeafUsersPromptGoesOnceTheyHaveSent() {
+    fun theDeafUsersEntryAlwaysSaysTypeHere() {
         showOrdering(ParticipantId.A)
 
-        composeRule.onNodeWithText("Type your message").assertDoesNotExist()
+        composeRule.onNodeWithText("Type here\u2026").assertIsDisplayed()
         composeRule.onNodeWithText("Your turn: type your reply here").assertDoesNotExist()
     }
 
     @Test
-    fun sendingTheFirstMessageHidesThatPersonsPromptAndLeavesTheOthersAlone() {
+    fun theHearingPersonsPromptShowsUntilTheirFirstMessageWhateverTheDeafUserSends() {
         show()
-        composeRule.onNodeWithText("Type your message").assertIsDisplayed()
 
         composeRule.onNode(isMessageField).performTextInput("Hello")
         composeRule.onNodeWithContentDescription("Send").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Type your message").assertDoesNotExist()
 
         composeRule.runOnUiThread { viewModel.selectTurn(ParticipantId.B) }
         composeRule.waitForIdle()

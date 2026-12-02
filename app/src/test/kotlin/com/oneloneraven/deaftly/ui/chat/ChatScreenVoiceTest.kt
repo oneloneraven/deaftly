@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasAnyDescendant
@@ -149,6 +150,17 @@ class ChatScreenVoiceTest {
     }
 
     @Test
+    fun passingTheTurnToTheDeafUserWhileVoiceTypingIsOnFocusesTheirField() {
+        showListening()
+        startVoiceTyping()
+
+        tapName("Sam")
+        composeRule.waitForIdle()
+
+        composeRule.onNode(isMessageField).assertIsFocused()
+    }
+
+    @Test
     fun voiceOnHidesTheFieldAndTheOtherButtons() {
         showListening()
         composeRule.onNode(isMessageField).assertIsDisplayed()
@@ -194,7 +206,7 @@ class ChatScreenVoiceTest {
     }
 
     @Test
-    fun liveTextShowsInTheMessageList() {
+    fun liveTextShowsInTheEntryUnderTheHearingPersonsName() {
         showListening()
 
         startVoiceTyping()

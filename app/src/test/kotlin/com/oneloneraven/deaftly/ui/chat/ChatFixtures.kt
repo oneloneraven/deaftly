@@ -94,3 +94,5 @@ fun formattingDraft(): Draft =
 val isParticipantNameField = hasSetTextAction() and SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription)
 
 val isMessageField = hasSetTextAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription)
+
+internal fun ChatViewModel.setDraft(composition: Composition) = drafts.setComposition(checkNotNull(latestConversation).turn, composition)
