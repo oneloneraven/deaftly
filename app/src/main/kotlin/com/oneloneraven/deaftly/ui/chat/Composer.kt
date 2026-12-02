@@ -112,7 +112,7 @@ fun Composer(
         modifier =
             modifier
                 .fillMaxWidth()
-                .speechBubble(tail, shape, c.surface, colours.strong, CardBorder)
+                .speechBubble(tail, shape, c.surface, colours.fill, CardBorder)
                 .padding(
                     start = Deaftly.spacing.space12,
                     end = Deaftly.spacing.space12,
@@ -128,9 +128,9 @@ fun Composer(
             !hasSent -> TurnPrompt(participant.id)
         }
         if (!voiceOn) {
-            DraftContext(draft, colours.strong, actions)
+            DraftContext(draft, colours.fill, actions)
             val field: @Composable (Modifier) -> Unit = {
-                MessageField(state, participant.labelled().displayName.orEmpty(), colours.strong, textSize.sp, send, it)
+                MessageField(state, participant.labelled().displayName.orEmpty(), colours.fill, textSize.sp, send, it)
             }
             WithMic(mic.takeIf { voice != null }, field)
         }
@@ -143,7 +143,7 @@ fun Composer(
             ) {
                 FormattingButtons(state, actions, colours)
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                    SendButton(enabled = canSend, onClick = send, container = colours.strong, content = colours.onStrong)
+                    SendButton(enabled = canSend, onClick = send, container = colours.fill, content = colours.onFill)
                 }
             }
         }
@@ -160,8 +160,8 @@ private fun ComposerMic(
     MicButton(
         on = voice?.on == true,
         onClick = actions.onToggleVoice,
-        container = colours.strong,
-        content = colours.onStrong,
+        container = colours.fill,
+        content = colours.onFill,
         enabled = draft.editing == null,
         unavailable = voice?.unavailable == true,
     )
@@ -277,7 +277,7 @@ private fun ToolbarButton(
                 .size(ControlSize)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
                 .clip(Deaftly.shapes.controlSmall)
-                .background(if (selected) colours.strong else c.ground)
+                .background(if (selected) colours.fill else c.ground)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 .semantics(mergeDescendants = true) {
                     contentDescription = label
@@ -286,7 +286,7 @@ private fun ToolbarButton(
                 },
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.clearAndSetSemantics {}) { glyph(if (selected) colours.onStrong else c.ink) }
+        Box(Modifier.clearAndSetSemantics {}) { glyph(if (selected) colours.onFill else c.ink) }
     }
 }
 

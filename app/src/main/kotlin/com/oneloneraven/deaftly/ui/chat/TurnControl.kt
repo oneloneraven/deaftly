@@ -3,7 +3,6 @@ package com.oneloneraven.deaftly.ui.chat
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -80,7 +79,6 @@ private val SwitchTarget = 48.dp
 private val ThumbSize = 38.dp
 private val ThumbInset = 3.dp
 private val ThumbShadow = 4.dp
-private val RimWidth = 1.dp
 private val EdgeShadow = 10.dp
 private const val SLIDE_MILLIS = 200
 private const val SWITCH_THRESHOLD = 0.5f
@@ -231,10 +229,9 @@ private fun ThumbSwitch(
             val rightColours = right.colour.colours()
             val showRight = fraction >= SWITCH_THRESHOLD
             Thumb(
-                fill = lerp(leftColours.strong, rightColours.strong, fraction),
-                rim = lerp(leftColours.label, rightColours.label, fraction),
+                fill = lerp(leftColours.fill, rightColours.fill, fraction),
                 initial = (if (showRight) right else left).avatarInitial.orEmpty(),
-                onThumb = if (showRight) rightColours.onStrong else leftColours.onStrong,
+                onThumb = if (showRight) rightColours.onFill else leftColours.onFill,
                 modifier = Modifier.offset { IntOffset((ThumbInset.toPx() + fraction * travelPx).roundToInt(), ThumbInset.roundToPx()) },
             )
         }
@@ -244,7 +241,6 @@ private fun ThumbSwitch(
 @Composable
 private fun Thumb(
     fill: Color,
-    rim: Color,
     initial: String,
     onThumb: Color,
     modifier: Modifier,
@@ -258,7 +254,6 @@ private fun Thumb(
                 .shadow(ThumbShadow, CircleShape)
                 .clip(CircleShape)
                 .background(Brush.radialGradient(listOf(sheen, fill), center = Offset(sizePx * SHEEN_X, sizePx * SHEEN_Y), radius = sizePx))
-                .border(RimWidth, rim, CircleShape)
                 .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {

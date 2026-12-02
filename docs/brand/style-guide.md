@@ -98,16 +98,18 @@ Show offers three high-contrast schemes. The user cycles them on the Show screen
 
 Each person in a side by side chat picks a colour. Their name sits on a solid label in that colour, flush with the screen edge on their side, at the start of each run of their messages, so the conversation reads like a script.
 
-| Colour | Swatch | Text on it |
-|---|---|---|
-| Red | `#CD001A` | White |
-| Orange | `#EF6A00` | `#15151A` |
-| Gold | `#F2CD00` | `#15151A` |
-| Green | `#79C300` | `#15151A` |
-| Blue | `#1961AE` | White |
-| Indigo | `#61007D` | White |
+Each colour has one fill per theme, used everywhere that colour appears, so a person's colour looks the same across the screen. Every fill meets 3:1 against the ground, surface and sunken colours in its theme, and the text on it meets 4.5:1.
 
-Some swatches fade into the ground in one theme, so the name label and the turn control's thumb carry a thin rim in a darker or lighter version of each colour, chosen to stand out in light and dark themes. See `ParticipantColours.kt`.
+| Colour | Light fill | Text on it | Dark fill | Text on it |
+|---|---|---|---|---|
+| Red | `#CD001A` | White | `#DF262B` | White |
+| Orange | `#DC6204` | `#15151A` | `#EF6A00` | `#15151A` |
+| Gold | `#B07D02` | `#15151A` | `#F2CD00` | `#15151A` |
+| Green | `#5C9601` | `#15151A` | `#79C300` | `#15151A` |
+| Blue | `#1961AE` | White | `#3075C3` | White |
+| Indigo | `#61007D` | White | `#A251C1` | White |
+
+See `ParticipantColours.kt`.
 
 ## Typography
 
