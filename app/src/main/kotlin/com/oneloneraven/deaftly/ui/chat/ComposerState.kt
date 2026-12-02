@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.TextRange
 import com.oneloneraven.deaftly.core.chat.Composition
+import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.SpanStyle
 
 @Stable
@@ -79,12 +80,12 @@ class ComposerState(
 
 @Composable
 fun rememberComposerState(
-    key: Any,
+    owner: ParticipantId,
     draft: Composition,
-    onChange: (Composition) -> Unit,
+    onChange: (ParticipantId, Composition) -> Unit,
 ): ComposerState {
     val formatting = rememberChatFormatting()
-    val state = remember(key) { ComposerState(draft, formatting) }
+    val state = remember(owner) { ComposerState(draft, formatting) }
     SideEffect { state.formatting = formatting }
     val latestDraft by rememberUpdatedState(draft)
     val latestOnChange by rememberUpdatedState(onChange)
@@ -93,7 +94,7 @@ fun rememberComposerState(
     }
     LaunchedEffect(state) {
         snapshotFlow { state.composition }.collect {
-            if (state.report(it)) latestOnChange(it)
+            if (state.report(it)) latestOnChange(owner, it)
         }
     }
     LaunchedEffect(state) {

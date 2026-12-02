@@ -65,7 +65,7 @@ class ChatViewModelTest {
 
     private val store = FakeSavedChatStore()
 
-    private fun ChatViewModel.type(text: String) = drafts.setComposition(Composition().withText(text, text.length, text.length))
+    private fun ChatViewModel.type(text: String) = setDraft(Composition().withText(text, text.length, text.length))
 
     private fun ChatViewModel.draft(): Draft = assertIs<ChatUiState.Ready>(state.value).draft
 
@@ -327,6 +327,21 @@ class ChatViewModelTest {
         }
 
     @Test
+    fun anEditThatArrivesAfterTheTurnPassesStaysWithThePersonWhoTypedIt() =
+        runTest {
+            val viewModel = viewModel()
+            collect(viewModel)
+            viewModel.type("Hel")
+
+            viewModel.selectTurn(ParticipantId.B)
+            viewModel.drafts.setComposition(ParticipantId.A, Composition().withText("Hello", 5, 5))
+
+            assertEquals("", viewModel.draft().text)
+            viewModel.selectTurn(ParticipantId.A)
+            assertEquals("Hello", viewModel.draft().text)
+        }
+
+    @Test
     fun theTextSizeStartsMediumAndCyclesThroughThreeSizesAndBack() =
         runTest {
             val viewModel = viewModel()
@@ -471,7 +486,7 @@ class ChatViewModelTest {
         runTest {
             val viewModel = viewModel()
             collect(viewModel)
-            viewModel.drafts.setComposition(
+            viewModel.setDraft(
                 Composition(FormattedText("  Mild, no nuts  ", listOf(StyleRange(8, 15, SpanStyle.Bold)))),
             )
 
@@ -487,7 +502,7 @@ class ChatViewModelTest {
             val savedState = SavedStateHandle()
             val first = viewModel(savedState = savedState)
             collect(first)
-            first.drafts.setComposition(
+            first.setDraft(
                 Composition(FormattedText("Hello", listOf(StyleRange(0, 5, SpanStyle.Italic))), 1, 3, setOf(SpanStyle.Bold)),
             )
 
@@ -653,7 +668,7 @@ class ChatViewModelTest {
         runTest {
             val viewModel = viewModel()
             collect(viewModel)
-            viewModel.drafts.setComposition(Composition(FormattedText("Hello world")).select(6, 11))
+            viewModel.setDraft(Composition(FormattedText("Hello world")).select(6, 11))
 
             viewModel.drafts.insertText("there")
 
@@ -666,7 +681,7 @@ class ChatViewModelTest {
             val insertions = ChatInsertions()
             val viewModel = viewModel(insertions = insertions)
             collect(viewModel)
-            viewModel.drafts.setComposition(Composition(FormattedText("Hello world")).select(5, 5))
+            viewModel.setDraft(Composition(FormattedText("Hello world")).select(5, 5))
 
             insertions.offer(", dear")
 

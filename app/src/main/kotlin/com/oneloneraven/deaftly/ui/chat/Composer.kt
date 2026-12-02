@@ -25,9 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
@@ -67,13 +67,15 @@ import com.oneloneraven.deaftly.ui.theme.colours
 internal val ControlSize = 48.dp
 private val InputMinHeight = 44.dp
 internal val ToolbarIcon = 20.dp
+private val OnMarkHeight = 4.dp
+private val OnMarkInset = 6.dp
 internal const val DISABLED_ALPHA = 0.4f
 private const val MAX_LINES = 4
 private const val GLYPH_SP = 18
 
 data class ComposerActions(
     val onInsertTemplate: () -> Unit,
-    val onChange: (Composition) -> Unit,
+    val onChange: (ParticipantId, Composition) -> Unit,
     val onRemoveQuote: () -> Unit,
     val onSend: () -> Unit,
     val onToggleVoice: () -> Unit,
@@ -289,9 +291,14 @@ private fun ToolbarButton(
             Modifier
                 .size(ControlSize)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
-                .clip(Deaftly.shapes.controlSmall)
-                .background(if (selected) colours.fill else Color.Transparent)
-                .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+                .drawWithContent {
+                    drawContent()
+                    if (selected) {
+                        val inset = OnMarkInset.toPx()
+                        val height = OnMarkHeight.toPx()
+                        drawRect(colours.fill, Offset(inset, size.height - height), Size(size.width - inset * 2, height))
+                    }
+                }.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 .semantics(mergeDescendants = true) {
                     contentDescription = label
                     this.selected = selected
@@ -299,7 +306,7 @@ private fun ToolbarButton(
                 },
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.clearAndSetSemantics {}) { glyph(if (selected) colours.onFill else c.ink) }
+        Box(Modifier.clearAndSetSemantics {}) { glyph(c.ink) }
     }
 }
 
