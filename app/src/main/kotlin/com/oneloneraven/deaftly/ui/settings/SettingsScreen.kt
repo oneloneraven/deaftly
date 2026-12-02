@@ -207,7 +207,7 @@ private fun MeSection(
                 },
             )
         }
-        ColourChoices(selected = state.profile.colour, takenBy = null, onChoose = viewModel::setColour)
+        ColourChoices(selected = state.profile.colour, onChoose = viewModel::setColour)
     }
 }
 

@@ -1,9 +1,11 @@
 package com.oneloneraven.deaftly.ui.chat
 
+import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
+import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.Quote
 import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.chat.SpanStyle
@@ -23,6 +25,14 @@ class ChatCodecTest {
     @Test
     fun roundTripsAnEmptyConversationWithUnnamedParticipants() {
         val conversation = Conversation(Participant.defaultA(), Participant.defaultB())
+
+        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+    }
+
+    @Test
+    fun aChatWhereBothPeopleShareAColourSurvivesARoundTrip() {
+        val conversation =
+            Conversation(Participant(ParticipantId.A, ColourRole.Gold, "Amira"), Participant(ParticipantId.B, ColourRole.Gold))
 
         assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
     }

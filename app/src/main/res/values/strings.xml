@@ -180,7 +180,6 @@
     <string name="participants_name_label">Name (optional)</string>
     <string name="participants_name_default">Shown as \u201c%1$s\u201d if left blank</string>
     <string name="participants_colour_selected">Colour: %1$s</string>
-    <string name="participants_colour_used_by">Used by %1$s</string>
     <string name="participants_done">Done</string>
     <string name="participants_first_name_in_use">Your first name, from Settings</string>
     <string name="participants_use_different_name">Use a different name</string>
