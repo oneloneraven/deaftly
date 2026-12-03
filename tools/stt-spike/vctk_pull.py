@@ -17,7 +17,12 @@ for accent in ["English","Scottish","Welsh","Irish","NorthernIrish","Indian"]:
         c=sorted(k for k in spk if k[0]==g); random.shuffle(c); chosen+=c[:2]
     for key in chosen:
         r=random.choice(spk[key])
-        t=pq.ParquetFile(fs.open(base+r["file"], block_size=2**20)).read_row_group(r["rg"]).to_pylist()
+        for attempt in range(6):
+            try:
+                t=pq.ParquetFile(fs.open(base+r["file"], block_size=2**20)).read_row_group(r["rg"]).to_pylist(); break
+            except Exception as e:
+                print("retry", attempt, type(e).__name__, flush=True); time.sleep(10 * (attempt + 1))
+        else: raise RuntimeError("download failed")
         rows=[x for x in t if len(x["text"].split())>=5]; random.shuffle(rows)
         for x in rows[:6]:
             a,sr=sf.read(io.BytesIO(x["audio"]["bytes"]))
