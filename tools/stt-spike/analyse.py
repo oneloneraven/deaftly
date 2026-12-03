@@ -54,11 +54,13 @@ def tables(results, title):
 
 host = load("results/host-*.json", False)
 tables(host, "Host (Linux, x86_64)")
-print("\n### Host: speed\n\n| Engine | Real-time factor (median) | First words shown, after speech starts (median / p95) |\n|---|---|---|")
+print("\n### Host: speed\n\n| Engine | Real-time factor (median) | First words shown, after speech starts (median / p95) | Wall-clock, 840 clips | Model on disk |\n|---|---|---|---|---|")
 for e, (_, rows) in host.items():
     rtf = st.median(r["proc_s"] / r["audio_s"] for r in rows)
     lat = sorted(r["first_partial_s"] - onset[r["id"]] for r in rows if r["first_partial_s"] is not None)
-    print(f"| {e} | {rtf:.3f} | {st.median(lat):.2f} s / {lat[int(0.95 * len(lat))]:.2f} s |")
+    mb = rows[0].get("model_bytes", 0) / 1e6
+    wall = sum(r["proc_s"] for r in rows)
+    print(f"| {e} | {rtf:.3f} | {st.median(lat):.2f} s / {lat[int(0.95 * len(lat))]:.2f} s | {wall / 60:.1f} min (processing only) | {mb:.0f} MB |" if mb else f"| {e} | {rtf:.3f} | {st.median(lat):.2f} s / {lat[int(0.95 * len(lat))]:.2f} s | {wall / 60:.1f} min (processing only) | n/a |")
 
 label, pattern = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ("Emulator", "results/device-*.json")
 dev = load(pattern, True)
