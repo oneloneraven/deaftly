@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import androidx.lifecycle.SavedStateHandle
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.AudioUnavailableException
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
@@ -17,6 +18,11 @@ import kotlin.coroutines.cancellation.CancellationException
 
 private const val VOICE_TYPING_KEY = "voice_typing"
 
+data class Heard(
+    val text: String,
+    val marks: List<WordMark> = emptyList(),
+)
+
 data class VoiceTypingState(
     val on: Boolean = false,
     val listening: Boolean = false,
@@ -30,7 +36,8 @@ class VoiceTyping(
     private val work: CoroutineDispatcher,
     private val createRecogniser: () -> SpeechRecogniser,
     private val audio: AudioSource,
-    private val onUtterance: (String) -> Unit,
+    private val mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
+    private val onUtterance: (Heard) -> Unit,
 ) : AutoCloseable {
     private val mutableState = MutableStateFlow(VoiceTypingState(on = savedState[VOICE_TYPING_KEY] ?: false))
     val state: StateFlow<VoiceTypingState> = mutableState
@@ -98,9 +105,14 @@ class VoiceTyping(
                         if (id != generation) return@collect
                         if (event is SpeechEvent.Partial) {
                             mutableState.update { it.copy(live = event.text) }
+                        } else if (event is SpeechEvent.Utterance && event.text.isNotBlank()) {
+                            mutableState.update { it.copy(live = event.text) }
+                            val marks = withContext(work) { runCatching { mark(event) }.getOrDefault(emptyList()) }
+                            if (id != generation) return@collect
+                            mutableState.update { it.copy(live = "") }
+                            onUtterance(Heard(event.text, marks))
                         } else if (event is SpeechEvent.Utterance) {
                             mutableState.update { it.copy(live = "") }
-                            if (event.text.isNotBlank()) onUtterance(event.text)
                         }
                     }
                     if (id == generation) stop()
@@ -138,7 +150,7 @@ class VoiceTyping(
         mutableState.update { it.copy(listening = false, live = "") }
         if (live.isNotBlank()) {
             closeRecogniser()
-            onUtterance(live)
+            onUtterance(Heard(live))
         }
     }
 

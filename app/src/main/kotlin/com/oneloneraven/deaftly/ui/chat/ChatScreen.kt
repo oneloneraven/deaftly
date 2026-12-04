@@ -145,6 +145,8 @@ private fun SidesChat(
                     onDelete = viewModel::deleteMessage,
                     onEdit = viewModel::startEdit,
                     onNotYours = { notice.show(R.string.chat_edit_not_yours) },
+                    onCorrectWord = viewModel.words::correct,
+                    onKeepWord = viewModel.words::keep,
                 ),
                 Modifier.weight(1f).fillMaxSize(),
                 editable = { it.author == conversation.turn },

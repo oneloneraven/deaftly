@@ -1,10 +1,12 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import androidx.lifecycle.SavedStateHandle
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.AudioUnavailableException
 import com.oneloneraven.deaftly.core.speech.FakeAudioSource
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -20,6 +22,7 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 class VoiceTypingTest {
     private val utterances = mutableListOf<String>()
+    private val heard = mutableListOf<Heard>()
     private val created = mutableListOf<FakeSpeechRecogniser>()
 
     private fun TestScope.voiceTyping(
@@ -27,10 +30,40 @@ class VoiceTypingTest {
         audio: com.oneloneraven.deaftly.core.speech.AudioSource = HangingAudio(script.size),
         savedState: SavedStateHandle = SavedStateHandle(),
         create: () -> SpeechRecogniser = { FakeSpeechRecogniser(script).also(created::add) },
+        mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
     ): VoiceTyping {
         val dispatcher = StandardTestDispatcher(testScheduler)
-        return VoiceTyping(savedState, CoroutineScope(dispatcher), dispatcher, create, audio) { utterances += it }
+        return VoiceTyping(savedState, CoroutineScope(dispatcher), dispatcher, create, audio, mark) {
+            utterances += it.text
+            heard += it
+        }
     }
+
+    @Test
+    fun utterancesCarryTheirMarks() =
+        runTest {
+            val utterance = SpeechEvent.Utterance("I can bouque", listOf(SpeechHypothesis("i can bouque", -1f)))
+            val voice = voiceTyping(listOf(utterance), mark = { listOf(WordMark(6, 12, listOf(it.hypotheses.size.toString()))) })
+
+            voice.turnOn()
+            voice.update(true)
+            runCurrent()
+
+            assertEquals(listOf(Heard("I can bouque", listOf(WordMark(6, 12, listOf("1"))))), heard)
+        }
+
+    @Test
+    fun anUtteranceStillArrivesWhenMarkingFails() =
+        runTest {
+            val voice = voiceTyping(listOf(SpeechEvent.Utterance("I can bouque")), mark = { error("No word list") })
+
+            voice.turnOn()
+            voice.update(true)
+            runCurrent()
+
+            assertEquals(listOf(Heard("I can bouque")), heard)
+            assertEquals(false, voice.state.value.unavailable)
+        }
 
     @Test
     fun pauseSendsAnUtterance() =

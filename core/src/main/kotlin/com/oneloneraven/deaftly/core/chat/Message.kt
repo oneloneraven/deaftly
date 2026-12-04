@@ -12,6 +12,7 @@ public data class Message(
     val quote: Quote? = null,
     val voiceTyped: Boolean = false,
     val edited: Boolean = false,
+    val marks: List<WordMark> = emptyList(),
 ) {
     public val plainText: String get() = RichText.plainText(spans)
 }

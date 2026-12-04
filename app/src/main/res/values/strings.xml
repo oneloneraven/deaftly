@@ -238,6 +238,10 @@
     <string name="chat_cancel_editing">Cancel editing</string>
     <string name="chat_message_edited">Edited</string>
     <string name="chat_message_edited_description">%1$s, edited</string>
+    <string name="chat_message_marked_description">%1$s. Words to check: %2$s</string>
+    <string name="chat_mark_check_action">Check “%1$s”</string>
+    <string name="chat_mark_might_be">Might be</string>
+    <string name="chat_mark_keep">Keep “%1$s”</string>
     <string name="chat_message_editing">Editing</string>
     <string name="chat_message_being_edited_description">%1$s, being edited</string>
     <string name="chat_quote_remove">Remove quote</string>

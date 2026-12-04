@@ -8,9 +8,11 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.speech.AudioSource
+import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.storage.SavedChatStore
 import kotlinx.coroutines.CoroutineDispatcher
@@ -64,15 +66,17 @@ class ChatViewModel(
     createSpeechRecogniser: () -> SpeechRecogniser,
     audio: AudioSource,
     speechWork: CoroutineDispatcher = Dispatchers.Default,
+    markTranscript: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
 ) : ViewModel() {
     private val conversation = MutableStateFlow(ChatCodec.decode(savedState[CONVERSATION_KEY]))
     val display = ChatDisplay(settings, viewModelScope)
     val drafts = ChatDrafts(savedState) { conversation.value?.turn }
     val keeper = ChatKeeper(store, savedState, writeScope)
     val voice =
-        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio) { text ->
-            change { it.appendVoiceTyped(text) }
+        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio, markTranscript) { heard ->
+            change { it.appendVoiceTyped(heard.text, heard.marks) }
         }
+    val words = WordChecks(::change)
     private val listeningAllowed = MutableStateFlow(false to false)
 
     val latestConversation: Conversation? get() = conversation.value

@@ -40,8 +40,8 @@ class ListenViewModel(
     private val heard = savedState.getStateFlow(HEARD_KEY, ArrayList<String>())
 
     val voice =
-        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio) { text ->
-            savedState[HEARD_KEY] = ArrayList(heard.value + text.trim())
+        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio) { said ->
+            savedState[HEARD_KEY] = ArrayList(heard.value + said.text.trim())
         }
 
     val state: StateFlow<ListenUiState> =

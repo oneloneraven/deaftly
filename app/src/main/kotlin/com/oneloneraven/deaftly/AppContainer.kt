@@ -16,6 +16,7 @@ import com.oneloneraven.deaftly.feedback.FeedbackViewModel
 import com.oneloneraven.deaftly.feedback.HttpFeedbackSender
 import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.ocr.paddle.PaddleOcrNcnnRecogniser
+import com.oneloneraven.deaftly.speech.Markers
 import com.oneloneraven.deaftly.speech.MicrophoneAudioSource
 import com.oneloneraven.deaftly.speech.SherpaSpeechRecogniser
 import com.oneloneraven.deaftly.speech.loadSpelling
@@ -44,6 +45,7 @@ import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import java.io.File
 import java.net.URL
 
@@ -169,11 +171,15 @@ class AppContainer(
                     appScope,
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = MicrophoneAudioSource(Dispatchers.IO),
+                    markTranscript = { markers.mark(it) },
                 )
             }
         }
 
+    private val markers by lazy { Markers(context.applicationContext) }
+
     private fun speechRecogniser(): SpeechRecogniser {
+        appScope.launch(Dispatchers.Default) { markers.prepare() }
         val spelling = loadSpelling(context.applicationContext)
         return SpellingSpeechRecogniser(SherpaSpeechRecogniser(context.applicationContext), spelling)
     }

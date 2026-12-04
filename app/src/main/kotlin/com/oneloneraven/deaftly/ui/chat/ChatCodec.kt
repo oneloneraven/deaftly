@@ -11,6 +11,7 @@ import com.oneloneraven.deaftly.core.chat.Quote
 import com.oneloneraven.deaftly.core.chat.Span
 import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.chat.StyleRange
+import com.oneloneraven.deaftly.core.chat.WordMark
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -36,6 +37,15 @@ internal data class MessageDto(
     val quoteText: String? = null,
     val voiceTyped: Boolean = false,
     val edited: Boolean = false,
+    val marks: List<MarkDto> = emptyList(),
+)
+
+@Serializable
+internal data class MarkDto(
+    val start: Int,
+    val end: Int,
+    val alternatives: List<String> = emptyList(),
+    val corrected: Boolean = false,
 )
 
 @Serializable
@@ -128,14 +138,26 @@ private fun Message.toDto() =
         quote?.text,
         voiceTyped,
         edited,
+        marks.map { MarkDto(it.start, it.end, it.alternatives, it.corrected) },
     )
 
-private fun MessageDto.toDomain(id: Int) =
-    Message(
+private fun MessageDto.toDomain(id: Int): Message {
+    val length = spans.sumOf { it.text.length }
+    return Message(
         id = id,
         author = author,
         spans = spans.map { Span(it.text, it.styles) },
         quote = quoteText?.let { Quote(quoteId, it) },
         voiceTyped = voiceTyped,
         edited = edited,
+        marks =
+            marks.filter { it.start in 0 until it.end && it.end <= length }.map {
+                WordMark(
+                    it.start,
+                    it.end,
+                    it.alternatives,
+                    it.corrected,
+                )
+            },
     )
+}
