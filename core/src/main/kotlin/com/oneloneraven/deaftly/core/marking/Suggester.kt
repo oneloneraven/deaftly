@@ -30,7 +30,11 @@ public class Suggester(
         count: Int = DEFAULT_COUNT,
     ): List<String> {
         val heard = word.lowercase()
-        val fromEngine = alternatives.map(String::lowercase).filter { it != heard && words.isWord(it, REAL_WORD_LEVEL) }
+        val fromEngine =
+            alternatives
+                .map(String::lowercase)
+                .filter { it.isNotBlank() && it != heard && it.split(' ').all { part -> words.isWord(part, REAL_WORD_LEVEL) } }
+        if (' ' in heard) return fromEngine.distinct().take(count)
         val sound = codes(heard).flatMap { bySound[it].orEmpty() }.toSet()
         val near =
             if (heard.length < MIN_EDITABLE_LENGTH) {

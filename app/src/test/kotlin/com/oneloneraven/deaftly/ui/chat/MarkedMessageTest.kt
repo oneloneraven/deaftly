@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
@@ -74,9 +75,31 @@ class MarkedMessageTest {
 
         tapStartOf("Bouque")
         composeRule.onNodeWithText("Might be").assertExists()
-        composeRule.onNodeWithText("back").performClick()
+        composeRule.onNodeWithText("Back").performClick()
 
         assertEquals(listOf(Triple(0, 0, "back")), corrections)
+        assertTrue(edits.isEmpty())
+    }
+
+    @Test
+    fun aTapBesideAShortMarkedWordStillOpensIt() {
+        show(
+            Conversation(Participant.defaultA(), Participant.defaultB("Sam"))
+                .appendVoiceTyped("I can book a table", listOf(WordMark(11, 12, listOf("at")))),
+        )
+        val node = composeRule.onNodeWithText("I can book a table", useUnmergedTree = true)
+        val layouts = mutableListOf<TextLayoutResult>()
+        node
+            .fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult]
+            .action
+            ?.invoke(layouts)
+        val word = layouts.single().getBoundingBox(11)
+
+        node.performTouchInput { click(Offset(word.right + word.width, word.center.y)) }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Might be").assertExists()
         assertTrue(edits.isEmpty())
     }
 

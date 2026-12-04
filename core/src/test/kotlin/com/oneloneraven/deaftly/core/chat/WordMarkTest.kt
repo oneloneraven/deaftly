@@ -44,6 +44,36 @@ class WordMarkTest {
     }
 
     @Test
+    fun casingFollowsThePositionNotTheHeardWord() {
+        val pronoun = empty.appendVoiceTyped("So I can", listOf(WordMark(3, 4, listOf("at"))))
+        assertEquals(
+            "So at can",
+            pronoun
+                .correctWord(0, 3, "at")
+                .messages
+                .single()
+                .plainText,
+        )
+        val article = empty.appendVoiceTyped("So a can. A table", listOf(WordMark(3, 4, listOf("i")), WordMark(10, 11, listOf("the"))))
+        assertEquals(
+            "So I can. A table",
+            article
+                .correctWord(0, 3, "i")
+                .messages
+                .single()
+                .plainText,
+        )
+        assertEquals(
+            "So a can. The table",
+            article
+                .correctWord(0, 10, "the")
+                .messages
+                .single()
+                .plainText,
+        )
+    }
+
+    @Test
     fun keepingAWordClearsOnlyItsMark() {
         val message = heard.keepWord(0, 6).messages.single()
         assertEquals("I can bouque a nite table", message.plainText)

@@ -22,26 +22,45 @@ public class TranscriptMarker(
         if (level == MarkingLevel.Off) return emptyList()
         val tokens = WORD.findAll(text).toList()
         val heard = tokens.map { it.value.lowercase() }
-        val unsure = BooleanArray(tokens.size) { i -> level.marksUnknownWords && !isWord(heard[i]) }
-        val alternatives = List(tokens.size) { mutableListOf<String>() }
         val top = hypotheses.maxOfOrNull { it.logProbability }
         val best = heard.joinToString(" ")
+        val unsure =
+            heard.indices
+                .filter { level.marksUnknownWords && !isWord(heard[it]) }
+                .map { it..it }
+                .toMutableList()
+        val found = ArrayList<Difference>()
         hypotheses.filter { it.text.isNotBlank() && it.text != best }.forEach { hypothesis ->
-            val other = hypothesis.text.split(' ').filter(String::isNotEmpty)
+            val differing = differences(heard, hypothesis.text.split(' ').filter(String::isNotEmpty))
             val disagrees = level.disagreementMargin?.let { top != null && hypothesis.logProbability >= top - it } ?: false
-            alignWords(heard, other).forEach { step ->
-                val i = step.ref ?: return@forEach
-                val said = step.hyp?.let(other::get)
-                if (said == heard[i]) return@forEach
-                if (said != null) alternatives[i] += said
-                if (disagrees) unsure[i] = true
-            }
+            if (disagrees) unsure += differing.map { it.heard }
+            found += differing
         }
-        return tokens.indices.filter { unsure[it] }.map { i ->
-            val token = tokens[i].range
-            WordMark(token.first, token.last + 1, suggester.suggest(heard[i], alternatives[i]))
+        return merged(unsure).map { span ->
+            val alternatives = found.filter { it.heard.first >= span.first && it.heard.last <= span.last }.map { phrase(heard, span, it) }
+            WordMark(tokens[span.first].range.first, tokens[span.last].range.last + 1, suggester.suggest(phrase(heard, span), alternatives))
         }
     }
 
     private fun isWord(word: String): Boolean = word.any(Char::isDigit) || words.isWord(word, REAL_WORD_LEVEL)
+}
+
+private fun phrase(
+    heard: List<String>,
+    span: IntRange,
+    difference: Difference? = null,
+): String {
+    val replaced = difference ?: return heard.slice(span).joinToString(" ")
+    val before = heard.subList(span.first, replaced.heard.first)
+    val after = heard.subList(replaced.heard.last + 1, span.last + 1)
+    return (before + replaced.said + after).joinToString(" ")
+}
+
+private fun merged(spans: List<IntRange>): List<IntRange> {
+    val result = ArrayList<IntRange>()
+    spans.sortedBy { it.first }.forEach { span ->
+        val last = result.lastOrNull()
+        if (last != null && span.first <= last.last) result[result.lastIndex] = last.first..maxOf(last.last, span.last) else result += span
+    }
+    return result
 }

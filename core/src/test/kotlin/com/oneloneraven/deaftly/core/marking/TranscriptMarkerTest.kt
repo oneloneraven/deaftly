@@ -26,6 +26,9 @@ class TranscriptMarkerTest {
                 "my" to 10,
                 "the" to 10,
                 "obscure" to 70,
+                "anita" to 50,
+                "booker" to 50,
+                "at" to 10,
             ),
         )
     private val marker = TranscriptMarker(words)
@@ -83,6 +86,29 @@ class TranscriptMarkerTest {
     fun extraTrailingWordsInAHypothesisAreIgnored() {
         assertTrue(
             marked("Pay my council tax", MarkingLevel.Medium, "pay my council tax" to -1f, "pay my council tax back" to -1.2f).isEmpty(),
+        )
+    }
+
+    @Test
+    fun aRunOfDisagreeingWordsIsOneMarkWithThePhraseAsItsAlternative() {
+        val marks =
+            marker.mark(
+                "Anita book a table",
+                listOf(
+                    SpeechHypothesis("anita book a table", -2f),
+                    SpeechHypothesis("anita booker table", -2.5f),
+                    SpeechHypothesis("anita book at table", -2.7f),
+                ),
+                MarkingLevel.Tight,
+            )
+        assertEquals(listOf(WordMark(6, 12, listOf("booker", "book at"))), marks)
+    }
+
+    @Test
+    fun anUnknownWordInsideADisagreementJoinsItsMark() {
+        assertEquals(
+            listOf("bouque a"),
+            marked("I can bouque a table", MarkingLevel.Tight, "i can bouque a table" to -2f, "i can back table" to -2.5f),
         )
     }
 

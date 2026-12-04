@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -32,11 +33,14 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.Message
 import com.oneloneraven.deaftly.core.chat.WordMark
+import com.oneloneraven.deaftly.core.chat.casedAt
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val WaveLength = 6.dp
@@ -47,6 +51,7 @@ private val DashOn = 4.dp
 private val DashOff = 3.dp
 private val UnderlineGap = 3.dp
 private val MenuBorder = 1.dp
+private val MinTarget = 48.dp
 
 internal data class MarkChoice(
     val replace: (start: Int, word: String) -> Unit,
@@ -87,7 +92,7 @@ internal fun MarkedText(
                     .pointerInput(marks) {
                         awaitEachGesture {
                             val down = awaitFirstDown()
-                            val mark = layout?.let { markAt(it, marks, down.position) } ?: return@awaitEachGesture
+                            val mark = layout?.let { markAt(it, marks, down.position, MinTarget.toPx()) } ?: return@awaitEachGesture
                             down.consume()
                             waitForUpOrCancellation()?.let { up ->
                                 up.consume()
@@ -99,13 +104,10 @@ internal fun MarkedText(
                     },
         )
         val open = marks.firstOrNull { it.start == marking.open }
-        val anchor =
-            open?.let { mark ->
-                layout?.let { result ->
-                    val box = result.getBoundingBox(mark.start)
-                    with(density) { DpOffset(box.left.toDp(), (box.bottom - result.size.height).toDp() + Deaftly.spacing.space4) }
-                }
-            } ?: DpOffset.Zero
+        // The menu animates out after it closes, so it keeps the last mark's place and items rather than jumping to the corner.
+        val shown = remember { LastShown() }.update(open)
+        val gap = Deaftly.spacing.space4
+        val anchor = layout?.let { result -> shown?.let { with(density) { menuAnchor(result, it, gap) } } } ?: DpOffset.Zero
         DropdownMenu(
             expanded = open != null,
             onDismissRequest = { onOpenMark(null) },
@@ -114,7 +116,7 @@ internal fun MarkedText(
             containerColor = Deaftly.colors.surface,
             border = BorderStroke(MenuBorder, Deaftly.colors.line),
         ) {
-            if (open != null) MarkMenuItems(open, text.text.substring(open.start, open.end), onOpenMark, marking.choice)
+            if (shown != null) MarkMenuItems(shown, text.text, onOpenMark, marking.choice)
         }
     }
 }
@@ -122,7 +124,7 @@ internal fun MarkedText(
 @Composable
 private fun MarkMenuItems(
     mark: WordMark,
-    word: String,
+    text: String,
     onOpenMark: (Int?) -> Unit,
     choice: MarkChoice,
 ) {
@@ -135,7 +137,7 @@ private fun MarkMenuItems(
         )
         mark.alternatives.forEach { alternative ->
             DropdownMenuItem(
-                text = { Text(alternative) },
+                text = { Text(casedAt(text, mark.start, alternative)) },
                 onClick = {
                     onOpenMark(null)
                     choice.replace(mark.start, alternative)
@@ -145,7 +147,12 @@ private fun MarkMenuItems(
         HorizontalDivider(color = Deaftly.colors.line)
     }
     DropdownMenuItem(
-        text = { Text(stringResource(R.string.chat_mark_keep, word), color = Deaftly.colors.accent) },
+        text = {
+            Text(
+                stringResource(R.string.chat_mark_keep, text.substring(mark.start, mark.end.coerceAtMost(text.length))),
+                color = Deaftly.colors.accent,
+            )
+        },
         onClick = {
             onOpenMark(null)
             choice.keep(mark.start)
@@ -153,18 +160,65 @@ private fun MarkMenuItems(
     )
 }
 
+private data class MarkLine(
+    val line: Int,
+    val bounds: Rect,
+)
+
+private fun Density.menuAnchor(
+    layout: TextLayoutResult,
+    mark: WordMark,
+    gap: Dp,
+): DpOffset {
+    val box = layout.getBoundingBox(mark.start.coerceIn(0, layout.layoutInput.text.length - 1))
+    return DpOffset(box.left.toDp(), (box.bottom - layout.size.height).toDp() + gap)
+}
+
+private class LastShown {
+    private var mark: WordMark? = null
+
+    fun update(open: WordMark?): WordMark? {
+        if (open != null) mark = open
+        return mark
+    }
+}
+
+// Short words like "a" are too small to tap, so each mark answers taps in at least a MinTarget square around it.
 private fun markAt(
     layout: TextLayoutResult,
     marks: List<WordMark>,
     position: Offset,
-): WordMark? {
-    val offset = layout.getOffsetForPosition(position)
-    val mark = marks.firstOrNull { offset in it.start until it.end } ?: return null
-    val line = layout.getLineForOffset(offset)
-    val inside =
-        position.y in layout.getLineTop(line)..layout.getLineBottom(line) &&
-            position.x in layout.getLineLeft(line)..layout.getLineRight(line)
-    return mark.takeIf { inside }
+    minTarget: Float,
+): WordMark? =
+    marks
+        .mapNotNull { mark ->
+            markLines(layout, mark)
+                .map { it.bounds.atLeast(minTarget) }
+                .filter { it.contains(position) }
+                .minOfOrNull { (it.center - position).getDistance() }
+                ?.let { mark to it }
+        }.minByOrNull { it.second }
+        ?.first
+
+private fun markLines(
+    layout: TextLayoutResult,
+    mark: WordMark,
+): List<MarkLine> {
+    val end = mark.end.coerceAtMost(layout.layoutInput.text.length)
+    if (mark.start >= end) return emptyList()
+    val firstLine = layout.getLineForOffset(mark.start)
+    val lastLine = layout.getLineForOffset(end - 1)
+    return (firstLine..lastLine).map { line ->
+        val from = if (line == firstLine) layout.getHorizontalPosition(mark.start, true) else layout.getLineLeft(line)
+        val to = if (line == lastLine) layout.getHorizontalPosition(end, true) else layout.getLineRight(line)
+        MarkLine(line, Rect(minOf(from, to), layout.getLineTop(line), maxOf(from, to), layout.getLineBottom(line)))
+    }
+}
+
+private fun Rect.atLeast(size: Float): Rect {
+    val halfWidth = maxOf(width, size) / 2
+    val halfHeight = maxOf(height, size) / 2
+    return Rect(center.x - halfWidth, center.y - halfHeight, center.x + halfWidth, center.y + halfHeight)
 }
 
 private fun DrawScope.drawMark(
@@ -172,15 +226,9 @@ private fun DrawScope.drawMark(
     mark: WordMark,
     colour: Color,
 ) {
-    val end = mark.end.coerceAtMost(layout.layoutInput.text.length)
-    if (mark.start >= end) return
-    val firstLine = layout.getLineForOffset(mark.start)
-    val lastLine = layout.getLineForOffset(end - 1)
-    for (line in firstLine..lastLine) {
-        val from = if (line == firstLine) layout.getHorizontalPosition(mark.start, true) else layout.getLineLeft(line)
-        val to = if (line == lastLine) layout.getHorizontalPosition(end, true) else layout.getLineRight(line)
+    markLines(layout, mark).forEach { (line, bounds) ->
         val y = layout.getLineBaseline(line) + UnderlineGap.toPx()
-        if (mark.corrected) dashed(minOf(from, to), maxOf(from, to), y, colour) else wavy(minOf(from, to), maxOf(from, to), y, colour)
+        if (mark.corrected) dashed(bounds.left, bounds.right, y, colour) else wavy(bounds.left, bounds.right, y, colour)
     }
 }
 
