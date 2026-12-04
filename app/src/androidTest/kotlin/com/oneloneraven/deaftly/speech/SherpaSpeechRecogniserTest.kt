@@ -30,6 +30,18 @@ class SherpaSpeechRecogniserTest {
             val wer = SpeechFixtures.wordErrorRate(SpeechFixtures.transcript(testContext), utterances.single().text)
             println("speech.wordErrorRate=$wer")
             assertTrue(wer <= MAX_WORD_ERROR_RATE, "word error rate $wer")
+            val hypotheses = utterances.single().hypotheses
+            assertTrue(hypotheses.size in 2..ACTIVE_PATHS, "hypotheses ${hypotheses.size}")
+            assertTrue(utterances.single().text.lowercase() in hypotheses.map { it.text }, "best text among hypotheses")
+        }
+    }
+
+    @Test
+    fun oneActivePathGivesNoHypotheses() {
+        SherpaSpeechRecogniser(context, SherpaConfig(activePaths = 1)).use { recogniser ->
+            val events = SpeechFixtures.feed(recogniser, SpeechFixtures.samples(testContext) + FloatArray(TRAILING_SILENCE_SAMPLES))
+            val utterance = events.filterIsInstance<SpeechEvent.Utterance>().single()
+            assertTrue(utterance.hypotheses.isEmpty())
         }
     }
 
