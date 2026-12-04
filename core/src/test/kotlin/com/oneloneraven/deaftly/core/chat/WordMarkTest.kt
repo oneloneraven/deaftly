@@ -1,0 +1,57 @@
+package com.oneloneraven.deaftly.core.chat
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class WordMarkTest {
+    private val empty = Conversation(Participant.defaultA("Me"), Participant.defaultB("Them"))
+
+    private val heard =
+        empty.appendVoiceTyped(
+            "  I can bouque a nite table",
+            listOf(WordMark(8, 14, listOf("book", "back")), WordMark(17, 21, listOf("night"))),
+        )
+
+    @Test
+    fun voiceTypedMarksFollowTheTrimmedText() {
+        val message = heard.messages.single()
+        assertEquals("I can bouque a nite table", message.plainText)
+        assertEquals(listOf("bouque", "nite"), message.marks.map { message.plainText.substring(it.start, it.end) })
+    }
+
+    @Test
+    fun correctingReplacesTheWordAndShiftsLaterMarks() {
+        val message = heard.correctWord(0, 6, "book").messages.single()
+        assertEquals("I can book a nite table", message.plainText)
+        assertEquals(WordMark(6, 10, listOf("bouque", "back"), corrected = true), message.marks[0])
+        assertEquals("nite", message.plainText.substring(message.marks[1].start, message.marks[1].end))
+    }
+
+    @Test
+    fun correctingKeepsACapitalAndCanBeUndone() {
+        val capital = empty.appendVoiceTyped("Bouque it", listOf(WordMark(0, 6, listOf("book"))))
+        val corrected = capital.correctWord(0, 0, "book")
+        assertEquals("Book it", corrected.messages.single().plainText)
+        assertEquals(
+            "Bouque it",
+            corrected
+                .correctWord(0, 0, "bouque")
+                .messages
+                .single()
+                .plainText,
+        )
+    }
+
+    @Test
+    fun editingAMessageDropsItsMarks() {
+        assertTrue(
+            heard
+                .replaceMessage(0, RichText.spans("I can book a table"), null)
+                .messages
+                .single()
+                .marks
+                .isEmpty(),
+        )
+    }
+}

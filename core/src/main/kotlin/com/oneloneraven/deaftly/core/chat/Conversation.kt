@@ -50,10 +50,45 @@ public data class Conversation(
         return copy(messages = messages + message)
     }
 
-    public fun appendVoiceTyped(text: String): Conversation {
+    public fun appendVoiceTyped(
+        text: String,
+        marks: List<WordMark> = emptyList(),
+    ): Conversation {
         require(text.isNotBlank()) { "A message must not be empty" }
-        val message = Message(messages.size, ParticipantId.B, RichText.spans(text.trim()), voiceTyped = true)
+        val trimmed = text.trim()
+        val leading = text.length - text.trimStart().length
+        val kept =
+            marks.map { it.copy(start = it.start - leading, end = it.end - leading) }.filter {
+                it.start >= 0 &&
+                    it.end <= trimmed.length
+            }
+        val message = Message(messages.size, ParticipantId.B, RichText.spans(trimmed), voiceTyped = true, marks = kept)
         return copy(messages = messages + message)
+    }
+
+    public fun correctWord(
+        messageId: Int,
+        markStart: Int,
+        replacement: String,
+    ): Conversation {
+        val message = requireNotNull(messages.getOrNull(messageId)) { "No message with id $messageId" }
+        val mark = requireNotNull(message.marks.firstOrNull { it.start == markStart }) { "No marked word at $markStart" }
+        require(replacement.isNotBlank()) { "A replacement must not be empty" }
+        val heard = message.plainText.substring(mark.start, mark.end)
+        val word = if (heard.first().isUpperCase()) replacement.replaceFirstChar(Char::uppercaseChar) else replacement
+        val content = FormattedText.of(message.spans).replace(mark.start, mark.end, word)
+        val shift = word.length - (mark.end - mark.start)
+        val corrected =
+            WordMark(mark.start, mark.start + word.length, listOf(heard.lowercase()) + (mark.alternatives - replacement), corrected = true)
+        val marks =
+            message.marks.map {
+                when {
+                    it === mark -> corrected
+                    it.start > mark.start -> it.copy(start = it.start + shift, end = it.end + shift)
+                    else -> it
+                }
+            }
+        return copy(messages = messages.map { if (it.id == messageId) it.copy(spans = content.spans, marks = marks) else it })
     }
 
     public fun replaceMessage(
@@ -66,7 +101,18 @@ public data class Conversation(
         require(quote?.messageId == null || (quote.messageId in messages.indices && quote.messageId != id)) {
             "No message with id ${quote?.messageId} to quote"
         }
-        return copy(messages = messages.map { if (it.id == id) existing.copy(spans = spans, quote = quote, edited = true) else it })
+        return copy(
+            messages =
+                messages.map {
+                    if (it.id ==
+                        id
+                    ) {
+                        existing.copy(spans = spans, quote = quote, edited = true, marks = emptyList())
+                    } else {
+                        it
+                    }
+                },
+        )
     }
 
     public fun deleteMessage(id: Int): Conversation {
