@@ -118,7 +118,7 @@ android {
         externalNativeBuild {
             cmake {
                 arguments(
-                    "-DNCNN_ROOT=${ncnnDist.asFile.absolutePath}",
+                    "-DNCNN_DIST=${ncnnDist.asFile.absolutePath}",
                     "-DSHERPA_NCNN_SRC=${sherpaSources.dir("sherpa-ncnn").asFile.absolutePath}",
                     "-DKALDI_FBANK_SRC=${sherpaSources.dir("kaldi-native-fbank").asFile.absolutePath}",
                     "-DKISSFFT_SRC=${sherpaSources.dir("kissfft").asFile.absolutePath}",

@@ -52,7 +52,8 @@ class FetchArchiveTaskTest {
                 .withProjectDir(work)
                 .build()
                 .tasks
-                .create("fetch", FetchArchiveTask::class.java)
+                .register("fetch", FetchArchiveTask::class.java)
+                .get()
         task.url.set(archive.toURI().toString())
         task.sha256.set(checksum)
         task.outputDir.set(out)
