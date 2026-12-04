@@ -10,8 +10,14 @@ public sealed interface SpeechEvent {
 
     public data class Utterance(
         val text: String,
+        val hypotheses: List<SpeechHypothesis> = emptyList(),
     ) : SpeechEvent
 }
+
+public data class SpeechHypothesis(
+    val text: String,
+    val logProbability: Float,
+)
 
 public interface SpeechRecogniser : AutoCloseable {
     public fun accept(samples: FloatArray): SpeechEvent?

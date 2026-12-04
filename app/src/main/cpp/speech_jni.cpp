@@ -8,7 +8,13 @@
 #include <vector>
 
 #include "jni_strings.h"
-#include "sherpa-ncnn/csrc/recognizer.h"
+#include "sherpa-ncnn/csrc/endpoint.h"
+#include "sherpa-ncnn/csrc/features.h"
+#include "sherpa-ncnn/csrc/greedy-search-decoder.h"
+#include "sherpa-ncnn/csrc/model.h"
+#include "sherpa-ncnn/csrc/modified-beam-search-decoder.h"
+#include "sherpa-ncnn/csrc/stream.h"
+#include "sherpa-ncnn/csrc/symbol-table.h"
 
 namespace {
 
@@ -17,12 +23,24 @@ constexpr jint kMaxSamples = 10 * kSampleRate;
 constexpr jint kNoChange = 0;
 constexpr jint kPartial = 1;
 constexpr jint kEndpoint = 2;
+constexpr jint kMaxPaths = 8;
+constexpr int32_t kSubsampling = 4;
+constexpr float kFrameShiftSeconds = 0.01f;
 
+// Beam search misbehaves in silence, so greedy search gives the text and endpoint and beam search only adds hypotheses.
 struct Engine {
-    std::unique_ptr<sherpa_ncnn::Recognizer> recognizer;
+    std::unique_ptr<sherpa_ncnn::Model> model;
+    std::unique_ptr<sherpa_ncnn::GreedySearchDecoder> greedy;
+    std::unique_ptr<sherpa_ncnn::ModifiedBeamSearchDecoder> beam;
+    std::unique_ptr<sherpa_ncnn::Endpoint> endpoint;
     std::unique_ptr<sherpa_ncnn::Stream> stream;
+    sherpa_ncnn::DecoderResult beamResult;
+    sherpa_ncnn::SymbolTable symbols;
+    int32_t paths = 1;
     std::string last;
     std::string current;
+    std::vector<std::string> hypothesisTexts;
+    std::vector<float> hypothesisScores;
 };
 
 std::mutex registryLock;
@@ -34,40 +52,106 @@ Engine* lookup(jlong handle) {
     return registry.count(engine) ? engine : nullptr;
 }
 
+std::string textOf(const Engine* engine, const std::vector<int32_t>& tokens, size_t from) {
+    std::string text;
+    for (size_t i = from; i < tokens.size(); ++i) text += engine->symbols[tokens[i]];
+    return text;
+}
+
+void decode(Engine* engine) {
+    sherpa_ncnn::Stream* stream = engine->stream.get();
+    const int32_t segment = engine->model->Segment();
+    while (stream->GetNumProcessedFrames() + segment < stream->NumFramesReady()) {
+        ncnn::Mat features = stream->GetFrames(stream->GetNumProcessedFrames(), segment);
+        stream->GetNumProcessedFrames() += engine->model->Offset();
+        auto [encoderOut, states] = engine->model->RunEncoder(features, stream->GetStates());
+        engine->greedy->Decode(encoderOut, &stream->GetResult());
+        if (engine->beam) engine->beam->Decode(encoderOut, &engine->beamResult);
+        stream->SetStates(states);
+    }
+}
+
+std::string greedyText(const Engine* engine) {
+    sherpa_ncnn::DecoderResult result = engine->stream->GetResult();
+    engine->greedy->StripLeadingBlanks(&result);
+    return textOf(engine, result.tokens, 0);
+}
+
+bool isEndpoint(const Engine* engine) {
+    const int32_t trailing = engine->stream->GetResult().num_trailing_blanks * kSubsampling;
+    return engine->endpoint->IsEndpoint(engine->stream->GetNumProcessedFrames(), trailing, kFrameShiftSeconds);
+}
+
+void keepHypotheses(Engine* engine) {
+    engine->hypothesisTexts.clear();
+    engine->hypothesisScores.clear();
+    if (!engine->beam) return;
+    const size_t contextSize = (size_t)engine->model->ContextSize();
+    for (const auto& hyp : engine->beamResult.hyps.GetTopK(engine->paths, true)) {
+        engine->hypothesisTexts.push_back(textOf(engine, hyp.ys, contextSize));
+        engine->hypothesisScores.push_back((float)hyp.log_prob);
+    }
+}
+
+sherpa_ncnn::DecoderResult restarted(const sherpa_ncnn::Decoder& decoder, const sherpa_ncnn::DecoderResult& previous) {
+    sherpa_ncnn::DecoderResult next = decoder.GetEmptyResult();
+    next.frame_offset = previous.frame_offset;
+    next.decoder_out = previous.decoder_out;
+    return next;
+}
+
+void reset(Engine* engine) {
+    sherpa_ncnn::Stream* stream = engine->stream.get();
+    stream->SetResult(restarted(*engine->greedy, stream->GetResult()));
+    stream->Reset();
+    if (engine->beam) engine->beamResult = restarted(*engine->beam, engine->beamResult);
+}
+
 }  // namespace
 
 extern "C" {
 
 JNIEXPORT jlong JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_create(
-    JNIEnv* env, jobject, jobject assetManager, jstring dir, jint threads, jfloat trailingSilence) {
+    JNIEnv* env, jobject, jobject assetManager, jstring dir, jint threads, jfloat trailingSilence, jint paths) {
     if (assetManager == nullptr || dir == nullptr || threads < 1 || threads > 8 || !(trailingSilence > 0.0f)) return 0;
+    if (paths < 1 || paths > kMaxPaths) return 0;
     AAssetManager* assets = AAssetManager_fromJava(env, assetManager);
     if (assets == nullptr) return 0;
     const std::string root = toUtf8(env, dir) + "/";
 
-    sherpa_ncnn::RecognizerConfig config;
-    config.feat_config.sampling_rate = kSampleRate;
-    config.feat_config.feature_dim = 80;
-    config.model_config.encoder_param = root + "encoder.ncnn.param";
-    config.model_config.encoder_bin = root + "encoder.ncnn.bin";
-    config.model_config.decoder_param = root + "decoder.ncnn.param";
-    config.model_config.decoder_bin = root + "decoder.ncnn.bin";
-    config.model_config.joiner_param = root + "joiner.ncnn.param";
-    config.model_config.joiner_bin = root + "joiner.ncnn.bin";
-    config.model_config.tokens = root + "tokens.txt";
-    config.model_config.use_vulkan_compute = false;
-    config.model_config.encoder_opt.num_threads = threads;
-    config.model_config.decoder_opt.num_threads = threads;
-    config.model_config.joiner_opt.num_threads = threads;
-    config.decoder_config.method = "greedy_search";
-    config.enable_endpoint = true;
-    config.endpoint_config.rule1 = sherpa_ncnn::EndpointRule(false, 2.4f, 0.0f);
-    config.endpoint_config.rule2 = sherpa_ncnn::EndpointRule(true, trailingSilence, 0.0f);
-    config.endpoint_config.rule3 = sherpa_ncnn::EndpointRule(false, 0.0f, 20.0f);
+    sherpa_ncnn::FeatureExtractorConfig features;
+    features.sampling_rate = kSampleRate;
+    features.feature_dim = 80;
+    sherpa_ncnn::ModelConfig model;
+    model.encoder_param = root + "encoder.ncnn.param";
+    model.encoder_bin = root + "encoder.ncnn.bin";
+    model.decoder_param = root + "decoder.ncnn.param";
+    model.decoder_bin = root + "decoder.ncnn.bin";
+    model.joiner_param = root + "joiner.ncnn.param";
+    model.joiner_bin = root + "joiner.ncnn.bin";
+    model.tokens = root + "tokens.txt";
+    model.use_vulkan_compute = false;
+    model.encoder_opt.num_threads = threads;
+    model.decoder_opt.num_threads = threads;
+    model.joiner_opt.num_threads = threads;
+    const sherpa_ncnn::EndpointConfig endpoint(sherpa_ncnn::EndpointRule(false, 2.4f, 0.0f),
+                                               sherpa_ncnn::EndpointRule(true, trailingSilence, 0.0f),
+                                               sherpa_ncnn::EndpointRule(false, 0.0f, 20.0f));
 
     auto engine = std::make_unique<Engine>();
-    engine->recognizer = std::make_unique<sherpa_ncnn::Recognizer>(assets, config);
-    engine->stream = engine->recognizer->CreateStream();
+    engine->model = sherpa_ncnn::Model::Create(assets, model);
+    if (!engine->model) return 0;
+    engine->greedy = std::make_unique<sherpa_ncnn::GreedySearchDecoder>(engine->model.get());
+    if (paths > 1) {
+        engine->beam = std::make_unique<sherpa_ncnn::ModifiedBeamSearchDecoder>(engine->model.get(), paths);
+        engine->beamResult = engine->beam->GetEmptyResult();
+    }
+    engine->endpoint = std::make_unique<sherpa_ncnn::Endpoint>(endpoint);
+    engine->stream = std::make_unique<sherpa_ncnn::Stream>(features);
+    engine->stream->SetResult(engine->greedy->GetEmptyResult());
+    engine->stream->SetStates(engine->model->GetEncoderInitStates());
+    engine->symbols = sherpa_ncnn::SymbolTable(assets, model.tokens);
+    engine->paths = paths;
     Engine* raw = engine.release();
     std::lock_guard<std::mutex> guard(registryLock);
     registry.insert(raw);
@@ -85,13 +169,12 @@ JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_accept(
     if (env->ExceptionCheck()) return kNoChange;
 
     engine->stream->AcceptWaveform(kSampleRate, buffer.data(), (int32_t)count);
-    while (engine->recognizer->IsReady(engine->stream.get())) {
-        engine->recognizer->DecodeStream(engine->stream.get());
-    }
-    const bool endpoint = engine->recognizer->IsEndpoint(engine->stream.get());
-    engine->current = engine->recognizer->GetResult(engine->stream.get()).text;
+    decode(engine);
+    const bool endpoint = isEndpoint(engine);
+    engine->current = greedyText(engine);
     if (endpoint) {
-        engine->recognizer->Reset(engine->stream.get());
+        keepHypotheses(engine);
+        reset(engine);
         engine->last.clear();
         return kEndpoint;
     }
@@ -103,6 +186,31 @@ JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_accept(
 JNIEXPORT jstring JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_text(JNIEnv* env, jobject, jlong handle) {
     Engine* engine = lookup(handle);
     return toJString(env, engine == nullptr ? std::string() : engine->current);
+}
+
+JNIEXPORT jobjectArray JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_hypothesisTexts(
+    JNIEnv* env, jobject, jlong handle) {
+    Engine* engine = lookup(handle);
+    const std::vector<std::string> empty;
+    const auto& texts = engine == nullptr ? empty : engine->hypothesisTexts;
+    jobjectArray out = env->NewObjectArray((jsize)texts.size(), env->FindClass("java/lang/String"), nullptr);
+    if (out == nullptr) return nullptr;
+    for (size_t i = 0; i < texts.size(); ++i) {
+        jstring text = toJString(env, texts[i]);
+        env->SetObjectArrayElement(out, (jsize)i, text);
+        env->DeleteLocalRef(text);
+    }
+    return out;
+}
+
+JNIEXPORT jfloatArray JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_hypothesisScores(
+    JNIEnv* env, jobject, jlong handle) {
+    Engine* engine = lookup(handle);
+    const std::vector<float> empty;
+    const auto& scores = engine == nullptr ? empty : engine->hypothesisScores;
+    jfloatArray out = env->NewFloatArray((jsize)scores.size());
+    if (out != nullptr) env->SetFloatArrayRegion(out, 0, (jsize)scores.size(), scores.data());
+    return out;
 }
 
 JNIEXPORT void JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_release(JNIEnv*, jobject, jlong handle) {

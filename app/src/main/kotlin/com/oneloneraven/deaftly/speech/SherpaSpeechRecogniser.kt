@@ -3,14 +3,17 @@ package com.oneloneraven.deaftly.speech
 import android.content.Context
 import android.content.res.AssetManager
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import java.io.IOException
 
 internal const val PAUSE_SECONDS = 2.0f
+internal const val ACTIVE_PATHS = 4
 
 internal data class SherpaConfig(
     val threads: Int = 2,
     val trailingSilenceSeconds: Float = PAUSE_SECONDS,
+    val activePaths: Int = ACTIVE_PATHS,
     val modelDir: String = MODEL_DIR,
 )
 
@@ -45,7 +48,7 @@ internal class SherpaSpeechRecogniser(
     init {
         val assets = context.applicationContext.assets
         checkModel(context, config.modelDir)
-        handle = native.create(assets, config.modelDir, config.threads, config.trailingSilenceSeconds)
+        handle = native.create(assets, config.modelDir, config.threads, config.trailingSilenceSeconds, config.activePaths)
         check(handle != 0L) { "The speech engine could not be created" }
     }
 
@@ -56,10 +59,15 @@ internal class SherpaSpeechRecogniser(
         if (outcome == NativeSherpa.NO_CHANGE) return null
         val text = toSentenceCase(native.text(handle))
         return when {
-            outcome == NativeSherpa.ENDPOINT -> text.takeIf(String::isNotEmpty)?.let(SpeechEvent::Utterance)
+            outcome == NativeSherpa.ENDPOINT -> text.takeIf(String::isNotEmpty)?.let { SpeechEvent.Utterance(it, hypotheses()) }
             else -> SpeechEvent.Partial(text)
         }
     }
+
+    private fun hypotheses(): List<SpeechHypothesis> =
+        native.hypothesisTexts(handle).zip(native.hypothesisScores(handle).asList()) { text, score ->
+            SpeechHypothesis(text.trim().lowercase(), score)
+        }
 
     @Synchronized
     override fun close() {

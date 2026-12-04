@@ -8,6 +8,7 @@ internal class NativeSherpa {
         dir: String,
         threads: Int,
         trailingSilence: Float,
+        paths: Int,
     ): Long
 
     external fun accept(
@@ -16,6 +17,10 @@ internal class NativeSherpa {
     ): Int
 
     external fun text(handle: Long): String
+
+    external fun hypothesisTexts(handle: Long): Array<String>
+
+    external fun hypothesisScores(handle: Long): FloatArray
 
     external fun release(handle: Long)
 
