@@ -2,6 +2,7 @@ import com.android.build.api.artifact.SingleArtifact
 import com.oneloneraven.deaftly.guard.VerifyReleaseManifestTask
 import com.oneloneraven.deaftly.help.CopyHelpTask
 import com.oneloneraven.deaftly.nativelibs.FetchArchiveTask
+import com.oneloneraven.deaftly.wordlist.BuildWordListsTask
 
 plugins {
     alias(libs.plugins.android.application)
@@ -70,6 +71,29 @@ val fetchSpeechModel =
         stripFirstDir.set(false)
         prefix.set("speech")
         outputDir.set(layout.buildDirectory.dir("generated/speechModel"))
+    }
+
+val fetchScowl =
+    tasks.register<FetchArchiveTask>("fetchScowl") {
+        url.set("https://downloads.sourceforge.net/wordlist/scowl-2020.12.07.tar.gz")
+        sha256.set("5587667caa20c4891390c2d42dbb4d5c4c3f41bee77af1457ece3ba23fb859cc")
+        includes.set(listOf("*/final/**", "*/Copyright"))
+        outputDir.set(layout.buildDirectory.dir("wordListSources/scowl"))
+    }
+
+val fetchVarcon =
+    tasks.register<FetchArchiveTask>("fetchVarcon") {
+        url.set("https://downloads.sourceforge.net/wordlist/varcon-2020.12.07.tar.gz")
+        sha256.set("3b0720c5718008f37c02658a83d51d5598dd86531f0a2206d410c854006cb184")
+        includes.set(listOf("*/varcon.txt", "*/README"))
+        outputDir.set(layout.buildDirectory.dir("wordListSources/varcon"))
+    }
+
+val buildWordLists =
+    tasks.register<BuildWordListsTask>("buildWordLists") {
+        scowlDir.set(fetchScowl.flatMap { it.outputDir })
+        varconDir.set(fetchVarcon.flatMap { it.outputDir })
+        outputDir.set(layout.buildDirectory.dir("generated/wordLists"))
     }
 
 val releaseKeystore = providers.environmentVariable("ANDROID_KEYSTORE_PATH")
@@ -278,6 +302,7 @@ androidComponents {
             }
         variant.sources.assets?.addGeneratedSourceDirectory(copyHelp, CopyHelpTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(fetchSpeechModel, FetchArchiveTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(buildWordLists, BuildWordListsTask::outputDir)
     }
     finalizeDsl { extension ->
         extension.buildTypes

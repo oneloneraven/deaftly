@@ -6,6 +6,8 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
+import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
+import com.oneloneraven.deaftly.core.spelling.SpellingSpeechRecogniser
 import com.oneloneraven.deaftly.core.template.TemplateRepository
 import com.oneloneraven.deaftly.feedback.ENGAGE_SUBMISSIONS
 import com.oneloneraven.deaftly.feedback.FeedbackKind
@@ -16,6 +18,7 @@ import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.ocr.paddle.PaddleOcrNcnnRecogniser
 import com.oneloneraven.deaftly.speech.MicrophoneAudioSource
 import com.oneloneraven.deaftly.speech.SherpaSpeechRecogniser
+import com.oneloneraven.deaftly.speech.loadSpelling
 import com.oneloneraven.deaftly.storage.DataStoreSettingsRepository
 import com.oneloneraven.deaftly.storage.DataStoreTemplateRepository
 import com.oneloneraven.deaftly.storage.FileSavedChatStore
@@ -128,7 +131,7 @@ class AppContainer(
                 ListenViewModel(
                     settingsRepository,
                     createSavedStateHandle(),
-                    createSpeechRecogniser = { SherpaSpeechRecogniser(context.applicationContext) },
+                    createSpeechRecogniser = ::speechRecogniser,
                     audio = MicrophoneAudioSource(Dispatchers.IO),
                 )
             }
@@ -164,11 +167,16 @@ class AppContainer(
                     chatInsertions,
                     savedChatStore,
                     appScope,
-                    createSpeechRecogniser = { SherpaSpeechRecogniser(context.applicationContext) },
+                    createSpeechRecogniser = ::speechRecogniser,
                     audio = MicrophoneAudioSource(Dispatchers.IO),
                 )
             }
         }
+
+    private fun speechRecogniser(): SpeechRecogniser {
+        val spelling = loadSpelling(context.applicationContext)
+        return SpellingSpeechRecogniser(SherpaSpeechRecogniser(context.applicationContext), spelling)
+    }
 
     fun fillViewModelFactory(templateId: String) =
         viewModelFactory {
