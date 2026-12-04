@@ -5,6 +5,33 @@ internal data class AlignedWord(
     val hyp: Int?,
 )
 
+internal data class Difference(
+    val heard: IntRange,
+    val said: List<String>,
+)
+
+// Consecutive mismatches form one difference, so "book a" heard as "booker" stays a single phrase.
+internal fun differences(
+    ref: List<String>,
+    hyp: List<String>,
+): List<Difference> {
+    val result = ArrayList<Difference>()
+    var heard: IntRange? = null
+    val said = ArrayList<String>()
+    alignWords(ref, hyp).forEach { step ->
+        if (step.ref != null && step.hyp != null && ref[step.ref] == hyp[step.hyp]) {
+            heard?.let { result += Difference(it, said.toList()) }
+            heard = null
+            said.clear()
+        } else {
+            step.ref?.let { heard = (heard?.first ?: it)..it }
+            step.hyp?.let { said += hyp[it] }
+        }
+    }
+    heard?.let { result += Difference(it, said.toList()) }
+    return result
+}
+
 internal fun alignWords(
     ref: List<String>,
     hyp: List<String>,
