@@ -154,7 +154,8 @@ private fun ScriptMessage(
     val beingEdited = editing.active
     var menuOpen by remember { mutableStateOf(false) }
     var openMark by remember { mutableStateOf<Int?>(null) }
-    val commands = rememberMessageCommands(message, actions, editable) + rememberMarkCommands(message) { openMark = it }
+    val commands =
+        rememberMessageCommands(message, actions, editable) + rememberMarkCommands(message.plainText, message.marks) { openMark = it }
     val menuLabel = stringResource(R.string.chat_message_actions)
     val author = conversation.participant(message.author).labelled()
     val description = messageDescription(message, author.displayName.orEmpty(), beingEdited)
@@ -220,12 +221,7 @@ private fun messageDescription(
             message.edited -> stringResource(R.string.chat_message_edited_description, spoken)
             else -> spoken
         }
-    val marked =
-        message.marks
-            .filterNot { it.corrected }
-            .joinToString(", ") { message.plainText.substring(it.start, it.end) }
-            .takeIf { it.isNotEmpty() }
-            ?.let { stringResource(R.string.chat_message_marked_description, said, it) } ?: said
+    val marked = markedDescription(said, message.plainText, message.marks)
     return message.quote?.let { stringResource(R.string.chat_message_quoting, it.text, marked) } ?: marked
 }
 

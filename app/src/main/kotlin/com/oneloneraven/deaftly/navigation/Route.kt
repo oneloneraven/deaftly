@@ -35,7 +35,7 @@ sealed interface Route : NavKey {
         val messages: List<String> = emptyList(),
         val draft: String = "",
         val savedChatId: String? = null,
-        val heard: List<String> = emptyList(),
+        val heard: List<HeardLine> = emptyList(),
     ) : Route
 
     @Serializable

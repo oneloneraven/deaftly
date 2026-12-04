@@ -1,13 +1,19 @@
 package com.oneloneraven.deaftly.ui.listen
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.core.chat.WordMark
+import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
@@ -29,6 +35,8 @@ class ListenScreenTest {
         var flipped = 0
         var toggled = 0
         var continued = 0
+        val corrections = mutableListOf<Triple<Int, Int, String>>()
+        val kept = mutableListOf<Pair<Int, Int>>()
     }
 
     private fun show(state: ListenUiState): Calls {
@@ -44,6 +52,8 @@ class ListenScreenTest {
                         onToggleListening = { calls.toggled++ },
                         onContinue = { calls.continued++ },
                         isEmpty = { state.heard.isEmpty() && state.voice.live.isBlank() },
+                        onCorrectWord = { id, start, word -> calls.corrections += Triple(id, start, word) },
+                        onKeepWord = { id, start -> calls.kept += id to start },
                     ),
                 )
             }
@@ -62,7 +72,7 @@ class ListenScreenTest {
 
     @Test
     fun endingAfterTheySpokeAsksFirst() {
-        val calls = show(ListenUiState(listOf("Table for two?"), VoiceTypingState(on = true)))
+        val calls = show(ListenUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
         composeRule.onNodeWithText(text(R.string.listen_end_keep)).performClick()
@@ -92,5 +102,39 @@ class ListenScreenTest {
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_resume)).assertIsNotEnabled()
         composeRule.onNodeWithText(text(R.string.listen_unavailable)).assertExists()
+    }
+
+    private val bouque =
+        ListenUiState(
+            listOf(Heard("Hello"), Heard("I can bouque a table", listOf(WordMark(6, 12, listOf("book", "back"))))),
+            VoiceTypingState(on = true),
+        )
+
+    @Test
+    fun tappingAMarkedWordOffersAlternatives() {
+        val calls = show(bouque)
+
+        val node = composeRule.onNodeWithText("I can bouque a table", useUnmergedTree = true)
+        val layouts = mutableListOf<TextLayoutResult>()
+        node
+            .fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult]
+            .action
+            ?.invoke(layouts)
+        node.performTouchInput { click(layouts.single().getBoundingBox(8).center) }
+        composeRule.onNodeWithText("Might be").assertExists()
+        composeRule.onNodeWithText("book").performClick()
+        assertEquals(listOf(Triple(1, 6, "book")), calls.corrections)
+    }
+
+    @Test
+    fun screenReadersHearTheWordsToCheckAndCanKeepThem() {
+        val calls = show(bouque)
+
+        val line = composeRule.onNodeWithContentDescription("I can bouque a table. Words to check: bouque")
+        val check = line.fetchSemanticsNode().config[SemanticsActions.CustomActions].single { it.label == "Check “bouque”" }
+        composeRule.runOnIdle { check.action() }
+        composeRule.onNodeWithText("Keep “bouque”").performClick()
+        assertEquals(listOf(1 to 6), calls.kept)
     }
 }

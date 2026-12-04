@@ -37,7 +37,7 @@ data class ChatOpening(
     val messages: List<String> = emptyList(),
     val draft: String = "",
     val savedChatId: String? = null,
-    val heard: List<String> = emptyList(),
+    val heard: List<Heard> = emptyList(),
 )
 
 sealed interface ChatUiState {
@@ -218,12 +218,12 @@ private fun opened(
     conversation: Conversation,
 ): Conversation {
     val sent = opening.messages.map { it.trim() }.filter { it.isNotEmpty() }
-    val heard = opening.heard.filter { it.isNotBlank() }
+    val heard = opening.heard.filter { it.text.isNotBlank() }
     return if (sent.isEmpty() && heard.isEmpty()) {
         conversation
     } else {
         val withSent = sent.fold(conversation) { chat, text -> chat.append(RichText.spans(text)) }
-        heard.fold(withSent.withTurn(ParticipantId.B)) { chat, text -> chat.appendVoiceTyped(text) }
+        heard.fold(withSent.withTurn(ParticipantId.B)) { chat, said -> chat.appendVoiceTyped(said.text, said.marks) }
     }
 }
 

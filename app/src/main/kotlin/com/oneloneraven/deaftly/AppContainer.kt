@@ -135,6 +135,7 @@ class AppContainer(
                     createSavedStateHandle(),
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = MicrophoneAudioSource(Dispatchers.IO),
+                    markTranscript = { markers.mark(it) },
                 )
             }
         }
