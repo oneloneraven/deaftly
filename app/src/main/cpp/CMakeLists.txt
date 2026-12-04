@@ -4,11 +4,11 @@ project(deaftly_native LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if(NOT DEFINED NCNN_ROOT)
-    message(FATAL_ERROR "NCNN_ROOT must point at the extracted ncnn Android release")
+if(NOT DEFINED NCNN_DIST)
+    message(FATAL_ERROR "NCNN_DIST must point at the extracted ncnn Android release")
 endif()
 
-set(ncnn_DIR "${NCNN_ROOT}/${ANDROID_ABI}/lib/cmake/ncnn")
+set(ncnn_DIR "${NCNN_DIST}/${ANDROID_ABI}/lib/cmake/ncnn")
 find_package(ncnn REQUIRED)
 
 foreach(var SHERPA_NCNN_SRC KALDI_FBANK_SRC KISSFFT_SRC)
