@@ -4,7 +4,9 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
+import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoicePermissionPrompt
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -23,8 +25,8 @@ class ListenScreenshotTest {
 
     private val heard =
         listOf(
-            "Hi, welcome in. Is it just the two of you tonight?",
-            "Lovely. We have a table by the window if you'd like it.",
+            Heard("Hi, welcome in. Is it just the two of you tonight?"),
+            Heard("Lovely. We have a table by the window if you'd like it."),
         )
 
     private val listening = VoiceTypingState(on = true, listening = true, live = "Can I get you any drinks while")
@@ -67,6 +69,18 @@ class ListenScreenshotTest {
 
     @Test
     fun pausedDarkTheme() = capture(dark = true, state = ListenUiState(heard, VoiceTypingState(on = false)))
+
+    private val marked =
+        listOf(
+            Heard("Hi, welcome in. Is it just the two of you tonight?", listOf(WordMark(31, 34, listOf("too"), corrected = true))),
+            Heard("Lovely. We have a table by the widow if you'd like it.", listOf(WordMark(31, 36, listOf("window", "willow")))),
+        )
+
+    @Test
+    fun marksLightTheme() = capture(state = ListenUiState(marked, listening))
+
+    @Test
+    fun marksDarkTheme() = capture(dark = true, state = ListenUiState(marked, listening))
 
     @Test
     fun unavailableLightTheme() = capture(state = ListenUiState(voice = VoiceTypingState(unavailable = true)))

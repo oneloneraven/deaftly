@@ -157,7 +157,13 @@ class ChatViewModelVoiceTest {
                 ChatViewModel(
                     FakeSettingsRepository(),
                     SavedStateHandle(),
-                    ChatOpening(heard = listOf("Any allergies?", "We also have a vegan menu")),
+                    ChatOpening(
+                        heard =
+                            listOf(
+                                Heard("Any allergies?"),
+                                Heard("We also have a vegan menu", listOf(WordMark(15, 20, listOf("vegetarian")))),
+                            ),
+                    ),
                     ChatInsertions(),
                     store,
                     CoroutineScope(UnconfinedTestDispatcher()),
@@ -172,6 +178,7 @@ class ChatViewModelVoiceTest {
             val conversation = viewModel.conversation()
             assertEquals(listOf("Any allergies?", "We also have a vegan menu"), conversation.messages.map { it.plainText })
             assertTrue(conversation.messages.all { it.author == ParticipantId.B && it.voiceTyped })
+            assertEquals(listOf(WordMark(15, 20, listOf("vegetarian"))), conversation.messages[1].marks)
             assertEquals(ParticipantId.B, conversation.turn)
             assertTrue(assertIs<ChatUiState.Ready>(viewModel.state.value).voice.on)
             assertTrue(audio.isOpen)

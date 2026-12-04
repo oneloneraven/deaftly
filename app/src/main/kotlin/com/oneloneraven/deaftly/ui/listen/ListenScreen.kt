@@ -23,6 +23,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -33,20 +34,31 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.chat.Heard
+import com.oneloneraven.deaftly.ui.chat.MarkChoice
+import com.oneloneraven.deaftly.ui.chat.MarkedText
+import com.oneloneraven.deaftly.ui.chat.Marking
 import com.oneloneraven.deaftly.ui.chat.VoicePermissionCard
 import com.oneloneraven.deaftly.ui.chat.VoicePermissionPrompt
 import com.oneloneraven.deaftly.ui.chat.chatTextStyle
+import com.oneloneraven.deaftly.ui.chat.markedDescription
+import com.oneloneraven.deaftly.ui.chat.rememberMarkCommands
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
@@ -94,6 +106,8 @@ fun ListenScreen(
                 onToggleListening = viewModel::toggleListening,
                 onContinue = { onContinue(viewModel.continueAsChat()) },
                 isEmpty = { viewModel.isEmpty },
+                onCorrectWord = viewModel::correctWord,
+                onKeepWord = viewModel::keepWord,
             ),
     )
 }
@@ -104,6 +118,8 @@ class ListenActions(
     val onToggleListening: () -> Unit,
     val onContinue: () -> Unit,
     val isEmpty: () -> Boolean,
+    val onCorrectWord: (messageId: Int, start: Int, word: String) -> Unit = { _, _, _ -> },
+    val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
 )
 
 @Composable
@@ -120,7 +136,7 @@ fun ListenContent(
         Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
             Sign(state.signFacesThem)
             TopBar(state, permissionPrompt == null, requestEnd, actions)
-            Transcript(state, permissionPrompt, Modifier.weight(1f))
+            Transcript(state, permissionPrompt, actions, Modifier.weight(1f))
             BottomBar(actions.onContinue)
         }
     }
@@ -200,6 +216,7 @@ private fun TopBar(
 private fun Transcript(
     state: ListenUiState,
     permissionPrompt: VoicePermissionPrompt?,
+    actions: ListenActions,
     modifier: Modifier,
 ) {
     val list = rememberLazyListState()
@@ -222,8 +239,8 @@ private fun Transcript(
         if (permissionPrompt != null) {
             item(key = "permission") { VoicePermissionCard(permissionPrompt) }
         }
-        itemsIndexed(state.heard, key = { index, _ -> index }) { _, line ->
-            Text(line, style = style, color = c.ink)
+        itemsIndexed(state.heard, key = { index, _ -> index }) { index, line ->
+            HeardText(index, line, style, actions)
         }
         if (live.isNotBlank()) {
             item(key = "live") {
@@ -244,6 +261,51 @@ private fun Transcript(
         if (permissionPrompt == null && state.needsStatus) {
             item(key = "status") { Status(state) }
         }
+    }
+}
+
+@Composable
+private fun HeardText(
+    messageId: Int,
+    line: Heard,
+    style: TextStyle,
+    actions: ListenActions,
+) {
+    if (line.marks.isEmpty()) {
+        Text(line.text, style = style, color = Deaftly.colors.ink)
+        return
+    }
+    var openMark by remember { mutableStateOf<Int?>(null) }
+    val commands = rememberMarkCommands(line.text, line.marks) { openMark = it }
+    val description = markedDescription(line.text, line.text, line.marks)
+    Box(
+        Modifier.semantics(mergeDescendants = true) {
+            contentDescription = description
+            customActions =
+                commands.map { command ->
+                    CustomAccessibilityAction(command.label) {
+                        command.run()
+                        true
+                    }
+                }
+        },
+    ) {
+        MarkedText(
+            AnnotatedString(line.text),
+            style,
+            Deaftly.colors.ink,
+            TextAlign.Start,
+            Marking(
+                marks = line.marks,
+                open = openMark,
+                onOpen = { openMark = it },
+                choice =
+                    MarkChoice(
+                        replace = { start, word -> actions.onCorrectWord(messageId, start, word) },
+                        keep = { start -> actions.onKeepWord(messageId, start) },
+                    ),
+            ),
+        )
     }
 }
 

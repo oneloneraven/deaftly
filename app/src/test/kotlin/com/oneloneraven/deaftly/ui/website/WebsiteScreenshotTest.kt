@@ -42,6 +42,7 @@ import com.oneloneraven.deaftly.ui.chat.ChatScreen
 import com.oneloneraven.deaftly.ui.chat.ChatViewModel
 import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
+import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
 import com.oneloneraven.deaftly.ui.chat.silentAudio
 import com.oneloneraven.deaftly.ui.chat.silentRecogniser
@@ -269,7 +270,11 @@ open class WebsiteScreenshotTest {
         shot {
             ListenContent(
                 ListenUiState(
-                    heard = listOf("Hi, welcome in. A table for two by the window?", "Of course. Follow me, it's just over here."),
+                    heard =
+                        listOf(
+                            Heard("Hi, welcome in. A table for two by the window?"),
+                            Heard("Of course. Follow me, it's just over here."),
+                        ),
                     voice = VoiceTypingState(on = true, listening = true, live = "Can I get you any drinks while"),
                 ),
                 permissionPrompt = null,

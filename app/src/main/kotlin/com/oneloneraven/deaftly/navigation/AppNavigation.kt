@@ -241,7 +241,10 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
     entry<Route.Chat> { route ->
         val viewModel =
             viewModel<ChatViewModel>(
-                factory = container.chatViewModelFactory(ChatOpening(route.messages, route.draft, route.savedChatId, route.heard)),
+                factory =
+                    container.chatViewModelFactory(
+                        ChatOpening(route.messages, route.draft, route.savedChatId, route.heard.map { it.toHeard() }),
+                    ),
             )
         val reopened = route.savedChatId != null
         ChatScreen(

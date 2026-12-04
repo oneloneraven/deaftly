@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.core.chat.Message
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.chat.casedAt
 import com.oneloneraven.deaftly.ui.theme.Deaftly
@@ -265,15 +264,4 @@ private fun DrawScope.dashed(
         strokeWidth = DashStroke.toPx(),
         pathEffect = PathEffect.dashPathEffect(floatArrayOf(DashOn.toPx(), DashOff.toPx())),
     )
-}
-
-@Composable
-internal fun rememberMarkCommands(
-    message: Message,
-    open: (Int) -> Unit,
-): List<MessageCommand> {
-    val label = stringResource(R.string.chat_mark_check_action)
-    return message.marks.map { mark ->
-        MessageCommand(label.format(message.plainText.substring(mark.start, mark.end))) { open(mark.start) }
-    }
 }

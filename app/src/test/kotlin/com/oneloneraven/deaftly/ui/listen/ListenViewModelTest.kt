@@ -1,11 +1,15 @@
 package com.oneloneraven.deaftly.ui.listen
 
 import androidx.lifecycle.SavedStateHandle
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.navigation.HeardLine
+import com.oneloneraven.deaftly.navigation.HeardMark
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.HangingAudio
+import com.oneloneraven.deaftly.ui.chat.Heard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -42,9 +46,10 @@ class ListenViewModelTest {
         speech: List<SpeechEvent?>,
         audio: HangingAudio = HangingAudio(speech.size),
         savedState: SavedStateHandle = SavedStateHandle(),
+        mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
     ): ListenViewModel {
         val viewModel =
-            ListenViewModel(settings, savedState, { FakeSpeechRecogniser(speech) }, audio, StandardTestDispatcher(testScheduler))
+            ListenViewModel(settings, savedState, { FakeSpeechRecogniser(speech) }, audio, StandardTestDispatcher(testScheduler), mark)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
         viewModel.setListeningAllowed(true)
         runCurrent()
@@ -66,7 +71,7 @@ class ListenViewModelTest {
         runTest {
             val viewModel = listening(listOf(SpeechEvent.Utterance("Hello there"), SpeechEvent.Utterance(" Table for two? ")))
 
-            assertEquals(listOf("Hello there", "Table for two?"), viewModel.state.value.heard)
+            assertEquals(listOf(Heard("Hello there"), Heard("Table for two?")), viewModel.state.value.heard)
             assertFalse(viewModel.isEmpty)
         }
 
@@ -117,9 +122,54 @@ class ListenViewModelTest {
             val audio = HangingAudio(2)
             val viewModel = listening(listOf(SpeechEvent.Utterance("Any allergies?"), SpeechEvent.Partial("We also have")), audio)
 
-            assertEquals(Route.Chat(heard = listOf("Any allergies?", "We also have")), viewModel.continueAsChat())
+            assertEquals(Route.Chat(heard = listOf(HeardLine("Any allergies?"), HeardLine("We also have"))), viewModel.continueAsChat())
             runCurrent()
             assertFalse(audio.isOpen)
+        }
+
+    private val bouque = { _: SpeechEvent.Utterance -> listOf(WordMark(6, 12, listOf("book", "back"))) }
+
+    @Test
+    fun unsureWordsAreMarkedAndCanBeCorrectedOrKept() =
+        runTest {
+            val viewModel =
+                listening(listOf(SpeechEvent.Utterance("I can bouque a table"), SpeechEvent.Utterance("I can bouque it")), mark = bouque)
+
+            viewModel.correctWord(0, 6, "book")
+            viewModel.keepWord(1, 6)
+
+            assertEquals(
+                listOf(
+                    Heard("I can book a table", listOf(WordMark(6, 10, listOf("bouque", "back"), corrected = true))),
+                    Heard("I can bouque it"),
+                ),
+                viewModel.state.value.heard,
+            )
+        }
+
+    @Test
+    fun marksAndCorrectionsSurviveRecreation() =
+        runTest {
+            val savedState = SavedStateHandle()
+            listening(listOf(SpeechEvent.Utterance("I can bouque a table")), HangingAudio(1), savedState, bouque).correctWord(0, 6, "book")
+
+            val recreated = listening(emptyList(), HangingAudio(0), savedState)
+
+            assertEquals(
+                listOf(Heard("I can book a table", listOf(WordMark(6, 10, listOf("bouque", "back"), corrected = true)))),
+                recreated.state.value.heard,
+            )
+        }
+
+    @Test
+    fun continuingCarriesTheMarks() =
+        runTest {
+            val viewModel = listening(listOf(SpeechEvent.Utterance("I can bouque a table")), mark = bouque)
+
+            assertEquals(
+                Route.Chat(heard = listOf(HeardLine("I can bouque a table", listOf(HeardMark(6, 12, listOf("book", "back")))))),
+                viewModel.continueAsChat(),
+            )
         }
 
     @Test
