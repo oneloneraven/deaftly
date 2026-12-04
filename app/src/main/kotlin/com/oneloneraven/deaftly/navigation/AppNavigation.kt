@@ -49,6 +49,8 @@ import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.ocr.OcrScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
+import com.oneloneraven.deaftly.ui.settings.MarkingSettingsScreen
+import com.oneloneraven.deaftly.ui.settings.MarkingSettingsViewModel
 import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
@@ -148,7 +150,11 @@ private fun AppNavigationHost(
                 entry<Route.Ocr> { OcrEntry(it, container, backStack) }
                 entry<Route.Settings> {
                     val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
-                    SettingsScreen(viewModel, onClose = backStack::closeModule)
+                    SettingsScreen(viewModel, onClose = backStack::closeModule, onOpenMarking = { backStack.add(Route.Marking) })
+                }
+                entry<Route.Marking> {
+                    val viewModel = viewModel<MarkingSettingsViewModel>(factory = container.markingSettingsViewModelFactory)
+                    MarkingSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
                 }
                 helpEntries(container, backStack)
                 shareEntry(backStack)
@@ -236,6 +242,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
             onContinue = { backStack[backStack.lastIndex] = it },
+            onOpenMarking = { backStack.add(Route.Marking) },
         )
     }
     entry<Route.Chat> { route ->
@@ -252,6 +259,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             onEnd = { if (reopened) backStack.removeLastOrNull() else backStack.closeModule() },
             onInsertTemplate = { backStack.add(Route.TemplatePicker) },
             exit = if (reopened) ChatExit.Back else ChatExit.End,
+            onOpenMarking = { backStack.add(Route.Marking) },
         )
     }
 }

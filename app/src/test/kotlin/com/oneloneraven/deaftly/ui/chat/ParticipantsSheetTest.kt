@@ -21,6 +21,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
@@ -49,6 +50,7 @@ class ParticipantsSheetTest {
     private var done = 0
     private var firstName by mutableStateOf<String?>(null)
     private var differentNames = 0
+    private var markingOpened = 0
 
     @Before
     fun enableChecks() {
@@ -71,6 +73,7 @@ class ParticipantsSheetTest {
                                 firstName = null
                                 conversation = conversation.withParticipant(conversation.participantA.copy(name = "Mira"))
                             },
+                            onOpenMarking = { markingOpened++ },
                         )
                     }
                 }
@@ -181,5 +184,14 @@ class ParticipantsSheetTest {
         composeRule.onAllNodes(hasSetTextAction())[0].performTextInput("x".repeat(PARTICIPANT_NAME_MAX_LENGTH + 10))
 
         assertEquals(PARTICIPANT_NAME_MAX_LENGTH, conversation.participantA.name?.length)
+    }
+
+    @Test
+    fun opensTranscriptionMarking() {
+        show()
+
+        composeRule.onNodeWithText("Transcription marking").performScrollTo().performClick()
+
+        assertEquals(1, markingOpened)
     }
 }

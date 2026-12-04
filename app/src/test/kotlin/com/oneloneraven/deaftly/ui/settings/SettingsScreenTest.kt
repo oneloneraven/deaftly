@@ -54,12 +54,13 @@ class SettingsScreenTest {
     private val edited = other.copy(body = "See you")
     private val templates = FakeTemplateRepository(listOf(edited), listOf(builtIn, other))
     private var closes = 0
+    private var markingOpened = 0
 
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
         val viewModel = SettingsViewModel(settings, templates)
-        composeRule.setContent { AppTheme { SettingsScreen(viewModel, onClose = { closes++ }) } }
+        composeRule.setContent { AppTheme { SettingsScreen(viewModel, onClose = { closes++ }, onOpenMarking = { markingOpened++ }) } }
         composeRule.waitForIdle()
     }
 
@@ -200,5 +201,12 @@ class SettingsScreenTest {
         composeRule.waitForIdle()
 
         composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertExists()
+    }
+
+    @Test
+    fun opensTranscriptionMarking() {
+        composeRule.onNodeWithText("Transcription marking").performScrollTo().performClick()
+
+        assertEquals(1, markingOpened)
     }
 }

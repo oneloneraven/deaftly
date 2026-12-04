@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.storage
 import androidx.datastore.core.DataStore
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
@@ -43,6 +44,9 @@ class DataStoreSettingsRepository(
             .map {
                 it.settings.personalNames()
             }.distinctUntilChanged()
+
+    override val markingLevel: Flow<MarkingLevel> =
+        store.data.map { it.settings.markingLevel?.toDomain() ?: MarkingLevel.Default }.distinctUntilChanged()
 
     override suspend fun setShowScheme(scheme: ShowScheme) {
         store.updateData { document -> document.copy(settings = document.settings.copy(showScheme = scheme.toDto())) }
@@ -89,6 +93,10 @@ class DataStoreSettingsRepository(
         }
     }
 
+    override suspend fun setMarkingLevel(level: MarkingLevel) {
+        store.updateData { document -> document.copy(settings = document.settings.copy(markingLevel = level.toDto())) }
+    }
+
     override suspend fun setChatProfile(profile: ChatProfile) {
         store.updateData { document ->
             document.copy(
@@ -101,6 +109,22 @@ class DataStoreSettingsRepository(
         }
     }
 }
+
+private fun MarkingLevelDto.toDomain(): MarkingLevel =
+    when (this) {
+        MarkingLevelDto.Off -> MarkingLevel.Off
+        MarkingLevelDto.UnknownWords -> MarkingLevel.UnknownWords
+        MarkingLevelDto.Tight -> MarkingLevel.Tight
+        MarkingLevelDto.Medium -> MarkingLevel.Medium
+    }
+
+private fun MarkingLevel.toDto(): MarkingLevelDto =
+    when (this) {
+        MarkingLevel.Off -> MarkingLevelDto.Off
+        MarkingLevel.UnknownWords -> MarkingLevelDto.UnknownWords
+        MarkingLevel.Tight -> MarkingLevelDto.Tight
+        MarkingLevel.Medium -> MarkingLevelDto.Medium
+    }
 
 private fun ThemeModeDto.toDomain(): ThemeMode =
     when (this) {

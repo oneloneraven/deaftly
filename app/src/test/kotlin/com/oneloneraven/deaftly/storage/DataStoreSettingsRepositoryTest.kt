@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.storage
 
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowScheme
@@ -42,6 +43,22 @@ class DataStoreSettingsRepositoryTest {
             firstRun.cancelAndJoin()
 
             assertEquals(ThemeMode.Dark, repository(backgroundScope).themeMode.first())
+        }
+
+    @Test
+    fun marksAtTheDefaultLevelUntilOneIsChosen() =
+        runTest {
+            assertEquals(MarkingLevel.Default, repository(backgroundScope).markingLevel.first())
+        }
+
+    @Test
+    fun theChosenMarkingLevelSurvivesAFreshStore() =
+        runTest {
+            val firstRun = Job()
+            repository(CoroutineScope(firstRun)).setMarkingLevel(MarkingLevel.Off)
+            firstRun.cancelAndJoin()
+
+            assertEquals(MarkingLevel.Off, repository(backgroundScope).markingLevel.first())
         }
 
     @Test
