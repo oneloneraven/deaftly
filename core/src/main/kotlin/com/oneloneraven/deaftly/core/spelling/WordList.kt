@@ -15,10 +15,14 @@ public class WordList(
         maxLevel: Int,
     ): Boolean {
         val lower = word.lowercase()
-        if ((levels[lower] ?: Int.MAX_VALUE) <= maxLevel) return true
-        val clitic = CLITICS.firstOrNull { lower.endsWith(it) && lower.length > it.length } ?: return false
-        return (levels[lower.dropLast(clitic.length)] ?: Int.MAX_VALUE) <= maxLevel
+        val clitic = CLITICS.firstOrNull { lower.endsWith(it) && lower.length > it.length }
+        return isListed(lower, maxLevel) || (clitic != null && isListed(lower.dropLast(clitic.length), maxLevel))
     }
+
+    private fun isListed(
+        word: String,
+        maxLevel: Int,
+    ): Boolean = (levels[word] ?: Int.MAX_VALUE) <= maxLevel
 
     public fun wordsUpTo(maxLevel: Int): List<String> = levels.filterValues { it <= maxLevel }.keys.toList()
 

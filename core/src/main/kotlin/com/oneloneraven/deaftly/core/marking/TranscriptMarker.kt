@@ -10,6 +10,10 @@ public class TranscriptMarker(
     private val words: WordList,
     private val suggester: Suggester = Suggester(words),
 ) {
+    public fun prepare() {
+        suggester.prepare()
+    }
+
     public fun mark(
         text: String,
         hypotheses: List<SpeechHypothesis>,

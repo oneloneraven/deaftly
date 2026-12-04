@@ -20,6 +20,10 @@ public class Suggester(
         index
     }
 
+    public fun prepare() {
+        bySound.size
+    }
+
     public fun suggest(
         word: String,
         alternatives: List<String> = emptyList(),

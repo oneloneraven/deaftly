@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.speech
 import android.content.Context
 import com.oneloneraven.deaftly.core.spelling.EnglishVariety
 import com.oneloneraven.deaftly.core.spelling.SpellingConverter
+import com.oneloneraven.deaftly.core.spelling.WordList
 
 internal const val WORD_LIST_DIR = "wordlist"
 
@@ -19,3 +20,12 @@ internal fun loadSpelling(
         .open("$WORD_LIST_DIR/${variety.assetName}-spelling.tsv")
         .bufferedReader()
         .useLines(SpellingConverter::parse)
+
+internal fun loadWordList(
+    context: Context,
+    variety: EnglishVariety = englishVariety(context),
+): WordList =
+    context.assets
+        .open("$WORD_LIST_DIR/${variety.assetName}-words.tsv")
+        .bufferedReader()
+        .useLines(WordList::parse)

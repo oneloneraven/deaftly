@@ -25,6 +25,8 @@ data class MessageActions(
     val onDelete: (messageId: Int) -> Unit,
     val onEdit: (messageId: Int) -> Unit,
     val onNotYours: () -> Unit = {},
+    val onCorrectWord: (messageId: Int, start: Int, word: String) -> Unit = { _, _, _ -> },
+    val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
 )
 
 internal data class MessageCommand(

@@ -10,6 +10,8 @@ import com.oneloneraven.deaftly.core.chat.Quote
 import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.chat.StyleRange
+import com.oneloneraven.deaftly.core.chat.WordMark
+import com.oneloneraven.deaftly.core.chat.correctWord
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -20,6 +22,33 @@ class ChatCodecTest {
         val conversation = orderingConversation()
 
         assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+    }
+
+    @Test
+    fun roundTripsWordMarksAndCorrections() {
+        val conversation =
+            Conversation(Participant.defaultA(), Participant.defaultB())
+                .appendVoiceTyped("I can bouque a nite table", listOf(WordMark(6, 12, listOf("book")), WordMark(15, 19, listOf("night"))))
+                .correctWord(0, 6, "book")
+
+        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+    }
+
+    @Test
+    fun marksOutsideTheTextAreDroppedRatherThanLosingTheChat() {
+        val encoded =
+            ChatCodec
+                .encode(Conversation(Participant.defaultA(), Participant.defaultB()).appendVoiceTyped("Hello"))
+                .replace("\"voiceTyped\":true", "\"voiceTyped\":true,\"marks\":[{\"start\":2,\"end\":40},{\"start\":0,\"end\":5}]")
+
+        assertEquals(
+            listOf(WordMark(0, 5)),
+            ChatCodec
+                .decode(encoded)
+                ?.messages
+                ?.single()
+                ?.marks,
+        )
     }
 
     @Test

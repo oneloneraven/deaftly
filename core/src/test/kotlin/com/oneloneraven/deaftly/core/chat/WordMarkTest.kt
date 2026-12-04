@@ -44,6 +44,13 @@ class WordMarkTest {
     }
 
     @Test
+    fun keepingAWordClearsOnlyItsMark() {
+        val message = heard.keepWord(0, 6).messages.single()
+        assertEquals("I can bouque a nite table", message.plainText)
+        assertEquals(listOf(15), message.marks.map { it.start })
+    }
+
+    @Test
     fun editingAMessageDropsItsMarks() {
         assertTrue(
             heard

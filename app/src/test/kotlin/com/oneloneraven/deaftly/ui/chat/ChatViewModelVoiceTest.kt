@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import kotlinx.coroutines.CoroutineScope
@@ -44,6 +45,7 @@ class ChatViewModelVoiceTest {
         speech: List<SpeechEvent?>,
         audio: HangingAudio,
         firstMessage: String? = null,
+        mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
     ): ChatViewModel {
         val viewModel =
             ChatViewModel(
@@ -56,6 +58,7 @@ class ChatViewModelVoiceTest {
                 { FakeSpeechRecogniser(speech) },
                 audio,
                 StandardTestDispatcher(testScheduler),
+                mark,
             )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
         viewModel.selectTurn(ParticipantId.B)
@@ -68,6 +71,23 @@ class ChatViewModelVoiceTest {
     private fun ChatViewModel.draft(): Draft = assertIs<ChatUiState.Ready>(state.value).draft
 
     private fun ChatViewModel.conversation(): Conversation = assertIs<ChatUiState.Ready>(state.value).conversation
+
+    @Test
+    fun markedWordsCanBeCorrectedOrKept() =
+        runTest {
+            val viewModel =
+                listening(listOf(SpeechEvent.Utterance("I can bouque a nite")), HangingAudio(1)) {
+                    listOf(WordMark(6, 12, listOf("book")), WordMark(15, 19, listOf("night")))
+                }
+
+            viewModel.words.correct(0, 6, "book")
+            viewModel.words.keep(0, 13)
+            viewModel.words.correct(0, 99, "ignored")
+
+            val message = viewModel.conversation().messages.single()
+            assertEquals("I can book a nite", message.plainText)
+            assertEquals(listOf(WordMark(6, 10, listOf("bouque"), corrected = true)), message.marks)
+        }
 
     @Test
     fun utterancesAreAppendedAsVoiceTypedFromB() =

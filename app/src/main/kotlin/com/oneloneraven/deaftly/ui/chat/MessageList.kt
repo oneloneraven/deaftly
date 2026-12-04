@@ -153,23 +153,31 @@ private fun ScriptMessage(
     val editable = editing.allowed
     val beingEdited = editing.active
     var menuOpen by remember { mutableStateOf(false) }
-    val commands = rememberMessageCommands(message, actions, editable)
+    var openMark by remember { mutableStateOf<Int?>(null) }
+    val commands = rememberMessageCommands(message, actions, editable) + rememberMarkCommands(message) { openMark = it }
     val menuLabel = stringResource(R.string.chat_message_actions)
     val author = conversation.participant(message.author).labelled()
-    val spoken = stringResource(R.string.chat_message_from, author.displayName.orEmpty(), message.plainText)
-    val said =
-        when {
-            beingEdited -> stringResource(R.string.chat_message_being_edited_description, spoken)
-            message.edited -> stringResource(R.string.chat_message_edited_description, spoken)
-            else -> spoken
-        }
-    val description = message.quote?.let { stringResource(R.string.chat_message_quoting, it.text, said) } ?: said
+    val description = messageDescription(message, author.displayName.orEmpty(), beingEdited)
     Box {
         ScriptLine(
             message = message,
             author = author,
             side = side,
-            beingEdited = beingEdited,
+            state =
+                LineState(
+                    beingEdited = beingEdited,
+                    marking =
+                        Marking(
+                            marks = message.marks,
+                            open = openMark,
+                            onOpen = { openMark = it },
+                            choice =
+                                MarkChoice(
+                                    replace = { start, word -> actions.onCorrectWord(message.id, start, word) },
+                                    keep = { start -> actions.onKeepWord(message.id, start) },
+                                ),
+                        ),
+                ),
             modifier =
                 Modifier
                     .pointerInput(editable) {
@@ -200,14 +208,42 @@ private fun ScriptMessage(
 }
 
 @Composable
+private fun messageDescription(
+    message: Message,
+    authorName: String,
+    beingEdited: Boolean,
+): String {
+    val spoken = stringResource(R.string.chat_message_from, authorName, message.plainText)
+    val said =
+        when {
+            beingEdited -> stringResource(R.string.chat_message_being_edited_description, spoken)
+            message.edited -> stringResource(R.string.chat_message_edited_description, spoken)
+            else -> spoken
+        }
+    val marked =
+        message.marks
+            .filterNot { it.corrected }
+            .joinToString(", ") { message.plainText.substring(it.start, it.end) }
+            .takeIf { it.isNotEmpty() }
+            ?.let { stringResource(R.string.chat_message_marked_description, said, it) } ?: said
+    return message.quote?.let { stringResource(R.string.chat_message_quoting, it.text, marked) } ?: marked
+}
+
+private class LineState(
+    val beingEdited: Boolean,
+    val marking: Marking,
+)
+
+@Composable
 private fun ScriptLine(
     message: Message,
     author: Participant,
     side: ScriptSide,
-    beingEdited: Boolean,
+    state: LineState,
     modifier: Modifier,
 ) {
     val (textSize, onRight, run) = side
+    val beingEdited = state.beingEdited
     val colours = author.colour.colours()
     val align = if (onRight) TextAlign.End else TextAlign.Start
     val gap =
@@ -228,7 +264,7 @@ private fun ScriptLine(
             verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
         ) {
             message.quote?.let { QuoteLine(it.text, textSize, align, onRight) }
-            MessageText(message, textSize, align, beingEdited)
+            MessageText(message, textSize, align, beingEdited, state.marking)
             when {
                 beingEdited -> MessageLabel(R.string.chat_message_editing, align)
                 message.edited -> MessageLabel(R.string.chat_message_edited, align)
@@ -305,13 +341,14 @@ private fun MessageText(
     textSize: ChatTextSize,
     align: TextAlign,
     muted: Boolean,
+    marking: Marking,
 ) {
     val formatting = rememberChatFormatting()
-    Text(
-        text = formatting.annotate(message.spans),
-        color = if (muted) Deaftly.colors.inkMuted else Deaftly.colors.ink,
-        style = chatTextStyle(textSize.sp),
-        textAlign = align,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    val text = formatting.annotate(message.spans)
+    val color = if (muted) Deaftly.colors.inkMuted else Deaftly.colors.ink
+    if (message.marks.isEmpty() || muted) {
+        Text(text = text, color = color, style = chatTextStyle(textSize.sp), textAlign = align, modifier = Modifier.fillMaxWidth())
+    } else {
+        MarkedText(text, chatTextStyle(textSize.sp), color, align, marking)
+    }
 }
