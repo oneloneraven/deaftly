@@ -40,7 +40,13 @@
     <string name="settings_voice_heading">Voice typing</string>
     <string name="marking_title">Transcription marking</string>
     <string name="marking_intro">Deaftly can underline words it may have heard wrong, so you know which ones to check. Tap an underlined word to see what else it might be.</string>
-    <string name="marking_level">Level %1$d</string>
+    <string name="marking_slider_label">How much to underline</string>
+    <string name="marking_level">Level %1$d, %2$s</string>
+    <string name="marking_level_heading">%1$d · %2$s</string>
+    <string name="marking_name_0">Off</string>
+    <string name="marking_name_1">Made-up words</string>
+    <string name="marking_name_2">Close calls</string>
+    <string name="marking_name_3">More close calls</string>
     <string name="marking_level_0">No words are underlined. You see exactly what Deaftly heard.</string>
     <string name="marking_level_1">Underlines words that aren’t real words, like ‘bouque’ for ‘book’. These are almost always mistakes.</string>
     <string name="marking_level_2">Also underlines words Deaftly nearly heard as something else. Some of these will be right, so treat an underline as ‘check this’, not ‘this is wrong’.</string>

@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -34,7 +35,7 @@ class MarkingSettingsScreenTest {
     private val settings = FakeSettingsRepository()
     private var backs = 0
 
-    private val slider = SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)
+    private val slider = hasContentDescription("How much to underline")
 
     @Before
     fun setUp() {
@@ -46,7 +47,7 @@ class MarkingSettingsScreenTest {
 
     @Test
     fun startsAtTheDefaultLevelAndExplainsIt() {
-        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 2"))
+        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 2, Close calls"))
         composeRule.onNodeWithText("Also underlines words Deaftly nearly heard", substring = true).assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
@@ -57,13 +58,14 @@ class MarkingSettingsScreenTest {
         composeRule.waitForIdle()
 
         assertEquals(MarkingLevel.Off, runBlocking { settings.markingLevel.first() })
-        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 0"))
+        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 0, Off"))
         composeRule.onNodeWithText("No words are underlined.", substring = true).assertExists()
 
         composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
         composeRule.waitForIdle()
 
         assertEquals(MarkingLevel.Medium, runBlocking { settings.markingLevel.first() })
+        composeRule.onNodeWithText("3 · More close calls").assertExists()
         composeRule.onNodeWithText("Underlines more of the words", substring = true).assertExists()
     }
 }
