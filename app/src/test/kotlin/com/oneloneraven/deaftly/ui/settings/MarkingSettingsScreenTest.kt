@@ -35,7 +35,7 @@ class MarkingSettingsScreenTest {
     private val settings = FakeSettingsRepository()
     private var backs = 0
 
-    private val slider = hasContentDescription("How much to underline")
+    private val slider = hasContentDescription("Fuzzy marking")
 
     @Before
     fun setUp() {
@@ -47,8 +47,8 @@ class MarkingSettingsScreenTest {
 
     @Test
     fun startsAtTheDefaultLevelAndExplainsIt() {
-        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 2, Close calls"))
-        composeRule.onNodeWithText("Also underlines words Deaftly nearly heard", substring = true).assertExists()
+        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 2, Similar sounds"))
+        composeRule.onNodeWithText("Also underlines real words that sound like", substring = true).assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -59,13 +59,13 @@ class MarkingSettingsScreenTest {
 
         assertEquals(MarkingLevel.Off, runBlocking { settings.markingLevel.first() })
         composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 0, Off"))
-        composeRule.onNodeWithText("No words are underlined.", substring = true).assertExists()
+        composeRule.onNodeWithText("No words are underlined,", substring = true).assertExists()
 
         composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
         composeRule.waitForIdle()
 
         assertEquals(MarkingLevel.Medium, runBlocking { settings.markingLevel.first() })
-        composeRule.onNodeWithText("3 · More close calls").assertExists()
-        composeRule.onNodeWithText("Underlines more of the words", substring = true).assertExists()
+        composeRule.onNodeWithText("3 · Very similar sounds").assertExists()
+        composeRule.onNodeWithText("Also underlines words Deaftly was less sure about", substring = true).assertExists()
     }
 }
