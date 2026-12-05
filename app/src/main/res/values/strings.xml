@@ -45,12 +45,12 @@
     <string name="marking_level_heading">%1$d · %2$s</string>
     <string name="marking_name_0">Off</string>
     <string name="marking_name_1">Made-up words</string>
-    <string name="marking_name_2">Similar sounds</string>
-    <string name="marking_name_3">Very similar sounds</string>
+    <string name="marking_name_2">Very similar sounds</string>
+    <string name="marking_name_3">Similar sounds too</string>
     <string name="marking_level_0">No words are underlined, so there are no extra marks or distractions on screen. You see exactly what Deaftly heard.</string>
     <string name="marking_level_1">Underlines words that aren’t real words, like ‘bouque’ for ‘book’. Voice typing builds words from pieces of sound, so when it doesn’t recognise a word, it can join the pieces into something that isn’t a word. These are almost always mistakes.</string>
-    <string name="marking_level_2">Also underlines real words that sound like another word Deaftly nearly chose, like ‘morning’ when they said ‘warning’. Some of these will be right, so treat an underline as ‘check this’, not ‘this is wrong’.</string>
-    <string name="marking_level_3">Also underlines words Deaftly was less sure about, like ‘council’ when they said ‘counsel’. You’ll catch more mistakes, but more underlined words will turn out to be fine.</string>
+    <string name="marking_level_2">Also underlines real words that sound like another word Deaftly nearly chose, like ‘council’ when they said ‘counsel’. Some of these will be right, so treat an underline as ‘check this’, not ‘this is wrong’.</string>
+    <string name="marking_level_3">Also underlines words Deaftly was less sure about, like ‘morning’ when they said ‘warning’. You’ll catch more mistakes, but more underlined words will turn out to be fine.</string>
     <string name="home_new_template">New template</string>
     <string name="templates_add_new">Add new template</string>
     <string name="home_search_label">Search templates</string>

@@ -37,6 +37,8 @@ class MarkingSettingsScreenTest {
 
     private val slider = hasContentDescription("Fuzzy marking")
 
+    private fun levelIs(state: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, state)
+
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
@@ -47,7 +49,7 @@ class MarkingSettingsScreenTest {
 
     @Test
     fun startsAtTheDefaultLevelAndExplainsIt() {
-        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 2, Similar sounds"))
+        composeRule.onNode(slider).assert(levelIs("Level 2, Very similar sounds"))
         composeRule.onNodeWithText("Also underlines real words that sound like", substring = true).assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
@@ -58,14 +60,14 @@ class MarkingSettingsScreenTest {
         composeRule.waitForIdle()
 
         assertEquals(MarkingLevel.Off, runBlocking { settings.markingLevel.first() })
-        composeRule.onNode(slider).assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Level 0, Off"))
+        composeRule.onNode(slider).assert(levelIs("Level 0, Off"))
         composeRule.onNodeWithText("No words are underlined,", substring = true).assertExists()
 
         composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
         composeRule.waitForIdle()
 
         assertEquals(MarkingLevel.Medium, runBlocking { settings.markingLevel.first() })
-        composeRule.onNodeWithText("3 · Very similar sounds").assertExists()
+        composeRule.onNodeWithText("3 · Similar sounds too").assertExists()
         composeRule.onNodeWithText("Also underlines words Deaftly was less sure about", substring = true).assertExists()
     }
 }
