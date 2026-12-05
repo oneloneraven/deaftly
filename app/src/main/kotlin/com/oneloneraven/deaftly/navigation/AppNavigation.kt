@@ -49,10 +49,6 @@ import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.ocr.OcrScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
-import com.oneloneraven.deaftly.ui.settings.MarkingSettingsScreen
-import com.oneloneraven.deaftly.ui.settings.MarkingSettingsViewModel
-import com.oneloneraven.deaftly.ui.settings.SettingsScreen
-import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
 import com.oneloneraven.deaftly.ui.share.shareChooser
 import com.oneloneraven.deaftly.ui.show.ShowActions
@@ -75,7 +71,7 @@ fun AppNavigation(
     }
 }
 
-private fun NavBackStack<NavKey>.closeModule() {
+internal fun NavBackStack<NavKey>.closeModule() {
     while (size > 1) removeLastOrNull()
 }
 
@@ -148,14 +144,7 @@ private fun AppNavigationHost(
                 }
                 conversationEntries(container, backStack)
                 entry<Route.Ocr> { OcrEntry(it, container, backStack) }
-                entry<Route.Settings> {
-                    val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
-                    SettingsScreen(viewModel, onClose = backStack::closeModule, onOpenMarking = { backStack.add(Route.Marking) })
-                }
-                entry<Route.Marking> {
-                    val viewModel = viewModel<MarkingSettingsViewModel>(factory = container.markingSettingsViewModelFactory)
-                    MarkingSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
-                }
+                settingsEntries(container, backStack)
                 helpEntries(container, backStack)
                 shareEntry(backStack)
             },

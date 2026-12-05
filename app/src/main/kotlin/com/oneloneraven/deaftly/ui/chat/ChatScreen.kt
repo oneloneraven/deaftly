@@ -87,21 +87,7 @@ private fun ChatContent(
         ),
     )
     if (editingParticipants) {
-        ParticipantsSheet(
-            conversation = current.conversation,
-            firstNameInChats = current.firstNameInChats,
-            onUseDifferentName = viewModel::useDifferentName,
-            onChange = viewModel::updateParticipant,
-            onOpenMarking = {
-                viewModel.rememberOwnDefaults()
-                editingParticipants = false
-                routes.onOpenMarking()
-            },
-            onDone = {
-                viewModel.rememberOwnDefaults()
-                editingParticipants = false
-            },
-        )
+        EditParticipants(current, viewModel, routes.onOpenMarking) { editingParticipants = false }
     }
     if (confirmingEnd) {
         KeepChatDialog(
@@ -117,6 +103,30 @@ private fun ChatContent(
             },
         )
     }
+}
+
+@Composable
+private fun EditParticipants(
+    current: ChatUiState.Ready,
+    viewModel: ChatViewModel,
+    onOpenMarking: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val done = {
+        viewModel.rememberOwnDefaults()
+        onClose()
+    }
+    ParticipantsSheet(
+        conversation = current.conversation,
+        firstNameInChats = current.firstNameInChats,
+        onUseDifferentName = viewModel::useDifferentName,
+        onChange = viewModel::updateParticipant,
+        onOpenMarking = {
+            done()
+            onOpenMarking()
+        },
+        onDone = done,
+    )
 }
 
 private class ChatRoutes(
