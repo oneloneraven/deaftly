@@ -139,6 +139,10 @@ Sizes are in sp, so they follow the system font size.
 | `labelMedium` | Atkinson | 14 / 18 | 700 | 0.84 |
 | `labelSmall` | Atkinson | 13 / 16 | 700 | 0.52 |
 
+Section labels and control labels must look different:
+- **Section labels** group a set of controls or items, such as Settings' sections and Home's lists: `labelMedium`, uppercase, in `inkMuted`, marked as a heading.
+- **Control labels** name a single control, such as a slider or a group of choices: `titleSmall` in `ink`.
+
 Two sizes sit outside the scale, because they're shown to someone else:
 - **Show text:** Atkinson 500, Small 36, Medium 46 or Large 56 sp, chosen with the volume keys. Each size is capped at 1.5 times itself at large system font sizes, and long words hyphenate.
 - **Chat messages:** Atkinson, Small 18, Medium 20 or Large 22 sp, chosen in the chat.

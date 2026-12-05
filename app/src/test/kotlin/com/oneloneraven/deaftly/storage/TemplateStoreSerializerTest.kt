@@ -91,6 +91,7 @@ class TemplateStoreSerializerTest {
                         "legalNameDiffers" to JsonPrimitive(false),
                         "legalName" to JsonPrimitive(""),
                         "useFirstNameInChats" to JsonPrimitive(false),
+                        "keepScreenOn" to JsonPrimitive(true),
                     ),
                 ),
                 root.getValue("settings"),

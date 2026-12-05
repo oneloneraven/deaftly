@@ -8,6 +8,7 @@ import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
+import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -21,6 +22,7 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class DataStoreSettingsRepositoryTest {
     @get:Rule
@@ -46,19 +48,24 @@ class DataStoreSettingsRepositoryTest {
         }
 
     @Test
-    fun marksAtTheDefaultLevelUntilOneIsChosen() =
+    fun voiceTypingUsesTheDefaultsUntilChanged() =
         runTest {
-            assertEquals(MarkingLevel.Default, repository(backgroundScope).markingLevel.first())
+            val settings = repository(backgroundScope).voiceTyping.first()
+
+            assertEquals(MarkingLevel.Default, settings.markingLevel)
+            assertTrue(settings.keepScreenOn)
         }
 
     @Test
-    fun theChosenMarkingLevelSurvivesAFreshStore() =
+    fun voiceTypingChangesSurviveAFreshStore() =
         runTest {
             val firstRun = Job()
-            repository(CoroutineScope(firstRun)).setMarkingLevel(MarkingLevel.Off)
+            repository(CoroutineScope(firstRun)).updateVoiceTyping {
+                it.copy(markingLevel = MarkingLevel.Off, keepScreenOn = false)
+            }
             firstRun.cancelAndJoin()
 
-            assertEquals(MarkingLevel.Off, repository(backgroundScope).markingLevel.first())
+            assertEquals(VoiceTypingSettings(MarkingLevel.Off, keepScreenOn = false), repository(backgroundScope).voiceTyping.first())
         }
 
     @Test

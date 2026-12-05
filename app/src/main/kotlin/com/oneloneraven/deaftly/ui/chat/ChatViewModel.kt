@@ -51,6 +51,7 @@ sealed interface ChatUiState {
         val firstNameInChats: String? = null,
         val kept: Boolean = false,
         val voice: VoiceTypingState = VoiceTypingState(),
+        val keepScreenOn: Boolean = false,
     ) : ChatUiState {
         val draft: Draft get() = drafts[conversation.turn] ?: Draft()
     }
@@ -83,17 +84,20 @@ class ChatViewModel(
 
     val state: StateFlow<ChatUiState> =
         combine(
-            combine(conversation, keeper.keptId, voice.state) { chat, id, speech -> Triple(chat, id != null, speech) },
+            combine(conversation, keeper.keptId, voice.state, settings.voiceTyping) { chat, id, speech, voiceTyping ->
+                Live(chat, id != null, speech, speech.listening && voiceTyping.keepScreenOn)
+            },
             display.textSize,
             display.sidesSwapped,
             drafts.all,
             settings.personalNames,
-        ) { (conversation, kept, speech), textSize, swapped, drafts, names ->
+        ) { live, textSize, swapped, drafts, names ->
+            val conversation = live.conversation
             if (conversation == null) {
                 ChatUiState.Loading
             } else {
                 val firstName = names.chatName?.takeIf { it == conversation.participantA.name }
-                ChatUiState.Ready(conversation, textSize, swapped, drafts, firstName, kept, speech)
+                ChatUiState.Ready(conversation, textSize, swapped, drafts, firstName, live.kept, live.voice, live.keepScreenOn)
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ChatUiState.Loading)
 
@@ -230,3 +234,10 @@ private fun opened(
 private fun SavedStateHandle.saveConversation(conversation: Conversation) {
     this[CONVERSATION_KEY] = ChatCodec.encode(conversation)
 }
+
+private data class Live(
+    val conversation: Conversation?,
+    val kept: Boolean,
+    val voice: VoiceTypingState,
+    val keepScreenOn: Boolean,
+)

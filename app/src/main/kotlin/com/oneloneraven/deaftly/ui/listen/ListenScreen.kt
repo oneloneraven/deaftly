@@ -60,6 +60,7 @@ import com.oneloneraven.deaftly.ui.chat.chatTextStyle
 import com.oneloneraven.deaftly.ui.chat.markedDescription
 import com.oneloneraven.deaftly.ui.chat.rememberMarkCommands
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
+import com.oneloneraven.deaftly.ui.components.KeepScreenOn
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
@@ -79,7 +80,7 @@ fun ListenScreen(
     viewModel: ListenViewModel,
     onEnd: () -> Unit,
     onContinue: (Route.Chat) -> Unit,
-    onOpenMarking: () -> Unit = {},
+    onOpenVoiceTyping: () -> Unit = {},
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -109,7 +110,7 @@ fun ListenScreen(
                 isEmpty = { viewModel.isEmpty },
                 onCorrectWord = viewModel::correctWord,
                 onKeepWord = viewModel::keepWord,
-                onOpenMarking = onOpenMarking,
+                onOpenVoiceTyping = onOpenVoiceTyping,
             ),
     )
 }
@@ -122,7 +123,7 @@ class ListenActions(
     val isEmpty: () -> Boolean,
     val onCorrectWord: (messageId: Int, start: Int, word: String) -> Unit = { _, _, _ -> },
     val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
-    val onOpenMarking: () -> Unit = {},
+    val onOpenVoiceTyping: () -> Unit = {},
 )
 
 @Composable
@@ -134,7 +135,7 @@ fun ListenContent(
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
     val requestEnd = { if (actions.isEmpty()) actions.onEnd() else confirmingEnd = true }
     BackHandler(onBack = requestEnd)
-    KeepScreenOn()
+    KeepScreenOn(state.keepScreenOn)
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
             Sign(state.signFacesThem)
@@ -211,7 +212,7 @@ private fun TopBar(
                 actions.onFlip,
                 Modifier.rotate(QUARTER_ROTATION),
             )
-            DeaftlyIconButton(DeaftlyIcons.Settings, stringResource(R.string.marking_title), actions.onOpenMarking)
+            DeaftlyIconButton(DeaftlyIcons.Settings, stringResource(R.string.voice_typing_settings), actions.onOpenVoiceTyping)
         }
     }
 }
@@ -339,14 +340,5 @@ private fun BottomBar(onContinue: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         SecondaryButton(stringResource(R.string.f2f_continue), onContinue, icon = DeaftlyIcons.SideBySide)
-    }
-}
-
-@Composable
-private fun KeepScreenOn() {
-    val view = LocalView.current
-    DisposableEffect(view) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
     }
 }

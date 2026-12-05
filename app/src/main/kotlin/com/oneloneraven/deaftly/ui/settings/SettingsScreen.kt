@@ -65,7 +65,7 @@ private val SwatchHeight = 36.dp
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     onClose: () -> Unit,
-    onOpenMarking: () -> Unit = {},
+    onOpenVoiceTyping: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize()) {
@@ -78,7 +78,7 @@ fun SettingsScreen(
             )
             when (val current = state) {
                 SettingsUiState.Loading -> Unit
-                is SettingsUiState.Ready -> SettingsContent(current, viewModel, onOpenMarking)
+                is SettingsUiState.Ready -> SettingsContent(current, viewModel, onOpenVoiceTyping)
             }
         }
     }
@@ -88,7 +88,7 @@ fun SettingsScreen(
 private fun SettingsContent(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
-    onOpenMarking: () -> Unit,
+    onOpenVoiceTyping: () -> Unit,
 ) {
     Column(
         modifier =
@@ -122,8 +122,8 @@ private fun SettingsContent(
         }
         Section(stringResource(R.string.settings_voice_heading)) {
             SecondaryButton(
-                text = stringResource(R.string.marking_title),
-                onClick = onOpenMarking,
+                text = stringResource(R.string.settings_voice_open),
+                onClick = onOpenVoiceTyping,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -227,9 +227,9 @@ internal fun Section(
 ) {
     Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
         Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            color = Deaftly.colors.ink,
+            text = title.uppercase(),
+            style = MaterialTheme.typography.labelMedium,
+            color = Deaftly.colors.inkMuted,
             modifier = Modifier.semantics { heading() },
         )
         content()

@@ -60,10 +60,10 @@ fun ParticipantsSheet(
     onUseDifferentName: () -> Unit,
     onChange: (Participant) -> Unit,
     onDone: () -> Unit,
-    onOpenMarking: (() -> Unit)? = null,
+    onOpenVoiceTyping: (() -> Unit)? = null,
 ) {
     DeaftlyBottomSheet(title = stringResource(R.string.participants_title), onDismiss = onDone) {
-        ParticipantsSheetContent(conversation, onChange, onDone, firstNameInChats, onUseDifferentName, onOpenMarking)
+        ParticipantsSheetContent(conversation, onChange, onDone, firstNameInChats, onUseDifferentName, onOpenVoiceTyping)
     }
 }
 
@@ -74,7 +74,7 @@ fun ColumnScope.ParticipantsSheetContent(
     onDone: () -> Unit,
     firstNameInChats: String? = null,
     onUseDifferentName: () -> Unit = {},
-    onOpenMarking: (() -> Unit)? = null,
+    onOpenVoiceTyping: (() -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
@@ -92,10 +92,10 @@ fun ColumnScope.ParticipantsSheetContent(
             heading = stringResource(R.string.participants_other),
             onChange = onChange,
         )
-        if (onOpenMarking != null) {
+        if (onOpenVoiceTyping != null) {
             SecondaryButton(
-                text = stringResource(R.string.marking_title),
-                onClick = onOpenMarking,
+                text = stringResource(R.string.voice_typing_settings),
+                onClick = onOpenVoiceTyping,
                 modifier = Modifier.fillMaxWidth(),
             )
         }

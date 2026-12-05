@@ -183,4 +183,28 @@ class ListenViewModelTest {
             assertFalse(settings.listenSignFacesThem.first())
             assertFalse(viewModel.state.value.signFacesThem)
         }
+
+    @Test
+    fun keepsTheScreenOnOnlyWhileListening() =
+        runTest {
+            val viewModel = listening(emptyList(), HangingAudio(0))
+            assertTrue(viewModel.state.value.keepScreenOn)
+
+            viewModel.toggleListening()
+            runCurrent()
+
+            assertFalse(viewModel.state.value.keepScreenOn)
+        }
+
+    @Test
+    fun letsTheScreenDimWhenTheSettingIsOff() =
+        runTest {
+            val viewModel = listening(emptyList(), HangingAudio(0))
+
+            settings.updateVoiceTyping { it.copy(keepScreenOn = false) }
+            runCurrent()
+
+            assertTrue(viewModel.state.value.voice.listening)
+            assertFalse(viewModel.state.value.keepScreenOn)
+        }
 }

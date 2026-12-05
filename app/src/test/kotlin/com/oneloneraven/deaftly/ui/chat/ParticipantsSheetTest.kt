@@ -73,7 +73,7 @@ class ParticipantsSheetTest {
                                 firstName = null
                                 conversation = conversation.withParticipant(conversation.participantA.copy(name = "Mira"))
                             },
-                            onOpenMarking = { markingOpened++ },
+                            onOpenVoiceTyping = { markingOpened++ },
                         )
                     }
                 }
@@ -187,10 +187,10 @@ class ParticipantsSheetTest {
     }
 
     @Test
-    fun opensTranscriptionMarking() {
+    fun opensVoiceTypingSettings() {
         show()
 
-        composeRule.onNodeWithText("Transcription marking").performScrollTo().performClick()
+        composeRule.onNodeWithText("Voice typing settings").performScrollTo().performClick()
 
         assertEquals(1, markingOpened)
     }

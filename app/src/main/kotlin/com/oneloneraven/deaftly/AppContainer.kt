@@ -42,12 +42,13 @@ import com.oneloneraven.deaftly.ui.ocr.FrameImage
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcomes
 import com.oneloneraven.deaftly.ui.ocr.OcrViewModel
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
-import com.oneloneraven.deaftly.ui.settings.MarkingSettingsViewModel
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
+import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsViewModel
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
@@ -154,9 +155,9 @@ class AppContainer(
             initializer { SettingsViewModel(settingsRepository, templateRepository) }
         }
 
-    val markingSettingsViewModelFactory =
+    val voiceTypingSettingsViewModelFactory =
         viewModelFactory {
-            initializer { MarkingSettingsViewModel(settingsRepository) }
+            initializer { VoiceTypingSettingsViewModel(settingsRepository) }
         }
 
     val savedChatsViewModelFactory =
@@ -190,7 +191,7 @@ class AppContainer(
 
     // Read on the speech worker, which can't suspend, so the level is kept current here.
     private val markingLevel by lazy {
-        settingsRepository.markingLevel.stateIn(appScope, SharingStarted.Eagerly, MarkingLevel.Default)
+        settingsRepository.voiceTyping.map { it.markingLevel }.stateIn(appScope, SharingStarted.Eagerly, MarkingLevel.Default)
     }
 
     private fun speechRecogniser(): SpeechRecogniser {

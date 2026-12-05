@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
+import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.theme.Deaftly
@@ -38,23 +39,24 @@ import kotlin.math.roundToInt
 private val ExplanationBorder = 1.5.dp
 
 @Composable
-fun MarkingSettingsScreen(
-    viewModel: MarkingSettingsViewModel,
+fun VoiceTypingSettingsScreen(
+    viewModel: VoiceTypingSettingsViewModel,
     onBack: () -> Unit,
 ) {
-    val level by viewModel.level.collectAsStateWithLifecycle()
+    val settings by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
-            DeaftlyTopBar(title = stringResource(R.string.marking_title), onNavigate = onBack)
-            level?.let { MarkingSettingsContent(it, viewModel::setLevel) }
+            DeaftlyTopBar(title = stringResource(R.string.voice_typing_title), onNavigate = onBack)
+            settings?.let { VoiceTypingSettingsContent(it, viewModel::setLevel, viewModel::setKeepScreenOn) }
         }
     }
 }
 
 @Composable
-fun MarkingSettingsContent(
-    level: MarkingLevel,
-    onChange: (MarkingLevel) -> Unit,
+fun VoiceTypingSettingsContent(
+    settings: VoiceTypingSettings,
+    onLevel: (MarkingLevel) -> Unit,
+    onKeepScreenOn: (Boolean) -> Unit,
 ) {
     Column(
         modifier =
@@ -63,10 +65,24 @@ fun MarkingSettingsContent(
                 .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space16),
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
     ) {
-        val intro = stringResource(R.string.marking_intro)
-        Text(intro, style = MaterialTheme.typography.bodyLarge, color = Deaftly.colors.ink, modifier = Modifier.spoken(intro))
-        LevelSlider(level, onChange)
-        LevelExplanation(level)
+        Section(stringResource(R.string.marking_heading)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16)) {
+                val intro = stringResource(R.string.marking_intro)
+                Text(intro, style = MaterialTheme.typography.bodyLarge, color = Deaftly.colors.ink, modifier = Modifier.spoken(intro))
+                LevelSlider(settings.markingLevel, onLevel)
+                LevelExplanation(settings.markingLevel)
+            }
+        }
+        Section(stringResource(R.string.while_listening_heading)) {
+            CheckRow(settings.keepScreenOn, stringResource(R.string.keep_screen_on_label), onKeepScreenOn)
+            val explanation = stringResource(R.string.keep_screen_on_explanation)
+            Text(
+                explanation,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Deaftly.colors.inkSecondary,
+                modifier = Modifier.spoken(explanation),
+            )
+        }
     }
 }
 
