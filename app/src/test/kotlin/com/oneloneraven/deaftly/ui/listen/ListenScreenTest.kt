@@ -55,7 +55,7 @@ class ListenScreenTest {
                         isEmpty = { state.heard.isEmpty() && state.voice.live.isBlank() },
                         onCorrectWord = { id, start, word -> calls.corrections += Triple(id, start, word) },
                         onKeepWord = { id, start -> calls.kept += id to start },
-                        onOpenMarking = { calls.markingOpened++ },
+                        onOpenVoiceTyping = { calls.markingOpened++ },
                     ),
                 )
             }
@@ -64,10 +64,10 @@ class ListenScreenTest {
     }
 
     @Test
-    fun theHeaderOpensTranscriptionMarking() {
+    fun theHeaderOpensVoiceTypingSettings() {
         val calls = show(ListenUiState(voice = VoiceTypingState(on = true)))
 
-        composeRule.onNodeWithContentDescription(text(R.string.marking_title)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.voice_typing_settings)).performClick()
 
         assertEquals(1, calls.markingOpened)
     }

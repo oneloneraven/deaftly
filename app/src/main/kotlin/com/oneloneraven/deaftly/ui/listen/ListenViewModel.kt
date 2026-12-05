@@ -40,6 +40,7 @@ data class ListenUiState(
     val voice: VoiceTypingState = VoiceTypingState(),
     val textSize: ChatTextSize = ChatTextSize.Default,
     val signFacesThem: Boolean = true,
+    val keepScreenOn: Boolean = false,
 )
 
 class ListenViewModel(
@@ -63,8 +64,14 @@ class ListenViewModel(
         }
 
     val state: StateFlow<ListenUiState> =
-        combine(heard, voice.state, settings.chatTextSize, settings.listenSignFacesThem) { heard, voice, size, facesThem ->
-            ListenUiState(heard, voice, size, facesThem)
+        combine(heard, voice.state, settings.chatTextSize, settings.listenSignFacesThem, settings.voiceTyping) {
+            heard,
+            voice,
+            size,
+            facesThem,
+            voiceTyping,
+            ->
+            ListenUiState(heard, voice, size, facesThem, keepScreenOn = voice.listening && voiceTyping.keepScreenOn)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ListenUiState())
 
     init {

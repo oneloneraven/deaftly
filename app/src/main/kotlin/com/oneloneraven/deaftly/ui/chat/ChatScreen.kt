@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.ui.components.KeepScreenOn
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
@@ -36,13 +37,13 @@ fun ChatScreen(
     onEnd: () -> Unit,
     onInsertTemplate: () -> Unit,
     exit: ChatExit = ChatExit.End,
-    onOpenMarking: () -> Unit = {},
+    onOpenVoiceTyping: () -> Unit = {},
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     when (val current = state) {
         ChatUiState.Loading -> Surface(modifier = Modifier.fillMaxSize()) {}
-        is ChatUiState.Ready -> ChatContent(current, viewModel, microphone, ChatRoutes(onEnd, exit, onInsertTemplate, onOpenMarking))
+        is ChatUiState.Ready -> ChatContent(current, viewModel, microphone, ChatRoutes(onEnd, exit, onInsertTemplate, onOpenVoiceTyping))
     }
 }
 
@@ -54,6 +55,7 @@ private fun ChatContent(
     routes: ChatRoutes,
 ) {
     val onEnd = routes.onEnd
+    KeepScreenOn(current.keepScreenOn)
     var editingParticipants by rememberSaveable { mutableStateOf(false) }
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
     val requestEnd = {
@@ -87,7 +89,7 @@ private fun ChatContent(
         ),
     )
     if (editingParticipants) {
-        EditParticipants(current, viewModel, routes.onOpenMarking) { editingParticipants = false }
+        EditParticipants(current, viewModel, routes.onOpenVoiceTyping) { editingParticipants = false }
     }
     if (confirmingEnd) {
         KeepChatDialog(
@@ -109,7 +111,7 @@ private fun ChatContent(
 private fun EditParticipants(
     current: ChatUiState.Ready,
     viewModel: ChatViewModel,
-    onOpenMarking: () -> Unit,
+    onOpenVoiceTyping: () -> Unit,
     onClose: () -> Unit,
 ) {
     val done = {
@@ -121,9 +123,9 @@ private fun EditParticipants(
         firstNameInChats = current.firstNameInChats,
         onUseDifferentName = viewModel::useDifferentName,
         onChange = viewModel::updateParticipant,
-        onOpenMarking = {
+        onOpenVoiceTyping = {
             done()
-            onOpenMarking()
+            onOpenVoiceTyping()
         },
         onDone = done,
     )
@@ -133,7 +135,7 @@ private class ChatRoutes(
     val onEnd: () -> Unit,
     val exit: ChatExit,
     val onInsertTemplate: () -> Unit,
-    val onOpenMarking: () -> Unit,
+    val onOpenVoiceTyping: () -> Unit,
 )
 
 @Composable

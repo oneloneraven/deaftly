@@ -4,11 +4,18 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -24,11 +31,12 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
-class MarkingSettingsScreenTest {
+class VoiceTypingSettingsScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
 
@@ -42,8 +50,8 @@ class MarkingSettingsScreenTest {
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
-        val viewModel = MarkingSettingsViewModel(settings)
-        composeRule.setContent { AppTheme { MarkingSettingsScreen(viewModel, onBack = { backs++ }) } }
+        val viewModel = VoiceTypingSettingsViewModel(settings)
+        composeRule.setContent { AppTheme { VoiceTypingSettingsScreen(viewModel, onBack = { backs++ }) } }
         composeRule.waitForIdle()
     }
 
@@ -59,15 +67,35 @@ class MarkingSettingsScreenTest {
         composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
         composeRule.waitForIdle()
 
-        assertEquals(MarkingLevel.Off, runBlocking { settings.markingLevel.first() })
+        assertEquals(MarkingLevel.Off, runBlocking { settings.voiceTyping.first().markingLevel })
         composeRule.onNode(slider).assert(levelIs("Level 0, Off"))
         composeRule.onNodeWithText("No words are underlined,", substring = true).assertExists()
 
         composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
         composeRule.waitForIdle()
 
-        assertEquals(MarkingLevel.Medium, runBlocking { settings.markingLevel.first() })
+        assertEquals(MarkingLevel.Medium, runBlocking { settings.voiceTyping.first().markingLevel })
         composeRule.onNodeWithText("3 · Similar sounds too").assertExists()
         composeRule.onNodeWithText("Also underlines words Deaftly was less sure about", substring = true).assertExists()
+    }
+
+    @Test
+    fun hasTheTwoNamedSections() {
+        composeRule.onNodeWithText("Voice typing").assertExists()
+        composeRule.onNode(hasText("Transcription marking") and isHeading()).assertExists()
+        composeRule.onNode(hasText("While listening") and isHeading()).performScrollTo().assertExists()
+    }
+
+    @Test
+    fun keepsTheScreenOnByDefaultAndCanBeTurnedOff() {
+        val tickBox = composeRule.onNode(hasText("Keep the screen on") and isToggleable())
+        tickBox.performScrollTo().assertIsOn()
+
+        tickBox.performClick()
+        composeRule.waitForIdle()
+
+        tickBox.assertIsOff()
+        assertFalse(runBlocking { settings.voiceTyping.first().keepScreenOn })
+        composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 }

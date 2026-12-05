@@ -8,6 +8,7 @@ import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
+import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -23,6 +24,7 @@ class FakeSettingsRepository(
     names: PersonalNames = PersonalNames(),
     signFacesThem: Boolean = true,
     marking: MarkingLevel = MarkingLevel.Default,
+    keepScreenOn: Boolean = true,
 ) : SettingsRepository {
     private val profile = MutableStateFlow(initial)
     private val scheme = MutableStateFlow(showScheme)
@@ -33,7 +35,7 @@ class FakeSettingsRepository(
     private val mode = MutableStateFlow(theme)
     private val personal = MutableStateFlow(names)
     private val facesThem = MutableStateFlow(signFacesThem)
-    private val level = MutableStateFlow(marking)
+    private val voice = MutableStateFlow(VoiceTypingSettings(marking, keepScreenOn))
 
     override val chatProfile: Flow<ChatProfile> = profile
 
@@ -53,7 +55,7 @@ class FakeSettingsRepository(
 
     override val personalNames: Flow<PersonalNames> = personal
 
-    override val markingLevel: Flow<MarkingLevel> = level
+    override val voiceTyping: Flow<VoiceTypingSettings> = voice
 
     val saved: ChatProfile get() = profile.value
 
@@ -95,7 +97,7 @@ class FakeSettingsRepository(
         personal.update(change)
     }
 
-    override suspend fun setMarkingLevel(level: MarkingLevel) {
-        this.level.value = level
+    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings) {
+        voice.update(change)
     }
 }

@@ -45,11 +45,12 @@ class ChatViewModelVoiceTest {
         speech: List<SpeechEvent?>,
         audio: HangingAudio,
         firstMessage: String? = null,
+        settings: FakeSettingsRepository = FakeSettingsRepository(),
         mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
     ): ChatViewModel {
         val viewModel =
             ChatViewModel(
-                FakeSettingsRepository(),
+                settings,
                 SavedStateHandle(),
                 ChatOpening(listOfNotNull(firstMessage)),
                 ChatInsertions(),
@@ -71,6 +72,8 @@ class ChatViewModelVoiceTest {
     private fun ChatViewModel.draft(): Draft = assertIs<ChatUiState.Ready>(state.value).draft
 
     private fun ChatViewModel.conversation(): Conversation = assertIs<ChatUiState.Ready>(state.value).conversation
+
+    private fun ChatViewModel.keepsScreenOn(): Boolean = assertIs<ChatUiState.Ready>(state.value).keepScreenOn
 
     @Test
     fun markedWordsCanBeCorrectedOrKept() =
@@ -182,5 +185,26 @@ class ChatViewModelVoiceTest {
             assertEquals(ParticipantId.B, conversation.turn)
             assertTrue(assertIs<ChatUiState.Ready>(viewModel.state.value).voice.on)
             assertTrue(audio.isOpen)
+        }
+
+    @Test
+    fun keepsTheScreenOnOnlyWhileListening() =
+        runTest {
+            val viewModel = listening(emptyList(), HangingAudio(0))
+            assertTrue(viewModel.keepsScreenOn())
+
+            viewModel.selectTurn(ParticipantId.A)
+            runCurrent()
+
+            assertFalse(viewModel.keepsScreenOn())
+        }
+
+    @Test
+    fun letsTheScreenDimWhenTheSettingIsOff() =
+        runTest {
+            val viewModel = listening(emptyList(), HangingAudio(0), settings = FakeSettingsRepository(keepScreenOn = false))
+
+            assertTrue(viewModel.voice.state.value.listening)
+            assertFalse(viewModel.keepsScreenOn())
         }
 }

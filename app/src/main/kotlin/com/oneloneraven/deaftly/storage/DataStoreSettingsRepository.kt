@@ -10,6 +10,7 @@ import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
+import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -45,8 +46,8 @@ class DataStoreSettingsRepository(
                 it.settings.personalNames()
             }.distinctUntilChanged()
 
-    override val markingLevel: Flow<MarkingLevel> =
-        store.data.map { it.settings.markingLevel?.toDomain() ?: MarkingLevel.Default }.distinctUntilChanged()
+    override val voiceTyping: Flow<VoiceTypingSettings> =
+        store.data.map { it.settings.voiceTyping() }.distinctUntilChanged()
 
     override suspend fun setShowScheme(scheme: ShowScheme) {
         store.updateData { document -> document.copy(settings = document.settings.copy(showScheme = scheme.toDto())) }
@@ -93,8 +94,13 @@ class DataStoreSettingsRepository(
         }
     }
 
-    override suspend fun setMarkingLevel(level: MarkingLevel) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(markingLevel = level.toDto())) }
+    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings) {
+        store.updateData { document ->
+            val changed = change(document.settings.voiceTyping())
+            document.copy(
+                settings = document.settings.copy(markingLevel = changed.markingLevel.toDto(), keepScreenOn = changed.keepScreenOn),
+            )
+        }
     }
 
     override suspend fun setChatProfile(profile: ChatProfile) {
@@ -111,3 +117,5 @@ class DataStoreSettingsRepository(
 }
 
 private fun SettingsDto.personalNames() = PersonalNames(firstName, lastName, legalNameDiffers, legalName, useFirstNameInChats)
+
+private fun SettingsDto.voiceTyping() = VoiceTypingSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn)

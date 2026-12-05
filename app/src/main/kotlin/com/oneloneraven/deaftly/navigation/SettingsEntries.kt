@@ -5,10 +5,10 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.oneloneraven.deaftly.AppContainer
-import com.oneloneraven.deaftly.ui.settings.MarkingSettingsScreen
-import com.oneloneraven.deaftly.ui.settings.MarkingSettingsViewModel
 import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
+import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsScreen
+import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsViewModel
 
 internal fun EntryProviderScope<NavKey>.settingsEntries(
     container: AppContainer,
@@ -16,10 +16,10 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(
 ) {
     entry<Route.Settings> {
         val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
-        SettingsScreen(viewModel, onClose = backStack::closeModule, onOpenMarking = { backStack.add(Route.Marking) })
+        SettingsScreen(viewModel, onClose = backStack::closeModule, onOpenVoiceTyping = { backStack.add(Route.VoiceTyping) })
     }
-    entry<Route.Marking> {
-        val viewModel = viewModel<MarkingSettingsViewModel>(factory = container.markingSettingsViewModelFactory)
-        MarkingSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
+    entry<Route.VoiceTyping> {
+        val viewModel = viewModel<VoiceTypingSettingsViewModel>(factory = container.voiceTypingSettingsViewModelFactory)
+        VoiceTypingSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
     }
 }

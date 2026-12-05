@@ -60,7 +60,7 @@ class SettingsScreenTest {
     fun setUp() {
         composeRule.enableAccessibilityChecks()
         val viewModel = SettingsViewModel(settings, templates)
-        composeRule.setContent { AppTheme { SettingsScreen(viewModel, onClose = { closes++ }, onOpenMarking = { markingOpened++ }) } }
+        composeRule.setContent { AppTheme { SettingsScreen(viewModel, onClose = { closes++ }, onOpenVoiceTyping = { markingOpened++ }) } }
         composeRule.waitForIdle()
     }
 
@@ -204,8 +204,8 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun opensTranscriptionMarking() {
-        composeRule.onNodeWithText("Transcription marking").performScrollTo().performClick()
+    fun opensVoiceTypingSettings() {
+        composeRule.onNodeWithText("Word marking and screen").performScrollTo().performClick()
 
         assertEquals(1, markingOpened)
     }

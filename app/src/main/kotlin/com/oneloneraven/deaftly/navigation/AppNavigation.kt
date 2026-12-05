@@ -231,7 +231,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
             onContinue = { backStack[backStack.lastIndex] = it },
-            onOpenMarking = { backStack.add(Route.Marking) },
+            onOpenVoiceTyping = { backStack.add(Route.VoiceTyping) },
         )
     }
     entry<Route.Chat> { route ->
@@ -248,7 +248,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             onEnd = { if (reopened) backStack.removeLastOrNull() else backStack.closeModule() },
             onInsertTemplate = { backStack.add(Route.TemplatePicker) },
             exit = if (reopened) ChatExit.Back else ChatExit.End,
-            onOpenMarking = { backStack.add(Route.Marking) },
+            onOpenVoiceTyping = { backStack.add(Route.VoiceTyping) },
         )
     }
 }

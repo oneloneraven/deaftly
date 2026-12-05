@@ -38,7 +38,13 @@
     <string name="settings_restore_keep_changes">Keep my changes</string>
     <string name="settings_restore_builtins">Restore built-in templates</string>
     <string name="settings_voice_heading">Voice typing</string>
-    <string name="marking_title">Transcription marking</string>
+    <string name="voice_typing_title">Voice typing</string>
+    <string name="voice_typing_settings">Voice typing settings</string>
+    <string name="settings_voice_open">Word marking and screen</string>
+    <string name="marking_heading">Transcription marking</string>
+    <string name="while_listening_heading">While listening</string>
+    <string name="keep_screen_on_label">Keep the screen on</string>
+    <string name="keep_screen_on_explanation">Stops the screen dimming or locking while voice typing is listening.</string>
     <string name="marking_intro">Deaftly can underline words it may have heard wrong, so you know which ones to check. Tap an underlined word to see what else it might be.</string>
     <string name="marking_slider_label">Fuzzy marking</string>
     <string name="marking_level">Level %1$d, %2$s</string>

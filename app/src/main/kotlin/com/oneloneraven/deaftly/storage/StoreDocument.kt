@@ -42,6 +42,7 @@ data class SettingsDto(
     val legalName: String = "",
     val useFirstNameInChats: Boolean = false,
     val markingLevel: MarkingLevelDto? = null,
+    val keepScreenOn: Boolean = true,
 )
 
 @Serializable
