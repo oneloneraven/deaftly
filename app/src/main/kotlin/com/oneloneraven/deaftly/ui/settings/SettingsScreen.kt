@@ -227,9 +227,9 @@ internal fun Section(
 ) {
     Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
         Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            color = Deaftly.colors.ink,
+            text = title.uppercase(),
+            style = MaterialTheme.typography.labelMedium,
+            color = Deaftly.colors.inkMuted,
             modifier = Modifier.semantics { heading() },
         )
         content()

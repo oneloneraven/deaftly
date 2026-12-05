@@ -82,8 +82,8 @@ class VoiceTypingSettingsScreenTest {
     @Test
     fun hasTheTwoNamedSections() {
         composeRule.onNodeWithText("Voice typing").assertExists()
-        composeRule.onNode(hasText("Transcription marking") and isHeading()).assertExists()
-        composeRule.onNode(hasText("While listening") and isHeading()).performScrollTo().assertExists()
+        composeRule.onNode(hasText("TRANSCRIPTION MARKING") and isHeading()).assertExists()
+        composeRule.onNode(hasText("WHILE LISTENING") and isHeading()).performScrollTo().assertExists()
     }
 
     @Test
