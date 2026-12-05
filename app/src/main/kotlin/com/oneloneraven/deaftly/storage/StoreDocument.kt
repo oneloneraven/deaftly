@@ -41,6 +41,7 @@ data class SettingsDto(
     val legalNameDiffers: Boolean = false,
     val legalName: String = "",
     val useFirstNameInChats: Boolean = false,
+    val markingLevel: MarkingLevelDto? = null,
 )
 
 @Serializable
@@ -233,3 +234,18 @@ private fun PlaceholderDto.toDomain(): Placeholder =
                 null -> null
             },
     )
+
+@Serializable
+enum class MarkingLevelDto {
+    @SerialName("off")
+    Off,
+
+    @SerialName("unknown_words")
+    UnknownWords,
+
+    @SerialName("tight")
+    Tight,
+
+    @SerialName("medium")
+    Medium,
+}

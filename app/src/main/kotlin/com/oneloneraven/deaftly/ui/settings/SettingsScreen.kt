@@ -65,6 +65,7 @@ private val SwatchHeight = 36.dp
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     onClose: () -> Unit,
+    onOpenMarking: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize()) {
@@ -77,7 +78,7 @@ fun SettingsScreen(
             )
             when (val current = state) {
                 SettingsUiState.Loading -> Unit
-                is SettingsUiState.Ready -> SettingsContent(current, viewModel)
+                is SettingsUiState.Ready -> SettingsContent(current, viewModel, onOpenMarking)
             }
         }
     }
@@ -87,6 +88,7 @@ fun SettingsScreen(
 private fun SettingsContent(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
+    onOpenMarking: () -> Unit,
 ) {
     Column(
         modifier =
@@ -117,6 +119,13 @@ private fun SettingsContent(
                     leading = { SchemeSwatch(scheme) },
                 )
             }
+        }
+        Section(stringResource(R.string.settings_voice_heading)) {
+            SecondaryButton(
+                text = stringResource(R.string.marking_title),
+                onClick = onOpenMarking,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         RestoreBuiltIns(state, viewModel)
     }

@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import com.oneloneraven.deaftly.core.chat.ChatProfile
+import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
@@ -21,6 +22,7 @@ class FakeSettingsRepository(
     theme: ThemeMode = ThemeMode.System,
     names: PersonalNames = PersonalNames(),
     signFacesThem: Boolean = true,
+    marking: MarkingLevel = MarkingLevel.Default,
 ) : SettingsRepository {
     private val profile = MutableStateFlow(initial)
     private val scheme = MutableStateFlow(showScheme)
@@ -31,6 +33,7 @@ class FakeSettingsRepository(
     private val mode = MutableStateFlow(theme)
     private val personal = MutableStateFlow(names)
     private val facesThem = MutableStateFlow(signFacesThem)
+    private val level = MutableStateFlow(marking)
 
     override val chatProfile: Flow<ChatProfile> = profile
 
@@ -49,6 +52,8 @@ class FakeSettingsRepository(
     override val themeMode: Flow<ThemeMode> = mode
 
     override val personalNames: Flow<PersonalNames> = personal
+
+    override val markingLevel: Flow<MarkingLevel> = level
 
     val saved: ChatProfile get() = profile.value
 
@@ -88,5 +93,9 @@ class FakeSettingsRepository(
 
     override suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames) {
         personal.update(change)
+    }
+
+    override suspend fun setMarkingLevel(level: MarkingLevel) {
+        this.level.value = level
     }
 }

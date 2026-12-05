@@ -36,12 +36,13 @@ fun ChatScreen(
     onEnd: () -> Unit,
     onInsertTemplate: () -> Unit,
     exit: ChatExit = ChatExit.End,
+    onOpenMarking: () -> Unit = {},
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     when (val current = state) {
         ChatUiState.Loading -> Surface(modifier = Modifier.fillMaxSize()) {}
-        is ChatUiState.Ready -> ChatContent(current, viewModel, microphone, ChatExits(onEnd, exit), onInsertTemplate)
+        is ChatUiState.Ready -> ChatContent(current, viewModel, microphone, ChatRoutes(onEnd, exit, onInsertTemplate, onOpenMarking))
     }
 }
 
@@ -50,10 +51,9 @@ private fun ChatContent(
     current: ChatUiState.Ready,
     viewModel: ChatViewModel,
     microphone: RuntimePermission,
-    exits: ChatExits,
-    onInsertTemplate: () -> Unit,
+    routes: ChatRoutes,
 ) {
-    val onEnd = exits.onEnd
+    val onEnd = routes.onEnd
     var editingParticipants by rememberSaveable { mutableStateOf(false) }
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
     val requestEnd = {
@@ -76,27 +76,18 @@ private fun ChatContent(
     SidesChat(
         current,
         viewModel,
-        rememberComposerActions(viewModel, onInsertTemplate),
+        rememberComposerActions(viewModel, routes.onInsertTemplate),
         microphone,
         ChatHeaderActions(
             onEnd = requestEnd,
             onEditParticipants = { editingParticipants = true },
             onCycleTextSize = viewModel.display::cycleTextSize,
             onSwitchSides = viewModel.display::switchSides,
-            exit = if (current.kept) exits.exit else ChatExit.End,
+            exit = if (current.kept) routes.exit else ChatExit.End,
         ),
     )
     if (editingParticipants) {
-        ParticipantsSheet(
-            conversation = current.conversation,
-            firstNameInChats = current.firstNameInChats,
-            onUseDifferentName = viewModel::useDifferentName,
-            onChange = viewModel::updateParticipant,
-            onDone = {
-                viewModel.rememberOwnDefaults()
-                editingParticipants = false
-            },
-        )
+        EditParticipants(current, viewModel, routes.onOpenMarking) { editingParticipants = false }
     }
     if (confirmingEnd) {
         KeepChatDialog(
@@ -114,9 +105,35 @@ private fun ChatContent(
     }
 }
 
-private class ChatExits(
+@Composable
+private fun EditParticipants(
+    current: ChatUiState.Ready,
+    viewModel: ChatViewModel,
+    onOpenMarking: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val done = {
+        viewModel.rememberOwnDefaults()
+        onClose()
+    }
+    ParticipantsSheet(
+        conversation = current.conversation,
+        firstNameInChats = current.firstNameInChats,
+        onUseDifferentName = viewModel::useDifferentName,
+        onChange = viewModel::updateParticipant,
+        onOpenMarking = {
+            done()
+            onOpenMarking()
+        },
+        onDone = done,
+    )
+}
+
+private class ChatRoutes(
     val onEnd: () -> Unit,
     val exit: ChatExit,
+    val onInsertTemplate: () -> Unit,
+    val onOpenMarking: () -> Unit,
 )
 
 @Composable

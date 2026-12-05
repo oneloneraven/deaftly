@@ -27,4 +27,5 @@
         <item>soy</item>
         <item>sulphites</item>
     </string-array>
+    <string name="marking_level_1">Underlines words that aren’t real words, like ‘bouque’ for ‘book’. Voice typing builds words from pieces of sound, so when it doesn’t recognize a word, it can join the pieces into something that isn’t a word. These are almost always mistakes.</string>
 </resources>

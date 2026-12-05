@@ -49,8 +49,6 @@ import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.ocr.OcrScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
-import com.oneloneraven.deaftly.ui.settings.SettingsScreen
-import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
 import com.oneloneraven.deaftly.ui.share.shareChooser
 import com.oneloneraven.deaftly.ui.show.ShowActions
@@ -73,7 +71,7 @@ fun AppNavigation(
     }
 }
 
-private fun NavBackStack<NavKey>.closeModule() {
+internal fun NavBackStack<NavKey>.closeModule() {
     while (size > 1) removeLastOrNull()
 }
 
@@ -146,10 +144,7 @@ private fun AppNavigationHost(
                 }
                 conversationEntries(container, backStack)
                 entry<Route.Ocr> { OcrEntry(it, container, backStack) }
-                entry<Route.Settings> {
-                    val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
-                    SettingsScreen(viewModel, onClose = backStack::closeModule)
-                }
+                settingsEntries(container, backStack)
                 helpEntries(container, backStack)
                 shareEntry(backStack)
             },
@@ -236,6 +231,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
             onContinue = { backStack[backStack.lastIndex] = it },
+            onOpenMarking = { backStack.add(Route.Marking) },
         )
     }
     entry<Route.Chat> { route ->
@@ -252,6 +248,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             onEnd = { if (reopened) backStack.removeLastOrNull() else backStack.closeModule() },
             onInsertTemplate = { backStack.add(Route.TemplatePicker) },
             exit = if (reopened) ChatExit.Back else ChatExit.End,
+            onOpenMarking = { backStack.add(Route.Marking) },
         )
     }
 }

@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.core.spelling.SpellingSpeechRecogniser
@@ -41,10 +42,13 @@ import com.oneloneraven.deaftly.ui.ocr.FrameImage
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcomes
 import com.oneloneraven.deaftly.ui.ocr.OcrViewModel
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
+import com.oneloneraven.deaftly.ui.settings.MarkingSettingsViewModel
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
 import java.net.URL
@@ -135,7 +139,7 @@ class AppContainer(
                     createSavedStateHandle(),
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = MicrophoneAudioSource(Dispatchers.IO),
-                    markTranscript = { markers.mark(it) },
+                    markTranscript = { markers.mark(it, markingLevel.value) },
                 )
             }
         }
@@ -148,6 +152,11 @@ class AppContainer(
     val settingsViewModelFactory =
         viewModelFactory {
             initializer { SettingsViewModel(settingsRepository, templateRepository) }
+        }
+
+    val markingSettingsViewModelFactory =
+        viewModelFactory {
+            initializer { MarkingSettingsViewModel(settingsRepository) }
         }
 
     val savedChatsViewModelFactory =
@@ -172,12 +181,17 @@ class AppContainer(
                     appScope,
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = MicrophoneAudioSource(Dispatchers.IO),
-                    markTranscript = { markers.mark(it) },
+                    markTranscript = { markers.mark(it, markingLevel.value) },
                 )
             }
         }
 
     private val markers by lazy { Markers(context.applicationContext) }
+
+    // Read on the speech worker, which can't suspend, so the level is kept current here.
+    private val markingLevel by lazy {
+        settingsRepository.markingLevel.stateIn(appScope, SharingStarted.Eagerly, MarkingLevel.Default)
+    }
 
     private fun speechRecogniser(): SpeechRecogniser {
         appScope.launch(Dispatchers.Default) { markers.prepare() }
