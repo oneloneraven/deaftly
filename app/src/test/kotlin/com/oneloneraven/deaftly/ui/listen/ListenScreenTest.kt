@@ -35,6 +35,7 @@ class ListenScreenTest {
         var flipped = 0
         var toggled = 0
         var continued = 0
+        var markingOpened = 0
         val corrections = mutableListOf<Triple<Int, Int, String>>()
         val kept = mutableListOf<Pair<Int, Int>>()
     }
@@ -54,11 +55,21 @@ class ListenScreenTest {
                         isEmpty = { state.heard.isEmpty() && state.voice.live.isBlank() },
                         onCorrectWord = { id, start, word -> calls.corrections += Triple(id, start, word) },
                         onKeepWord = { id, start -> calls.kept += id to start },
+                        onOpenMarking = { calls.markingOpened++ },
                     ),
                 )
             }
         }
         return calls
+    }
+
+    @Test
+    fun theHeaderOpensTranscriptionMarking() {
+        val calls = show(ListenUiState(voice = VoiceTypingState(on = true)))
+
+        composeRule.onNodeWithContentDescription(text(R.string.marking_title)).performClick()
+
+        assertEquals(1, calls.markingOpened)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.core.settings
 
 import com.oneloneraven.deaftly.core.chat.ChatProfile
+import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import kotlinx.coroutines.flow.Flow
 
 public interface SettingsRepository {
@@ -22,6 +23,8 @@ public interface SettingsRepository {
 
     public val personalNames: Flow<PersonalNames>
 
+    public val markingLevel: Flow<MarkingLevel>
+
     public suspend fun setShowScheme(scheme: ShowScheme)
 
     public suspend fun setShowTextSize(size: ShowTextSize)
@@ -39,4 +42,6 @@ public interface SettingsRepository {
     public suspend fun setThemeMode(mode: ThemeMode)
 
     public suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames)
+
+    public suspend fun setMarkingLevel(level: MarkingLevel)
 }

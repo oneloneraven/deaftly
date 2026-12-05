@@ -79,6 +79,7 @@ fun ListenScreen(
     viewModel: ListenViewModel,
     onEnd: () -> Unit,
     onContinue: (Route.Chat) -> Unit,
+    onOpenMarking: () -> Unit = {},
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -108,6 +109,7 @@ fun ListenScreen(
                 isEmpty = { viewModel.isEmpty },
                 onCorrectWord = viewModel::correctWord,
                 onKeepWord = viewModel::keepWord,
+                onOpenMarking = onOpenMarking,
             ),
     )
 }
@@ -120,6 +122,7 @@ class ListenActions(
     val isEmpty: () -> Boolean,
     val onCorrectWord: (messageId: Int, start: Int, word: String) -> Unit = { _, _, _ -> },
     val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
+    val onOpenMarking: () -> Unit = {},
 )
 
 @Composable
@@ -208,6 +211,7 @@ private fun TopBar(
                 actions.onFlip,
                 Modifier.rotate(QUARTER_ROTATION),
             )
+            DeaftlyIconButton(DeaftlyIcons.Settings, stringResource(R.string.marking_title), actions.onOpenMarking)
         }
     }
 }
