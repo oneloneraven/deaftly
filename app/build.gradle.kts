@@ -73,6 +73,18 @@ val fetchSpeechModel =
         outputDir.set(layout.buildDirectory.dir("generated/speechModel"))
     }
 
+val speechBenchmark = providers.gradleProperty("speechBenchmark").isPresent
+
+val fetchSpeechBenchmarkClips =
+    tasks.register<FetchArchiveTask>("fetchSpeechBenchmarkClips") {
+        url.set(
+            "https://github.com/oneloneraven/deaftly/releases/download/speech-benchmark-clips-2026-12-05/speech-benchmark-clips-2026-12-05.zip",
+        )
+        sha256.set("5b9eb47959fe93dbdf3b50e04900e0b935da9d7c32938e758f8d5ac51966ef6f")
+        stripFirstDir.set(false)
+        outputDir.set(layout.buildDirectory.dir("generated/speechBenchmark"))
+    }
+
 val fetchScowl =
     tasks.register<FetchArchiveTask>("fetchScowl") {
         url.set("https://downloads.sourceforge.net/wordlist/scowl-2020.12.07.tar.gz")
@@ -303,6 +315,12 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(copyHelp, CopyHelpTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(fetchSpeechModel, FetchArchiveTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(buildWordLists, BuildWordListsTask::outputDir)
+        if (speechBenchmark) {
+            variant.androidTest
+                ?.sources
+                ?.assets
+                ?.addGeneratedSourceDirectory(fetchSpeechBenchmarkClips, FetchArchiveTask::outputDir)
+        }
     }
     finalizeDsl { extension ->
         extension.buildTypes
