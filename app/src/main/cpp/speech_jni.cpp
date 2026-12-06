@@ -1,6 +1,8 @@
 #include <android/asset_manager_jni.h>
 #include <jni.h>
 
+#include <algorithm>
+#include <cmath>
 #include <memory>
 #include <mutex>
 #include <set>
@@ -58,6 +60,20 @@ std::string textOf(const Engine* engine, const std::vector<int32_t>& tokens, siz
     return text;
 }
 
+bool isFinite(const ncnn::Mat& mat) {
+    if (mat.elemsize != sizeof(float)) return true;
+    const float* values = mat;
+    return std::all_of(values, values + mat.total(), [](float v) { return std::isfinite(v); });
+}
+
+void restart(Engine* engine) {
+    sherpa_ncnn::Stream* stream = engine->stream.get();
+    stream->SetResult(engine->greedy->GetEmptyResult());
+    stream->Reset();
+    stream->SetStates(engine->model->GetEncoderInitStates());
+    if (engine->beam) engine->beamResult = engine->beam->GetEmptyResult();
+}
+
 void decode(Engine* engine) {
     sherpa_ncnn::Stream* stream = engine->stream.get();
     const int32_t segment = engine->model->Segment();
@@ -65,6 +81,11 @@ void decode(Engine* engine) {
         ncnn::Mat features = stream->GetFrames(stream->GetNumProcessedFrames(), segment);
         stream->GetNumProcessedFrames() += engine->model->Offset();
         auto [encoderOut, states] = engine->model->RunEncoder(features, stream->GetStates());
+        // The encoder carries its state forward forever, so one non-finite value would garble everything after it.
+        if (!isFinite(encoderOut) || !std::all_of(states.begin(), states.end(), isFinite)) {
+            restart(engine);
+            return;
+        }
         engine->greedy->Decode(encoderOut, &stream->GetResult());
         if (engine->beam) engine->beam->Decode(encoderOut, &engine->beamResult);
         stream->SetStates(states);
@@ -134,6 +155,13 @@ JNIEXPORT jlong JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_create
     model.encoder_opt.num_threads = threads;
     model.decoder_opt.num_threads = threads;
     model.joiner_opt.num_threads = threads;
+    // fp16 storage, ncnn's default on ARM, can overflow the encoder state on a long stream; bf16 keeps fp32's range.
+    for (ncnn::Option* opt : {&model.encoder_opt, &model.decoder_opt, &model.joiner_opt}) {
+        opt->use_fp16_packed = false;
+        opt->use_fp16_storage = false;
+        opt->use_fp16_arithmetic = false;
+        opt->use_bf16_storage = true;
+    }
     const sherpa_ncnn::EndpointConfig endpoint(sherpa_ncnn::EndpointRule(false, 2.4f, 0.0f),
                                                sherpa_ncnn::EndpointRule(true, trailingSilence, 0.0f),
                                                sherpa_ncnn::EndpointRule(false, 0.0f, 20.0f));
