@@ -57,7 +57,7 @@ internal class SherpaSpeechRecogniser(
         check(handle != 0L) { "The speech engine is closed" }
         val outcome = native.accept(handle, samples)
         if (outcome == NativeSherpa.NO_CHANGE) return null
-        val text = toSentenceCase(native.text(handle))
+        val text = toSentenceCase(native.text(handle)).takeUnless(::isRunaway).orEmpty()
         return when {
             outcome == NativeSherpa.ENDPOINT -> text.takeIf(String::isNotEmpty)?.let { SpeechEvent.Utterance(it, hypotheses()) }
             else -> SpeechEvent.Partial(text)
@@ -98,3 +98,8 @@ internal fun toSentenceCase(raw: String): String {
     val words = lower.split(' ').map { if (it == "i" || it.startsWith("i'")) it.replaceFirstChar(Char::uppercaseChar) else it }
     return words.joinToString(" ").replaceFirstChar { it.uppercaseChar() }
 }
+
+private val REPEATED_UNIT = Regex("(.{1,4})\\1{7,}")
+
+// A degenerate decode repeats one syllable inside a single "word"; real speech repeats whole words.
+internal fun isRunaway(text: String): Boolean = text.lowercase().split(' ').any(REPEATED_UNIT::containsMatchIn)

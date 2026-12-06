@@ -46,6 +46,21 @@ cool, since thermal throttling skews the timings.
 `connectedAndroidTest` isn't used because it uninstalls the app afterwards,
 deleting the results before they can be pulled.
 
+## Long-stream check
+
+The app keeps one recogniser for a whole voice typing session, so its state
+has to survive hours of audio. `SpeechLongStreamTest` feeds every benchmark
+clip back to back through one recogniser and fails if messages stop coming. It
+needs the same clips, and takes about 15 minutes:
+
+```bash
+./gradlew :app:installDebug :app:installDebugAndroidTest -PspeechBenchmark
+```
+
+```bash
+adb shell am instrument -w -e class com.oneloneraven.deaftly.speech.SpeechLongStreamTest -e speechLongStream true com.oneloneraven.deaftly.debug.test/androidx.test.runner.AndroidJUnitRunner
+```
+
 ## What it touches on the phone
 
 It installs `com.oneloneraven.deaftly.debug` and
