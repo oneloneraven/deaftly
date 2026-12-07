@@ -46,14 +46,12 @@ internal fun HubHelpDialog(
         icon = { HubIconDisc(icon) },
         title = { Text(title, modifier = Modifier.semantics { heading() }) },
         text = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    help,
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
-                )
+            Text(help, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.verticalScroll(rememberScrollState()))
+        },
+        confirmButton = {
+            Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 FlowRow(
-                    modifier = Modifier.fillMaxWidth().padding(top = Deaftly.spacing.space20),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8, Alignment.End),
                     verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8),
                     itemVerticalAlignment = Alignment.CenterVertically,
@@ -73,6 +71,5 @@ internal fun HubHelpDialog(
                 }
             }
         },
-        confirmButton = {},
     )
 }
