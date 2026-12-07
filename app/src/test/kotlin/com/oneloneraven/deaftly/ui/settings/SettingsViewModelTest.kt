@@ -23,6 +23,7 @@ import org.junit.Before
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
@@ -60,6 +61,7 @@ class SettingsViewModelTest {
                     hiddenBuiltIns = 0,
                     editedBuiltIns = 0,
                     names = PersonalNames(),
+                    welcomeHidden = false,
                 ),
                 viewModel.ready(),
             )
@@ -73,7 +75,7 @@ class SettingsViewModelTest {
 
             viewModel.setThemeMode(ThemeMode.Dark)
 
-            assertEquals(ThemeMode.Dark, settings.themeMode.first())
+            assertEquals(ThemeMode.Dark, settings.appearance.first().themeMode)
             assertEquals(ThemeMode.Dark, viewModel.ready().themeMode)
         }
 
@@ -181,5 +183,18 @@ class SettingsViewModelTest {
             viewModel.changeNames { it.copy(firstName = "Amira") }
 
             assertEquals(ChatProfile("Alex", ColourRole.Green), settings.saved)
+        }
+
+    @Test
+    fun hidingTheWelcomeTextSavesItAndIsReported() =
+        runTest {
+            val settings = FakeSettingsRepository()
+            val viewModel = viewModel(settings)
+
+            viewModel.setWelcomeHidden(true)
+            advanceUntilIdle()
+
+            assertTrue(settings.appearance.first().hubWelcomeHidden)
+            assertTrue(viewModel.ready().welcomeHidden)
         }
 }

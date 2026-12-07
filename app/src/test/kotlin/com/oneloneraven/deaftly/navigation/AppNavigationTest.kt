@@ -400,11 +400,11 @@ class AppNavigationTest {
         showApp()
 
         composeRule.onNodeWithContentDescription(text(R.string.route_settings)).performClick()
-        composeRule.onNodeWithText(text(R.string.settings_me_heading).uppercase()).assertExists()
+        composeRule.onNodeWithText(text(R.string.settings_names_heading).uppercase()).assertExists()
         composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText(text(R.string.settings_me_heading).uppercase()).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.settings_names_heading).uppercase()).assertDoesNotExist()
         composeRule.onNodeWithText(text(R.string.hub_side_by_side)).assertExists()
     }
 

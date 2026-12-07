@@ -57,6 +57,7 @@ import com.oneloneraven.deaftly.ui.show.ShowViewModel
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.typeshow.TypeShowScreen
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 @Composable
 fun AppNavigation(
@@ -158,12 +159,15 @@ private fun EntryProviderScope<NavKey>.homeEntry(
     entry<Route.Home> {
         val savedChats by container.savedChatStore.summaries.collectAsStateWithLifecycle()
         val savedChatsLoaded by container.savedChatStore.loaded.collectAsStateWithLifecycle()
+        val welcomeHiddenFlow = remember(container) { container.settingsRepository.appearance.map { it.hubWelcomeHidden } }
+        val welcomeHidden by welcomeHiddenFlow.collectAsStateWithLifecycle(initialValue = null)
         val context = LocalContext.current
         val canPin = remember(context) { ShortcutManagerCompat.isRequestPinShortcutSupported(context) }
         HubScreen(
             onNavigate = { backStack.add(it) },
             hasSavedChats = savedChats.isNotEmpty(),
-            savedChatsLoaded = savedChatsLoaded,
+            savedChatsLoaded = savedChatsLoaded && welcomeHidden != null,
+            showWelcome = welcomeHidden == false,
             addToHomeScreen = if (canPin) { route -> AppShortcut.forRoute(route)?.requestPin(context) } else null,
         )
     }

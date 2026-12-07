@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.ui.chat
 
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
+import com.oneloneraven.deaftly.core.settings.AppearanceSettings
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
@@ -25,6 +26,7 @@ class FakeSettingsRepository(
     signFacesThem: Boolean = true,
     marking: MarkingLevel = MarkingLevel.Default,
     keepScreenOn: Boolean = true,
+    welcomeHidden: Boolean = false,
 ) : SettingsRepository {
     private val profile = MutableStateFlow(initial)
     private val scheme = MutableStateFlow(showScheme)
@@ -32,7 +34,7 @@ class FakeSettingsRepository(
     private val firstRun = MutableStateFlow(firstRunDone)
     private val size = MutableStateFlow(textSize)
     private val swapped = MutableStateFlow(sidesSwapped)
-    private val mode = MutableStateFlow(theme)
+    private val look = MutableStateFlow(AppearanceSettings(theme, welcomeHidden))
     private val personal = MutableStateFlow(names)
     private val facesThem = MutableStateFlow(signFacesThem)
     private val voice = MutableStateFlow(VoiceTypingSettings(marking, keepScreenOn))
@@ -51,7 +53,7 @@ class FakeSettingsRepository(
 
     override val listenSignFacesThem: Flow<Boolean> = facesThem
 
-    override val themeMode: Flow<ThemeMode> = mode
+    override val appearance: Flow<AppearanceSettings> = look
 
     override val personalNames: Flow<PersonalNames> = personal
 
@@ -89,8 +91,8 @@ class FakeSettingsRepository(
         this.facesThem.value = facesThem
     }
 
-    override suspend fun setThemeMode(mode: ThemeMode) {
-        this.mode.value = mode
+    override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {
+        look.update(change)
     }
 
     override suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames) {

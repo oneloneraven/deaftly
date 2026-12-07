@@ -21,6 +21,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -34,17 +35,17 @@ class DataStoreSettingsRepositoryTest {
     @Test
     fun followsTheSystemThemeUntilOneIsChosen() =
         runTest {
-            assertEquals(ThemeMode.System, repository(backgroundScope).themeMode.first())
+            assertEquals(ThemeMode.System, repository(backgroundScope).appearance.first().themeMode)
         }
 
     @Test
     fun theChosenThemeSurvivesAFreshStore() =
         runTest {
             val firstRun = Job()
-            repository(CoroutineScope(firstRun)).setThemeMode(ThemeMode.Dark)
+            repository(CoroutineScope(firstRun)).updateAppearance { it.copy(themeMode = ThemeMode.Dark) }
             firstRun.cancelAndJoin()
 
-            assertEquals(ThemeMode.Dark, repository(backgroundScope).themeMode.first())
+            assertEquals(ThemeMode.Dark, repository(backgroundScope).appearance.first().themeMode)
         }
 
     @Test
@@ -66,6 +67,22 @@ class DataStoreSettingsRepositoryTest {
             firstRun.cancelAndJoin()
 
             assertEquals(VoiceTypingSettings(MarkingLevel.Off, keepScreenOn = false), repository(backgroundScope).voiceTyping.first())
+        }
+
+    @Test
+    fun theWelcomeTextShowsByDefault() =
+        runTest {
+            assertFalse(repository(backgroundScope).appearance.first().hubWelcomeHidden)
+        }
+
+    @Test
+    fun hidingTheWelcomeTextSurvivesAFreshStore() =
+        runTest {
+            val firstRun = Job()
+            repository(CoroutineScope(firstRun)).updateAppearance { it.copy(hubWelcomeHidden = true) }
+            firstRun.cancelAndJoin()
+
+            assertTrue(repository(backgroundScope).appearance.first().hubWelcomeHidden)
         }
 
     @Test

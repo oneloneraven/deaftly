@@ -36,8 +36,8 @@ class ThemeModeSyncTest {
             sync.applyStored()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { sync.follow() }
 
-            settings.setThemeMode(ThemeMode.Light)
-            settings.setThemeMode(ThemeMode.System)
+            settings.updateAppearance { it.copy(themeMode = ThemeMode.Light) }
+            settings.updateAppearance { it.copy(themeMode = ThemeMode.System) }
 
             assertEquals(listOf(ThemeMode.Dark, ThemeMode.Light, ThemeMode.System), applied)
         }

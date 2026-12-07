@@ -77,6 +77,7 @@ fun HubScreen(
     onNavigate: (Route) -> Unit,
     hasSavedChats: Boolean = false,
     savedChatsLoaded: Boolean = true,
+    showWelcome: Boolean = true,
     addToHomeScreen: ((Route) -> Unit)? = null,
 ) {
     var helpLabel by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -92,12 +93,14 @@ fun HubScreen(
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space12),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
             ) {
-                Text(
-                    text = stringResource(R.string.hub_welcome),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = Deaftly.colors.inkSecondary,
-                    modifier = Modifier.spoken(stringResource(R.string.hub_welcome)),
-                )
+                if (showWelcome) {
+                    Text(
+                        text = stringResource(R.string.hub_welcome),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Deaftly.colors.inkSecondary,
+                        modifier = Modifier.spoken(stringResource(R.string.hub_welcome)),
+                    )
+                }
                 if (savedChatsLoaded) {
                     HubCards(hasSavedChats, onNavigate) { helpLabel = it.label }
                     PatreonFooter()
