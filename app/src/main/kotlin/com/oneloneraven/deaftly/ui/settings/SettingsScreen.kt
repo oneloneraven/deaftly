@@ -128,7 +128,7 @@ private fun SettingsContent(
                 onChange = viewModel::setWelcomeHidden,
             )
         }
-        RestoreBuiltIns(state, viewModel)
+        if (state.hiddenBuiltIns > 0 || state.editedBuiltIns > 0) RestoreBuiltIns(state, viewModel)
     }
 }
 
@@ -139,24 +139,16 @@ private fun RestoreBuiltIns(
 ) {
     Section(stringResource(R.string.settings_templates_heading)) {
         var askingAboutEdits by rememberSaveable { mutableStateOf(false) }
-        if (state.hiddenBuiltIns > 0 || state.editedBuiltIns > 0) {
-            Text(
-                text = stringResource(R.string.settings_restore_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = Deaftly.colors.inkSecondary,
-            )
-            SecondaryButton(
-                text = stringResource(R.string.settings_restore_builtins),
-                onClick = { if (state.editedBuiltIns > 0) askingAboutEdits = true else viewModel.restoreBuiltInTemplates() },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else {
-            Text(
-                text = stringResource(R.string.settings_restore_nothing),
-                style = MaterialTheme.typography.bodyMedium,
-                color = Deaftly.colors.inkSecondary,
-            )
-        }
+        Text(
+            text = stringResource(R.string.settings_restore_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = Deaftly.colors.inkSecondary,
+        )
+        SecondaryButton(
+            text = stringResource(R.string.settings_restore_builtins),
+            onClick = { if (state.editedBuiltIns > 0) askingAboutEdits = true else viewModel.restoreBuiltInTemplates() },
+            modifier = Modifier.fillMaxWidth(),
+        )
         if (askingAboutEdits) {
             ConfirmDialog(
                 spec =
@@ -223,25 +215,15 @@ private fun ChatSection(
             label = stringResource(R.string.settings_use_first_name),
             onChange = { value -> viewModel.changeNames { it.copy(useFirstNameInChats = value) } },
         )
-        when {
-            !state.names.useFirstNameInChats -> {
-                NameField(
-                    value = name,
-                    placeholder = stringResource(R.string.chat_name_me),
-                    onValueChange = {
-                        name = it.take(PARTICIPANT_NAME_MAX_LENGTH)
-                        viewModel.setName(name)
-                    },
-                )
-            }
-
-            state.names.chatName == null -> {
-                Text(
-                    text = stringResource(R.string.settings_first_name_needed),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Deaftly.colors.inkSecondary,
-                )
-            }
+        if (!state.names.useFirstNameInChats) {
+            NameField(
+                value = name,
+                placeholder = stringResource(R.string.chat_name_me),
+                onValueChange = {
+                    name = it.take(PARTICIPANT_NAME_MAX_LENGTH)
+                    viewModel.setName(name)
+                },
+            )
         }
         ColourChoices(selected = state.profile.colour, onChoose = viewModel::setColour)
     }

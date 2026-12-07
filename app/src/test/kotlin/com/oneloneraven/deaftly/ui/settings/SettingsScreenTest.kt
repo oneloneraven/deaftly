@@ -43,8 +43,6 @@ import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-private const val FIRST_NAME_NEEDED = "Add your first name under Templates to use it in chats."
-
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
@@ -122,7 +120,7 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun restoringAllUndoesEditsAndThenSaysNothingIsLeftToRestore() {
+    fun restoringAllUndoesEditsAndThenHidesTheSection() {
         composeRule
             .onNodeWithText("Restore built-in templates")
             .performScrollTo()
@@ -132,7 +130,7 @@ class SettingsScreenTest {
 
         assertEquals(listOf(other, builtIn), templates.snapshot)
         composeRule.onNodeWithText("Restore built-in templates").assertDoesNotExist()
-        composeRule.onNodeWithText("All built-in templates are in place.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("BUILT-IN TEMPLATES").assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -200,13 +198,7 @@ class SettingsScreenTest {
 
         assertEquals(PersonalNames(useFirstNameInChats = true), settings.savedNames)
         composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertDoesNotExist()
-        composeRule.onNodeWithText(FIRST_NAME_NEEDED).performScrollTo().assertIsDisplayed()
         composeRule.onRoot().tryPerformAccessibilityChecks()
-
-        composeRule.onNode(hasSetTextAction() and hasText("First name")).performTextReplacement("Amira")
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithText(FIRST_NAME_NEEDED).assertDoesNotExist()
 
         composeRule.onNodeWithText("Use my first name in chats").performScrollTo().performClick()
         composeRule.waitForIdle()
@@ -230,11 +222,11 @@ class SettingsScreenTest {
 
     @Test
     fun hidingTheWelcomeTextSavesIt() {
-        composeRule.onNodeWithText("Hide the welcome text").performScrollTo().performClick()
+        composeRule.onNodeWithText("Hide the welcome text at the top of the home hub").performScrollTo().performClick()
         composeRule.waitForIdle()
 
         assertTrue(runBlocking { settings.appearance.first().hubWelcomeHidden })
-        composeRule.onNodeWithText("Hide the welcome text").assertIsOn()
+        composeRule.onNodeWithText("Hide the welcome text at the top of the home hub").assertIsOn()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 

@@ -25,8 +25,8 @@ The colours a message starts in when you [show it](show.md): black on white, whi
 
 Choose **Light**, **Dark** or **System**. System matches your device's light or dark setting.
 
-Tick **Hide the welcome text** to start the home screen with the options instead of the welcome text.
+Tick **Hide the welcome text at the top of the home hub** to start the home screen with the options instead.
 
 ## Built-in templates
 
-**Restore built-in templates** brings back any built-in templates you've deleted. If you've edited any built-in templates, it asks whether to restore those too: **Restore all** replaces your changes with the version that came with Deaftly, and **Keep my changes** leaves them as they are. If none are deleted or edited, there's nothing to restore and the button isn't shown.
+**Restore built-in templates** brings back any built-in templates you've deleted. If you've edited any built-in templates, it asks whether to restore those too: **Restore all** replaces your changes with the version that came with Deaftly, and **Keep my changes** leaves them as they are. This section only appears when you've deleted or edited a built-in template.

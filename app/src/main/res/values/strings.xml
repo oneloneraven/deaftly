@@ -24,8 +24,7 @@
     <string name="settings_legal_name_differs">My legal name is different</string>
     <string name="settings_legal_name_label">Full legal name</string>
     <string name="settings_use_first_name">Use my first name in chats</string>
-    <string name="settings_first_name_needed">Add your first name under Templates to use it in chats.</string>
-    <string name="settings_hide_welcome">Hide the welcome text</string>
+    <string name="settings_hide_welcome">Hide the welcome text at the top of the home hub</string>
     <string name="settings_appearance_heading">Appearance</string>
     <string name="settings_appearance_system">System</string>
     <string name="settings_appearance_system_hint">Matches your device’s light or dark setting</string>
@@ -40,7 +39,6 @@
     <string name="settings_restore_all">Restore all</string>
     <string name="settings_restore_keep_changes">Keep my changes</string>
     <string name="settings_restore_builtins">Restore built-in templates</string>
-    <string name="settings_restore_nothing">All built-in templates are in place.</string>
     <string name="settings_voice_heading">Voice typing</string>
     <string name="voice_typing_title">Voice typing</string>
     <string name="voice_typing_settings">Voice typing settings</string>
