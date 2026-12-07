@@ -1,11 +1,16 @@
 package com.oneloneraven.deaftly.ui.hub
 
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -14,6 +19,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 private const val ADD = "Add to home screen"
 
@@ -57,6 +63,18 @@ class HubAddToHomeScreenTest {
             composeRule.onNodeWithText(ADD).assertDoesNotExist()
             composeRule.onNodeWithText("Close").performClick()
         }
+    }
+
+    @Test
+    fun addToHomeScreenIsALinkBelowCloseAndStart() {
+        show()
+        openInfo("Face to face")
+
+        val add = composeRule.onNodeWithText(ADD).assertHasClickAction()
+        val start = composeRule.onNodeWithText("Start").fetchSemanticsNode().boundsInRoot
+        val close = composeRule.onNodeWithText("Close").fetchSemanticsNode().boundsInRoot
+        assertTrue(add.fetchSemanticsNode().boundsInRoot.top >= maxOf(start.bottom, close.bottom))
+        add.assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
     }
 
     @Test
