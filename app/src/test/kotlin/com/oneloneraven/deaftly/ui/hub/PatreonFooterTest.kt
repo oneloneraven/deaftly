@@ -1,6 +1,8 @@
 package com.oneloneraven.deaftly.ui.hub
 
+import android.content.ActivityNotFoundException
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.assertHasClickAction
@@ -24,6 +26,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 private const val BODY =
     "Deaftly is made by One Lone Raven. Our apps are free for individuals, without ads or paywalls, " +
@@ -38,11 +41,13 @@ class PatreonFooterTest {
     val composeRule = createComposeRule()
 
     private val opened = mutableListOf<String>()
+    private var failToOpen = false
 
     private val uriHandler =
         object : UriHandler {
             override fun openUri(uri: String) {
                 opened += uri
+                if (failToOpen) throw ActivityNotFoundException()
             }
         }
 
@@ -57,8 +62,18 @@ class PatreonFooterTest {
 
     @Test
     fun theHubEndsWithTheSupportMessage() {
-        composeRule.onNodeWithText(BODY).performScrollTo().assertIsDisplayed()
+        val body = composeRule.onNodeWithText(BODY).performScrollTo().assertIsDisplayed()
+        val share = composeRule.onNodeWithText("Share").fetchSemanticsNode().boundsInRoot
+        assertTrue(body.fetchSemanticsNode().boundsInRoot.top > share.bottom)
         composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun theLinkDoesNothingWhenNoBrowserCanOpenIt() {
+        failToOpen = true
+        composeRule.onNodeWithText("Support us on Patreon").performScrollTo().performClick()
+
+        assertEquals(listOf("https://www.patreon.com/oneloneraven"), opened)
     }
 
     @Test

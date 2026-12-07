@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.hub
 
+import android.content.ActivityNotFoundException
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -44,7 +46,7 @@ internal fun PatreonFooter() {
             color = Deaftly.colors.inkMuted,
             textAlign = TextAlign.Center,
         )
-        TextButton(onClick = { uriHandler.openUri(PATREON_URL) }, modifier = Modifier.heightIn(min = LinkMinHeight)) {
+        TextButton(onClick = { openPatreon(uriHandler) }, modifier = Modifier.heightIn(min = LinkMinHeight)) {
             Text(
                 text = stringResource(R.string.hub_patreon_link),
                 style = MaterialTheme.typography.labelLarge,
@@ -53,5 +55,13 @@ internal fun PatreonFooter() {
                 textAlign = TextAlign.Center,
             )
         }
+    }
+}
+
+private fun openPatreon(uriHandler: UriHandler) {
+    try {
+        uriHandler.openUri(PATREON_URL)
+    } catch (ignored: ActivityNotFoundException) {
+        // Without a browser there's nowhere to send them, and a crash on the hub is worse than a dead link.
     }
 }
