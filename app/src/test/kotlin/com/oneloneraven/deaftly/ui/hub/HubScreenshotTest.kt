@@ -42,7 +42,7 @@ class HubScreenshotTest {
 
     private fun captureFooter(dark: Boolean) {
         composeRule.setContent { AppTheme(darkTheme = dark) { HubScreen(onNavigate = {}) } }
-        composeRule.onNodeWithText("Support us on Patreon").performScrollTo()
+        composeRule.onNodeWithText("patreon.com/oneloneraven").performScrollTo()
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }

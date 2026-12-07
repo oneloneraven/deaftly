@@ -1,6 +1,8 @@
 package com.oneloneraven.deaftly.ui.hub
 
 import android.content.ActivityNotFoundException
+import android.content.ClipboardManager
+import android.content.Context
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.LocalUriHandler
@@ -17,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Before
@@ -30,7 +33,7 @@ import kotlin.test.assertTrue
 
 private const val BODY =
     "Deaftly is made by One Lone Raven. Our apps are free for individuals, without ads or paywalls, " +
-        "and we don’t harvest or sell your data. We can do this because of the generosity of our Patrons, " +
+        "and we don’t harvest or sell your data. We can do this because of the generosity of our patrons, " +
         "so if you find this app useful or you like what we do, please consider supporting us."
 
 @RunWith(AndroidJUnit4::class)
@@ -69,17 +72,19 @@ class PatreonFooterTest {
     }
 
     @Test
-    fun theLinkDoesNothingWhenNoBrowserCanOpenIt() {
+    fun theLinkIsCopiedWhenNoBrowserCanOpenIt() {
         failToOpen = true
-        composeRule.onNodeWithText("Support us on Patreon").performScrollTo().performClick()
+        composeRule.onNodeWithText("patreon.com/oneloneraven").performScrollTo().performClick()
+        composeRule.waitForIdle()
 
-        assertEquals(listOf("https://www.patreon.com/oneloneraven"), opened)
+        val clipboard = ApplicationProvider.getApplicationContext<Context>().getSystemService(ClipboardManager::class.java)
+        assertEquals("https://www.patreon.com/oneloneraven", clipboard.primaryClip?.getItemAt(0)?.text)
     }
 
     @Test
     fun theLinkIsAButtonWithAFullTouchTarget() {
         composeRule
-            .onNodeWithText("Support us on Patreon")
+            .onNodeWithText("patreon.com/oneloneraven")
             .performScrollTo()
             .assertHasClickAction()
             .assertWidthIsAtLeast(48.dp)
@@ -88,7 +93,7 @@ class PatreonFooterTest {
 
     @Test
     fun theLinkOpensOneLoneRavensPatreon() {
-        composeRule.onNodeWithText("Support us on Patreon").performScrollTo().performClick()
+        composeRule.onNodeWithText("patreon.com/oneloneraven").performScrollTo().performClick()
 
         assertEquals(listOf("https://www.patreon.com/oneloneraven"), opened)
     }
