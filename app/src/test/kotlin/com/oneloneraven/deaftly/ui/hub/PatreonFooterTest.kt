@@ -1,0 +1,80 @@
+package com.oneloneraven.deaftly.ui.hub
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.tryPerformAccessibilityChecks
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.oneloneraven.deaftly.ui.theme.AppTheme
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import kotlin.test.assertEquals
+
+private const val BODY =
+    "Deaftly is made by One Lone Raven. Our apps are free for individuals, without ads or paywalls, " +
+        "and we don’t harvest or sell your data. We can do this because of the generosity of our Patrons, " +
+        "so if you find this app useful or you like what we do, please consider supporting us."
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "en-rGB-w390dp-h844dp")
+class PatreonFooterTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private val opened = mutableListOf<String>()
+
+    private val uriHandler =
+        object : UriHandler {
+            override fun openUri(uri: String) {
+                opened += uri
+            }
+        }
+
+    @Before
+    fun setUp() {
+        composeRule.enableAccessibilityChecks()
+        composeRule.setContent {
+            CompositionLocalProvider(LocalUriHandler provides uriHandler) { AppTheme { HubScreen(onNavigate = {}) } }
+        }
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun theHubEndsWithTheSupportMessage() {
+        composeRule.onNodeWithText(BODY).performScrollTo().assertIsDisplayed()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun theLinkIsAButtonWithAFullTouchTarget() {
+        composeRule
+            .onNodeWithText("Support us on Patreon")
+            .performScrollTo()
+            .assertHasClickAction()
+            .assertWidthIsAtLeast(48.dp)
+            .assertHeightIsAtLeast(48.dp)
+    }
+
+    @Test
+    fun theLinkOpensOneLoneRavensPatreon() {
+        composeRule.onNodeWithText("Support us on Patreon").performScrollTo().performClick()
+
+        assertEquals(listOf("https://www.patreon.com/oneloneraven"), opened)
+    }
+}

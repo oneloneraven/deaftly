@@ -98,7 +98,10 @@ fun HubScreen(
                     color = Deaftly.colors.inkSecondary,
                     modifier = Modifier.spoken(stringResource(R.string.hub_welcome)),
                 )
-                if (savedChatsLoaded) HubCards(hasSavedChats, onNavigate) { helpLabel = it.label }
+                if (savedChatsLoaded) {
+                    HubCards(hasSavedChats, onNavigate) { helpLabel = it.label }
+                    PatreonFooter()
+                }
             }
         }
     }
