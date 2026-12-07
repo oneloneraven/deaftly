@@ -205,7 +205,7 @@ class SettingsScreenTest {
 
     @Test
     fun opensVoiceTypingSettings() {
-        composeRule.onNodeWithText("Word marking and screen").performScrollTo().performClick()
+        composeRule.onNodeWithText("More settings").performScrollTo().performClick()
 
         assertEquals(1, markingOpened)
     }

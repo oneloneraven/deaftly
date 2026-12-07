@@ -40,7 +40,7 @@
     <string name="settings_voice_heading">Voice typing</string>
     <string name="voice_typing_title">Voice typing</string>
     <string name="voice_typing_settings">Voice typing settings</string>
-    <string name="settings_voice_open">Word marking and screen</string>
+    <string name="settings_voice_open">More settings</string>
     <string name="marking_heading">Transcription marking</string>
     <string name="while_listening_heading">While listening</string>
     <string name="keep_screen_on_label">Keep the screen on</string>

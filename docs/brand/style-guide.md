@@ -173,6 +173,17 @@ The website uses 28 px (`--radius`) for large panels and 18 px (`--radius-small`
 
 The app spaces things in steps of 4, 8, 10, 12, 14, 16, 20, 22 and 24 dp (`DeaftlySpacing.kt`). Screen edges use 16 or 20 dp. Touch targets are at least 48 dp.
 
+## Text links
+
+Text links are for secondary actions that shouldn't compete with the main buttons on a screen. They're accent-coloured `labelLarge` text with no background or border, and a touch target of at least 48 dp. There are two kinds, and the icon says which (`TextLinks.kt`):
+
+| Kind | Icon | Use it when | Example |
+|---|---|---|---|
+| Navigation link | Trailing arrow | It takes you to a deeper screen inside the app | Voice typing's "More settings" |
+| Action link | Leading icon for the action, no arrow | It does something rather than going somewhere, sometimes outside the app | "Add to home screen" in a hub option's info |
+
+Don't use an arrow on an action link, or a text chevron (">") on either.
+
 ## Copy and voice
 
 - **British English.** For example colour, organise, centre.
