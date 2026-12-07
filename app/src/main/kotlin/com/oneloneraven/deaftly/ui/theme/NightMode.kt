@@ -32,11 +32,11 @@ class ThemeModeSync(
     private var applied: ThemeMode? = null
 
     fun applyStored() {
-        applyOnce(runBlocking { settings.themeMode.first() })
+        applyOnce(runBlocking { settings.appearance.first().themeMode })
     }
 
     suspend fun follow() {
-        settings.themeMode.collect(::applyOnce)
+        settings.appearance.collect { applyOnce(it.themeMode) }
     }
 
     private fun applyOnce(mode: ThemeMode) {

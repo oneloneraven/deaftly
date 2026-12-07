@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
+import com.oneloneraven.deaftly.core.settings.AppearanceSettings
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
@@ -37,8 +38,7 @@ class DataStoreSettingsRepository(
 
     override val listenSignFacesThem: Flow<Boolean> = store.data.map { it.settings.listenSignFacesThem }.distinctUntilChanged()
 
-    override val themeMode: Flow<ThemeMode> =
-        store.data.map { it.settings.themeMode?.toDomain() ?: ThemeMode.System }.distinctUntilChanged()
+    override val appearance: Flow<AppearanceSettings> = store.data.map { it.settings.appearance() }.distinctUntilChanged()
 
     override val personalNames: Flow<PersonalNames> =
         store.data
@@ -73,8 +73,13 @@ class DataStoreSettingsRepository(
         store.updateData { document -> document.copy(settings = document.settings.copy(listenSignFacesThem = facesThem)) }
     }
 
-    override suspend fun setThemeMode(mode: ThemeMode) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(themeMode = mode.toDto())) }
+    override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {
+        store.updateData { document ->
+            val changed = change(document.settings.appearance())
+            document.copy(
+                settings = document.settings.copy(themeMode = changed.themeMode.toDto(), hubWelcomeHidden = changed.hubWelcomeHidden),
+            )
+        }
     }
 
     override suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames) {
@@ -117,5 +122,7 @@ class DataStoreSettingsRepository(
 }
 
 private fun SettingsDto.personalNames() = PersonalNames(firstName, lastName, legalNameDiffers, legalName, useFirstNameInChats)
+
+private fun SettingsDto.appearance() = AppearanceSettings(themeMode?.toDomain() ?: ThemeMode.System, hubWelcomeHidden)
 
 private fun SettingsDto.voiceTyping() = VoiceTypingSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn)

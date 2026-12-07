@@ -57,8 +57,6 @@ import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
 import com.oneloneraven.deaftly.ui.theme.colours
 import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 
-private val RowMinHeight = 56.dp
-private val RowBorder = 1.5.dp
 private val SwatchWidth = 48.dp
 private val SwatchHeight = 36.dp
 
@@ -98,17 +96,8 @@ private fun SettingsContent(
                 .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
     ) {
-        MeSection(state, viewModel)
-        Section(stringResource(R.string.settings_appearance_heading)) {
-            ThemeMode.entries.forEach { mode ->
-                ChoiceRow(
-                    selected = mode == state.themeMode,
-                    label = stringResource(mode.labelRes()),
-                    hint = if (mode == ThemeMode.System) stringResource(R.string.settings_appearance_system_hint) else null,
-                    onClick = { viewModel.setThemeMode(mode) },
-                )
-            }
-        }
+        NamesSection(state, viewModel)
+        ChatSection(state, viewModel)
         Section(stringResource(R.string.settings_scheme_heading)) {
             val current = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current)
             ShowScheme.entries.forEach { scheme ->
@@ -124,7 +113,22 @@ private fun SettingsContent(
         Section(stringResource(R.string.settings_voice_heading)) {
             NavigationLink(text = stringResource(R.string.settings_voice_open), onClick = onOpenVoiceTyping)
         }
-        RestoreBuiltIns(state, viewModel)
+        Section(stringResource(R.string.settings_appearance_heading)) {
+            ThemeMode.entries.forEach { mode ->
+                ChoiceRow(
+                    selected = mode == state.themeMode,
+                    label = stringResource(mode.labelRes()),
+                    hint = if (mode == ThemeMode.System) stringResource(R.string.settings_appearance_system_hint) else null,
+                    onClick = { viewModel.setThemeMode(mode) },
+                )
+            }
+            CheckRow(
+                checked = state.welcomeHidden,
+                label = stringResource(R.string.settings_hide_welcome),
+                onChange = viewModel::setWelcomeHidden,
+            )
+        }
+        if (state.hiddenBuiltIns > 0 || state.editedBuiltIns > 0) RestoreBuiltIns(state, viewModel)
     }
 }
 
@@ -134,17 +138,16 @@ private fun RestoreBuiltIns(
     viewModel: SettingsViewModel,
 ) {
     Section(stringResource(R.string.settings_templates_heading)) {
+        var askingAboutEdits by rememberSaveable { mutableStateOf(false) }
         Text(
             text = stringResource(R.string.settings_restore_hint),
             style = MaterialTheme.typography.bodySmall,
             color = Deaftly.colors.inkSecondary,
         )
-        var askingAboutEdits by rememberSaveable { mutableStateOf(false) }
         SecondaryButton(
             text = stringResource(R.string.settings_restore_builtins),
             onClick = { if (state.editedBuiltIns > 0) askingAboutEdits = true else viewModel.restoreBuiltInTemplates() },
             modifier = Modifier.fillMaxWidth(),
-            enabled = state.hiddenBuiltIns > 0 || state.editedBuiltIns > 0,
         )
         if (askingAboutEdits) {
             ConfirmDialog(
@@ -171,12 +174,11 @@ private fun RestoreBuiltIns(
 }
 
 @Composable
-private fun MeSection(
+private fun NamesSection(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
 ) {
-    var name by rememberSaveable { mutableStateOf(state.profile.name.orEmpty()) }
-    Section(stringResource(R.string.settings_me_heading)) {
+    Section(stringResource(R.string.settings_names_heading)) {
         Text(
             text = stringResource(R.string.settings_names_hint),
             style = MaterialTheme.typography.bodySmall,
@@ -198,12 +200,22 @@ private fun MeSection(
                 viewModel.changeNames { it.copy(legalName = value) }
             }
         }
+    }
+}
+
+@Composable
+private fun ChatSection(
+    state: SettingsUiState.Ready,
+    viewModel: SettingsViewModel,
+) {
+    var name by rememberSaveable { mutableStateOf(state.profile.name.orEmpty()) }
+    Section(stringResource(R.string.settings_chat_heading)) {
         CheckRow(
             checked = state.names.useFirstNameInChats,
             label = stringResource(R.string.settings_use_first_name),
             onChange = { value -> viewModel.changeNames { it.copy(useFirstNameInChats = value) } },
         )
-        if (state.names.chatName == null) {
+        if (!state.names.useFirstNameInChats) {
             NameField(
                 value = name,
                 placeholder = stringResource(R.string.chat_name_me),
@@ -214,60 +226,6 @@ private fun MeSection(
             )
         }
         ColourChoices(selected = state.profile.colour, onChoose = viewModel::setColour)
-    }
-}
-
-@Composable
-internal fun Section(
-    title: String,
-    content: @Composable () -> Unit,
-) {
-    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
-        Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            color = Deaftly.colors.inkMuted,
-            modifier = Modifier.semantics { heading() },
-        )
-        content()
-    }
-}
-
-@Composable
-internal fun ChoiceRow(
-    selected: Boolean,
-    label: String,
-    hint: String?,
-    onClick: () -> Unit,
-    leading: (@Composable () -> Unit)? = null,
-) {
-    val c = Deaftly.colors
-    val shape = Deaftly.shapes.control
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = RowMinHeight)
-                .clip(shape)
-                .background(if (selected) c.accentSoft else c.surface, shape)
-                .border(RowBorder, if (selected) c.accent else c.line, shape)
-                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-                .padding(horizontal = Deaftly.spacing.space12, vertical = Deaftly.spacing.space8),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
-    ) {
-        RadioButton(
-            selected = selected,
-            onClick = null,
-            colors = RadioButtonDefaults.colors(selectedColor = c.accentStrong, unselectedColor = c.outline),
-        )
-        leading?.invoke()
-        Column(modifier = Modifier.weight(1f)) {
-            Text(text = label, style = MaterialTheme.typography.titleSmall, color = c.ink)
-            if (hint != null) {
-                Text(text = hint, style = MaterialTheme.typography.bodySmall, color = c.inkSecondary)
-            }
-        }
     }
 }
 
@@ -287,31 +245,6 @@ private fun NameInput(
             onChange(it)
         },
     )
-}
-
-@Composable
-internal fun CheckRow(
-    checked: Boolean,
-    label: String,
-    onChange: (Boolean) -> Unit,
-) {
-    val c = Deaftly.colors
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = RowMinHeight)
-                .toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
-    ) {
-        Checkbox(
-            checked = checked,
-            onCheckedChange = null,
-            colors = CheckboxDefaults.colors(checkedColor = c.accentStrong, uncheckedColor = c.outline, checkmarkColor = c.onAccent),
-        )
-        Text(text = label, style = MaterialTheme.typography.titleSmall, color = c.ink, modifier = Modifier.weight(1f))
-    }
 }
 
 @Composable

@@ -92,6 +92,7 @@ class TemplateStoreSerializerTest {
                         "legalName" to JsonPrimitive(""),
                         "useFirstNameInChats" to JsonPrimitive(false),
                         "keepScreenOn" to JsonPrimitive(true),
+                        "hubWelcomeHidden" to JsonPrimitive(false),
                     ),
                 ),
                 root.getValue("settings"),

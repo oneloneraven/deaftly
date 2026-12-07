@@ -5,9 +5,10 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
@@ -40,6 +41,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -118,7 +120,7 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun restoringAllUndoesEditsAndThenDisables() {
+    fun restoringAllUndoesEditsAndThenHidesTheSection() {
         composeRule
             .onNodeWithText("Restore built-in templates")
             .performScrollTo()
@@ -127,7 +129,8 @@ class SettingsScreenTest {
         composeRule.waitForIdle()
 
         assertEquals(listOf(other, builtIn), templates.snapshot)
-        composeRule.onNodeWithText("Restore built-in templates").assertIsNotEnabled()
+        composeRule.onNodeWithText("Restore built-in templates").assertDoesNotExist()
+        composeRule.onNodeWithText("BUILT-IN TEMPLATES").assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -145,7 +148,7 @@ class SettingsScreenTest {
         composeRule.onNodeWithText("Dark").performScrollTo().performClick()
         composeRule.waitForIdle()
 
-        assertEquals(ThemeMode.Dark, runBlocking { settings.themeMode.first() })
+        assertEquals(ThemeMode.Dark, runBlocking { settings.appearance.first().themeMode })
         composeRule.onNodeWithText("Dark").assertIsSelected()
         composeRule.onNodeWithText("System").assertIsNotSelected()
     }
@@ -189,18 +192,42 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun usingTheFirstNameInChatsHidesTheChatNameFieldOnceThereIsAFirstName() {
-        composeRule.onNode(hasSetTextAction() and hasText("First name")).performTextReplacement("Amira")
+    fun usingTheFirstNameInChatsAlwaysHidesTheChatNameField() {
         composeRule.onNodeWithText("Use my first name in chats").performScrollTo().performClick()
         composeRule.waitForIdle()
 
-        assertEquals(PersonalNames(firstName = "Amira", useFirstNameInChats = true), settings.savedNames)
+        assertEquals(PersonalNames(useFirstNameInChats = true), settings.savedNames)
         composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertDoesNotExist()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
 
-        composeRule.onNodeWithText("Use my first name in chats").performClick()
+        composeRule.onNodeWithText("Use my first name in chats").performScrollTo().performClick()
         composeRule.waitForIdle()
 
         composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertExists()
+    }
+
+    @Test
+    fun theSectionsAreInOrder() {
+        val tops =
+            listOf("TEMPLATES", "CHAT", "SHOW", "VOICE TYPING", "APPEARANCE", "BUILT-IN TEMPLATES").map {
+                composeRule
+                    .onNodeWithText(it)
+                    .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+                    .getBoundsInRoot()
+                    .top
+            }
+
+        assertEquals(tops.sorted(), tops)
+    }
+
+    @Test
+    fun hidingTheWelcomeTextSavesIt() {
+        composeRule.onNodeWithText("Hide the welcome text at the top of the home hub").performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        assertTrue(runBlocking { settings.appearance.first().hubWelcomeHidden })
+        composeRule.onNodeWithText("Hide the welcome text at the top of the home hub").assertIsOn()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test

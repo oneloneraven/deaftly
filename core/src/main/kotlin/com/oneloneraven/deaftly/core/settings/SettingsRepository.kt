@@ -18,7 +18,7 @@ public interface SettingsRepository {
 
     public val listenSignFacesThem: Flow<Boolean>
 
-    public val themeMode: Flow<ThemeMode>
+    public val appearance: Flow<AppearanceSettings>
 
     public val personalNames: Flow<PersonalNames>
 
@@ -38,7 +38,7 @@ public interface SettingsRepository {
 
     public suspend fun setListenSignFacesThem(facesThem: Boolean)
 
-    public suspend fun setThemeMode(mode: ThemeMode)
+    public suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings)
 
     public suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames)
 

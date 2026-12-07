@@ -28,6 +28,7 @@ sealed interface SettingsUiState {
         val hiddenBuiltIns: Int,
         val editedBuiltIns: Int,
         val names: PersonalNames,
+        val welcomeHidden: Boolean,
     ) : SettingsUiState
 }
 
@@ -37,12 +38,12 @@ class SettingsViewModel(
 ) : ViewModel() {
     val state: StateFlow<SettingsUiState> =
         combine(
-            combine(settings.chatProfile, settings.showScheme, settings.themeMode, ::Triple),
+            combine(settings.chatProfile, settings.showScheme, settings.appearance, ::Triple),
             templates.hiddenBuiltInCount,
             templates.editedBuiltInCount,
             settings.personalNames,
-        ) { (profile, scheme, mode), hidden, edited, names ->
-            SettingsUiState.Ready(profile, scheme, mode, hidden, edited, names)
+        ) { (profile, scheme, look), hidden, edited, names ->
+            SettingsUiState.Ready(profile, scheme, look.themeMode, hidden, edited, names, look.hubWelcomeHidden)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState.Loading)
 
     fun setName(name: String) {
@@ -66,10 +67,14 @@ class SettingsViewModel(
     }
 
     fun setThemeMode(mode: ThemeMode) {
-        viewModelScope.launch { settings.setThemeMode(mode) }
+        viewModelScope.launch { settings.updateAppearance { it.copy(themeMode = mode) } }
     }
 
     fun setShowScheme(scheme: ShowScheme) {
         viewModelScope.launch { settings.setShowScheme(scheme) }
+    }
+
+    fun setWelcomeHidden(hidden: Boolean) {
+        viewModelScope.launch { settings.updateAppearance { it.copy(hubWelcomeHidden = hidden) } }
     }
 }
