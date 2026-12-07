@@ -221,6 +221,8 @@ object DeaftlyIcons {
         )
     }
 
+    val Heart: ImageVector by lazy { fillIcon("Heart", "M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-3 4.6 4.6 0 0 1 9 3c-2 4.6-9 9-9 9z") }
+
     val SwitchSides: ImageVector by lazy { strokeIcon("SwitchSides", "M4 8h16M16 4l4 4-4 4", "M20 16H4M8 12l-4 4 4 4") }
 
     val SideBySide: ImageVector by lazy {

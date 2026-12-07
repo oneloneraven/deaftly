@@ -22,6 +22,7 @@ import com.mikepenz.markdown.model.markdownPadding
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.rememberExternalLinks
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 @Composable
@@ -32,7 +33,7 @@ fun HelpPageScreen(
     onBack: () -> Unit,
 ) {
     val topic = rememberHelpTopics(repository)?.firstOrNull { it.slug == slug }
-    val external = LocalUriHandler.current
+    val external = rememberExternalLinks()
     val links = remember(external, onOpenTopic) { HelpLinkHandler(external, onOpenTopic) }
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {

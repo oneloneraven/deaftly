@@ -100,6 +100,7 @@
     <string name="hub_help_help">Find out how to use Deaftly: templates, Show, Face to face, Side by side, Listen for me and the camera.</string>
     <string name="hub_info">About %1$s</string>
     <string name="hub_share_help">Show someone the QR code so they can get Deaftly, or send them the link.</string>
+    <string name="hub_patreon_body">Deaftly is made by One Lone Raven. Our apps are free for individuals, without ads or paywalls, and we don\u2019t harvest or sell your data. We can do this because of the generosity of our patrons, so if you find this app useful or you like what we do, please consider supporting us.</string>
     <string name="share_qr_description">QR code for deaftly.com/download</string>
     <string name="share_link_button">Share link</string>
     <string name="hub_help_start">Start</string>

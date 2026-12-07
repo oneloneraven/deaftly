@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.ui.hub
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -38,6 +39,23 @@ class HubScreenshotTest {
         composeRule.waitForIdle()
         composeRule.onNode(isDialog()).captureRoboImage()
     }
+
+    private fun captureFooter(dark: Boolean) {
+        composeRule.setContent { AppTheme(darkTheme = dark) { HubScreen(onNavigate = {}) } }
+        composeRule.onNodeWithText("patreon.com/oneloneraven").performScrollTo()
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage()
+    }
+
+    @Test
+    fun footerLightTheme() = captureFooter(dark = false)
+
+    @Test
+    fun footerDarkTheme() = captureFooter(dark = true)
+
+    @Test
+    @Config(fontScale = 2f)
+    fun footerLargeFontScale() = captureFooter(dark = false)
 
     @Test
     fun dialogLightTheme() = captureDialog(dark = false)
