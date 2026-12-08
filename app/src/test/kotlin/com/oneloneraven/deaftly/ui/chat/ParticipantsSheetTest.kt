@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -93,6 +94,16 @@ class ParticipantsSheetTest {
         composeRule.onNodeWithText("Shown as \u201cThem\u201d if left blank").assertExists()
         listOf("Indigo", "Orange", "Green", "Red", "Blue").forEach { swatches(it).assertCountEquals(2) }
         composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun explainsThatTheOtherPersonsColourHereOnlyAffectsThisChat() {
+        show()
+
+        composeRule
+            .onNodeWithText("Changing the colour here only affects this chat. New chats start with the colour set in Settings.")
+            .performScrollTo()
+            .assertIsDisplayed()
     }
 
     @Test

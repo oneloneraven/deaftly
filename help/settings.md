@@ -17,9 +17,11 @@ Your names stay on this device.
 
 ## Chat
 
-Your name and colour for your side of a [Side by side](side-by-side.md) chat.
+Your name and colour for your side of a [Side by side](side-by-side.md) chat, and the colour the other person starts with.
 
 Tick **Use my first name in chats** to use your first name from Templates. Your chat name box is hidden while it's on. To use a different name, tap **Use a different name** in a chat's names and colours, which turns this off. Otherwise, set a name of your own.
+
+Under **The other person**, choose the colour they start with in new chats. You can still change it in any chat, and that only affects that chat.
 
 ## Show
 

@@ -47,16 +47,12 @@ class SettingsViewModel(
             SettingsUiState.Ready(profile, scheme, look.themeMode, hidden, edited, names, look.hubWelcomeHidden, look.highContrast)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState.Loading)
 
-    fun setName(name: String) {
-        viewModelScope.launch { settings.setChatProfile(settings.chatProfile.first().copy(name = name)) }
+    fun changeProfile(change: (ChatProfile) -> ChatProfile) {
+        viewModelScope.launch { settings.updateChatProfile(change) }
     }
 
     fun changeNames(change: (PersonalNames) -> PersonalNames) {
         viewModelScope.launch { settings.updatePersonalNames(change) }
-    }
-
-    fun setColour(colour: ColourRole) {
-        viewModelScope.launch { settings.setChatProfile(settings.chatProfile.first().copy(colour = colour)) }
     }
 
     fun restoreBuiltInTemplates() {

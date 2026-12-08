@@ -238,7 +238,7 @@ private fun ChatSection(
     viewModel: SettingsViewModel,
 ) {
     var name by rememberSaveable { mutableStateOf(state.profile.name.orEmpty()) }
-    PageGroup {
+    Section(stringResource(R.string.participants_you)) {
         CheckRow(
             checked = state.names.useFirstNameInChats,
             label = stringResource(R.string.settings_use_first_name),
@@ -250,11 +250,21 @@ private fun ChatSection(
                 placeholder = stringResource(R.string.chat_name_me),
                 onValueChange = {
                     name = it.take(PARTICIPANT_NAME_MAX_LENGTH)
-                    viewModel.setName(name)
+                    viewModel.changeProfile { profile -> profile.copy(name = name) }
                 },
             )
         }
-        ColourChoices(selected = state.profile.colour, onChoose = viewModel::setColour)
+        ColourChoices(selected = state.profile.colour, onChoose = { colour -> viewModel.changeProfile { it.copy(colour = colour) } })
+    }
+    Section(stringResource(R.string.participants_other)) {
+        Text(
+            text = stringResource(R.string.settings_other_colour_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = Deaftly.colors.inkSecondary,
+        )
+        ColourChoices(selected = state.profile.otherColour, onChoose = { colour ->
+            viewModel.changeProfile { it.copy(otherColour = colour) }
+        })
     }
 }
 

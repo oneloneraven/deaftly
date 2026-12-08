@@ -31,6 +31,7 @@ data class SettingsDto(
     val showTextSize: ShowTextSizeDto? = null,
     val chatName: String? = null,
     val chatColour: ParticipantColourDto? = null,
+    val chatOtherColour: ParticipantColourDto? = null,
     val firstRunDone: Boolean = false,
     val chatTextSize: ChatTextSizeDto? = null,
     val chatSidesSwapped: Boolean = false,

@@ -18,6 +18,7 @@
     <string name="first_run_start">Get started</string>
     <string name="settings_names_heading">Templates</string>
     <string name="settings_chat_heading">Chat</string>
+    <string name="settings_other_colour_hint">New chats start with this colour for the other person. You can still change it in each chat.</string>
     <string name="settings_names_hint">Used to fill in your name on templates. Stays on this device.</string>
     <string name="settings_first_name_label">First name</string>
     <string name="settings_last_name_label">Last name</string>
@@ -203,6 +204,7 @@
     <string name="participants_title">Who is chatting?</string>
     <string name="participants_you">You</string>
     <string name="participants_other">The other person</string>
+    <string name="participants_other_colour_hint">Changing the colour here only affects this chat. New chats start with the colour set in Settings.</string>
     <string name="participants_name_label">Name (optional)</string>
     <string name="participants_name_default">Shown as \u201c%1$s\u201d if left blank</string>
     <string name="participants_colour_selected">Colour: %1$s</string>

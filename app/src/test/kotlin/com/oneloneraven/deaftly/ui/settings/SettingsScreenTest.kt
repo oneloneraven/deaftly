@@ -105,6 +105,23 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun theChatPageSetsTheOtherPersonsStartingColour() {
+        page(SettingsSection.Chat)
+
+        composeRule.onNodeWithText("THE OTHER PERSON").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        composeRule
+            .onNodeWithText(
+                "New chats start with this colour for the other person. You can still change it in each chat.",
+            ).assertExists()
+        composeRule.onAllNodesWithContentDescription("Orange")[1].assertIsSelected()
+        composeRule.onAllNodesWithContentDescription("Blue")[1].performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(ChatProfile("Alex", ColourRole.Green, ColourRole.Blue), settings.saved)
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
     fun choosingAShowSchemeSavesIt() {
         page(SettingsSection.Show)
         composeRule.onNodeWithContentDescription("Yellow on black").performClick()

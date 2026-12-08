@@ -28,7 +28,7 @@ public interface SettingsRepository {
 
     public suspend fun setShowTextSize(size: ShowTextSize)
 
-    public suspend fun setChatProfile(profile: ChatProfile)
+    public suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile)
 
     public suspend fun setFirstRunDone()
 
