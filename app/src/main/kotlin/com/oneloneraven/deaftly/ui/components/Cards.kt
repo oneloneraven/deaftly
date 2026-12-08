@@ -1,14 +1,15 @@
 package com.oneloneraven.deaftly.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,10 +33,10 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
@@ -44,6 +45,7 @@ private const val NO_BREAK_SPACE = " "
 private val HubIconDiscSize = 64.dp
 private val HubIconSize = 32.dp
 private val HubInfoTarget = 48.dp
+private val HubCardIconSize = 36.dp
 private val HubInfoGlyph = 20.dp
 private val CardMinHeight = 48.dp
 private val AddIconSize = 22.sp
@@ -152,26 +154,20 @@ fun HubCard(
     minHeight: Dp = Dp.Unspecified,
 ) {
     val shape = Deaftly.shapes.card
-    Box(
-        modifier =
-            modifier
-                .clip(shape)
-                .background(Deaftly.colors.surface, shape)
-                .border(1.dp, Deaftly.colors.line, shape),
-    ) {
+    Box(modifier = modifier.clip(shape).background(Deaftly.colors.accentSoft, shape)) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = minHeight)
+                    .then(if (minHeight.isSpecified) Modifier.height(minHeight) else Modifier)
                     .clickable(role = Role.Button, onClick = onClick)
                     .semantics { contentDescription = title }
-                    .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space20),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12, Alignment.CenterVertically),
+                    .padding(Deaftly.spacing.space16),
         ) {
-            HubIconDisc(icon)
-            Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink, textAlign = TextAlign.Center)
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(HubCardIconSize), tint = Deaftly.colors.accent)
+            Spacer(Modifier.height(Deaftly.spacing.space12))
+            if (minHeight.isSpecified) Spacer(Modifier.weight(1f))
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
         }
         Box(
             modifier =

@@ -51,7 +51,7 @@ class FakeSettingsRepository(
 
     override val chatSidesSwapped: Flow<Boolean> = swapped
 
-    override val listenSignFacesThem: Flow<Boolean> = facesThem
+    override val transcribeSignFacesThem: Flow<Boolean> = facesThem
 
     override val appearance: Flow<AppearanceSettings> = look
 
@@ -87,7 +87,7 @@ class FakeSettingsRepository(
         this.swapped.value = swapped
     }
 
-    override suspend fun setListenSignFacesThem(facesThem: Boolean) {
+    override suspend fun setTranscribeSignFacesThem(facesThem: Boolean) {
         this.facesThem.value = facesThem
     }
 

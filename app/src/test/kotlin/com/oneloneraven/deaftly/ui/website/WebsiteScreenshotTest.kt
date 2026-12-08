@@ -52,9 +52,6 @@ import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.hub.HubScreen
-import com.oneloneraven.deaftly.ui.listen.ListenActions
-import com.oneloneraven.deaftly.ui.listen.ListenContent
-import com.oneloneraven.deaftly.ui.listen.ListenUiState
 import com.oneloneraven.deaftly.ui.ocr.OcrActions
 import com.oneloneraven.deaftly.ui.ocr.OcrCameraContent
 import com.oneloneraven.deaftly.ui.ocr.OcrContent
@@ -64,6 +61,9 @@ import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowContent
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
+import com.oneloneraven.deaftly.ui.transcribe.TranscribeActions
+import com.oneloneraven.deaftly.ui.transcribe.TranscribeContent
+import com.oneloneraven.deaftly.ui.transcribe.TranscribeUiState
 import com.oneloneraven.deaftly.ui.typeshow.TypeShowContent
 import org.json.JSONArray
 import org.json.JSONObject
@@ -266,10 +266,10 @@ open class WebsiteScreenshotTest {
     }
 
     @Test
-    fun listen() =
+    fun transcribe() =
         shot {
-            ListenContent(
-                ListenUiState(
+            TranscribeContent(
+                TranscribeUiState(
                     heard =
                         listOf(
                             Heard("Hi, welcome in. A table for two by the window?"),
@@ -278,7 +278,7 @@ open class WebsiteScreenshotTest {
                     voice = VoiceTypingState(on = true, listening = true, live = "Can I get you any drinks while"),
                 ),
                 permissionPrompt = null,
-                actions = ListenActions({}, {}, {}, {}, { false }),
+                actions = TranscribeActions({}, {}, {}, {}, { false }),
             )
         }
 

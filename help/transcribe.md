@@ -1,15 +1,15 @@
 ---
-title: Listen for me
+title: Transcribe
 order: 7
 ---
 
-# Listen for me
+# Transcribe
 
-Listen for me is for when someone wants to talk to you. Deaftly turns what they say into text on your device, so you can read along. The audio isn't kept.
+Transcribe is for when someone wants to talk to you. Deaftly turns what they say into text on your device, so you can read along. The audio isn't kept.
 
 ## Using it
 
-1. On the home screen, tap **Listen for me**.
+1. On the home screen, tap **Transcribe**.
 2. The first time, Android asks to use the microphone. Tap **Allow microphone**. If it's blocked, the screen offers to open settings.
 3. Show the other person the message at the top: "I'm deaf. Please speak and I'll read what you say here."
 4. Their words appear as they speak. A pause starts a new line.
