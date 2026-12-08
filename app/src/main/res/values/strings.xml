@@ -171,7 +171,10 @@
     <string name="template_category_name">Category name</string>
     <string name="template_category_save">Save category</string>
     <string name="f2f_close">End face to face</string>
-    <string name="listen_sign">I\u2019m deaf. Please speak and I\u2019ll read what you say here.</string>
+    <string name="listen_banner_above">I\u2019m deaf. Please speak and I\u2019ll read what you say above.</string>
+    <string name="listen_banner_below">I\u2019m deaf. Please speak and I\u2019ll read what you say below.</string>
+    <string name="listen_banner_hide">Hide the message for the other person</string>
+    <string name="listen_banner_show">Show the message for the other person</string>
     <string name="listen_close">End listening</string>
     <string name="listen_flip_to_them">Turn the message to face the other person</string>
     <string name="listen_flip_to_you">Turn the message to face you</string>

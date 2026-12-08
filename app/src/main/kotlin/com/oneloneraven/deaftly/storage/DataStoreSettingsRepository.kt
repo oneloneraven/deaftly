@@ -11,6 +11,7 @@ import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
+import com.oneloneraven.deaftly.core.settings.TranscribeBanner
 import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -36,7 +37,8 @@ class DataStoreSettingsRepository(
 
     override val chatSidesSwapped: Flow<Boolean> = store.data.map { it.settings.chatSidesSwapped }.distinctUntilChanged()
 
-    override val transcribeSignFacesThem: Flow<Boolean> = store.data.map { it.settings.transcribeSignFacesThem }.distinctUntilChanged()
+    override val transcribeBanner: Flow<TranscribeBanner> =
+        store.data.map { TranscribeBanner(it.settings.transcribeSignFacesThem, it.settings.transcribeBannerHidden) }.distinctUntilChanged()
 
     override val appearance: Flow<AppearanceSettings> = store.data.map { it.settings.appearance() }.distinctUntilChanged()
 
@@ -69,8 +71,13 @@ class DataStoreSettingsRepository(
         store.updateData { document -> document.copy(settings = document.settings.copy(chatSidesSwapped = swapped)) }
     }
 
-    override suspend fun setTranscribeSignFacesThem(facesThem: Boolean) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(transcribeSignFacesThem = facesThem)) }
+    override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner) {
+        store.updateData { document ->
+            val changed = change(TranscribeBanner(document.settings.transcribeSignFacesThem, document.settings.transcribeBannerHidden))
+            document.copy(
+                settings = document.settings.copy(transcribeSignFacesThem = changed.facesThem, transcribeBannerHidden = changed.hidden),
+            )
+        }
     }
 
     override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {

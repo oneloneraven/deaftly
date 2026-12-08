@@ -180,8 +180,20 @@ class TranscribeViewModelTest {
             viewModel.flipSign()
             runCurrent()
 
-            assertFalse(settings.transcribeSignFacesThem.first())
+            assertFalse(settings.transcribeBanner.first().facesThem)
             assertFalse(viewModel.state.value.signFacesThem)
+        }
+
+    @Test
+    fun hidingTheBannerIsRemembered() =
+        runTest {
+            val viewModel = listening(emptyList(), HangingAudio(0))
+
+            viewModel.toggleBanner()
+            runCurrent()
+
+            assertTrue(settings.transcribeBanner.first().hidden)
+            assertTrue(viewModel.state.value.bannerHidden)
         }
 
     @Test

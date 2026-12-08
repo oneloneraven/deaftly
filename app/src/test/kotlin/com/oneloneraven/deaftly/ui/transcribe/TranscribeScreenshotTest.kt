@@ -59,6 +59,9 @@ class TranscribeScreenshotTest {
     fun signFacingYouLightTheme() = capture(state = TranscribeUiState(heard, listening, signFacesThem = false))
 
     @Test
+    fun bannerHiddenDarkTheme() = capture(dark = true, state = TranscribeUiState(heard, listening, bannerHidden = true))
+
+    @Test
     fun largeTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.Large))
 
     @Test

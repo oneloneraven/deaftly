@@ -16,7 +16,7 @@ public interface SettingsRepository {
 
     public val chatSidesSwapped: Flow<Boolean>
 
-    public val transcribeSignFacesThem: Flow<Boolean>
+    public val transcribeBanner: Flow<TranscribeBanner>
 
     public val appearance: Flow<AppearanceSettings>
 
@@ -36,7 +36,7 @@ public interface SettingsRepository {
 
     public suspend fun setChatSidesSwapped(swapped: Boolean)
 
-    public suspend fun setTranscribeSignFacesThem(facesThem: Boolean)
+    public suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner)
 
     public suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings)
 

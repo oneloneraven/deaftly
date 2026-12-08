@@ -427,7 +427,7 @@ class AppNavigationTest {
         composeRule.onNodeWithText(text(R.string.hub_transcribe)).performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText(text(R.string.listen_sign)).assertIsDisplayed()
+        composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertIsDisplayed()
         composeRule.onRoot().tryPerformAccessibilityChecks()
         composeRule.onNodeWithText(text(R.string.f2f_continue)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
