@@ -191,7 +191,7 @@ class TemplatesScreenTest {
     fun closeReturnsToTheHubAndThereIsNoHomeButtonOrHeading() {
         composeRule.onNodeWithText("Home").assertDoesNotExist()
         composeRule.onNodeWithText("Templates").assertDoesNotExist()
-        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Use a template")).assertExists()
+        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Templates")).assertExists()
 
         composeRule.onNodeWithContentDescription("Close").performClick()
 

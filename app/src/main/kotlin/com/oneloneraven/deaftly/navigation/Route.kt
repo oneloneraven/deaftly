@@ -42,7 +42,7 @@ sealed interface Route : NavKey {
     data object FaceToFace : Route
 
     @Serializable
-    data object Listen : Route
+    data object Transcribe : Route
 
     @Serializable
     data class Ocr(

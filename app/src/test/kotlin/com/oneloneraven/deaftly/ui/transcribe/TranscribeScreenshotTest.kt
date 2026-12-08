@@ -1,4 +1,4 @@
-package com.oneloneraven.deaftly.ui.listen
+package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -19,7 +19,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
-class ListenScreenshotTest {
+class TranscribeScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
@@ -33,12 +33,12 @@ class ListenScreenshotTest {
 
     private fun capture(
         dark: Boolean = false,
-        state: ListenUiState = ListenUiState(heard, listening),
+        state: TranscribeUiState = TranscribeUiState(heard, listening),
         prompt: VoicePermissionPrompt? = null,
     ) {
         composeRule.setContent {
             AppTheme(darkTheme = dark) {
-                ListenContent(state, prompt, ListenActions({}, {}, {}, {}, { state.heard.isEmpty() }))
+                TranscribeContent(state, prompt, TranscribeActions({}, {}, {}, {}, { state.heard.isEmpty() }))
             }
         }
         composeRule.waitForIdle()
@@ -56,19 +56,19 @@ class ListenScreenshotTest {
     fun largeFontScale() = capture()
 
     @Test
-    fun signFacingYouLightTheme() = capture(state = ListenUiState(heard, listening, signFacesThem = false))
+    fun signFacingYouLightTheme() = capture(state = TranscribeUiState(heard, listening, signFacesThem = false))
 
     @Test
-    fun largeTextLightTheme() = capture(state = ListenUiState(heard, listening, ChatTextSize.Large))
+    fun largeTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.Large))
 
     @Test
-    fun smallTextLightTheme() = capture(state = ListenUiState(heard, listening, ChatTextSize.Small))
+    fun smallTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.Small))
 
     @Test
-    fun waitingLightTheme() = capture(state = ListenUiState(voice = VoiceTypingState(on = true, listening = true)))
+    fun waitingLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(on = true, listening = true)))
 
     @Test
-    fun pausedDarkTheme() = capture(dark = true, state = ListenUiState(heard, VoiceTypingState(on = false)))
+    fun pausedDarkTheme() = capture(dark = true, state = TranscribeUiState(heard, VoiceTypingState(on = false)))
 
     private val marked =
         listOf(
@@ -77,17 +77,18 @@ class ListenScreenshotTest {
         )
 
     @Test
-    fun marksLightTheme() = capture(state = ListenUiState(marked, listening))
+    fun marksLightTheme() = capture(state = TranscribeUiState(marked, listening))
 
     @Test
-    fun marksDarkTheme() = capture(dark = true, state = ListenUiState(marked, listening))
+    fun marksDarkTheme() = capture(dark = true, state = TranscribeUiState(marked, listening))
 
     @Test
-    fun unavailableLightTheme() = capture(state = ListenUiState(voice = VoiceTypingState(unavailable = true)))
+    fun unavailableLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(unavailable = true)))
 
     @Test
-    fun permissionLightTheme() = capture(state = ListenUiState(), prompt = VoicePermissionPrompt(blocked = false, {}, {}))
+    fun permissionLightTheme() = capture(state = TranscribeUiState(), prompt = VoicePermissionPrompt(blocked = false, {}, {}))
 
     @Test
-    fun permissionBlockedDarkTheme() = capture(dark = true, state = ListenUiState(), prompt = VoicePermissionPrompt(blocked = true, {}, {}))
+    fun permissionBlockedDarkTheme() =
+        capture(dark = true, state = TranscribeUiState(), prompt = VoicePermissionPrompt(blocked = true, {}, {}))
 }

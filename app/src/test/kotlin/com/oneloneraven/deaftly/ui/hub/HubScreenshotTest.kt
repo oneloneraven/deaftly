@@ -71,7 +71,7 @@ class HubScreenshotTest {
     fun dialogAddToHomeScreenLightTheme() = captureDialog(dark = false, canPin = true)
 
     @Test
-    fun dialogAddToHomeScreenDarkTheme() = captureDialog(dark = true, option = "Listen for me", canPin = true)
+    fun dialogAddToHomeScreenDarkTheme() = captureDialog(dark = true, option = "Transcribe", canPin = true)
 
     @Test
     @Config(fontScale = 2f)
@@ -82,7 +82,7 @@ class HubScreenshotTest {
 
     @Test
     @Config(fontScale = 2f)
-    fun dialogLongestCopyLargeFontScale() = captureDialog(dark = false, option = "Use a template")
+    fun dialogLongestCopyLargeFontScale() = captureDialog(dark = false, option = "Templates")
 
     @Test
     fun dialogShareLightTheme() = captureDialog(dark = false, option = "Share")

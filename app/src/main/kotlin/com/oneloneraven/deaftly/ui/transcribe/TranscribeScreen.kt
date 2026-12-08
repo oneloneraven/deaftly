@@ -1,4 +1,4 @@
-package com.oneloneraven.deaftly.ui.listen
+package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -76,8 +76,8 @@ private const val SCROLL_TO_END = 100_000f
 private val CaretWidth = 3.dp
 
 @Composable
-fun ListenScreen(
-    viewModel: ListenViewModel,
+fun TranscribeScreen(
+    viewModel: TranscribeViewModel,
     onEnd: () -> Unit,
     onContinue: (Route.Chat) -> Unit,
     onOpenVoiceTyping: () -> Unit = {},
@@ -98,11 +98,11 @@ fun ListenScreen(
         } else {
             VoicePermissionPrompt(microphone.access == PermissionAccess.DeniedForGood, microphone.request, microphone.openSettings)
         }
-    ListenContent(
+    TranscribeContent(
         state = state,
         permissionPrompt = prompt,
         actions =
-            ListenActions(
+            TranscribeActions(
                 onEnd = onEnd,
                 onFlip = viewModel::flipSign,
                 onToggleListening = viewModel::toggleListening,
@@ -115,7 +115,7 @@ fun ListenScreen(
     )
 }
 
-class ListenActions(
+class TranscribeActions(
     val onEnd: () -> Unit,
     val onFlip: () -> Unit,
     val onToggleListening: () -> Unit,
@@ -127,10 +127,10 @@ class ListenActions(
 )
 
 @Composable
-fun ListenContent(
-    state: ListenUiState,
+fun TranscribeContent(
+    state: TranscribeUiState,
     permissionPrompt: VoicePermissionPrompt?,
-    actions: ListenActions,
+    actions: TranscribeActions,
 ) {
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
     val requestEnd = { if (actions.isEmpty()) actions.onEnd() else confirmingEnd = true }
@@ -182,10 +182,10 @@ private fun Sign(facesThem: Boolean) {
 
 @Composable
 private fun TopBar(
-    state: ListenUiState,
+    state: TranscribeUiState,
     canListen: Boolean,
     onEnd: () -> Unit,
-    actions: ListenActions,
+    actions: TranscribeActions,
 ) {
     val facesThem = state.signFacesThem
     val listening = state.voice.on
@@ -219,9 +219,9 @@ private fun TopBar(
 
 @Composable
 private fun Transcript(
-    state: ListenUiState,
+    state: TranscribeUiState,
     permissionPrompt: VoicePermissionPrompt?,
-    actions: ListenActions,
+    actions: TranscribeActions,
     modifier: Modifier,
 ) {
     val list = rememberLazyListState()
@@ -274,7 +274,7 @@ private fun HeardText(
     messageId: Int,
     line: Heard,
     style: TextStyle,
-    actions: ListenActions,
+    actions: TranscribeActions,
 ) {
     if (line.marks.isEmpty()) {
         Text(line.text, style = style, color = Deaftly.colors.ink)
@@ -314,11 +314,11 @@ private fun HeardText(
     }
 }
 
-private val ListenUiState.needsStatus: Boolean
+private val TranscribeUiState.needsStatus: Boolean
     get() = (heard.isEmpty() && voice.live.isBlank()) || !voice.on || voice.unavailable
 
 @Composable
-private fun Status(state: ListenUiState) {
+private fun Status(state: TranscribeUiState) {
     val text =
         when {
             state.voice.unavailable -> R.string.listen_unavailable

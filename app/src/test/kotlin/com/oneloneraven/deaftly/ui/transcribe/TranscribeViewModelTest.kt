@@ -1,4 +1,4 @@
-package com.oneloneraven.deaftly.ui.listen
+package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.WordMark
@@ -29,7 +29,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class ListenViewModelTest {
+class TranscribeViewModelTest {
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -47,9 +47,9 @@ class ListenViewModelTest {
         audio: HangingAudio = HangingAudio(speech.size),
         savedState: SavedStateHandle = SavedStateHandle(),
         mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
-    ): ListenViewModel {
+    ): TranscribeViewModel {
         val viewModel =
-            ListenViewModel(settings, savedState, { FakeSpeechRecogniser(speech) }, audio, StandardTestDispatcher(testScheduler), mark)
+            TranscribeViewModel(settings, savedState, { FakeSpeechRecogniser(speech) }, audio, StandardTestDispatcher(testScheduler), mark)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
         viewModel.setListeningAllowed(true)
         runCurrent()
@@ -180,7 +180,7 @@ class ListenViewModelTest {
             viewModel.flipSign()
             runCurrent()
 
-            assertFalse(settings.listenSignFacesThem.first())
+            assertFalse(settings.transcribeSignFacesThem.first())
             assertFalse(viewModel.state.value.signFacesThem)
         }
 

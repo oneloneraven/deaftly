@@ -33,7 +33,7 @@ import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-private val options = listOf("Start typing", "Use a template", "Face to face", "Side by side", "Listen for me", "Help", "Share")
+private val options = listOf("Start typing", "Templates", "Face to face", "Side by side", "Transcribe", "Help", "Share")
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -127,7 +127,16 @@ class HubScreenTest {
         composeRule.onNodeWithContentDescription("Settings").performClick()
 
         assertEquals(
-            listOf(Route.TypeShow, Route.Templates, Route.FaceToFace, Route.Chat(), Route.Listen, Route.Help, Route.Share, Route.Settings),
+            listOf(
+                Route.TypeShow,
+                Route.Templates,
+                Route.FaceToFace,
+                Route.Chat(),
+                Route.Transcribe,
+                Route.Help,
+                Route.Share,
+                Route.Settings,
+            ),
             navigated,
         )
     }
@@ -137,7 +146,7 @@ class HubScreenTest {
             "Start typing" to
                 "Type what you want to say, then show it full screen in large, clear text for the other person to read. " +
                 "Use this for anything you haven’t saved as a template.",
-            "Use a template" to
+            "Templates" to
                 "Templates are messages you use often, such as ordering a coffee or giving your name at reception. " +
                 "Pick one, fill in the parts that change each time, like a time or a name, then show it. " +
                 "You can type the details or read them from a sign or document with the camera.",
@@ -149,10 +158,10 @@ class HubScreenTest {
                 "For a back-and-forth conversation. You share one device, passing it between you and taking turns to type. " +
                 "Each person’s messages appear in their own colour, like a script, so it’s easy to follow who said what. " +
                 "Flip the switch to change whose turn it is.",
-            "Listen for me" to
+            "Transcribe" to
                 "For when someone wants to talk to you. Deaftly turns what they say into text on your device, so you can read along. " +
                 "The audio isn’t kept. If you want to reply, switch to Side by side.",
-            "Help" to "Find out how to use Deaftly: templates, Show, Face to face, Side by side, Listen for me and the camera.",
+            "Help" to "Find out how to use Deaftly: templates, Show, Face to face, Side by side, Transcribe and the camera.",
             "Share" to "Show someone the QR code so they can get Deaftly, or send them the link.",
         )
 
@@ -211,7 +220,7 @@ class HubScreenTest {
 
     @Test
     fun tappingACardStillNavigatesAndShowsNoDialog() {
-        composeRule.onNodeWithText("Use a template").performClick()
+        composeRule.onNodeWithText("Templates").performClick()
 
         composeRule.onNode(isDialog()).assertDoesNotExist()
         assertEquals(listOf<Route>(Route.Templates), navigated)

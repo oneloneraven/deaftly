@@ -62,7 +62,7 @@ class AppShortcutTest {
     @Test
     fun eachHubFeatureMapsToItsShortcut() {
         assertEquals(AppShortcut.SideBySide, AppShortcut.forRoute(Route.Chat()))
-        assertEquals(AppShortcut.Listen, AppShortcut.forRoute(Route.Listen))
+        assertEquals(AppShortcut.Transcribe, AppShortcut.forRoute(Route.Transcribe))
         assertNull(AppShortcut.forRoute(Route.Templates))
     }
 

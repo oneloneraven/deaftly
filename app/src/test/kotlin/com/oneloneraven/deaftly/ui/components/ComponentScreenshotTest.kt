@@ -155,10 +155,10 @@ class HubCardsScreenshotTest : ComponentScreenshotTest() {
                 modifier = Modifier.weight(1f).fillMaxHeight(),
             )
             HubCard(
-                "Use a template",
+                "Templates",
                 DeaftlyIcons.TemplateBlank,
                 onClick = {},
-                infoLabel = "About Use a template",
+                infoLabel = "About Templates",
                 onInfo = {},
                 modifier = Modifier.weight(1f).fillMaxHeight(),
             )
