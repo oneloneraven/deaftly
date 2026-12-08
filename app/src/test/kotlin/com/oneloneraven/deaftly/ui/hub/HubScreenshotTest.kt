@@ -82,7 +82,7 @@ class HubScreenshotTest {
 
     @Test
     @Config(fontScale = 2f)
-    fun dialogLongestCopyLargeFontScale() = captureDialog(dark = false, option = "Use a template")
+    fun dialogLongestCopyLargeFontScale() = captureDialog(dark = false, option = "Templates")
 
     @Test
     fun dialogShareLightTheme() = captureDialog(dark = false, option = "Share")

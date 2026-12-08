@@ -9,7 +9,7 @@ Templates are messages you use often, such as checking in or ordering food. You 
 
 ## Using a template
 
-1. On the home screen, tap **Use a template**.
+1. On the home screen, tap **Templates**.
 2. Find the one you want. Your **Pinned** templates are at the top, and you can filter by category or search.
 3. Tap a highlighted word to change it. Depending on the template, you can:
    - pick from a list of choices

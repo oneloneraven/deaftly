@@ -18,7 +18,7 @@ The home screen has two groups.
 **Show** is for saying something once, clearly:
 
 - **Start typing**: type anything and show it full screen. See [Show and Type & show](show.md).
-- **Use a template**: pick a message you use often and fill in the parts that change. See [Templates](templates.md).
+- **Templates**: pick a message you use often and fill in the parts that change. See [Templates](templates.md).
 
 **Chat** is for a conversation:
 
@@ -30,7 +30,7 @@ Each option has an **About** button that explains it in a sentence or two.
 
 ## Your first message
 
-1. Tap **Use a template**, then **Check in**.
+1. Tap **Templates**, then **Check in**.
 2. Tap a highlighted word, such as your name, and fill it in.
 3. Tap **Show**. Hold up your device so they can read it.
 

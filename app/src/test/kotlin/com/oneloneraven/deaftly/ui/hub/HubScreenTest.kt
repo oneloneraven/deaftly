@@ -33,7 +33,7 @@ import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-private val options = listOf("Start typing", "Use a template", "Face to face", "Side by side", "Listen for me", "Help", "Share")
+private val options = listOf("Start typing", "Templates", "Face to face", "Side by side", "Listen for me", "Help", "Share")
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -137,7 +137,7 @@ class HubScreenTest {
             "Start typing" to
                 "Type what you want to say, then show it full screen in large, clear text for the other person to read. " +
                 "Use this for anything you haven’t saved as a template.",
-            "Use a template" to
+            "Templates" to
                 "Templates are messages you use often, such as ordering a coffee or giving your name at reception. " +
                 "Pick one, fill in the parts that change each time, like a time or a name, then show it. " +
                 "You can type the details or read them from a sign or document with the camera.",
@@ -211,7 +211,7 @@ class HubScreenTest {
 
     @Test
     fun tappingACardStillNavigatesAndShowsNoDialog() {
-        composeRule.onNodeWithText("Use a template").performClick()
+        composeRule.onNodeWithText("Templates").performClick()
 
         composeRule.onNode(isDialog()).assertDoesNotExist()
         assertEquals(listOf<Route>(Route.Templates), navigated)

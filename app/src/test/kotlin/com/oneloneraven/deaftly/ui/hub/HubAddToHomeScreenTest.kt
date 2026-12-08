@@ -58,7 +58,7 @@ class HubAddToHomeScreenTest {
     @Test
     fun optionsWithoutAShortcutDoNotOfferIt() {
         show()
-        listOf("Use a template", "Help", "Share").forEach { option ->
+        listOf("Templates", "Help", "Share").forEach { option ->
             openInfo(option)
             composeRule.onNodeWithText(ADD).assertDoesNotExist()
             composeRule.onNodeWithText("Close").performClick()

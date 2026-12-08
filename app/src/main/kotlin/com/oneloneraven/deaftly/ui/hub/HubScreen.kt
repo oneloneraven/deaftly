@@ -22,11 +22,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.SubcomposeLayout
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import com.oneloneraven.deaftly.R
@@ -38,8 +38,6 @@ import com.oneloneraven.deaftly.ui.components.Wordmark
 import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
-
-private const val STACK_FONT_SCALE = 1.5f
 
 private data class HubOption(
     val label: Int,
@@ -149,38 +147,40 @@ private fun Header(onSettings: () -> Unit) {
 }
 
 @Composable
-private fun cardsPerRow() = if (LocalDensity.current.fontScale >= STACK_FONT_SCALE) 1 else 2
-
-@Composable
 private fun HubCards(
     hasSavedChats: Boolean,
     onNavigate: (Route) -> Unit,
     onHelp: (HubOption) -> Unit,
 ) {
-    EqualCardHeights(perRow = cardsPerRow(), options = allOptions) { cardHeight ->
+    EqualCardHeights(options = allOptions) { grid ->
         Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24)) {
-            Group(R.string.hub_show_heading, showOptions, cardHeight, onNavigate, onHelp)
+            Group(R.string.hub_show_heading, showOptions, grid, onNavigate, onHelp)
             val chats = if (hasSavedChats) chatOptions + savedChatsOption else chatOptions
-            Group(R.string.hub_chat_heading, chats, cardHeight, onNavigate, onHelp)
-            Group(R.string.hub_support_heading, supportOptions, cardHeight, onNavigate, onHelp)
+            Group(R.string.hub_chat_heading, chats, grid, onNavigate, onHelp)
+            Group(R.string.hub_support_heading, supportOptions, grid, onNavigate, onHelp)
         }
     }
 }
 
 @Composable
 private fun EqualCardHeights(
-    perRow: Int,
     options: List<HubOption>,
-    content: @Composable (cardHeight: Dp) -> Unit,
+    content: @Composable (CardGrid) -> Unit,
 ) {
     val gap = Deaftly.spacing.space12
+    val padding = Deaftly.spacing.space16
+    val words = options.flatMap { stringResource(it.label).split(' ') }
+    val labelStyle = MaterialTheme.typography.titleMedium
+    val measurer = rememberTextMeasurer()
     SubcomposeLayout { constraints ->
-        val gapPx = gap.roundToPx()
-        val cardWidth = (constraints.maxWidth - gapPx * (perRow - 1)) / perRow
+        val halfWidth = (constraints.maxWidth - gap.roundToPx()) / 2
+        val widestWord = words.maxOf { measurer.measure(it, labelStyle).size.width }
+        val perRow = if (widestWord <= halfWidth - 2 * padding.roundToPx()) 2 else 1
+        val cardWidth = if (perRow == 2) halfWidth else constraints.maxWidth
         val tallest =
             subcompose(ProbeSlot) { options.forEach { HubOptionCard(it, Modifier.clearAndSetSemantics {}) } }
                 .maxOf { it.measure(Constraints.fixedWidth(cardWidth)).height }
-        val body = subcompose(BodySlot) { content(tallest.toDp()) }.map { it.measure(constraints) }
+        val body = subcompose(BodySlot) { content(CardGrid(tallest.toDp(), perRow)) }.map { it.measure(constraints) }
         layout(body.maxOf { it.width }, body.sumOf { it.height }) {
             var y = 0
             body.forEach {
@@ -191,6 +191,11 @@ private fun EqualCardHeights(
     }
 }
 
+private data class CardGrid(
+    val cardHeight: Dp,
+    val perRow: Int,
+)
+
 private data object ProbeSlot
 
 private data object BodySlot
@@ -199,11 +204,10 @@ private data object BodySlot
 private fun Group(
     heading: Int,
     options: List<HubOption>,
-    cardHeight: Dp,
+    grid: CardGrid,
     onNavigate: (Route) -> Unit,
     onHelp: (HubOption) -> Unit,
 ) {
-    val perRow = cardsPerRow()
     Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
         Text(
             text = stringResource(heading),
@@ -211,18 +215,18 @@ private fun Group(
             color = Deaftly.colors.ink,
             modifier = Modifier.semantics { heading() },
         )
-        options.chunked(perRow).forEach { row ->
+        options.chunked(grid.perRow).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
                 row.forEach { option ->
                     HubOptionCard(
                         option = option,
                         modifier = Modifier.weight(1f),
-                        minHeight = cardHeight,
+                        minHeight = grid.cardHeight,
                         onClick = { onNavigate(option.route) },
                         onInfo = { onHelp(option) },
                     )
                 }
-                if (row.size < perRow) Spacer(Modifier.weight((perRow - row.size).toFloat()))
+                if (row.size < grid.perRow) Spacer(Modifier.weight((grid.perRow - row.size).toFloat()))
             }
         }
     }
