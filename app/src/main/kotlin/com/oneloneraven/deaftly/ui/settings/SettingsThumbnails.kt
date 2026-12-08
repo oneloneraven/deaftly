@@ -31,10 +31,11 @@ import com.oneloneraven.deaftly.ui.theme.colours
 import com.oneloneraven.deaftly.ui.theme.deaftlyColors
 
 private val ThumbnailBarHeight = 6.dp
-private val ThumbnailCardHeight = 18.dp
-private val ThumbnailInset = 8.dp
+private val ThumbnailCardHeight = 22.dp
+private val ThumbnailInset = 6.dp
 private val GlyphSize = 22.dp
-private const val ACCENT_BAR_FRACTION = 0.4f
+private const val ACCENT_BAR_FRACTION = 0.6f
+private const val SKETCH_CARDS = 2
 
 @Composable
 internal fun ThemeThumbnail(
@@ -82,13 +83,15 @@ private fun ScreenSketch(colors: DeaftlyColors) {
         verticalArrangement = Arrangement.spacedBy(ThumbnailInset),
     ) {
         Box(Modifier.fillMaxWidth(ACCENT_BAR_FRACTION).height(ThumbnailBarHeight).background(colors.accent, bar))
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(ThumbnailCardHeight)
-                .background(colors.surface, bar)
-                .border(1.dp, colors.line, bar),
-        )
+        repeat(SKETCH_CARDS) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(ThumbnailCardHeight)
+                    .background(colors.surface, bar)
+                    .border(1.dp, colors.line, bar),
+            )
+        }
     }
 }
 

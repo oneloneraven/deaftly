@@ -1,17 +1,15 @@
 package com.oneloneraven.deaftly.ui.settings
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.MaterialTheme
@@ -22,17 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,13 +34,9 @@ import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ThemeMode
 import com.oneloneraven.deaftly.ui.show.labelRes
 import com.oneloneraven.deaftly.ui.theme.Deaftly
-import com.oneloneraven.deaftly.ui.theme.DeaftlyColors
-import com.oneloneraven.deaftly.ui.theme.colours
-import com.oneloneraven.deaftly.ui.theme.deaftlyColors
 
-private val ThumbnailHeight = 74.dp
-private val StackedThumbnailWidth = 96.dp
-private val StackedThumbnailHeight = 56.dp
+private val PhoneThumbnailWidth = 72.dp
+private const val PHONE_ASPECT_RATIO = 3f / 4f
 private val ThumbnailBorder = 1.5.dp
 private val SelectedThumbnailBorder = 2.5.dp
 
@@ -139,7 +128,8 @@ private fun PictureOption(
                 .optionSemantics(description),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Thumbnail(selected, Modifier.fillMaxWidth().height(ThumbnailHeight), picture)
+        Thumbnail(selected, PhoneThumbnail, picture)
+        Spacer(Modifier.height(Deaftly.spacing.space8))
         OptionRadio(selected)
         if (label != null) {
             Text(text = label, style = MaterialTheme.typography.titleSmall, color = Deaftly.colors.ink, textAlign = TextAlign.Center)
@@ -163,13 +153,15 @@ private fun StackedPictureOption(
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
                 .optionSemantics(description),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8),
+        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
     ) {
-        Thumbnail(selected, Modifier.width(StackedThumbnailWidth).height(StackedThumbnailHeight), picture)
+        Thumbnail(selected, PhoneThumbnail, picture)
         OptionRadio(selected)
         Text(text = label, style = MaterialTheme.typography.titleSmall, color = Deaftly.colors.ink, modifier = Modifier.weight(1f))
     }
 }
+
+private val PhoneThumbnail = Modifier.width(PhoneThumbnailWidth).aspectRatio(PHONE_ASPECT_RATIO)
 
 private fun Modifier.optionSemantics(description: String?): Modifier =
     if (description == null) this else semantics { contentDescription = description }

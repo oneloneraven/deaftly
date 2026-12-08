@@ -51,10 +51,8 @@ import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
-import com.oneloneraven.deaftly.ui.show.labelRes
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
-import com.oneloneraven.deaftly.ui.theme.colours
 import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 
 @Composable
