@@ -24,7 +24,7 @@ class FakeSettingsRepository(
     sidesSwapped: Boolean = false,
     theme: ThemeMode = ThemeMode.System,
     names: PersonalNames = PersonalNames(),
-    signFacesThem: Boolean = true,
+    bannerFacesThem: Boolean = true,
     marking: MarkingLevel = MarkingLevel.Default,
     keepScreenOn: Boolean = true,
     welcomeHidden: Boolean = false,
@@ -38,7 +38,7 @@ class FakeSettingsRepository(
     private val swapped = MutableStateFlow(sidesSwapped)
     private val look = MutableStateFlow(AppearanceSettings(theme, welcomeHidden, highContrast))
     private val personal = MutableStateFlow(names)
-    private val sign = MutableStateFlow(TranscribeBanner(facesThem = signFacesThem))
+    private val banner = MutableStateFlow(TranscribeBanner(facesThem = bannerFacesThem))
     private val voice = MutableStateFlow(VoiceTypingSettings(marking, keepScreenOn))
 
     override val chatProfile: Flow<ChatProfile> = profile
@@ -53,7 +53,7 @@ class FakeSettingsRepository(
 
     override val chatSidesSwapped: Flow<Boolean> = swapped
 
-    override val transcribeBanner: Flow<TranscribeBanner> = sign
+    override val transcribeBanner: Flow<TranscribeBanner> = banner
 
     override val appearance: Flow<AppearanceSettings> = look
 
@@ -90,7 +90,7 @@ class FakeSettingsRepository(
     }
 
     override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner) {
-        sign.value = change(sign.value)
+        banner.value = change(banner.value)
     }
 
     override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {

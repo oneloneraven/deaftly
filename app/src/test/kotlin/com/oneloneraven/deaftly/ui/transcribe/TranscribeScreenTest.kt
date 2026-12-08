@@ -72,14 +72,14 @@ class TranscribeScreenTest {
 
     @Test
     fun theMessageSaysWhatTheySayAppearsAboveWhenItFacesThem() {
-        show(TranscribeUiState(voice = VoiceTypingState(on = true), signFacesThem = true))
+        show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerFacesThem = true))
 
         composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertIsDisplayed()
     }
 
     @Test
     fun theMessageSaysWhatTheySayAppearsBelowWhenItFacesYou() {
-        show(TranscribeUiState(voice = VoiceTypingState(on = true), signFacesThem = false))
+        show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerFacesThem = false))
 
         composeRule.onNodeWithText(text(R.string.listen_banner_below)).assertIsDisplayed()
     }
@@ -92,6 +92,7 @@ class TranscribeScreenTest {
             .onNodeWithContentDescription(text(R.string.listen_banner_hide))
             .assertHeightIsAtLeast(48.dp)
             .performClick()
+        composeRule.waitForIdle()
 
         assertEquals(1, calls.bannerToggled)
     }
@@ -102,9 +103,11 @@ class TranscribeScreenTest {
         val thumb = composeRule.onNodeWithContentDescription(text(R.string.listen_banner_hide))
 
         thumb.performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
         assertEquals(0, calls.bannerToggled)
 
         thumb.performTouchInput { swipeUp() }
+        composeRule.waitForIdle()
         assertEquals(1, calls.bannerToggled)
     }
 
@@ -114,6 +117,7 @@ class TranscribeScreenTest {
 
         composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertDoesNotExist()
         composeRule.onNodeWithContentDescription(text(R.string.listen_banner_show)).performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
 
         assertEquals(1, calls.bannerToggled)
     }

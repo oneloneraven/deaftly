@@ -34,7 +34,7 @@ data class SettingsDto(
     val firstRunDone: Boolean = false,
     val chatTextSize: ChatTextSizeDto? = null,
     val chatSidesSwapped: Boolean = false,
-    val transcribeSignFacesThem: Boolean = true,
+    val transcribeBannerFacesThem: Boolean = true,
     val transcribeBannerHidden: Boolean = false,
     val themeMode: ThemeModeDto? = null,
     val firstName: String = "",

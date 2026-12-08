@@ -38,7 +38,13 @@ class DataStoreSettingsRepository(
     override val chatSidesSwapped: Flow<Boolean> = store.data.map { it.settings.chatSidesSwapped }.distinctUntilChanged()
 
     override val transcribeBanner: Flow<TranscribeBanner> =
-        store.data.map { TranscribeBanner(it.settings.transcribeSignFacesThem, it.settings.transcribeBannerHidden) }.distinctUntilChanged()
+        store.data
+            .map {
+                TranscribeBanner(
+                    it.settings.transcribeBannerFacesThem,
+                    it.settings.transcribeBannerHidden,
+                )
+            }.distinctUntilChanged()
 
     override val appearance: Flow<AppearanceSettings> = store.data.map { it.settings.appearance() }.distinctUntilChanged()
 
@@ -73,9 +79,9 @@ class DataStoreSettingsRepository(
 
     override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner) {
         store.updateData { document ->
-            val changed = change(TranscribeBanner(document.settings.transcribeSignFacesThem, document.settings.transcribeBannerHidden))
+            val changed = change(TranscribeBanner(document.settings.transcribeBannerFacesThem, document.settings.transcribeBannerHidden))
             document.copy(
-                settings = document.settings.copy(transcribeSignFacesThem = changed.facesThem, transcribeBannerHidden = changed.hidden),
+                settings = document.settings.copy(transcribeBannerFacesThem = changed.facesThem, transcribeBannerHidden = changed.hidden),
             )
         }
     }

@@ -39,7 +39,7 @@ data class TranscribeUiState(
     val heard: List<Heard> = emptyList(),
     val voice: VoiceTypingState = VoiceTypingState(),
     val textSize: ChatTextSize = ChatTextSize.Default,
-    val signFacesThem: Boolean = true,
+    val bannerFacesThem: Boolean = true,
     val bannerHidden: Boolean = false,
     val keepScreenOn: Boolean = false,
 )
@@ -69,10 +69,18 @@ class TranscribeViewModel(
             heard,
             voice,
             size,
-            sign,
+            banner,
             voiceTyping,
             ->
-            TranscribeUiState(heard, voice, size, sign.facesThem, sign.hidden, keepScreenOn = voice.listening && voiceTyping.keepScreenOn)
+            TranscribeUiState(
+                heard,
+                voice,
+                size,
+                banner.facesThem,
+                banner.hidden,
+                keepScreenOn =
+                    voice.listening && voiceTyping.keepScreenOn,
+            )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), TranscribeUiState())
 
     init {
@@ -97,7 +105,7 @@ class TranscribeViewModel(
         if (voice.state.value.on) voice.turnOff() else voice.turnOn()
     }
 
-    fun flipSign() {
+    fun flipBanner() {
         viewModelScope.launch { settings.updateTranscribeBanner { it.copy(facesThem = !it.facesThem) } }
     }
 

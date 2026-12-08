@@ -85,7 +85,7 @@ class TemplateStoreSerializerTest {
                     mapOf(
                         "firstRunDone" to JsonPrimitive(false),
                         "chatSidesSwapped" to JsonPrimitive(false),
-                        "transcribeSignFacesThem" to JsonPrimitive(true),
+                        "transcribeBannerFacesThem" to JsonPrimitive(true),
                         "transcribeBannerHidden" to JsonPrimitive(false),
                         "firstName" to JsonPrimitive(""),
                         "lastName" to JsonPrimitive(""),
