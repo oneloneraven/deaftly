@@ -3,10 +3,11 @@ package com.oneloneraven.deaftly.core.chat
 public data class ChatProfile(
     val name: String? = null,
     val colour: ColourRole = ColourRole.Indigo,
+    val otherColour: ColourRole = ColourRole.Orange,
 ) {
     public fun startConversation(): Conversation {
         val a = Participant(ParticipantId.A, colour, name)
-        val b = Participant.defaultB().let { if (it.colour == colour) it.copy(colour = firstColourOtherThan(colour)) else it }
+        val b = Participant.defaultB().copy(colour = if (otherColour == colour) firstColourOtherThan(colour) else otherColour)
         return Conversation(a, b)
     }
 

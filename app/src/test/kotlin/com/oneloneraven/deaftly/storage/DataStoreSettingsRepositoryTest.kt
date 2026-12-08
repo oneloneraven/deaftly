@@ -121,10 +121,28 @@ class DataStoreSettingsRepositoryTest {
     fun theChatProfileSurvivesAFreshStore() =
         runTest {
             val firstRun = Job()
-            repository(CoroutineScope(firstRun)).setChatProfile(ChatProfile("Alex", ColourRole.Green))
+            repository(CoroutineScope(firstRun)).updateChatProfile { ChatProfile("Alex", ColourRole.Green) }
             firstRun.cancelAndJoin()
 
             assertEquals(ChatProfile("Alex", ColourRole.Green), repository(backgroundScope).chatProfile.first())
+        }
+
+    @Test
+    fun theOtherPersonsDefaultColourSurvivesAFreshStoreAndOtherProfileChanges() =
+        runTest {
+            val firstRun = Job()
+            val repository = repository(CoroutineScope(firstRun))
+            repository.updateChatProfile { it.copy(otherColour = ColourRole.Gold) }
+            repository.updateChatProfile { it.copy(name = "Alex") }
+            firstRun.cancelAndJoin()
+
+            assertEquals(ChatProfile("Alex", ColourRole.Indigo, ColourRole.Gold), repository(backgroundScope).chatProfile.first())
+        }
+
+    @Test
+    fun theOtherPersonStartsOrangeUntilADefaultIsChosen() =
+        runTest {
+            assertEquals(ColourRole.Orange, repository(backgroundScope).chatProfile.first().otherColour)
         }
 
     @Test
@@ -132,7 +150,7 @@ class DataStoreSettingsRepositoryTest {
         runTest {
             val repository = repository(backgroundScope)
 
-            repository.setChatProfile(ChatProfile("  ", ColourRole.Red))
+            repository.updateChatProfile { ChatProfile("  ", ColourRole.Red) }
 
             assertEquals(ChatProfile(null, ColourRole.Red), repository.chatProfile.first())
         }
@@ -143,7 +161,7 @@ class DataStoreSettingsRepositoryTest {
             val repository = repository(backgroundScope)
 
             repository.setShowScheme(ShowScheme.WhiteOnBlack)
-            repository.setChatProfile(ChatProfile("Alex", ColourRole.Blue))
+            repository.updateChatProfile { ChatProfile("Alex", ColourRole.Blue) }
 
             assertEquals(ShowScheme.WhiteOnBlack, repository.showScheme.first())
             assertEquals(ChatProfile("Alex", ColourRole.Blue), repository.chatProfile.first())
@@ -154,7 +172,7 @@ class DataStoreSettingsRepositoryTest {
         runTest {
             val store = createTemplateStore(File(folder.root, "templates.json"), builtIns, backgroundScope)
 
-            DataStoreSettingsRepository(store).setChatProfile(ChatProfile("Alex", ColourRole.Blue))
+            DataStoreSettingsRepository(store).updateChatProfile { ChatProfile("Alex", ColourRole.Blue) }
 
             assertEquals(
                 builtIns,
@@ -217,7 +235,7 @@ class DataStoreSettingsRepositoryTest {
         runTest {
             val repository = repository(backgroundScope)
 
-            repository.setChatProfile(ChatProfile("Alex", ColourRole.Blue))
+            repository.updateChatProfile { ChatProfile("Alex", ColourRole.Blue) }
             repository.setChatTextSize(ChatTextSize.Small)
             repository.setChatSidesSwapped(true)
 
@@ -260,7 +278,7 @@ class DataStoreSettingsRepositoryTest {
         runTest {
             val repository = repository(backgroundScope)
 
-            repository.setChatProfile(ChatProfile("Alex", ColourRole.Blue))
+            repository.updateChatProfile { ChatProfile("Alex", ColourRole.Blue) }
             repository.updatePersonalNames { PersonalNames(firstName = "Amira") }
 
             assertEquals(ChatProfile("Alex", ColourRole.Blue), repository.chatProfile.first())

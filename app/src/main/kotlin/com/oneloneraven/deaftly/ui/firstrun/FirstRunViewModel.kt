@@ -30,7 +30,7 @@ class FirstRunViewModel(
     fun getStarted(onDone: () -> Unit) {
         val chosen = draft.value
         viewModelScope.launch {
-            settings.setChatProfile(ChatProfile(chosen.name.trim().takeIf { it.isNotEmpty() }, chosen.colour))
+            settings.updateChatProfile { it.copy(name = chosen.name.trim().takeIf { name -> name.isNotEmpty() }, colour = chosen.colour) }
             settings.setFirstRunDone()
             onDone()
         }

@@ -65,8 +65,8 @@ class FakeSettingsRepository(
 
     val savedNames: PersonalNames get() = personal.value
 
-    override suspend fun setChatProfile(profile: ChatProfile) {
-        this.profile.value = profile
+    override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile) {
+        profile.value = change(profile.value)
     }
 
     override suspend fun setFirstRunDone() {

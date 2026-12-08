@@ -29,6 +29,20 @@ class ChatProfileTest {
     }
 
     @Test
+    fun theOtherPersonStartsWithTheirDefaultColour() {
+        val conversation = ChatProfile(colour = ColourRole.Green, otherColour = ColourRole.Blue).startConversation()
+        assertEquals(ColourRole.Green, conversation.participantA.colour)
+        assertEquals(ColourRole.Blue, conversation.participantB.colour)
+    }
+
+    @Test
+    fun theOtherPersonGivesWayWhenTheirDefaultMatchesYours() {
+        val conversation = ChatProfile(colour = ColourRole.Blue, otherColour = ColourRole.Blue).startConversation()
+        assertEquals(ColourRole.Blue, conversation.participantA.colour)
+        assertEquals(ColourRole.Red, conversation.participantB.colour)
+    }
+
+    @Test
     fun theOtherPersonStartsUnnamed() {
         assertNull(ChatProfile(name = "Alex").startConversation().participantB.name)
     }

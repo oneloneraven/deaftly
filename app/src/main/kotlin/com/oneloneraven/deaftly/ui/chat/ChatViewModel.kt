@@ -143,8 +143,7 @@ class ChatViewModel(
                     .first()
                     .chatName
                     ?.let { it == own.name } == true
-            val name = if (usingFirstName) settings.chatProfile.first().name else own.name
-            settings.setChatProfile(ChatProfile(name, own.colour))
+            settings.updateChatProfile { it.copy(name = if (usingFirstName) it.name else own.name, colour = own.colour) }
         }
     }
 

@@ -130,10 +130,12 @@ class SettingsViewModelTest {
             val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green))
             val viewModel = viewModel(settings)
 
-            viewModel.setName("Sam")
+            viewModel.changeProfile { it.copy(name = "Sam") }
             assertEquals(ChatProfile("Sam", ColourRole.Green), settings.saved)
-            viewModel.setColour(ColourRole.Red)
+            viewModel.changeProfile { it.copy(colour = ColourRole.Red) }
             assertEquals(ChatProfile("Sam", ColourRole.Red), settings.saved)
+            viewModel.changeProfile { it.copy(otherColour = ColourRole.Blue) }
+            assertEquals(ChatProfile("Sam", ColourRole.Red, ColourRole.Blue), settings.saved)
         }
 
     @Test

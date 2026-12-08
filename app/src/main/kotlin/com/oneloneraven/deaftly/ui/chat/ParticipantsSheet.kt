@@ -91,6 +91,7 @@ fun ColumnScope.ParticipantsSheetContent(
             participant = conversation.participantB,
             heading = stringResource(R.string.participants_other),
             onChange = onChange,
+            colourHint = stringResource(R.string.participants_other_colour_hint),
         )
         if (onOpenVoiceTyping != null) {
             SecondaryButton(
@@ -110,6 +111,7 @@ private fun ParticipantSection(
     onChange: (Participant) -> Unit,
     firstNameInChats: String? = null,
     onUseDifferentName: () -> Unit = {},
+    colourHint: String? = null,
 ) {
     var text by rememberSaveable(participant.id, firstNameInChats) { mutableStateOf(participant.name.orEmpty()) }
     val fallback =
@@ -141,6 +143,7 @@ private fun ParticipantSection(
             selected = participant.colour,
             onChoose = { onChange(participant.copy(colour = it)) },
         )
+        colourHint?.let { Text(text = it, style = MaterialTheme.typography.bodySmall, color = Deaftly.colors.inkSecondary) }
     }
 }
 

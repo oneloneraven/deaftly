@@ -24,7 +24,7 @@ class DataStoreSettingsRepository(
 
     override val chatProfile: Flow<ChatProfile> =
         store.data
-            .map { ChatProfile(it.settings.chatName, it.settings.chatColour?.toDomain() ?: ColourRole.Indigo) }
+            .map { it.settings.chatProfile() }
             .distinctUntilChanged()
 
     override val firstRunDone: Flow<Boolean> = store.data.map { it.settings.firstRunDone }.distinctUntilChanged()
@@ -126,18 +126,23 @@ class DataStoreSettingsRepository(
         }
     }
 
-    override suspend fun setChatProfile(profile: ChatProfile) {
+    override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile) {
         store.updateData { document ->
+            val profile = change(document.settings.chatProfile())
             document.copy(
                 settings =
                     document.settings.copy(
                         chatName = profile.name?.trim()?.takeIf { it.isNotEmpty() },
                         chatColour = profile.colour.toDto(),
+                        chatOtherColour = profile.otherColour.toDto(),
                     ),
             )
         }
     }
 }
+
+private fun SettingsDto.chatProfile() =
+    ChatProfile(chatName, chatColour?.toDomain() ?: ColourRole.Indigo, chatOtherColour?.toDomain() ?: ColourRole.Orange)
 
 private fun SettingsDto.personalNames() = PersonalNames(firstName, lastName, legalNameDiffers, legalName, useFirstNameInChats)
 
