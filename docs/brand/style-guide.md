@@ -63,7 +63,7 @@ Light and dark themes follow the system setting unless the user picks one in Set
 | `outline` | `#85837C` | `#7E7E8C` | Field and control borders |
 | `accent` | `#6A4596` | `#C7A8E6` | Primary actions, links, selection and the brand |
 | `accentStrong` | `#4E2F75` | `#E0CCF4` | Pressed or emphasised accent |
-| `accentSoft` | `#EFE7F7` | `#33264A` | Tinted panels, such as the Listen for me sign |
+| `accentSoft` | `#EFE7F7` | `#33264A` | Tinted panels, such as the Transcribe sign |
 | `onAccent` | `#FFFFFF` | `#1E1030` | Text and icons on `accent` |
 | `highlight` | `#FFE15C` | `#FFE15C` | The highlight mark |
 | `onHighlight` | `#15151A` | `#15151A` | Text on `highlight` |

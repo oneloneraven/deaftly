@@ -421,10 +421,10 @@ class AppNavigationTest {
     }
 
     @Test
-    fun listenForMeOpensFromTheHubAndContinuesSideBySide() {
+    fun transcribeOpensFromTheHubAndContinuesSideBySide() {
         composeRule.enableAccessibilityChecks()
         showApp()
-        composeRule.onNodeWithText(text(R.string.hub_listen)).performClick()
+        composeRule.onNodeWithText(text(R.string.hub_transcribe)).performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText(text(R.string.listen_sign)).assertIsDisplayed()
@@ -434,18 +434,18 @@ class AppNavigationTest {
             composeRule.onAllNodesWithText(text(R.string.chat_empty)).fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithContentDescription(text(R.string.chat_end)).performClick()
-        composeRule.onNodeWithText(text(R.string.hub_listen)).assertExists()
+        composeRule.onNodeWithText(text(R.string.hub_transcribe)).assertExists()
     }
 
     @Test
-    fun endingListenForMeWithNothingHeardGoesHome() {
+    fun endingTranscribeWithNothingHeardGoesHome() {
         showApp()
-        composeRule.onNodeWithText(text(R.string.hub_listen)).performClick()
+        composeRule.onNodeWithText(text(R.string.hub_transcribe)).performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
 
-        composeRule.onNodeWithText(text(R.string.hub_listen)).assertExists()
+        composeRule.onNodeWithText(text(R.string.hub_transcribe)).assertExists()
     }
 
     @Test

@@ -24,7 +24,7 @@ The home screen has two groups.
 
 - **Face to face**: type to someone opposite you while they read along. See [Face to face](face-to-face.md).
 - **Side by side**: share one device and take turns to type. See [Side by side](side-by-side.md).
-- **Listen for me**: they speak and you read what they say on your device. See [Listen for me](listen-for-me.md).
+- **Transcribe**: they speak and you read what they say on your device. See [Transcribe](transcribe.md).
 
 Each option has an **About** button that explains it in a sentence or two.
 
@@ -36,7 +36,7 @@ Each option has an **About** button that explains it in a sentence or two.
 
 ## Shortcuts
 
-To get to Start typing, Face to face, Side by side or Listen for me faster:
+To get to Start typing, Face to face, Side by side or Transcribe faster:
 
 - **Long-press the Deaftly icon** on your home screen or in your apps list, then tap the one you want.
 - **Add one to your home screen**: on Deaftly's home screen, tap the option's **About** button, then **Add to home screen**. You can also drag it out of the long-press list onto your home screen.

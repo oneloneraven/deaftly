@@ -57,7 +57,7 @@ class HubColumnsTest {
     @Test
     @Config(qualifiers = "en-rGB-w360dp-h2000dp", fontScale = 1.5f)
     fun oneLineAndTwoLineLabelsSitAtTheBottomOfTheirCards() {
-        val (wrappedCard, wrapped) = bounds("Listen for me")
+        val (wrappedCard, wrapped) = bounds("Face to face")
         val (singleCard, single) = bounds("Help")
         assertTrue(wrapped.height > single.height * 1.5f)
         assertEquals(wrappedCard.bottom - wrapped.bottom, singleCard.bottom - single.bottom, 0.5f)

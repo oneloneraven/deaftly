@@ -1,4 +1,4 @@
-package com.oneloneraven.deaftly.ui.listen
+package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -24,7 +24,7 @@ import kotlin.test.assertEquals
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
-class ListenScreenTest {
+class TranscribeScreenTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
@@ -40,14 +40,14 @@ class ListenScreenTest {
         val kept = mutableListOf<Pair<Int, Int>>()
     }
 
-    private fun show(state: ListenUiState): Calls {
+    private fun show(state: TranscribeUiState): Calls {
         val calls = Calls()
         composeRule.setContent {
             AppTheme {
-                ListenContent(
+                TranscribeContent(
                     state,
                     null,
-                    ListenActions(
+                    TranscribeActions(
                         onEnd = { calls.ended++ },
                         onFlip = { calls.flipped++ },
                         onToggleListening = { calls.toggled++ },
@@ -65,7 +65,7 @@ class ListenScreenTest {
 
     @Test
     fun theHeaderOpensVoiceTypingSettings() {
-        val calls = show(ListenUiState(voice = VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.voice_typing_settings)).performClick()
 
@@ -74,7 +74,7 @@ class ListenScreenTest {
 
     @Test
     fun endingWithNothingHeardLeavesStraightAway() {
-        val calls = show(ListenUiState(voice = VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
 
@@ -83,7 +83,7 @@ class ListenScreenTest {
 
     @Test
     fun endingAfterTheySpokeAsksFirst() {
-        val calls = show(ListenUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
         composeRule.onNodeWithText(text(R.string.listen_end_keep)).performClick()
@@ -96,7 +96,7 @@ class ListenScreenTest {
 
     @Test
     fun controlsReachTheirActions() {
-        val calls = show(ListenUiState(voice = VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_flip_to_you)).performClick()
         composeRule.onNodeWithContentDescription(text(R.string.listen_pause)).performClick()
@@ -109,14 +109,14 @@ class ListenScreenTest {
 
     @Test
     fun listenIsOfferedWhenPausedAndDisabledWhenUnavailable() {
-        show(ListenUiState(voice = VoiceTypingState(unavailable = true)))
+        show(TranscribeUiState(voice = VoiceTypingState(unavailable = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_resume)).assertIsNotEnabled()
         composeRule.onNodeWithText(text(R.string.listen_unavailable)).assertExists()
     }
 
     private val bouque =
-        ListenUiState(
+        TranscribeUiState(
             listOf(Heard("Hello"), Heard("I can bouque a table", listOf(WordMark(6, 12, listOf("book", "back"))))),
             VoiceTypingState(on = true),
         )

@@ -39,7 +39,7 @@ class MarketingScreenshotTest : WebsiteScreenshotTest() {
     @Test
     fun addToHomeScreen() {
         composeRule.setContent { AppTheme(darkTheme = false) { HubScreen(onNavigate = {}, addToHomeScreen = {}) } }
-        composeRule.onNodeWithContentDescription("About Listen for me").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("About Transcribe").performScrollTo().performClick()
         composeRule.waitForIdle()
         capture()
     }

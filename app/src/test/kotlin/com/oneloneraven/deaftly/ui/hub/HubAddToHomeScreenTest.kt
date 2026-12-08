@@ -45,13 +45,13 @@ class HubAddToHomeScreenTest {
     @Test
     fun eachFeatureWithAShortcutCanBeAddedToTheHomeScreen() {
         show()
-        listOf("Start typing", "Face to face", "Side by side", "Listen for me").forEach { option ->
+        listOf("Start typing", "Face to face", "Side by side", "Transcribe").forEach { option ->
             openInfo(option)
             composeRule.onNodeWithText(ADD).performClick()
             composeRule.onNode(isDialog()).assertDoesNotExist()
         }
 
-        assertEquals(listOf(Route.TypeShow, Route.FaceToFace, Route.Chat(), Route.Listen), added)
+        assertEquals(listOf(Route.TypeShow, Route.FaceToFace, Route.Chat(), Route.Transcribe), added)
         assertEquals(emptyList(), navigated)
     }
 

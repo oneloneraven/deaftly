@@ -153,7 +153,7 @@ class ChatViewModelVoiceTest {
         }
 
     @Test
-    fun whatTheySaidInListenForMeOpensAsTheirVoiceTypedMessagesOnTheirTurn() =
+    fun whatTheySaidInTranscribeOpensAsTheirVoiceTypedMessagesOnTheirTurn() =
         runTest {
             val audio = HangingAudio(0)
             val viewModel =

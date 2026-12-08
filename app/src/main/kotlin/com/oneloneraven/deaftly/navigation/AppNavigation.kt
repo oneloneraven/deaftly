@@ -43,8 +43,6 @@ import com.oneloneraven.deaftly.ui.help.HelpTopicsScreen
 import com.oneloneraven.deaftly.ui.home.HomeViewModel
 import com.oneloneraven.deaftly.ui.home.TemplatesScreen
 import com.oneloneraven.deaftly.ui.hub.HubScreen
-import com.oneloneraven.deaftly.ui.listen.ListenScreen
-import com.oneloneraven.deaftly.ui.listen.ListenViewModel
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.ocr.OcrScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
@@ -55,6 +53,8 @@ import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowScreen
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.transcribe.TranscribeScreen
+import com.oneloneraven.deaftly.ui.transcribe.TranscribeViewModel
 import com.oneloneraven.deaftly.ui.typeshow.TypeShowScreen
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -229,9 +229,9 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             onContinue = { backStack[backStack.lastIndex] = it },
         )
     }
-    entry<Route.Listen> {
-        val viewModel = viewModel<ListenViewModel>(factory = container.listenViewModelFactory)
-        ListenScreen(
+    entry<Route.Transcribe> {
+        val viewModel = viewModel<TranscribeViewModel>(factory = container.transcribeViewModelFactory)
+        TranscribeScreen(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
             onContinue = { backStack[backStack.lastIndex] = it },

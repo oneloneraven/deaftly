@@ -37,7 +37,6 @@ import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceViewModel
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
 import com.oneloneraven.deaftly.ui.firstrun.FirstRunViewModel
 import com.oneloneraven.deaftly.ui.home.HomeViewModel
-import com.oneloneraven.deaftly.ui.listen.ListenViewModel
 import com.oneloneraven.deaftly.ui.ocr.FrameImage
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcomes
 import com.oneloneraven.deaftly.ui.ocr.OcrViewModel
@@ -45,6 +44,7 @@ import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsViewModel
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
+import com.oneloneraven.deaftly.ui.transcribe.TranscribeViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
@@ -132,10 +132,10 @@ class AppContainer(
             initializer { FaceToFaceViewModel(createSavedStateHandle()) }
         }
 
-    val listenViewModelFactory =
+    val transcribeViewModelFactory =
         viewModelFactory {
             initializer {
-                ListenViewModel(
+                TranscribeViewModel(
                     settingsRepository,
                     createSavedStateHandle(),
                     createSpeechRecogniser = ::speechRecogniser,

@@ -1,4 +1,4 @@
-package com.oneloneraven.deaftly.ui.listen
+package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -35,7 +35,7 @@ private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val TRANSCRIPT_KEY = "listen_transcript"
 private const val STARTED_KEY = "listen_started"
 
-data class ListenUiState(
+data class TranscribeUiState(
     val heard: List<Heard> = emptyList(),
     val voice: VoiceTypingState = VoiceTypingState(),
     val textSize: ChatTextSize = ChatTextSize.Default,
@@ -43,7 +43,7 @@ data class ListenUiState(
     val keepScreenOn: Boolean = false,
 )
 
-class ListenViewModel(
+class TranscribeViewModel(
     private val settings: SettingsRepository,
     private val savedState: SavedStateHandle,
     createSpeechRecogniser: () -> SpeechRecogniser,
@@ -63,16 +63,16 @@ class ListenViewModel(
             change { it.appendVoiceTyped(said.text, said.marks) }
         }
 
-    val state: StateFlow<ListenUiState> =
-        combine(heard, voice.state, settings.chatTextSize, settings.listenSignFacesThem, settings.voiceTyping) {
+    val state: StateFlow<TranscribeUiState> =
+        combine(heard, voice.state, settings.chatTextSize, settings.transcribeSignFacesThem, settings.voiceTyping) {
             heard,
             voice,
             size,
             facesThem,
             voiceTyping,
             ->
-            ListenUiState(heard, voice, size, facesThem, keepScreenOn = voice.listening && voiceTyping.keepScreenOn)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ListenUiState())
+            TranscribeUiState(heard, voice, size, facesThem, keepScreenOn = voice.listening && voiceTyping.keepScreenOn)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), TranscribeUiState())
 
     init {
         addCloseable(voice)
@@ -97,7 +97,7 @@ class ListenViewModel(
     }
 
     fun flipSign() {
-        viewModelScope.launch { settings.setListenSignFacesThem(!settings.listenSignFacesThem.first()) }
+        viewModelScope.launch { settings.setTranscribeSignFacesThem(!settings.transcribeSignFacesThem.first()) }
     }
 
     fun correctWord(

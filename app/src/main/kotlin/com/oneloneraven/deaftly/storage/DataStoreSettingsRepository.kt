@@ -36,7 +36,7 @@ class DataStoreSettingsRepository(
 
     override val chatSidesSwapped: Flow<Boolean> = store.data.map { it.settings.chatSidesSwapped }.distinctUntilChanged()
 
-    override val listenSignFacesThem: Flow<Boolean> = store.data.map { it.settings.listenSignFacesThem }.distinctUntilChanged()
+    override val transcribeSignFacesThem: Flow<Boolean> = store.data.map { it.settings.transcribeSignFacesThem }.distinctUntilChanged()
 
     override val appearance: Flow<AppearanceSettings> = store.data.map { it.settings.appearance() }.distinctUntilChanged()
 
@@ -69,8 +69,8 @@ class DataStoreSettingsRepository(
         store.updateData { document -> document.copy(settings = document.settings.copy(chatSidesSwapped = swapped)) }
     }
 
-    override suspend fun setListenSignFacesThem(facesThem: Boolean) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(listenSignFacesThem = facesThem)) }
+    override suspend fun setTranscribeSignFacesThem(facesThem: Boolean) {
+        store.updateData { document -> document.copy(settings = document.settings.copy(transcribeSignFacesThem = facesThem)) }
     }
 
     override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {
