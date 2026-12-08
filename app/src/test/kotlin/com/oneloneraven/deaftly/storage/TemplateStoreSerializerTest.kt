@@ -93,6 +93,7 @@ class TemplateStoreSerializerTest {
                         "useFirstNameInChats" to JsonPrimitive(false),
                         "keepScreenOn" to JsonPrimitive(true),
                         "hubWelcomeHidden" to JsonPrimitive(false),
+                        "highContrast" to JsonPrimitive(false),
                     ),
                 ),
                 root.getValue("settings"),

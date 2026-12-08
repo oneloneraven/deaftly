@@ -25,6 +25,8 @@ The colours a message starts in when you [show it](show.md): black on white, whi
 
 Choose **Light**, **Dark** or **System**. System matches your device's light or dark setting.
 
+Tick **High contrast** for stronger text, borders and colours. It works with Light, Dark and System.
+
 Tick **Hide the welcome text at the top of the home hub** to start the home screen with the options instead.
 
 ## Built-in templates

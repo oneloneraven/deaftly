@@ -36,6 +36,7 @@ data class DeaftlyColors(
     val onError: Color,
     val errorContainer: Color,
     val onErrorContainer: Color,
+    val cardOutline: Color = Color.Transparent,
 )
 
 val LightDeaftlyColors =
@@ -100,16 +101,94 @@ val DarkDeaftlyColors =
         onErrorContainer = Color(0xFFF9DEDC),
     )
 
+val HighContrastLightDeaftlyColors =
+    DeaftlyColors(
+        ground = Color(0xFFFFFFFF),
+        surface = Color(0xFFF2F1EE),
+        surfaceSunken = Color(0xFFE6E4DF),
+        ink = Color(0xFF000000),
+        inkSecondary = Color(0xFF26262B),
+        inkMuted = Color(0xFF33333A),
+        line = Color(0xFF8A8884),
+        lineStrong = Color(0xFF6B6964),
+        outline = Color(0xFF4A4844),
+        accent = Color(0xFF4A2A70),
+        accentStrong = Color(0xFF341A55),
+        accentSoft = Color(0xFFEFE7F7),
+        onAccent = Color(0xFFFFFFFF),
+        onAccentMuted = Color(0xFFF3ECFA),
+        onAccentSoft = Color(0xFF341A55),
+        personB = Color(0xFFFFD9B0),
+        onPersonB = Color(0xFF1F1204),
+        onPersonBMuted = Color(0xFF3D2507),
+        personBStrong = Color(0xFFF0A050),
+        onPersonBStrong = Color(0xFF1F1204),
+        personBOutline = Color(0xFF8A5418),
+        highlight = Color(0xFFFFE15C),
+        onHighlight = Color(0xFF000000),
+        error = Color(0xFF8C1D18),
+        onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFFF9DEDC),
+        onErrorContainer = Color(0xFF410E0B),
+        cardOutline = Color(0xFF8A8884),
+    )
+
+val HighContrastDarkDeaftlyColors =
+    DeaftlyColors(
+        ground = Color(0xFF000000),
+        surface = Color(0xFF141418),
+        surfaceSunken = Color(0xFF24242B),
+        ink = Color(0xFFFFFFFF),
+        inkSecondary = Color(0xFFE8E8EC),
+        inkMuted = Color(0xFFD2D2D9),
+        line = Color(0xFF6E6E78),
+        lineStrong = Color(0xFF8A8A94),
+        outline = Color(0xFFA8A8B3),
+        accent = Color(0xFFD6BEF0),
+        accentStrong = Color(0xFFEDE2FA),
+        accentSoft = Color(0xFF2A1D40),
+        onAccent = Color(0xFF000000),
+        onAccentMuted = Color(0xFF1E1030),
+        onAccentSoft = Color(0xFFE2D0F5),
+        personB = Color(0xFF4A2D10),
+        onPersonB = Color(0xFFFFF0E0),
+        onPersonBMuted = Color(0xFFFFD9B0),
+        personBStrong = Color(0xFFF0A050),
+        onPersonBStrong = Color(0xFF000000),
+        personBOutline = Color(0xFFD08A3A),
+        highlight = Color(0xFFFFE15C),
+        onHighlight = Color(0xFF000000),
+        error = Color(0xFFFFC9C6),
+        onError = Color(0xFF3D0A07),
+        errorContainer = Color(0xFF5C120E),
+        onErrorContainer = Color(0xFFFFE5E3),
+        cardOutline = Color(0xFF8A8A94),
+    )
+
+fun deaftlyColors(
+    dark: Boolean,
+    highContrast: Boolean,
+): DeaftlyColors =
+    when {
+        highContrast && dark -> HighContrastDarkDeaftlyColors
+        highContrast -> HighContrastLightDeaftlyColors
+        dark -> DarkDeaftlyColors
+        else -> LightDeaftlyColors
+    }
+
 val LocalDeaftlyColors = staticCompositionLocalOf { LightDeaftlyColors }
 
-fun DeaftlyColors.toMaterialColorScheme(dark: Boolean): ColorScheme {
+fun DeaftlyColors.toMaterialColorScheme(
+    dark: Boolean,
+    highContrast: Boolean = false,
+): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
         primary = accent,
         onPrimary = onAccent,
         primaryContainer = accentSoft,
         onPrimaryContainer = onAccentSoft,
-        inversePrimary = (if (dark) LightDeaftlyColors else DarkDeaftlyColors).accent,
+        inversePrimary = deaftlyColors(!dark, highContrast).accent,
         secondary = personBStrong,
         onSecondary = onPersonBStrong,
         secondaryContainer = personB,

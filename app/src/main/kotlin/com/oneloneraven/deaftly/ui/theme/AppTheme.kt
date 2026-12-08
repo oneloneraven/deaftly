@@ -11,9 +11,10 @@ val LocalDarkTheme = staticCompositionLocalOf { false }
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    highContrast: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val colors = if (darkTheme) DarkDeaftlyColors else LightDeaftlyColors
+    val colors = deaftlyColors(darkTheme, highContrast)
     CompositionLocalProvider(
         LocalDarkTheme provides darkTheme,
         LocalDeaftlyColors provides colors,
@@ -21,7 +22,7 @@ fun AppTheme(
         LocalDeaftlySpacing provides DeaftlySpacing(),
     ) {
         MaterialTheme(
-            colorScheme = colors.toMaterialColorScheme(darkTheme),
+            colorScheme = colors.toMaterialColorScheme(darkTheme, highContrast),
             typography = DeaftlyTypography,
             shapes = materialShapes(),
             content = content,

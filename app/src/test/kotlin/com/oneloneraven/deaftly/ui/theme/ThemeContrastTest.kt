@@ -53,10 +53,27 @@ class ThemeContrastTest {
             ColourPair("ink on surface", c.ink, c.surface),
         )
 
+    private fun dividerPairs(c: DeaftlyColors) =
+        listOf(
+            ColourPair("line on ground", c.line, c.ground),
+            ColourPair("line on surface", c.line, c.surface),
+            ColourPair("lineStrong on ground", c.lineStrong, c.ground),
+            ColourPair("lineStrong on surface", c.lineStrong, c.surface),
+            ColourPair("cardOutline on ground", c.cardOutline, c.ground),
+        )
+
+    private fun highContrastTextPairs(c: DeaftlyColors) =
+        tokenPairs(c) +
+            listOf(
+                ColourPair("inkSecondary on accentSoft", c.inkSecondary, c.accentSoft),
+                ColourPair("accent on accentSoft", c.accent, c.accentSoft),
+            )
+
     private fun materialPairs(
         c: DeaftlyColors,
         dark: Boolean,
-    ) = c.toMaterialColorScheme(dark).let { s ->
+        highContrast: Boolean = false,
+    ) = c.toMaterialColorScheme(dark, highContrast).let { s ->
         listOf(
             ColourPair("onPrimary on primary", s.onPrimary, s.primary),
             ColourPair("onPrimaryContainer on primaryContainer", s.onPrimaryContainer, s.primaryContainer),
@@ -76,6 +93,16 @@ class ThemeContrastTest {
             ColourPair("onErrorContainer on errorContainer", s.onErrorContainer, s.errorContainer),
         )
     }
+
+    private fun assertAllMeetAaa(
+        theme: String,
+        pairs: List<ColourPair>,
+    ) {
+        val failures = pairs.filter { ratio(it) < AAA_TEXT }
+        assertTrue(failures.isEmpty(), failures.joinToString(prefix = "$theme below 7:1: ") { "${it.name} (%.2f)".format(ratio(it)) })
+    }
+
+    private fun ratio(pair: ColourPair) = WcagContrast.contrastRatio(pair.foreground.toArgb(), pair.background.toArgb())
 
     private fun assertAllMeetAa(
         theme: String,
@@ -132,4 +159,34 @@ class ThemeContrastTest {
 
     @Test
     fun darkSchemeMeetsAa() = assertAllMeetAa("dark", materialPairs(DarkDeaftlyColors, dark = true))
+
+    @Test
+    fun highContrastLightTextMeetsAaa() = assertAllMeetAaa("light high contrast", highContrastTextPairs(HighContrastLightDeaftlyColors))
+
+    @Test
+    fun highContrastDarkTextMeetsAaa() = assertAllMeetAaa("dark high contrast", highContrastTextPairs(HighContrastDarkDeaftlyColors))
+
+    @Test
+    fun highContrastLightSchemeMeetsAaa() =
+        assertAllMeetAaa("light high contrast", materialPairs(HighContrastLightDeaftlyColors, dark = false, highContrast = true))
+
+    @Test
+    fun highContrastDarkSchemeMeetsAaa() =
+        assertAllMeetAaa("dark high contrast", materialPairs(HighContrastDarkDeaftlyColors, dark = true, highContrast = true))
+
+    @Test
+    fun highContrastLightControlsAndDividersMeetThreeToOne() =
+        assertAllMeetNonText(
+            "light high contrast",
+            controlBoundaryPairs(HighContrastLightDeaftlyColors) + dividerPairs(HighContrastLightDeaftlyColors),
+        )
+
+    @Test
+    fun highContrastDarkControlsAndDividersMeetThreeToOne() =
+        assertAllMeetNonText(
+            "dark high contrast",
+            controlBoundaryPairs(HighContrastDarkDeaftlyColors) + dividerPairs(HighContrastDarkDeaftlyColors),
+        )
 }
+
+private const val AAA_TEXT = 7.0

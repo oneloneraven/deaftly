@@ -29,6 +29,7 @@ sealed interface SettingsUiState {
         val editedBuiltIns: Int,
         val names: PersonalNames,
         val welcomeHidden: Boolean,
+        val highContrast: Boolean,
     ) : SettingsUiState
 }
 
@@ -43,7 +44,7 @@ class SettingsViewModel(
             templates.editedBuiltInCount,
             settings.personalNames,
         ) { (profile, scheme, look), hidden, edited, names ->
-            SettingsUiState.Ready(profile, scheme, look.themeMode, hidden, edited, names, look.hubWelcomeHidden)
+            SettingsUiState.Ready(profile, scheme, look.themeMode, hidden, edited, names, look.hubWelcomeHidden, look.highContrast)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState.Loading)
 
     fun setName(name: String) {
@@ -72,6 +73,10 @@ class SettingsViewModel(
 
     fun setShowScheme(scheme: ShowScheme) {
         viewModelScope.launch { settings.setShowScheme(scheme) }
+    }
+
+    fun setHighContrast(on: Boolean) {
+        viewModelScope.launch { settings.updateAppearance { it.copy(highContrast = on) } }
     }
 
     fun setWelcomeHidden(hidden: Boolean) {

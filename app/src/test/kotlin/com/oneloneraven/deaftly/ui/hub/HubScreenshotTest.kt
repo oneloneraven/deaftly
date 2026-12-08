@@ -23,8 +23,11 @@ class HubScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private fun capture(dark: Boolean) {
-        composeRule.setContent { AppTheme(darkTheme = dark) { HubScreen(onNavigate = {}) } }
+    private fun capture(
+        dark: Boolean,
+        highContrast: Boolean = false,
+    ) {
+        composeRule.setContent { AppTheme(darkTheme = dark, highContrast = highContrast) { HubScreen(onNavigate = {}) } }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }
@@ -46,6 +49,12 @@ class HubScreenshotTest {
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }
+
+    @Test
+    fun highContrastLightTheme() = capture(dark = false, highContrast = true)
+
+    @Test
+    fun highContrastDarkTheme() = capture(dark = true, highContrast = true)
 
     @Test
     fun footerLightTheme() = captureFooter(dark = false)

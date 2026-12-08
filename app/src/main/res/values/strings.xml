@@ -24,6 +24,7 @@
     <string name="settings_legal_name_differs">My legal name is different</string>
     <string name="settings_legal_name_label">Full legal name</string>
     <string name="settings_use_first_name">Use my first name in chats</string>
+    <string name="settings_high_contrast">High contrast</string>
     <string name="settings_hide_welcome">Hide the welcome text at the top of the home hub</string>
     <string name="settings_appearance_heading">Appearance</string>
     <string name="settings_appearance_system">System</string>
