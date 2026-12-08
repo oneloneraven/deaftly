@@ -55,7 +55,8 @@ import com.oneloneraven.deaftly.ui.hub.HubScreen
 import com.oneloneraven.deaftly.ui.ocr.OcrActions
 import com.oneloneraven.deaftly.ui.ocr.OcrCameraContent
 import com.oneloneraven.deaftly.ui.ocr.OcrContent
-import com.oneloneraven.deaftly.ui.settings.SettingsScreen
+import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
+import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowContent
@@ -286,7 +287,7 @@ open class WebsiteScreenshotTest {
     fun settings() {
         val settings = FakeSettingsRepository(ChatProfile("Me", ColourRole.Blue), names = EXAMPLE_NAMES)
         val viewModel = SettingsViewModel(settings, FakeTemplateRepository(emptyList(), emptyList()))
-        shot { SettingsScreen(viewModel, onClose = {}) }
+        shot { SettingsPageScreen(SettingsSection.Templates, viewModel, onBack = {}) }
     }
 
     @Test

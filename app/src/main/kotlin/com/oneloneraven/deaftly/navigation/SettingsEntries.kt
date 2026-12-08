@@ -5,7 +5,9 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.oneloneraven.deaftly.AppContainer
+import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsScreen
+import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsScreen
 import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsViewModel
@@ -15,11 +17,16 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(
     backStack: NavBackStack<NavKey>,
 ) {
     entry<Route.Settings> {
+        SettingsScreen(onClose = backStack::closeModule, onOpen = { backStack.add(it.route()) })
+    }
+    entry<Route.SettingsPage> { page ->
         val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
-        SettingsScreen(viewModel, onClose = backStack::closeModule, onOpenVoiceTyping = { backStack.add(Route.VoiceTyping) })
+        SettingsPageScreen(page.section, viewModel, onBack = { backStack.removeLastOrNull() })
     }
     entry<Route.VoiceTyping> {
         val viewModel = viewModel<VoiceTypingSettingsViewModel>(factory = container.voiceTypingSettingsViewModelFactory)
         VoiceTypingSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
     }
 }
+
+private fun SettingsSection.route(): Route = if (this == SettingsSection.VoiceTyping) Route.VoiceTyping else Route.SettingsPage(this)

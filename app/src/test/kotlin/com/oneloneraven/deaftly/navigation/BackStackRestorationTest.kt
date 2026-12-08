@@ -59,11 +59,14 @@ class BackStackRestorationTest {
     fun theBackStackSurvivesRecreation() {
         getStarted()
         composeRule.onNodeWithContentDescription(text(R.string.route_settings)).performClick()
-        composeRule.onNodeWithText(text(R.string.route_settings)).assertExists()
+        composeRule.onNodeWithText(text(R.string.settings_appearance_heading)).performClick()
+        composeRule.onNodeWithText(text(R.string.settings_high_contrast)).assertExists()
 
         composeRule.activityRule.scenario.recreate()
 
-        composeRule.onNodeWithText(text(R.string.settings_names_heading).uppercase()).assertExists()
+        composeRule.onNodeWithText(text(R.string.settings_high_contrast)).assertExists()
+        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription(text(R.string.close)).assertExists()
     }
 

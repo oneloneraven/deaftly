@@ -17,7 +17,8 @@ import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.home.HomeViewModel
 import com.oneloneraven.deaftly.ui.home.TemplatesScreen
 import com.oneloneraven.deaftly.ui.hub.HubScreen
-import com.oneloneraven.deaftly.ui.settings.SettingsScreen
+import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
+import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
@@ -61,7 +62,7 @@ class LocalisedScreenshotTest {
     private fun settings(dark: Boolean) {
         val repository = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green), ShowScheme.YellowOnBlack)
         val viewModel = SettingsViewModel(repository, FakeTemplateRepository(templates))
-        capture(dark) { SettingsScreen(viewModel, onClose = {}) }
+        capture(dark) { SettingsPageScreen(SettingsSection.Templates, viewModel, onBack = {}) }
     }
 
     @Test

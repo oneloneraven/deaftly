@@ -59,6 +59,9 @@ private val HubHelpGlyph = 18.dp
 private val HubHelpGlyphInset = 7.dp
 private val HubHelpTargetOutset = (HubInfoTarget - HubHelpTab) / 2
 private val CardMinHeight = 48.dp
+private val NavigationCardMinHeight = 72.dp
+private val NavigationCardIconSize = 28.dp
+private val NavigationCardChevronSize = 20.dp
 private val AddIconSize = 22.sp
 
 @Composable
@@ -199,6 +202,39 @@ fun HubCard(
                     .size(HubInfoTarget)
                     .clickable(interactionSource = helpInteraction, indication = null, role = Role.Button, onClick = onInfo)
                     .semantics { contentDescription = infoLabel },
+        )
+    }
+}
+
+@Composable
+fun NavigationCard(
+    title: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = Deaftly.shapes.card
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = NavigationCardMinHeight)
+                .clip(shape)
+                .background(Deaftly.colors.accentSoft, shape)
+                .border(HubCardOutline, Deaftly.colors.cardOutline, shape)
+                .clickable(role = Role.Button, onClick = onClick)
+                .semantics(mergeDescendants = true) {}
+                .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space16),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
+    ) {
+        Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(NavigationCardIconSize), tint = Deaftly.colors.accent)
+        Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink, modifier = Modifier.weight(1f))
+        Icon(
+            imageVector = DeaftlyIcons.Chevron,
+            contentDescription = null,
+            modifier = Modifier.size(NavigationCardChevronSize),
+            tint = Deaftly.colors.inkSecondary,
         )
     }
 }

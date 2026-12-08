@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.navigation
 
 import androidx.navigation3.runtime.NavKey
 import com.oneloneraven.deaftly.feedback.FeedbackKind
+import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -57,6 +58,11 @@ sealed interface Route : NavKey {
 
     @Serializable
     data object Settings : Route
+
+    @Serializable
+    data class SettingsPage(
+        val section: SettingsSection,
+    ) : Route
 
     @Serializable
     data object VoiceTyping : Route
