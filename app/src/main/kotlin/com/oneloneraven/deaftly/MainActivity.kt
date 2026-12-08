@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.navigation.AppNavigation
@@ -17,9 +16,7 @@ import com.oneloneraven.deaftly.navigation.AppShortcut
 import com.oneloneraven.deaftly.ui.show.LocalVolumeKeys
 import com.oneloneraven.deaftly.ui.show.VolumeKeys
 import com.oneloneraven.deaftly.ui.theme.AppTheme
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.runBlocking
 
 class MainActivity : AppCompatActivity() {
     private var shortcut by mutableStateOf<AppShortcut?>(null)
@@ -32,13 +29,14 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) shortcut = AppShortcut.from(intent)
         val container = (application as DeaftlyApplication).container
         container.startReadingSavedChats()
-        val appearance = container.settingsRepository.appearance
-        val storedHighContrast = runBlocking { appearance.first().highContrast }
+        val highContrastFlow = container.settingsRepository.appearance.map { it.highContrast }
         setContent {
-            val highContrast by remember { appearance.map { it.highContrast } }.collectAsStateWithLifecycle(storedHighContrast)
-            AppTheme(highContrast = highContrast) {
-                CompositionLocalProvider(LocalVolumeKeys provides volumeKeys) {
-                    AppNavigation(container, shortcut?.route, onShortcutHandled = { shortcut = null })
+            val highContrast by highContrastFlow.collectAsStateWithLifecycle(initialValue = null)
+            highContrast?.let { contrast ->
+                AppTheme(highContrast = contrast) {
+                    CompositionLocalProvider(LocalVolumeKeys provides volumeKeys) {
+                        AppNavigation(container, shortcut?.route, onShortcutHandled = { shortcut = null })
+                    }
                 }
             }
         }
