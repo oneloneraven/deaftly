@@ -69,7 +69,7 @@ class SettingsScreenTest {
     @Test
     fun showsTheStoredChoices() {
         composeRule.onNodeWithText("Split screen").assertDoesNotExist()
-        composeRule.onNodeWithText("White on black").assertIsSelected()
+        composeRule.onNodeWithContentDescription("White on black").assertIsSelected()
         composeRule
             .onNode(hasSetTextAction() and hasText("Name (optional)", substring = true))
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Alex")))
@@ -94,10 +94,11 @@ class SettingsScreenTest {
 
     @Test
     fun choosingAShowSchemeSavesIt() {
-        composeRule.onNodeWithText("Yellow on black").performClick()
+        composeRule.onNodeWithContentDescription("Yellow on black").performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("Yellow on black").assertIsSelected()
+        composeRule.onNodeWithContentDescription("Yellow on black").assertIsSelected()
+        composeRule.onNodeWithContentDescription("White on black").assertIsNotSelected()
         composeRule.onNodeWithText("Settings").assertIsDisplayed()
     }
 
