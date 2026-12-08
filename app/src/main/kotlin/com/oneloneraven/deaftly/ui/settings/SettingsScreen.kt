@@ -51,14 +51,9 @@ import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
-import com.oneloneraven.deaftly.ui.show.labelRes
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
-import com.oneloneraven.deaftly.ui.theme.colours
 import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
-
-private val SwatchWidth = 48.dp
-private val SwatchHeight = 36.dp
 
 @Composable
 fun SettingsScreen(
@@ -99,29 +94,16 @@ private fun SettingsContent(
         NamesSection(state, viewModel)
         ChatSection(state, viewModel)
         Section(stringResource(R.string.settings_scheme_heading)) {
-            val current = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current)
-            ShowScheme.entries.forEach { scheme ->
-                ChoiceRow(
-                    selected = scheme == current,
-                    label = stringResource(scheme.labelRes()).replaceFirstChar { it.uppercase() },
-                    hint = null,
-                    onClick = { viewModel.setShowScheme(scheme) },
-                    leading = { SchemeSwatch(scheme) },
-                )
-            }
+            ShowSchemePicker(
+                selected = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current),
+                onSelect = viewModel::setShowScheme,
+            )
         }
         Section(stringResource(R.string.settings_voice_heading)) {
             NavigationLink(text = stringResource(R.string.settings_voice_open), onClick = onOpenVoiceTyping)
         }
         Section(stringResource(R.string.settings_appearance_heading)) {
-            ThemeMode.entries.forEach { mode ->
-                ChoiceRow(
-                    selected = mode == state.themeMode,
-                    label = stringResource(mode.labelRes()),
-                    hint = if (mode == ThemeMode.System) stringResource(R.string.settings_appearance_system_hint) else null,
-                    onClick = { viewModel.setThemeMode(mode) },
-                )
-            }
+            ThemePicker(selected = state.themeMode, highContrast = state.highContrast, onSelect = viewModel::setThemeMode)
             CheckRow(
                 checked = state.highContrast,
                 label = stringResource(R.string.settings_high_contrast),
@@ -251,25 +233,3 @@ private fun NameInput(
         },
     )
 }
-
-@Composable
-private fun SchemeSwatch(scheme: ShowScheme) {
-    val colours = scheme.colours
-    Box(
-        modifier =
-            Modifier
-                .size(width = SwatchWidth, height = SwatchHeight)
-                .background(colours.background, Deaftly.shapes.controlSmall)
-                .border(RowBorder, Deaftly.colors.outline, Deaftly.shapes.controlSmall),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = stringResource(R.string.settings_swatch_glyph), style = MaterialTheme.typography.labelLarge, color = colours.text)
-    }
-}
-
-private fun ThemeMode.labelRes(): Int =
-    when (this) {
-        ThemeMode.System -> R.string.settings_appearance_system
-        ThemeMode.Light -> R.string.settings_appearance_light
-        ThemeMode.Dark -> R.string.settings_appearance_dark
-    }
