@@ -213,7 +213,8 @@ private fun Group(
             text = stringResource(heading),
             style = MaterialTheme.typography.titleLarge,
             color = Deaftly.colors.ink,
-            modifier = Modifier.semantics { heading() },
+            // Lines up with the wordmark, which the header insets 4 dp further than the cards.
+            modifier = Modifier.padding(start = Deaftly.spacing.space4).semantics { heading() },
         )
         options.chunked(grid.perRow).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
