@@ -28,6 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -35,6 +37,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -63,6 +66,8 @@ private val NavigationCardMinHeight = 72.dp
 private val NavigationCardIconSize = 28.dp
 private val NavigationCardChevronSize = 20.dp
 private val AddIconSize = 22.sp
+private val PinnedEdge = 8.dp
+private val PinnedIconSize = 18.dp
 
 @Composable
 fun ListCard(
@@ -73,27 +78,46 @@ fun ListCard(
     onLongClick: (() -> Unit)? = null,
     onLongClickLabel: String? = null,
     customActions: List<CustomAccessibilityAction> = emptyList(),
+    pinned: String? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val shape = Deaftly.shapes.cardSmall
     val previewText = rememberPreview(preview)
-    Column(
+    val edge = Deaftly.colors.accent
+    Row(
         modifier =
             modifier
                 .fillMaxWidth()
                 .heightIn(min = CardMinHeight)
                 .clip(shape)
                 .background(Deaftly.colors.surface, shape)
+                .drawBehind { if (pinned != null) drawRect(edge, size = Size(PinnedEdge.toPx(), size.height)) }
                 .combinedClickable(
                     role = Role.Button,
                     onLongClickLabel = onLongClickLabel,
                     onLongClick = onLongClick,
                     onClick = onClick,
-                ).semantics { this.customActions = customActions }
-                .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space14),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+                ).semantics {
+                    this.customActions = customActions
+                    if (pinned != null) stateDescription = pinned
+                }.padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space14),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
-        Text(text = previewText, style = MaterialTheme.typography.bodySmall, color = Deaftly.colors.inkSecondary)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
+                if (pinned != null) {
+                    Icon(
+                        DeaftlyIcons.Pin,
+                        contentDescription = null,
+                        modifier = Modifier.size(PinnedIconSize),
+                        tint = Deaftly.colors.accent,
+                    )
+                }
+                Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
+            }
+            Text(text = previewText, style = MaterialTheme.typography.bodySmall, color = Deaftly.colors.inkSecondary)
+        }
+        trailing?.invoke()
     }
 }
 

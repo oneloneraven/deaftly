@@ -51,6 +51,7 @@ fun TemplatesScreen(
                 viewModel::onClearSearch,
                 viewModel::onCategorySelected,
                 viewModel::setPinned,
+                viewModel::movePinned,
                 viewModel::setCategory,
                 viewModel::delete,
             )
@@ -96,15 +97,10 @@ fun TemplatesContent(
             template = optionsTemplate,
             categories = state.categories,
             actions =
-                TemplateOptionActions(
-                    onSetPinned = { actions.onSetPinned(optionsTemplate.id, it) },
-                    onSetCategory = { actions.onSetCategory(optionsTemplate.id, it) },
-                    onEdit = { actions.onNavigate(Route.Editor(optionsTemplate.id)) },
-                    onDelete = {
-                        deleting = optionsTemplate.id
-                        optionsFor = null
-                    },
-                ),
+                optionActions(optionsTemplate.id, state.pinned, actions) {
+                    deleting = optionsTemplate.id
+                    optionsFor = null
+                },
             onDismiss = { optionsFor = null },
         )
     }
@@ -118,6 +114,24 @@ fun TemplatesContent(
             onDismiss = { deleting = null },
         )
     }
+}
+
+private fun optionActions(
+    id: String,
+    pinned: List<HomeTemplate>,
+    actions: HomeActions,
+    onDelete: () -> Unit,
+): TemplateOptionActions {
+    val index = pinned.indexOfFirst { it.id == id }
+    val position = PinPosition(index, pinned.size).takeIf { index >= 0 }
+    return TemplateOptionActions(
+        onSetPinned = { actions.onSetPinned(id, it) },
+        onSetCategory = { actions.onSetCategory(id, it) },
+        onEdit = { actions.onNavigate(Route.Editor(id)) },
+        onDelete = onDelete,
+        onMoveUp = position?.takeIf { it.canMoveUp }?.let { { actions.onMovePinned(id, it.index - 1) } },
+        onMoveDown = position?.takeIf { it.canMoveDown }?.let { { actions.onMovePinned(id, it.index + 1) } },
+    )
 }
 
 @Composable

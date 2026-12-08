@@ -31,6 +31,8 @@ class DataStoreTemplateRepositoryTest {
 
     private suspend fun DataStoreTemplateRepository.all() = templates.first()
 
+    private suspend fun DataStoreTemplateRepository.pinnedIds() = pinnedOrder.first()
+
     @Test
     fun startsWithTheBuiltInTemplates() =
         runTest {
@@ -131,6 +133,57 @@ class DataStoreTemplateRepositoryTest {
 
             repository.setPinned(menu.id, false)
             assertFalse(repository.all().first { it.id == menu.id }.pinned)
+        }
+
+    @Test
+    fun aNewlyPinnedTemplateGoesToTheBottomOfPinned() =
+        runTest {
+            val repository = repository(backgroundScope)
+            repository.add(mine)
+
+            repository.setPinned(mine.id, true)
+            repository.setPinned(menu.id, true)
+
+            assertEquals(listOf(greeting.id, mine.id, menu.id), repository.pinnedIds())
+        }
+
+    @Test
+    fun thePinnedOrderSurvivesAFreshStoreAndTheBuiltInReconciler() =
+        runTest {
+            val firstRun = Job()
+            val first = repository(CoroutineScope(firstRun))
+            first.setPinned(menu.id, true)
+            first.setPinnedOrder(listOf(menu.id, greeting.id))
+            firstRun.cancelAndJoin()
+
+            assertEquals(listOf(menu.id, greeting.id), repository(backgroundScope).pinnedIds())
+        }
+
+    @Test
+    fun unpinningAndPinningAgainPutsATemplateAtTheBottom() =
+        runTest {
+            val repository = repository(backgroundScope)
+            repository.setPinned(menu.id, true)
+            repository.setPinnedOrder(listOf(menu.id, greeting.id))
+
+            repository.setPinned(menu.id, false)
+            repository.setPinned(menu.id, true)
+
+            assertEquals(listOf(greeting.id, menu.id), repository.pinnedIds())
+        }
+
+    @Test
+    fun deletingAPinnedTemplateDropsItFromTheOrder() =
+        runTest {
+            val repository = repository(backgroundScope)
+            repository.add(mine)
+            repository.setPinned(mine.id, true)
+
+            repository.delete(mine.id)
+            repository.add(mine)
+            repository.setPinned(mine.id, true)
+
+            assertEquals(listOf(greeting.id, mine.id), repository.pinnedIds())
         }
 
     @Test

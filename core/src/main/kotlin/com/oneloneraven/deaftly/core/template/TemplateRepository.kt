@@ -5,6 +5,8 @@ import kotlinx.coroutines.flow.Flow
 public interface TemplateRepository {
     public val templates: Flow<List<Template>>
 
+    public val pinnedOrder: Flow<List<String>>
+
     public val hiddenBuiltInCount: Flow<Int>
 
     public val editedBuiltInCount: Flow<Int>
@@ -24,6 +26,8 @@ public interface TemplateRepository {
         id: String,
         pinned: Boolean,
     )
+
+    public suspend fun setPinnedOrder(ids: List<String>)
 
     public suspend fun setCategory(
         id: String,

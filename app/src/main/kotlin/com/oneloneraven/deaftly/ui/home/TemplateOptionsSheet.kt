@@ -47,6 +47,8 @@ data class TemplateOptionActions(
     val onSetCategory: (String) -> Unit,
     val onEdit: () -> Unit,
     val onDelete: () -> Unit,
+    val onMoveUp: (() -> Unit)? = null,
+    val onMoveDown: (() -> Unit)? = null,
 )
 
 @Composable
@@ -75,6 +77,8 @@ fun TemplateOptionsSheet(
                         onDismiss()
                     },
                     onDelete = actions.onDelete,
+                    onMoveUp = actions.onMoveUp?.let { move -> { move().also { onDismiss() } } },
+                    onMoveDown = actions.onMoveDown?.let { move -> { move().also { onDismiss() } } },
                 ),
         )
     }
@@ -96,6 +100,12 @@ fun ColumnScope.TemplateOptionsContent(
             onClick = { actions.onSetPinned(!template.pinned) },
             modifier = Modifier.fillMaxWidth(),
         )
+        actions.onMoveUp?.let {
+            SecondaryButton(text = stringResource(R.string.template_move_up), onClick = it, modifier = Modifier.fillMaxWidth())
+        }
+        actions.onMoveDown?.let {
+            SecondaryButton(text = stringResource(R.string.template_move_down), onClick = it, modifier = Modifier.fillMaxWidth())
+        }
         SecondaryButton(
             text = stringResource(R.string.template_edit),
             onClick = actions.onEdit,

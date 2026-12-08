@@ -103,6 +103,17 @@ object DeaftlyIcons {
         )
     }
 
+    val Pin: ImageVector by lazy { strokeIcon("Pin", "M8 3h8", "M9 3v6l-3 4h12l-3-4V3", "M12 13v8") }
+
+    val DragHandle: ImageVector by lazy {
+        fillIcon(
+            "DragHandle",
+            "M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0zM13 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0z " +
+                "M7 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0zM13 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0z " +
+                "M7 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0zM13 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0z",
+        )
+    }
+
     val Search: ImageVector by lazy {
         strokeIcon("Search", "M18 11a7 7 0 1 0-14 0 7 7 0 1 0 14 0", "M20 20l-3.5-3.5")
     }

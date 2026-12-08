@@ -42,7 +42,7 @@ class HomeViewModel(
     private val selectedCategory = MutableStateFlow<String?>(null)
 
     val state: StateFlow<HomeUiState> =
-        combine(repository.templates, query, selectedCategory, ::buildState)
+        combine(repository.templates, repository.pinnedOrder, query, selectedCategory, ::buildState)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
 
     fun onQueryChange(value: String) {
@@ -62,6 +62,21 @@ class HomeViewModel(
         pinned: Boolean,
     ) {
         viewModelScope.launch { repository.setPinned(id, pinned) }
+    }
+
+    fun movePinned(
+        id: String,
+        to: Int,
+    ) {
+        val visible = state.value.pinned.map { it.id }
+        val from = visible.indexOf(id)
+        if (from < 0 || to !in visible.indices || to == from) return
+        val anchor = visible[to]
+        viewModelScope.launch {
+            val others = repository.pinnedOrder.first() - id
+            val at = others.indexOf(anchor) + if (to > from) 1 else 0
+            repository.setPinnedOrder(others.take(at) + id + others.drop(at))
+        }
     }
 
     fun setCategory(
@@ -86,6 +101,7 @@ class HomeViewModel(
 
     private fun buildState(
         templates: List<Template>,
+        pinnedOrder: List<String>,
         query: String,
         selected: String?,
     ): HomeUiState {
@@ -97,7 +113,7 @@ class HomeViewModel(
                 .partition { it.pinned }
         return HomeUiState(
             isLoading = false,
-            pinned = pinned.map(::toHomeTemplate),
+            pinned = pinned.sortedBy { pinnedOrder.indexOf(it.id) }.map(::toHomeTemplate),
             categories = categories,
             selectedCategory = category,
             query = query,
