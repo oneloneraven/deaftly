@@ -32,6 +32,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.ui.chat.isMessageField
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
+import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -400,11 +401,29 @@ class AppNavigationTest {
         showApp()
 
         composeRule.onNodeWithContentDescription(text(R.string.route_settings)).performClick()
-        composeRule.onNodeWithText(text(R.string.settings_names_heading).uppercase()).assertExists()
+        composeRule.onNodeWithText(text(R.string.settings_appearance_heading)).assertExists()
         composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText(text(R.string.settings_names_heading).uppercase()).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.settings_appearance_heading)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.hub_side_by_side)).assertExists()
+    }
+
+    @Test
+    fun aSettingsPageGoesBackToTheSettingsHubAndCloseThenReturnsHome() {
+        showApp()
+        composeRule.onNodeWithContentDescription(text(R.string.route_settings)).performClick()
+        composeRule.onNodeWithText(text(R.string.settings_appearance_heading)).performClick()
+        composeRule.onNodeWithText(text(R.string.settings_high_contrast)).assertExists()
+
+        composeRule.onNodeWithContentDescription(text(R.string.back)).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText(text(R.string.settings_high_contrast)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.settings_voice_heading)).performClick()
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithContentDescription(text(R.string.close)).performClick()
         composeRule.onNodeWithText(text(R.string.hub_side_by_side)).assertExists()
     }
 
@@ -656,6 +675,7 @@ class AppNavigationTest {
                 Route.Editor(),
                 Route.Ocr("order-food", "menu item"),
                 Route.Settings,
+                Route.SettingsPage(SettingsSection.Chat),
                 Route.Help,
                 Route.HelpPage("templates"),
                 Route.Share,

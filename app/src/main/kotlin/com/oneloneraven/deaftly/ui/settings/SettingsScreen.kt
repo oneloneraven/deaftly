@@ -46,7 +46,7 @@ import com.oneloneraven.deaftly.ui.chat.LabelledTextField
 import com.oneloneraven.deaftly.ui.chat.NameField
 import com.oneloneraven.deaftly.ui.chat.PARTICIPANT_NAME_MAX_LENGTH
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
-import com.oneloneraven.deaftly.ui.components.NavigationLink
+import com.oneloneraven.deaftly.ui.components.NavigationCard
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
@@ -57,11 +57,9 @@ import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 
 @Composable
 fun SettingsScreen(
-    viewModel: SettingsViewModel,
     onClose: () -> Unit,
-    onOpenVoiceTyping: () -> Unit = {},
+    onOpen: (SettingsSection) -> Unit,
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(
@@ -70,52 +68,96 @@ fun SettingsScreen(
                 navigationIcon = DeaftlyIcons.Close,
                 navigationLabel = stringResource(R.string.close),
             )
-            when (val current = state) {
-                SettingsUiState.Loading -> Unit
-                is SettingsUiState.Ready -> SettingsContent(current, viewModel, onOpenVoiceTyping)
+            Column(
+                modifier =
+                    Modifier
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
+            ) {
+                SettingsSection.entries.forEach { section ->
+                    NavigationCard(title = stringResource(section.title), icon = section.icon, onClick = { onOpen(section) })
+                }
             }
         }
     }
 }
 
 @Composable
-private fun SettingsContent(
+fun SettingsPageScreen(
+    section: SettingsSection,
+    viewModel: SettingsViewModel,
+    onBack: () -> Unit,
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    Surface(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.safeDrawingPadding()) {
+            DeaftlyTopBar(title = stringResource(section.title), onNavigate = onBack)
+            val ready = state as? SettingsUiState.Ready ?: return@Column
+            Column(
+                modifier =
+                    Modifier
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
+            ) {
+                SectionContent(section, ready, viewModel)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionContent(
+    section: SettingsSection,
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
-    onOpenVoiceTyping: () -> Unit,
 ) {
-    Column(
-        modifier =
-            Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
-    ) {
-        NamesSection(state, viewModel)
-        ChatSection(state, viewModel)
-        Section(stringResource(R.string.settings_scheme_heading)) {
-            ShowSchemePicker(
-                selected = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current),
-                onSelect = viewModel::setShowScheme,
-            )
+    when (section) {
+        SettingsSection.Templates -> {
+            NamesSection(state, viewModel)
+            if (state.hiddenBuiltIns > 0 || state.editedBuiltIns > 0) RestoreBuiltIns(state, viewModel)
         }
-        Section(stringResource(R.string.settings_voice_heading)) {
-            NavigationLink(text = stringResource(R.string.settings_voice_open), onClick = onOpenVoiceTyping)
+
+        SettingsSection.Chat -> {
+            ChatSection(state, viewModel)
         }
-        Section(stringResource(R.string.settings_appearance_heading)) {
-            ThemePicker(selected = state.themeMode, highContrast = state.highContrast, onSelect = viewModel::setThemeMode)
-            CheckRow(
-                checked = state.highContrast,
-                label = stringResource(R.string.settings_high_contrast),
-                onChange = viewModel::setHighContrast,
-            )
-            CheckRow(
-                checked = state.welcomeHidden,
-                label = stringResource(R.string.settings_hide_welcome),
-                onChange = viewModel::setWelcomeHidden,
-            )
+
+        SettingsSection.Show -> {
+            PageGroup {
+                ShowSchemePicker(
+                    selected = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current),
+                    onSelect = viewModel::setShowScheme,
+                )
+            }
         }
-        if (state.hiddenBuiltIns > 0 || state.editedBuiltIns > 0) RestoreBuiltIns(state, viewModel)
+
+        SettingsSection.Appearance -> {
+            AppearanceSection(state, viewModel)
+        }
+
+        // Voice typing has its own screen and view model, reached through Route.VoiceTyping.
+        SettingsSection.VoiceTyping -> {}
+    }
+}
+
+@Composable
+private fun AppearanceSection(
+    state: SettingsUiState.Ready,
+    viewModel: SettingsViewModel,
+) {
+    PageGroup {
+        ThemePicker(selected = state.themeMode, highContrast = state.highContrast, onSelect = viewModel::setThemeMode)
+        CheckRow(
+            checked = state.highContrast,
+            label = stringResource(R.string.settings_high_contrast),
+            onChange = viewModel::setHighContrast,
+        )
+        CheckRow(
+            checked = state.welcomeHidden,
+            label = stringResource(R.string.settings_hide_welcome),
+            onChange = viewModel::setWelcomeHidden,
+        )
     }
 }
 
@@ -165,7 +207,7 @@ private fun NamesSection(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
 ) {
-    Section(stringResource(R.string.settings_names_heading)) {
+    PageGroup {
         Text(
             text = stringResource(R.string.settings_names_hint),
             style = MaterialTheme.typography.bodySmall,
@@ -196,7 +238,7 @@ private fun ChatSection(
     viewModel: SettingsViewModel,
 ) {
     var name by rememberSaveable { mutableStateOf(state.profile.name.orEmpty()) }
-    Section(stringResource(R.string.settings_chat_heading)) {
+    PageGroup {
         CheckRow(
             checked = state.names.useFirstNameInChats,
             label = stringResource(R.string.settings_use_first_name),

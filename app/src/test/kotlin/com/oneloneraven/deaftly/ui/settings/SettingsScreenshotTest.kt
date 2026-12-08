@@ -35,13 +35,34 @@ class SettingsScreenshotTest {
         dark: Boolean,
         highContrast: Boolean = false,
     ) {
-        val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green), ShowScheme.YellowOnBlack)
-        val templates = FakeTemplateRepository(emptyList(), listOf(Template("a", "A", "Everyday", "Hello", builtIn = true)))
-        val viewModel = SettingsViewModel(settings, templates)
-        composeRule.setContent { AppTheme(darkTheme = dark, highContrast = highContrast) { SettingsScreen(viewModel, onClose = {}) } }
+        composeRule.setContent { AppTheme(darkTheme = dark, highContrast = highContrast) { SettingsScreen(onClose = {}, onOpen = {}) } }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }
+
+    private fun capturePage(
+        section: SettingsSection,
+        dark: Boolean = false,
+    ) {
+        val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green), ShowScheme.YellowOnBlack)
+        val templates = FakeTemplateRepository(emptyList(), listOf(Template("a", "A", "Everyday", "Hello", builtIn = true)))
+        val viewModel = SettingsViewModel(settings, templates)
+        composeRule.setContent { AppTheme(darkTheme = dark) { SettingsPageScreen(section, viewModel, onBack = {}) } }
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage()
+    }
+
+    @Test
+    fun templatesPageLightTheme() = capturePage(SettingsSection.Templates)
+
+    @Test
+    fun chatPageDarkTheme() = capturePage(SettingsSection.Chat, dark = true)
+
+    @Test
+    fun showPageLightTheme() = capturePage(SettingsSection.Show)
+
+    @Test
+    fun appearancePageLightTheme() = capturePage(SettingsSection.Appearance)
 
     @Test
     fun lightTheme() = capture(dark = false)

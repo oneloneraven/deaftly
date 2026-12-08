@@ -31,6 +31,13 @@ private val RowMinHeight = 56.dp
 internal val RowBorder = 1.5.dp
 
 @Composable
+internal fun PageGroup(content: @Composable () -> Unit) {
+    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
+        content()
+    }
+}
+
+@Composable
 internal fun Section(
     title: String,
     content: @Composable () -> Unit,

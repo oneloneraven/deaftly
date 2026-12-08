@@ -5,11 +5,15 @@ order: 9
 
 # Settings
 
+Settings opens on a list of sections. Tap a section to open it, and tap back to return to the list. Tap close on the list to leave Settings.
+
 ## Templates
 
 **First name** and **Last name** are used to fill in your name on templates such as Check in, so you don't have to type it each time. You can still change it on any message, and that only affects that message. Tick **My legal name is different** if the name on your documents isn't your first name and last name, then type your **Full legal name**. Leave them all blank and the name gaps start empty.
 
 Your names stay on this device.
+
+**Restore built-in templates** brings back any built-in templates you've deleted. If you've edited any built-in templates, it asks whether to restore those too: **Restore all** replaces your changes with the version that came with Deaftly, and **Keep my changes** leaves them as they are. This only appears when you've deleted or edited a built-in template.
 
 ## Chat
 
@@ -28,7 +32,3 @@ Choose **Light**, **Dark** or **System**. System matches your device's light or 
 Tick **High contrast** for stronger text, borders and colours. It works with Light, Dark and System.
 
 Tick **Hide the welcome text at the top of the home hub** to start the home screen with the options instead.
-
-## Built-in templates
-
-**Restore built-in templates** brings back any built-in templates you've deleted. If you've edited any built-in templates, it asks whether to restore those too: **Restore all** replaces your changes with the version that came with Deaftly, and **Keep my changes** leaves them as they are. This section only appears when you've deleted or edited a built-in template.

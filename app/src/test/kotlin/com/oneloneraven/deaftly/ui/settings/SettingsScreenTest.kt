@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.settings
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -56,20 +57,29 @@ class SettingsScreenTest {
     private val edited = other.copy(body = "See you")
     private val templates = FakeTemplateRepository(listOf(edited), listOf(builtIn, other))
     private var closes = 0
-    private var markingOpened = 0
+    private var backs = 0
+    private val opened = mutableListOf<SettingsSection>()
 
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
+    }
+
+    private fun hub() {
+        composeRule.setContent { AppTheme { SettingsScreen(onClose = { closes++ }, onOpen = { opened += it }) } }
+        composeRule.waitForIdle()
+    }
+
+    private fun page(section: SettingsSection) {
         val viewModel = SettingsViewModel(settings, templates)
-        composeRule.setContent { AppTheme { SettingsScreen(viewModel, onClose = { closes++ }, onOpenVoiceTyping = { markingOpened++ }) } }
+        composeRule.setContent { AppTheme { SettingsPageScreen(section, viewModel, onBack = { backs++ }) } }
         composeRule.waitForIdle()
     }
 
     @Test
     fun showsTheStoredChoices() {
+        page(SettingsSection.Chat)
         composeRule.onNodeWithText("Split screen").assertDoesNotExist()
-        composeRule.onNodeWithContentDescription("White on black").assertIsSelected()
         composeRule
             .onNode(hasSetTextAction() and hasText("Name (optional)", substring = true))
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Alex")))
@@ -78,6 +88,7 @@ class SettingsScreenTest {
 
     @Test
     fun editingTheNameKeepsTheColour() {
+        page(SettingsSection.Chat)
         composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).performTextReplacement("Sam")
         composeRule.waitForIdle()
 
@@ -86,6 +97,7 @@ class SettingsScreenTest {
 
     @Test
     fun pickingAColourKeepsTheName() {
+        page(SettingsSection.Chat)
         composeRule.onAllNodesWithContentDescription("Red")[0].performClick()
         composeRule.waitForIdle()
 
@@ -94,16 +106,17 @@ class SettingsScreenTest {
 
     @Test
     fun choosingAShowSchemeSavesIt() {
+        page(SettingsSection.Show)
         composeRule.onNodeWithContentDescription("Yellow on black").performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithContentDescription("Yellow on black").assertIsSelected()
         composeRule.onNodeWithContentDescription("White on black").assertIsNotSelected()
-        composeRule.onNodeWithText("Settings").assertIsDisplayed()
     }
 
     @Test
     fun restoreAsksAboutEditsAndKeepingThemBringsBackOnlyHiddenOnes() {
+        page(SettingsSection.Templates)
         composeRule
             .onNodeWithText("Restore built-in templates")
             .performScrollTo()
@@ -122,6 +135,7 @@ class SettingsScreenTest {
 
     @Test
     fun restoringAllUndoesEditsAndThenHidesTheSection() {
+        page(SettingsSection.Templates)
         composeRule
             .onNodeWithText("Restore built-in templates")
             .performScrollTo()
@@ -137,6 +151,7 @@ class SettingsScreenTest {
 
     @Test
     fun appearanceOffersSystemLightAndDarkWithSystemSelectedByDefault() {
+        page(SettingsSection.Appearance)
         listOf("System", "Light", "Dark").forEach { composeRule.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
 
         composeRule.onNodeWithText("System").assertIsSelected()
@@ -146,6 +161,7 @@ class SettingsScreenTest {
 
     @Test
     fun choosingDarkSavesItAndSelectsIt() {
+        page(SettingsSection.Appearance)
         composeRule.onNodeWithText("Dark").performScrollTo().performClick()
         composeRule.waitForIdle()
 
@@ -156,6 +172,7 @@ class SettingsScreenTest {
 
     @Test
     fun closeLeavesTheScreen() {
+        hub()
         composeRule.onNodeWithContentDescription("Close").performClick()
 
         assertEquals(1, closes)
@@ -163,6 +180,7 @@ class SettingsScreenTest {
 
     @Test
     fun theFirstNameAndLastNameSave() {
+        page(SettingsSection.Templates)
         composeRule.onNode(hasSetTextAction() and hasText("First name")).performTextReplacement("Amira")
         composeRule.onNode(hasSetTextAction() and hasText("Last name")).performTextReplacement("Hassan")
         composeRule.waitForIdle()
@@ -172,6 +190,7 @@ class SettingsScreenTest {
 
     @Test
     fun theLegalNameFieldAppearsOnlyWhileTheBoxIsTicked() {
+        page(SettingsSection.Templates)
         composeRule.onNodeWithText("Full legal name").assertDoesNotExist()
 
         composeRule.onNodeWithText("My legal name is different").performScrollTo().performClick()
@@ -194,6 +213,7 @@ class SettingsScreenTest {
 
     @Test
     fun usingTheFirstNameInChatsAlwaysHidesTheChatNameField() {
+        page(SettingsSection.Chat)
         composeRule.onNodeWithText("Use my first name in chats").performScrollTo().performClick()
         composeRule.waitForIdle()
 
@@ -208,21 +228,64 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun theSectionsAreInOrder() {
+    fun theHubListsEachSectionInOrderAsAButton() {
+        hub()
+
         val tops =
-            listOf("TEMPLATES", "CHAT", "SHOW", "VOICE TYPING", "APPEARANCE", "BUILT-IN TEMPLATES").map {
+            listOf("Templates", "Chat", "Show", "Voice typing", "Appearance").map {
                 composeRule
                     .onNodeWithText(it)
-                    .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+                    .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
                     .getBoundsInRoot()
                     .top
             }
 
         assertEquals(tops.sorted(), tops)
+        composeRule.onNodeWithText("Built-in templates").assertDoesNotExist()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun aHubCardOpensItsSection() {
+        hub()
+
+        composeRule.onNodeWithText("Appearance").performClick()
+        composeRule.onNodeWithText("Voice typing").performClick()
+
+        assertEquals(listOf(SettingsSection.Appearance, SettingsSection.VoiceTyping), opened)
+    }
+
+    @Test
+    fun aPageShowsItsTitleAndBackReturns() {
+        page(SettingsSection.Chat)
+
+        composeRule.onNodeWithText("Chat").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        assertEquals(1, backs)
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun theShowPageShowsTheStoredScheme() {
+        page(SettingsSection.Show)
+
+        composeRule.onNodeWithContentDescription("White on black").assertIsSelected()
+    }
+
+    @Test
+    fun builtInTemplatesSitOnTheTemplatesPage() {
+        page(SettingsSection.Templates)
+
+        composeRule
+            .onNodeWithText("BUILT-IN TEMPLATES")
+            .performScrollTo()
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
     }
 
     @Test
     fun hidingTheWelcomeTextSavesIt() {
+        page(SettingsSection.Appearance)
         composeRule.onNodeWithText("Hide the welcome text at the top of the home hub").performScrollTo().performClick()
         composeRule.waitForIdle()
 
@@ -232,14 +295,8 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun opensVoiceTypingSettings() {
-        composeRule.onNodeWithText("More settings").performScrollTo().performClick()
-
-        assertEquals(1, markingOpened)
-    }
-
-    @Test
     fun turningOnHighContrastSavesIt() {
+        page(SettingsSection.Appearance)
         composeRule.onNodeWithText("High contrast").performScrollTo().performClick()
         composeRule.waitForIdle()
 
