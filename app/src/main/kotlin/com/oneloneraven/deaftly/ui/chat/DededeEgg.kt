@@ -10,9 +10,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlin.math.pow
 
 private const val CHEAT_CODE = "^^dedede^^"
 private const val TICK_MILLIS = 60L
@@ -20,7 +24,11 @@ private const val WARM_UP_DIVISOR = 16
 private const val MAX_STEP_DIVISOR = 8
 private const val SLACK = 0.05f
 private const val CALM_PULSE_TICKS = 3
-private const val URGENT_PULSE_TICKS = 4
+private const val KLAXON_START_GAP_MILLIS = 120f
+private const val KLAXON_SPEED_UP = 0.85f
+private const val KLAXON_MIN_GAP_MILLIS = 25L
+private const val KLAXON_STEPS_PER_LEVEL = 2
+private const val KLAXON_CUT_MILLIS = 300L
 private const val MAX_LENGTH = 6000
 private const val CRITICAL_MASS = 0.5f
 private const val CRITICAL_MASS_FADES = 0.9f
@@ -52,6 +60,16 @@ class DededeCheat {
         running.value = false
     }
 }
+
+private val KlaxonLevels =
+    listOf(
+        HapticFeedbackType.SegmentFrequentTick,
+        HapticFeedbackType.SegmentTick,
+        HapticFeedbackType.KeyboardTap,
+        HapticFeedbackType.ContextClick,
+        HapticFeedbackType.Confirm,
+        HapticFeedbackType.LongPress,
+    )
 
 internal enum class DededeBanner { Breach, CriticalMass, Exceeded }
 
@@ -88,11 +106,11 @@ internal class DededeShow {
     }
 
     suspend fun run(haptics: HapticFeedback) {
-        grow(haptics)
-        banner = DededeBanner.Exceeded
-        repeat((EXCEEDED_MILLIS / TICK_MILLIS).toInt()) { tick ->
-            pulse(haptics, tick, urgent = true)
-            delay(TICK_MILLIS)
+        coroutineScope {
+            grow(haptics) { launch { klaxon(haptics) } }
+            banner = DededeBanner.Exceeded
+            delay(EXCEEDED_MILLIS)
+            coroutineContext.cancelChildren()
         }
         repeat((BUZZ_MILLIS / BUZZ_GAP_MILLIS).toInt()) {
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -102,7 +120,10 @@ internal class DededeShow {
         broken = true
     }
 
-    private suspend fun grow(haptics: HapticFeedback) {
+    private suspend fun grow(
+        haptics: HapticFeedback,
+        onCritical: () -> Unit,
+    ) {
         var tick = 0
         var critical = false
         while (fullness < 1f && length < MAX_LENGTH) {
@@ -113,9 +134,20 @@ internal class DededeShow {
             if (!critical && fullness >= CRITICAL_MASS) {
                 critical = true
                 banner = DededeBanner.CriticalMass
+                onCritical()
             }
             if (banner == DededeBanner.CriticalMass && fullness >= CRITICAL_MASS_FADES) banner = null
-            pulse(haptics, tick, urgent = critical)
+            if (!critical && tick % CALM_PULSE_TICKS == 0) haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+        }
+    }
+
+    private suspend fun klaxon(haptics: HapticFeedback) {
+        while (true) {
+            KlaxonLevels.flatMap { level -> List(KLAXON_STEPS_PER_LEVEL) { level } }.forEachIndexed { i, level ->
+                haptics.performHapticFeedback(level)
+                delay(maxOf(KLAXON_MIN_GAP_MILLIS, (KLAXON_START_GAP_MILLIS * KLAXON_SPEED_UP.pow(i)).toLong()))
+            }
+            delay(KLAXON_CUT_MILLIS)
         }
     }
 
@@ -141,18 +173,6 @@ internal class DededeShow {
                 CRITICAL_MASS + (1f - CRITICAL_MASS) * (elapsed - CRITICAL_MASS_MILLIS) / (FULL_MILLIS - CRITICAL_MASS_MILLIS)
             }
         }
-
-    private fun pulse(
-        haptics: HapticFeedback,
-        tick: Int,
-        urgent: Boolean,
-    ) {
-        if (urgent && tick % URGENT_PULSE_TICKS == 0) {
-            haptics.performHapticFeedback(HapticFeedbackType.Reject)
-        } else if (!urgent && tick % CALM_PULSE_TICKS == 0) {
-            haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-        }
-    }
 }
 
 @Composable

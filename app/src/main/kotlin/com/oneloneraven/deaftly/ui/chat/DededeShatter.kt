@@ -92,7 +92,10 @@ private fun shardsOf(
             val left = points[spoke]
             val right = points[(spoke + 1) % SPOKES]
             (0 until RINGS).flatMap { ring ->
-                val (a, b, c, d) = listOf(left[ring], right[ring], right[ring + 1], left[ring + 1])
+                val a = left[ring]
+                val b = right[ring]
+                val c = right[ring + 1]
+                val d = left[ring + 1]
                 when {
                     ring == 0 -> listOf(listOf(a, c, d))
                     random.nextFloat() < SPLIT_CHANCE -> listOf(listOf(a, b, c), listOf(a, c, d))

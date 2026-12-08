@@ -40,6 +40,7 @@ private const val EXCEEDED = "CRITICAL MASS EXCEEDED"
 private const val STEP_MILLIS = 100L
 private const val SHOW_LIMIT_MILLIS = 60_000L
 private const val SETTLE_MILLIS = 2_000L
+private const val BUZZ_PULSES = 32
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -92,16 +93,22 @@ class DededeScreenTest {
         val seen = mutableListOf<String>()
         var waited = 0L
         while (waited < SHOW_LIMIT_MILLIS && !(seen.lastOrNull() == EXCEEDED && !showing(EXCEEDED))) {
-            listOf(BREACH, CRITICAL_MASS, EXCEEDED).filter(::showing).forEach {
-                if (seen.lastOrNull() != it) {
-                    seen += it
-                    if (it == EXCEEDED) onExceeded()
-                }
-            }
+            note(seen, onExceeded)
             composeRule.mainClock.advanceTimeBy(STEP_MILLIS)
             waited += STEP_MILLIS
         }
         return seen
+    }
+
+    private fun note(
+        seen: MutableList<String>,
+        onExceeded: () -> Unit,
+    ) {
+        val banner = listOf(BREACH, CRITICAL_MASS, EXCEEDED).lastOrNull(::showing)
+        if (banner != null && seen.lastOrNull() != banner) {
+            seen += banner
+            if (banner == EXCEEDED) onExceeded()
+        }
     }
 
     private fun shot() = composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/${this::class.qualifiedName}.${testName.methodName}.png")
@@ -140,17 +147,16 @@ class DededeScreenTest {
     }
 
     @Test
-    fun hapticsTickThenPulseUrgentlyThenBuzzBeforeTheShatter() {
+    fun hapticsTickThenSoundTheKlaxonThenBuzzBeforeTheShatter() {
         sendCheatCode()
 
         runShow()
 
-        val urgent = haptics.indexOf(HapticFeedbackType.Reject)
-        val buzz = haptics.indexOf(HapticFeedbackType.LongPress)
-        assertTrue(urgent > 0 && buzz > urgent)
-        assertTrue(haptics.take(urgent).all { it == HapticFeedbackType.SegmentFrequentTick })
-        assertTrue(haptics.subList(urgent, buzz).all { it == HapticFeedbackType.Reject })
-        assertTrue(haptics.drop(buzz).size > 1 && haptics.drop(buzz).all { it == HapticFeedbackType.LongPress })
+        val klaxon = haptics.indexOf(HapticFeedbackType.SegmentTick)
+        assertTrue(klaxon > 0)
+        assertTrue(haptics.take(klaxon).all { it == HapticFeedbackType.SegmentFrequentTick })
+        assertTrue(HapticFeedbackType.Confirm in haptics.drop(klaxon))
+        assertTrue(haptics.takeLast(BUZZ_PULSES).all { it == HapticFeedbackType.LongPress })
     }
 
     @Test
