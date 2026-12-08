@@ -39,7 +39,8 @@ data class TranscribeUiState(
     val heard: List<Heard> = emptyList(),
     val voice: VoiceTypingState = VoiceTypingState(),
     val textSize: ChatTextSize = ChatTextSize.Default,
-    val signFacesThem: Boolean = true,
+    val bannerFacesThem: Boolean = true,
+    val bannerHidden: Boolean = false,
     val keepScreenOn: Boolean = false,
 )
 
@@ -64,14 +65,22 @@ class TranscribeViewModel(
         }
 
     val state: StateFlow<TranscribeUiState> =
-        combine(heard, voice.state, settings.chatTextSize, settings.transcribeSignFacesThem, settings.voiceTyping) {
+        combine(heard, voice.state, settings.chatTextSize, settings.transcribeBanner, settings.voiceTyping) {
             heard,
             voice,
             size,
-            facesThem,
+            banner,
             voiceTyping,
             ->
-            TranscribeUiState(heard, voice, size, facesThem, keepScreenOn = voice.listening && voiceTyping.keepScreenOn)
+            TranscribeUiState(
+                heard,
+                voice,
+                size,
+                banner.facesThem,
+                banner.hidden,
+                keepScreenOn =
+                    voice.listening && voiceTyping.keepScreenOn,
+            )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), TranscribeUiState())
 
     init {
@@ -96,8 +105,12 @@ class TranscribeViewModel(
         if (voice.state.value.on) voice.turnOff() else voice.turnOn()
     }
 
-    fun flipSign() {
-        viewModelScope.launch { settings.setTranscribeSignFacesThem(!settings.transcribeSignFacesThem.first()) }
+    fun flipBanner() {
+        viewModelScope.launch { settings.updateTranscribeBanner { it.copy(facesThem = !it.facesThem) } }
+    }
+
+    fun toggleBanner() {
+        viewModelScope.launch { settings.updateTranscribeBanner { it.copy(hidden = !it.hidden) } }
     }
 
     fun correctWord(

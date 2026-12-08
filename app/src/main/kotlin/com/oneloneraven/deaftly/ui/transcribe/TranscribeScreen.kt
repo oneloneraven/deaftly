@@ -2,6 +2,12 @@ package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.AnchoredDraggableState
+import androidx.compose.foundation.gestures.DraggableAnchors
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.anchoredDraggable
+import androidx.compose.foundation.gestures.animateTo
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,23 +30,32 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -62,6 +77,7 @@ import com.oneloneraven.deaftly.ui.chat.rememberMarkCommands
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.KeepScreenOn
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
+import com.oneloneraven.deaftly.ui.components.SheetHandle
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -69,6 +85,8 @@ import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.permissions.rememberMicrophonePermission
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 private const val HALF_ROTATION = 180f
 private const val QUARTER_ROTATION = 90f
@@ -104,7 +122,8 @@ fun TranscribeScreen(
         actions =
             TranscribeActions(
                 onEnd = onEnd,
-                onFlip = viewModel::flipSign,
+                onFlip = viewModel::flipBanner,
+                onToggleBanner = viewModel::toggleBanner,
                 onToggleListening = viewModel::toggleListening,
                 onContinue = { onContinue(viewModel.continueAsChat()) },
                 isEmpty = { viewModel.isEmpty },
@@ -124,6 +143,7 @@ class TranscribeActions(
     val onCorrectWord: (messageId: Int, start: Int, word: String) -> Unit = { _, _, _ -> },
     val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
     val onOpenVoiceTyping: () -> Unit = {},
+    val onToggleBanner: () -> Unit = {},
 )
 
 @Composable
@@ -138,7 +158,7 @@ fun TranscribeContent(
     KeepScreenOn(state.keepScreenOn)
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
-            Sign(state.signFacesThem)
+            Banner(state.bannerFacesThem, state.bannerHidden, actions.onToggleBanner)
             TopBar(state, permissionPrompt == null, requestEnd, actions)
             Transcript(state, permissionPrompt, actions, Modifier.weight(1f))
             BottomBar(actions.onContinue)
@@ -163,21 +183,87 @@ fun TranscribeContent(
     }
 }
 
+private enum class BannerPosition { Open, Closed }
+
 @Composable
-private fun Sign(facesThem: Boolean) {
+private fun Banner(
+    facesThem: Boolean,
+    hidden: Boolean,
+    onToggle: () -> Unit,
+) {
     val c = Deaftly.colors
-    Text(
-        text = stringResource(R.string.listen_sign),
-        style = MaterialTheme.typography.headlineMedium,
-        color = c.ink,
+    val drawer = remember { AnchoredDraggableState(if (hidden) BannerPosition.Closed else BannerPosition.Open) }
+    val scope = rememberCoroutineScope()
+    val latestHidden by rememberUpdatedState(hidden)
+    val latestToggle by rememberUpdatedState(onToggle)
+    LaunchedEffect(hidden) {
+        val target = if (hidden) BannerPosition.Closed else BannerPosition.Open
+        if (drawer.settledValue != target) drawer.animateTo(target)
+    }
+    LaunchedEffect(drawer) {
+        snapshotFlow { drawer.settledValue }.collect { if ((it == BannerPosition.Closed) != latestHidden) latestToggle() }
+    }
+    val closed = drawer.currentValue == BannerPosition.Closed
+    Column(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .graphicsLayer { rotationZ = if (facesThem) HALF_ROTATION else 0f }
                 .background(c.accentSoft)
-                .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space24)
-                .semantics { heading() },
-    )
+                .anchoredDraggable(drawer, Orientation.Vertical),
+    ) {
+        Text(
+            text = stringResource(if (facesThem) R.string.listen_banner_above else R.string.listen_banner_below),
+            style = MaterialTheme.typography.headlineMedium,
+            color = c.ink,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clipToBounds()
+                    .layout { measurable, constraints ->
+                        val placeable = measurable.measure(constraints)
+                        val full = placeable.height.toFloat()
+                        drawer.updateAnchors(
+                            DraggableAnchors {
+                                BannerPosition.Open at 0f
+                                BannerPosition.Closed at -full
+                            },
+                        )
+                        val offset = if (drawer.offset.isNaN()) 0f else drawer.offset
+                        val shown = (full + offset).roundToInt().coerceIn(0, placeable.height)
+                        layout(placeable.width, shown) { placeable.place(0, shown - placeable.height) }
+                    }.padding(start = Deaftly.spacing.space16, end = Deaftly.spacing.space16, top = Deaftly.spacing.space24)
+                    .graphicsLayer { rotationZ = if (facesThem) HALF_ROTATION else 0f }
+                    .then(if (closed) Modifier.clearAndSetSemantics {} else Modifier.semantics { heading() }),
+        )
+        BannerHandle(closed) {
+            scope.launch { drawer.animateTo(if (closed) BannerPosition.Open else BannerPosition.Closed) }
+        }
+    }
+}
+
+@Composable
+private fun BannerHandle(
+    closed: Boolean,
+    onTap: () -> Unit,
+) {
+    val label = stringResource(if (closed) R.string.listen_banner_show else R.string.listen_banner_hide)
+    Box(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onTap)
+                .clearAndSetSemantics {
+                    contentDescription = label
+                    role = Role.Button
+                    onClick {
+                        onTap()
+                        true
+                    }
+                },
+        contentAlignment = Alignment.Center,
+    ) {
+        SheetHandle(Deaftly.colors.accent)
+    }
 }
 
 @Composable
@@ -187,7 +273,7 @@ private fun TopBar(
     onEnd: () -> Unit,
     actions: TranscribeActions,
 ) {
-    val facesThem = state.signFacesThem
+    val facesThem = state.bannerFacesThem
     val listening = state.voice.on
     Row(
         modifier =

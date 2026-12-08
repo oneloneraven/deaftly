@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -45,11 +46,11 @@ fun DeaftlyBottomSheet(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun SheetHandle() {
+internal fun SheetHandle(color: Color = Deaftly.colors.lineStrong) {
     BottomSheetDefaults.DragHandle(
         width = HandleWidth,
         height = HandleHeight,
-        color = Deaftly.colors.lineStrong,
+        color = color,
     )
 }
 

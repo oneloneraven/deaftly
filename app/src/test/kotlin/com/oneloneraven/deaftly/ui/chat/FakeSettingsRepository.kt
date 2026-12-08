@@ -9,6 +9,7 @@ import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
+import com.oneloneraven.deaftly.core.settings.TranscribeBanner
 import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,7 +24,7 @@ class FakeSettingsRepository(
     sidesSwapped: Boolean = false,
     theme: ThemeMode = ThemeMode.System,
     names: PersonalNames = PersonalNames(),
-    signFacesThem: Boolean = true,
+    bannerFacesThem: Boolean = true,
     marking: MarkingLevel = MarkingLevel.Default,
     keepScreenOn: Boolean = true,
     welcomeHidden: Boolean = false,
@@ -37,7 +38,7 @@ class FakeSettingsRepository(
     private val swapped = MutableStateFlow(sidesSwapped)
     private val look = MutableStateFlow(AppearanceSettings(theme, welcomeHidden, highContrast))
     private val personal = MutableStateFlow(names)
-    private val facesThem = MutableStateFlow(signFacesThem)
+    private val banner = MutableStateFlow(TranscribeBanner(facesThem = bannerFacesThem))
     private val voice = MutableStateFlow(VoiceTypingSettings(marking, keepScreenOn))
 
     override val chatProfile: Flow<ChatProfile> = profile
@@ -52,7 +53,7 @@ class FakeSettingsRepository(
 
     override val chatSidesSwapped: Flow<Boolean> = swapped
 
-    override val transcribeSignFacesThem: Flow<Boolean> = facesThem
+    override val transcribeBanner: Flow<TranscribeBanner> = banner
 
     override val appearance: Flow<AppearanceSettings> = look
 
@@ -88,8 +89,8 @@ class FakeSettingsRepository(
         this.swapped.value = swapped
     }
 
-    override suspend fun setTranscribeSignFacesThem(facesThem: Boolean) {
-        this.facesThem.value = facesThem
+    override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner) {
+        banner.value = change(banner.value)
     }
 
     override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {

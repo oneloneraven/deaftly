@@ -2,6 +2,8 @@ package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -9,7 +11,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.WordMark
@@ -33,6 +38,7 @@ class TranscribeScreenTest {
     private class Calls {
         var ended = 0
         var flipped = 0
+        var bannerToggled = 0
         var toggled = 0
         var continued = 0
         var markingOpened = 0
@@ -56,11 +62,64 @@ class TranscribeScreenTest {
                         onCorrectWord = { id, start, word -> calls.corrections += Triple(id, start, word) },
                         onKeepWord = { id, start -> calls.kept += id to start },
                         onOpenVoiceTyping = { calls.markingOpened++ },
+                        onToggleBanner = { calls.bannerToggled++ },
                     ),
                 )
             }
         }
         return calls
+    }
+
+    @Test
+    fun theMessageSaysWhatTheySayAppearsAboveWhenItFacesThem() {
+        show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerFacesThem = true))
+
+        composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertIsDisplayed()
+    }
+
+    @Test
+    fun theMessageSaysWhatTheySayAppearsBelowWhenItFacesYou() {
+        show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerFacesThem = false))
+
+        composeRule.onNodeWithText(text(R.string.listen_banner_below)).assertIsDisplayed()
+    }
+
+    @Test
+    fun theThumbHidesTheMessageAndIsAFortyEightDpTarget() {
+        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
+
+        composeRule
+            .onNodeWithContentDescription(text(R.string.listen_banner_hide))
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(1, calls.bannerToggled)
+    }
+
+    @Test
+    fun swipingUpOnTheThumbHidesTheMessageButSwipingDownDoesNot() {
+        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
+        val thumb = composeRule.onNodeWithContentDescription(text(R.string.listen_banner_hide))
+
+        thumb.performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
+        assertEquals(0, calls.bannerToggled)
+
+        thumb.performTouchInput { swipeUp() }
+        composeRule.waitForIdle()
+        assertEquals(1, calls.bannerToggled)
+    }
+
+    @Test
+    fun aHiddenMessageLeavesTheThumbToShowItAgain() {
+        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerHidden = true))
+
+        composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertDoesNotExist()
+        composeRule.onNodeWithContentDescription(text(R.string.listen_banner_show)).performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
+
+        assertEquals(1, calls.bannerToggled)
     }
 
     @Test
