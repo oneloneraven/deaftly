@@ -78,6 +78,7 @@ class ChatViewModel(
             change { it.appendVoiceTyped(heard.text, heard.marks) }
         }
     val words = WordChecks(::change)
+    val dedede = DededeCheat()
     private val listeningAllowed = MutableStateFlow(false to false)
 
     val latestConversation: Conversation? get() = conversation.value
@@ -195,7 +196,11 @@ class ChatViewModel(
     fun send() {
         val current = conversation.value
         val draft = current?.let { drafts.all.value[it.turn] }
-        if (draft != null && !draft.composition.isBlank) {
+        if (draft != null && draft.editing == null && dedede.claims(draft.text)) {
+            drafts.clear()
+            voice.turnOff()
+            dedede.start()
+        } else if (draft != null && !draft.composition.isBlank) {
             val spans =
                 draft.composition.content
                     .trimmed()

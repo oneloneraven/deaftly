@@ -280,6 +280,33 @@ class ChatViewModelTest {
         }
 
     @Test
+    fun theDededeCheatCodeStartsTheShowWithoutSendingAMessage() =
+        runTest {
+            val viewModel = viewModel()
+            collect(viewModel)
+
+            viewModel.type(" ^^dedede^^ ")
+            viewModel.send()
+
+            assertTrue(viewModel.dedede.active.value)
+            assertEquals(0, viewModel.conversation().messages.size)
+            assertEquals("", viewModel.draft().text)
+        }
+
+    @Test
+    fun textAroundTheCheatCodeIsSentAsAMessage() =
+        runTest {
+            val viewModel = viewModel()
+            collect(viewModel)
+
+            viewModel.type("say ^^dedede^^")
+            viewModel.send()
+
+            assertFalse(viewModel.dedede.active.value)
+            assertEquals(listOf("say ^^dedede^^"), viewModel.conversation().messages.map { it.plainText })
+        }
+
+    @Test
     fun aBlankDraftIsNotSent() =
         runTest {
             val viewModel = viewModel()

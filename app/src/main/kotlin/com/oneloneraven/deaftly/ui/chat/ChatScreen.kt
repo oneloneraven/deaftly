@@ -11,13 +11,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -150,46 +152,79 @@ private fun SidesChat(
     val voiceControls = rememberVoiceControls(current, viewModel, microphone, notice)
     val composerActions = baseActions.copy(onToggleVoice = voiceControls.toggle)
     val voicePermission = voiceControls.permissionPrompt
+    val dededeOn by viewModel.dedede.active.collectAsStateWithLifecycle()
+    val dedede = remember(dededeOn) { if (dededeOn) DededeShow() else null }
+    val snapshot = rememberGraphicsLayer()
+    dedede?.let { DededeRunner(it, LocalHapticFeedback.current) }
+    Box {
+        Surface(modifier = Modifier.fillMaxSize().then(if (dedede != null) Modifier.recordInto(snapshot) else Modifier)) {
+            SidesChatContent(current, viewModel, SidesComposer(composerActions, voicePermission, notice), headerActions, dedede)
+        }
+        dedede?.let { DededeOverlay(it, snapshot, onClear = viewModel.dedede::end) }
+    }
+}
+
+private class SidesComposer(
+    val actions: ComposerActions,
+    val voicePermission: VoicePermissionPrompt?,
+    val notice: ChatNotice,
+)
+
+@Composable
+private fun SidesChatContent(
+    current: ChatUiState.Ready,
+    viewModel: ChatViewModel,
+    composer: SidesComposer,
+    headerActions: ChatHeaderActions,
+    dedede: DededeShow?,
+) {
     val conversation = current.conversation
     val hearingPersonsTurn = conversation.turn == ParticipantId.B
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.safeDrawingPadding()) {
-            ChatHeader(current.textSize, headerActions)
-            MessageList(
-                conversation,
-                current.textSize,
-                current.sidesSwapped,
-                MessageActions(
-                    onQuote = { viewModel.quote(it) },
-                    onDelete = viewModel::deleteMessage,
-                    onEdit = viewModel::startEdit,
-                    onNotYours = { notice.show(R.string.chat_edit_not_yours) },
-                    onCorrectWord = viewModel.words::correct,
-                    onKeepWord = viewModel.words::keep,
-                ),
-                Modifier.weight(1f).fillMaxSize(),
-                editable = { it.author == conversation.turn },
-                editingId = current.draft.editing?.messageId,
+    Column(modifier = Modifier.safeDrawingPadding()) {
+        ChatHeader(current.textSize, headerActions)
+        MessageList(
+            conversation,
+            current.textSize,
+            current.sidesSwapped,
+            MessageActions(
+                onQuote = { viewModel.quote(it) },
+                onDelete = viewModel::deleteMessage,
+                onEdit = viewModel::startEdit,
+                onNotYours = { composer.notice.show(R.string.chat_edit_not_yours) },
+                onCorrectWord = viewModel.words::correct,
+                onKeepWord = viewModel.words::keep,
+            ),
+            Modifier.weight(1f).fillMaxSize().onSizeChanged { dedede?.measure(it.height) },
+            editable = { it.author == conversation.turn },
+            editingId = current.draft.editing?.messageId,
+        )
+        if (dedede != null) {
+            val them = conversation.participant(ParticipantId.B)
+            DededeEntry(
+                them,
+                EntryLayout(current.textSize, ParticipantId.B.isOnRight(current.sidesSwapped), conversation.entryGap()),
+                dedede.text,
             )
+        } else {
             Box(contentAlignment = Alignment.Center) {
                 Composer(
                     participant = conversation.activeParticipant,
                     hasSent = conversation.messages.any { it.author == conversation.turn },
                     draft = current.draft,
-                    actions = composerActions,
+                    actions = composer.actions,
                     layout = EntryLayout(current.textSize, conversation.turn.isOnRight(current.sidesSwapped), conversation.entryGap()),
                     voice = current.voice.takeIf { hearingPersonsTurn },
-                    voicePermission = voicePermission.takeIf { hearingPersonsTurn },
+                    voicePermission = composer.voicePermission.takeIf { hearingPersonsTurn },
                 )
-                TransientNotice(notice, Modifier.padding(horizontal = Deaftly.spacing.space24))
+                TransientNotice(composer.notice, Modifier.padding(horizontal = Deaftly.spacing.space24))
             }
-            TurnControl(
-                conversation = conversation,
-                sidesSwapped = current.sidesSwapped,
-                onSelect = viewModel::selectTurn,
-                modifier = Modifier.padding(Deaftly.spacing.space12),
-            )
         }
+        TurnControl(
+            conversation = conversation,
+            sidesSwapped = current.sidesSwapped,
+            onSelect = viewModel::selectTurn,
+            modifier = Modifier.padding(Deaftly.spacing.space12),
+        )
     }
 }
 

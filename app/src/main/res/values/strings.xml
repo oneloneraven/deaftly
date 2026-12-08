@@ -226,6 +226,10 @@
     <string name="chat_text_size_medium">Medium</string>
     <string name="chat_text_size_large">Large</string>
     <string name="chat_message_from">%1$s: %2$s</string>
+    <string name="dedede_breach">DEDEDE\nCONTAINMENT BREACH</string>
+    <string name="dedede_critical_mass">APPROACHING\nCRITICAL MASS</string>
+    <string name="dedede_exceeded">CRITICAL MASS\nEXCEEDED</string>
+    <string name="dedede_clear">Clear</string>
     <string name="chat_message_quoting">Replying to \u201c%1$s\u201d. %2$s</string>
     <string name="chat_format_bold">Bold</string>
     <string name="chat_format_italic">Italic</string>

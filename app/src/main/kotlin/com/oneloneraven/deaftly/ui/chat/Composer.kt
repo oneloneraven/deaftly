@@ -155,7 +155,7 @@ data class EntryLayout(
 )
 
 @Composable
-private fun EntryLine(
+internal fun EntryLine(
     name: String,
     colours: ParticipantColours,
     layout: EntryLayout,
@@ -178,7 +178,7 @@ private fun EntryLine(
 }
 
 @Composable
-private fun LiveText(
+internal fun LiveText(
     said: String,
     text: String,
     style: TextStyle,
