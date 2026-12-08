@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -48,7 +49,10 @@ private val HubIconSize = 32.dp
 private val HubInfoTarget = 48.dp
 private val HubCardIconSize = 36.dp
 private val HubCardOutline = 1.5.dp
-private val HubInfoGlyph = 20.dp
+private val HubHelpTab = 32.dp
+private val HubHelpTabShape = RoundedCornerShape(bottomStart = 20.dp)
+private val HubHelpGlyph = 18.dp
+private val HubHelpGlyphInset = 7.dp
 private val CardMinHeight = 48.dp
 private val AddIconSize = 22.sp
 
@@ -182,12 +186,22 @@ fun HubCard(
                 Modifier
                     .align(Alignment.TopEnd)
                     .size(HubInfoTarget)
-                    .clip(CircleShape)
                     .clickable(role = Role.Button, onClick = onInfo)
                     .semantics { contentDescription = infoLabel },
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.TopEnd,
         ) {
-            Icon(DeaftlyIcons.Info, contentDescription = null, modifier = Modifier.size(HubInfoGlyph), tint = Deaftly.colors.inkSecondary)
+            Box(modifier = Modifier.size(HubHelpTab).background(Deaftly.colors.accentTint, HubHelpTabShape)) {
+                Icon(
+                    imageVector = DeaftlyIcons.Question,
+                    contentDescription = null,
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = HubHelpGlyphInset, end = HubHelpGlyphInset)
+                            .size(HubHelpGlyph),
+                    tint = Deaftly.colors.accent,
+                )
+            }
         }
     }
 }
