@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
@@ -156,13 +159,14 @@ fun HubCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = minHeight)
+                    .then(if (minHeight.isSpecified) Modifier.height(minHeight) else Modifier)
                     .clickable(role = Role.Button, onClick = onClick)
                     .semantics { contentDescription = title }
                     .padding(Deaftly.spacing.space16),
-            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
         ) {
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(HubCardIconSize), tint = Deaftly.colors.accent)
+            Spacer(Modifier.height(Deaftly.spacing.space12))
+            if (minHeight.isSpecified) Spacer(Modifier.weight(1f))
             Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
         }
         Box(
