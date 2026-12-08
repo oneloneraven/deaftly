@@ -236,4 +236,13 @@ class SettingsScreenTest {
 
         assertEquals(1, markingOpened)
     }
+
+    @Test
+    fun turningOnHighContrastSavesIt() {
+        composeRule.onNodeWithText("High contrast").performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        assertTrue(runBlocking { settings.appearance.first().highContrast })
+        composeRule.onNodeWithText("High contrast").assertIsOn()
+    }
 }

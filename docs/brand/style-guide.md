@@ -84,6 +84,29 @@ All text pairs meet WCAG 2.2 AA (4.5:1), and controls meet 3:1. `ThemeContrastTe
 | `onHighlight` on `highlight` | 14.0:1 | 14.0:1 |
 | `outline` on `ground` (control borders) | 3.5:1 | 4.6:1 |
 
+### High contrast
+
+High contrast is a checkbox under Appearance. It swaps in a third token set for the current light or dark theme, so it also works with System. Text pairs meet WCAG AAA (7:1), and controls and dividers meet 3:1. `ThemeContrastTest` checks both sets.
+
+| Token | Light | Dark |
+|---|---|---|
+| `ground` | `#FFFFFF` | `#000000` |
+| `surface` | `#F2F1EE` | `#141418` |
+| `surfaceSunken` | `#E6E4DF` | `#24242B` |
+| `ink` | `#000000` | `#FFFFFF` |
+| `inkSecondary` | `#26262B` | `#E8E8EC` |
+| `inkMuted` | `#33333A` | `#D2D2D9` |
+| `line` | `#8A8884` | `#6E6E78` |
+| `lineStrong` | `#6B6964` | `#8A8A94` |
+| `outline` | `#4A4844` | `#A8A8B3` |
+| `accent` | `#4A2A70` | `#D6BEF0` |
+| `accentStrong` | `#341A55` | `#EDE2FA` |
+| `accentSoft` | `#EFE7F7` | `#2A1D40` |
+| `onAccent` | `#FFFFFF` | `#000000` |
+| `cardOutline` | `#8A8884` | `#8A8A94` |
+
+`cardOutline` borders the tinted hub cards, which would otherwise blend into the ground. It's transparent in the standard themes. Show colours and chat colours don't change, because the user picks those. The person B and error families are in `DeaftlyColors.kt`.
+
 ### Show colours
 
 Show offers three high-contrast schemes. The user cycles them on the Show screen and sets the starting one in Settings.

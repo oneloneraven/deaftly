@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -46,6 +47,7 @@ private val HubIconDiscSize = 64.dp
 private val HubIconSize = 32.dp
 private val HubInfoTarget = 48.dp
 private val HubCardIconSize = 36.dp
+private val HubCardOutline = 1.5.dp
 private val HubInfoGlyph = 20.dp
 private val CardMinHeight = 48.dp
 private val AddIconSize = 22.sp
@@ -154,7 +156,13 @@ fun HubCard(
     minHeight: Dp = Dp.Unspecified,
 ) {
     val shape = Deaftly.shapes.card
-    Box(modifier = modifier.clip(shape).background(Deaftly.colors.accentSoft, shape)) {
+    Box(
+        modifier =
+            modifier
+                .clip(shape)
+                .background(Deaftly.colors.accentSoft, shape)
+                .border(HubCardOutline, Deaftly.colors.cardOutline, shape),
+    ) {
         Column(
             modifier =
                 Modifier

@@ -77,7 +77,12 @@ class DataStoreSettingsRepository(
         store.updateData { document ->
             val changed = change(document.settings.appearance())
             document.copy(
-                settings = document.settings.copy(themeMode = changed.themeMode.toDto(), hubWelcomeHidden = changed.hubWelcomeHidden),
+                settings =
+                    document.settings.copy(
+                        themeMode = changed.themeMode.toDto(),
+                        hubWelcomeHidden = changed.hubWelcomeHidden,
+                        highContrast = changed.highContrast,
+                    ),
             )
         }
     }
@@ -123,6 +128,6 @@ class DataStoreSettingsRepository(
 
 private fun SettingsDto.personalNames() = PersonalNames(firstName, lastName, legalNameDiffers, legalName, useFirstNameInChats)
 
-private fun SettingsDto.appearance() = AppearanceSettings(themeMode?.toDomain() ?: ThemeMode.System, hubWelcomeHidden)
+private fun SettingsDto.appearance() = AppearanceSettings(themeMode?.toDomain() ?: ThemeMode.System, hubWelcomeHidden, highContrast)
 
 private fun SettingsDto.voiceTyping() = VoiceTypingSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn)

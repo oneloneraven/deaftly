@@ -27,6 +27,7 @@ class FakeSettingsRepository(
     marking: MarkingLevel = MarkingLevel.Default,
     keepScreenOn: Boolean = true,
     welcomeHidden: Boolean = false,
+    highContrast: Boolean = false,
 ) : SettingsRepository {
     private val profile = MutableStateFlow(initial)
     private val scheme = MutableStateFlow(showScheme)
@@ -34,7 +35,7 @@ class FakeSettingsRepository(
     private val firstRun = MutableStateFlow(firstRunDone)
     private val size = MutableStateFlow(textSize)
     private val swapped = MutableStateFlow(sidesSwapped)
-    private val look = MutableStateFlow(AppearanceSettings(theme, welcomeHidden))
+    private val look = MutableStateFlow(AppearanceSettings(theme, welcomeHidden, highContrast))
     private val personal = MutableStateFlow(names)
     private val facesThem = MutableStateFlow(signFacesThem)
     private val voice = MutableStateFlow(VoiceTypingSettings(marking, keepScreenOn))

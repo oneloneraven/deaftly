@@ -123,6 +123,11 @@ private fun SettingsContent(
                 )
             }
             CheckRow(
+                checked = state.highContrast,
+                label = stringResource(R.string.settings_high_contrast),
+                onChange = viewModel::setHighContrast,
+            )
+            CheckRow(
                 checked = state.welcomeHidden,
                 label = stringResource(R.string.settings_hide_welcome),
                 onChange = viewModel::setWelcomeHidden,

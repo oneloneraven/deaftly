@@ -24,11 +24,14 @@ class SettingsScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private fun capture(dark: Boolean) {
+    private fun capture(
+        dark: Boolean,
+        highContrast: Boolean = false,
+    ) {
         val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green), ShowScheme.YellowOnBlack)
         val templates = FakeTemplateRepository(emptyList(), listOf(Template("a", "A", "Everyday", "Hello", builtIn = true)))
         val viewModel = SettingsViewModel(settings, templates)
-        composeRule.setContent { AppTheme(darkTheme = dark) { SettingsScreen(viewModel, onClose = {}) } }
+        composeRule.setContent { AppTheme(darkTheme = dark, highContrast = highContrast) { SettingsScreen(viewModel, onClose = {}) } }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }
@@ -38,6 +41,12 @@ class SettingsScreenshotTest {
 
     @Test
     fun darkTheme() = capture(dark = true)
+
+    @Test
+    fun highContrastLightTheme() = capture(dark = false, highContrast = true)
+
+    @Test
+    fun highContrastDarkTheme() = capture(dark = true, highContrast = true)
 
     @Test
     @Config(fontScale = 2f)

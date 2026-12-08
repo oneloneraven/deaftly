@@ -86,6 +86,16 @@ class DataStoreSettingsRepositoryTest {
         }
 
     @Test
+    fun highContrastSurvivesAFreshStore() =
+        runTest {
+            val firstRun = Job()
+            repository(CoroutineScope(firstRun)).updateAppearance { it.copy(highContrast = true) }
+            firstRun.cancelAndJoin()
+
+            assertTrue(repository(backgroundScope).appearance.first().highContrast)
+        }
+
+    @Test
     fun hasNoChosenSchemeUntilOneIsSet() =
         runTest {
             assertNull(repository(backgroundScope).showScheme.first())

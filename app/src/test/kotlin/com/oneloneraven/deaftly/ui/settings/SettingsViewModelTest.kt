@@ -62,6 +62,7 @@ class SettingsViewModelTest {
                     editedBuiltIns = 0,
                     names = PersonalNames(),
                     welcomeHidden = false,
+                    highContrast = false,
                 ),
                 viewModel.ready(),
             )
@@ -196,5 +197,18 @@ class SettingsViewModelTest {
 
             assertTrue(settings.appearance.first().hubWelcomeHidden)
             assertTrue(viewModel.ready().welcomeHidden)
+        }
+
+    @Test
+    fun turningOnHighContrastSavesItAndIsReported() =
+        runTest {
+            val settings = FakeSettingsRepository()
+            val viewModel = viewModel(settings)
+
+            viewModel.setHighContrast(true)
+            advanceUntilIdle()
+
+            assertTrue(settings.appearance.first().highContrast)
+            assertTrue(viewModel.ready().highContrast)
         }
 }

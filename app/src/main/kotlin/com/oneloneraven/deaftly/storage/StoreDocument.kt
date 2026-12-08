@@ -44,6 +44,7 @@ data class SettingsDto(
     val markingLevel: MarkingLevelDto? = null,
     val keepScreenOn: Boolean = true,
     val hubWelcomeHidden: Boolean = false,
+    val highContrast: Boolean = false,
 )
 
 @Serializable
