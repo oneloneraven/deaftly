@@ -18,6 +18,7 @@ data class StoreDocument(
     val templates: List<TemplateDto>,
     val settings: SettingsDto,
     val builtInsReceived: Map<String, String> = emptyMap(),
+    val pinnedOrder: List<String> = emptyList(),
 ) {
     companion object {
         fun seeded(builtIns: List<Template>): StoreDocument =

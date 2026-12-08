@@ -8,6 +8,7 @@ data class HomeActions(
     val onClearSearch: () -> Unit,
     val onCategorySelected: (String?) -> Unit,
     val onSetPinned: (String, Boolean) -> Unit,
+    val onMovePinned: (String, Int) -> Unit,
     val onSetCategory: (String, String) -> Unit,
     val onDelete: (String) -> Unit,
 )

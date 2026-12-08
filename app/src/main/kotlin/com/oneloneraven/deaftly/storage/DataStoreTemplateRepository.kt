@@ -18,23 +18,27 @@ class DataStoreTemplateRepository(
 
     override val templates: Flow<List<Template>> = store.data.map { document -> document.templates.map(TemplateDto::toDomain) }
 
+    override val pinnedOrder: Flow<List<String>> = store.data.map(StoreDocument::effectivePinnedOrder)
+
     override val hiddenBuiltInCount: Flow<Int> = store.data.map { document -> document.hiddenBuiltIns(builtIns()).size }
 
     override val editedBuiltInCount: Flow<Int> = store.data.map { document -> document.editedBuiltIns(builtIns()).size }
 
     override suspend fun add(template: Template) {
-        edit { current ->
+        store.editTemplates { current ->
             require(current.none { it.id == template.id }) { "A template with this id already exists" }
             current + template.copy(builtIn = false)
         }
     }
 
     override suspend fun update(template: Template) {
-        replace(template.id) { existing -> template.copy(builtIn = existing.builtIn) }
+        store.editTemplates { current -> current.replacing(template.id) { existing -> template.copy(builtIn = existing.builtIn) } }
     }
 
     override suspend fun delete(id: String) {
-        edit { current -> current.filterNot { it.id == id } }
+        store.updateData { document ->
+            document.copy(templates = document.templates.filterNot { it.id == id }, pinnedOrder = document.pinnedOrder - id)
+        }
     }
 
     override suspend fun duplicate(
@@ -42,8 +46,8 @@ class DataStoreTemplateRepository(
         title: String,
     ): Template? {
         var copy: Template? = null
-        edit { current ->
-            val source = current.firstOrNull { it.id == id } ?: return@edit current
+        store.editTemplates { current ->
+            val source = current.firstOrNull { it.id == id } ?: return@editTemplates current
             val created = source.copy(id = newId(), title = title, pinned = false, builtIn = false)
             copy = created
             current + created
@@ -55,14 +59,24 @@ class DataStoreTemplateRepository(
         id: String,
         pinned: Boolean,
     ) {
-        replace(id) { it.copy(pinned = pinned) }
+        store.updateData { document ->
+            val rest = document.pinnedOrder - id
+            document.copy(
+                templates = document.templates.map { if (it.id == id) it.copy(pinned = pinned) else it },
+                pinnedOrder = if (pinned) rest + id else rest,
+            )
+        }
+    }
+
+    override suspend fun setPinnedOrder(ids: List<String>) {
+        store.updateData { document -> document.copy(pinnedOrder = ids) }
     }
 
     override suspend fun setCategory(
         id: String,
         category: String,
     ) {
-        replace(id) { it.copy(category = category) }
+        store.editTemplates { current -> current.replacing(id) { it.copy(category = category) } }
     }
 
     override suspend fun restoreBuiltIn(id: String) {
@@ -77,17 +91,21 @@ class DataStoreTemplateRepository(
             document.restoring(shipped.filter { it.id in chosen })
         }
     }
+}
 
-    private suspend fun replace(
-        id: String,
-        change: (Template) -> Template,
-    ) {
-        edit { current -> current.map { if (it.id == id) change(it) else it } }
-    }
+// Pinned templates with no recorded place, such as built-ins that arrive pinned, come before the ones the user placed.
+private fun StoreDocument.effectivePinnedOrder(): List<String> {
+    val pinned = templates.filter { it.pinned }.map { it.id }
+    return pinned.filterNot { it in pinnedOrder } + pinnedOrder.filter { it in pinned }
+}
 
-    private suspend fun edit(change: (List<Template>) -> List<Template>) {
-        store.updateData { document ->
-            document.copy(templates = change(document.templates.map(TemplateDto::toDomain)).map(Template::toDto))
-        }
+private fun List<Template>.replacing(
+    id: String,
+    change: (Template) -> Template,
+): List<Template> = map { if (it.id == id) change(it) else it }
+
+private suspend fun DataStore<StoreDocument>.editTemplates(change: (List<Template>) -> List<Template>) {
+    updateData { document ->
+        document.copy(templates = change(document.templates.map(TemplateDto::toDomain)).map(Template::toDto))
     }
 }

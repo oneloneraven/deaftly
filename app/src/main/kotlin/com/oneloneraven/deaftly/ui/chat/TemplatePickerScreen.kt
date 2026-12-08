@@ -42,6 +42,7 @@ fun TemplatePickerScreen(
                 onClearSearch = viewModel::onClearSearch,
                 onCategorySelected = viewModel::onCategorySelected,
                 onSetPinned = viewModel::setPinned,
+                onMovePinned = viewModel::movePinned,
                 onSetCategory = viewModel::setCategory,
                 onDelete = viewModel::delete,
             )

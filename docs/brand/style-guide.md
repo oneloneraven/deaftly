@@ -207,6 +207,17 @@ App icons are line icons in `DeaftlyIcons.kt`, drawn on a 24 unit grid with a 1.
 - Home screen shortcut icons use the same paths and stroke as their hub cards.
 - A hub card's help tab is a 32 dp `accentTint` corner with an 18 dp question mark in `accent`, 7 dp in from the top and right edges. Its touch target is 48 dp.
 
+## Pinned template cards
+
+Pinned templates use the standard white `cardSmall` list card, marked in two ways so they're recognisable at a glance (`ListCard` in `Cards.kt`):
+
+- An 8 dp `accent` edge down the card's leading side, clipped to the card's corners.
+- An 18 dp pin icon in `accent` before the title, 8 dp from it.
+
+The text keeps the card's standard 16 dp padding, so previews line up with unpinned cards. TalkBack reads a pinned card's state as "Pinned", or "Pinned, 2 of 3" where the pinned templates can be reordered.
+
+Where pinned templates can be reordered, each card has a drag handle at its trailing edge: six `inkMuted` dots in a 2 by 3 grid, in a 48 dp touch target that runs into the card's 16 dp end padding to the trailing edge. Pressing and dragging the handle moves the card, which lifts with an 8 dp shadow while it's held. TalkBack users reorder with the card's **Move up** and **Move down** actions instead, so the handle has no label of its own.
+
 ## Text links
 
 Text links are for secondary actions that shouldn't compete with the main buttons on a screen. They're accent-coloured `labelLarge` text with no background or border, and a touch target of at least 48 dp. There are two kinds, and the icon says which (`TextLinks.kt`):

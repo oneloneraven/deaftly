@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
@@ -47,8 +49,11 @@ internal fun TemplateList(
     modifier: Modifier = Modifier,
     onAddTemplate: (() -> Unit)? = null,
 ) {
+    val listState = rememberLazyListState()
+    val drag = rememberPinnedDrag(state.pinned, listState)
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
+        state = listState,
         contentPadding =
             PaddingValues(
                 start = Deaftly.spacing.space20,
@@ -65,7 +70,9 @@ internal fun TemplateList(
         }
         if (state.pinned.isNotEmpty()) {
             item(key = "pinned-heading") { SectionHeading(R.string.home_pinned) }
-            items(state.pinned, key = { it.id }) { TemplateCard(it, actions, onOpenOptions) }
+            itemsIndexed(drag.order, key = { _, template -> template.id }) { index, template ->
+                PinnedCard(template, PinPosition(index, drag.order.size), drag, actions, onOpenOptions)
+            }
         }
         if (state.pinned.isNotEmpty() && state.templates.isNotEmpty()) {
             item(key = "templates-heading") {
@@ -98,18 +105,69 @@ private fun SectionHeading(
 }
 
 @Composable
-private fun TemplateCard(
+internal fun TemplateCard(
     template: HomeTemplate,
     actions: HomeActions,
     onOpenOptions: ((String) -> Unit)?,
+    modifier: Modifier = Modifier,
+    position: PinPosition? = null,
+    handle: (@Composable () -> Unit)? = null,
 ) {
+    val reorderable = onOpenOptions != null && position != null
     ListCard(
         title = template.title,
+        modifier = modifier,
+        trailing = handle,
         preview = template.preview.map(::toPreviewPart),
         onClick = { actions.onNavigate(Route.Fill(template.id)) },
         onLongClick = onOpenOptions?.let { open -> { open(template.id) } },
         onLongClickLabel = stringResource(R.string.template_options_label),
-        customActions = onOpenOptions?.let { open -> optionsActions(template, actions) { open(template.id) } }.orEmpty(),
+        customActions =
+            onOpenOptions
+                ?.let { open ->
+                    optionsActions(template, actions) { open(template.id) } +
+                        if (reorderable) moveActions(template.id, position, actions) else emptyList()
+                }.orEmpty(),
+        pinned =
+            position?.let {
+                if (reorderable) {
+                    stringResource(
+                        R.string.template_pinned_position,
+                        it.index + 1,
+                        it.count,
+                    )
+                } else {
+                    stringResource(R.string.home_pinned)
+                }
+            },
+    )
+}
+
+internal data class PinPosition(
+    val index: Int,
+    val count: Int,
+) {
+    val canMoveUp: Boolean get() = index > 0
+    val canMoveDown: Boolean get() = index < count - 1
+}
+
+@Composable
+private fun moveActions(
+    id: String,
+    position: PinPosition,
+    actions: HomeActions,
+): List<CustomAccessibilityAction> {
+    val up = stringResource(R.string.template_move_up)
+    val down = stringResource(R.string.template_move_down)
+    return listOfNotNull(
+        CustomAccessibilityAction(up) {
+            actions.onMovePinned(id, position.index - 1)
+            true
+        }.takeIf { position.canMoveUp },
+        CustomAccessibilityAction(down) {
+            actions.onMovePinned(id, position.index + 1)
+            true
+        }.takeIf { position.canMoveDown },
     )
 }
 
