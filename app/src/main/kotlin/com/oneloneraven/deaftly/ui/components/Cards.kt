@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,12 +14,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -48,7 +53,11 @@ private val HubIconSize = 32.dp
 private val HubInfoTarget = 48.dp
 private val HubCardIconSize = 36.dp
 private val HubCardOutline = 1.5.dp
-private val HubInfoGlyph = 20.dp
+private val HubHelpTab = 32.dp
+private val HubHelpTabShape = RoundedCornerShape(bottomStart = 20.dp)
+private val HubHelpGlyph = 18.dp
+private val HubHelpGlyphInset = 7.dp
+private val HubHelpTargetOutset = (HubInfoTarget - HubHelpTab) / 2
 private val CardMinHeight = 48.dp
 private val AddIconSize = 22.sp
 
@@ -156,39 +165,67 @@ fun HubCard(
     minHeight: Dp = Dp.Unspecified,
 ) {
     val shape = Deaftly.shapes.card
-    Box(
-        modifier =
-            modifier
-                .clip(shape)
-                .background(Deaftly.colors.accentSoft, shape)
-                .border(HubCardOutline, Deaftly.colors.cardOutline, shape),
-    ) {
-        Column(
+    val helpInteraction = remember { MutableInteractionSource() }
+    Box(modifier = modifier) {
+        Box(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .then(if (minHeight.isSpecified) Modifier.height(minHeight) else Modifier)
-                    .clickable(role = Role.Button, onClick = onClick)
-                    .semantics { contentDescription = title }
-                    .padding(Deaftly.spacing.space16),
+                    .clip(shape)
+                    .background(Deaftly.colors.accentSoft, shape)
+                    .border(HubCardOutline, Deaftly.colors.cardOutline, shape),
         ) {
-            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(HubCardIconSize), tint = Deaftly.colors.accent)
-            Spacer(Modifier.height(Deaftly.spacing.space12))
-            if (minHeight.isSpecified) Spacer(Modifier.weight(1f))
-            Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .then(if (minHeight.isSpecified) Modifier.height(minHeight) else Modifier)
+                        .clickable(role = Role.Button, onClick = onClick)
+                        .semantics { contentDescription = title }
+                        .padding(Deaftly.spacing.space16),
+            ) {
+                Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(HubCardIconSize), tint = Deaftly.colors.accent)
+                Spacer(Modifier.height(Deaftly.spacing.space12))
+                if (minHeight.isSpecified) Spacer(Modifier.weight(1f))
+                Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
+            }
+            HelpLemon(helpInteraction, Modifier.align(Alignment.TopEnd))
         }
         Box(
             modifier =
                 Modifier
                     .align(Alignment.TopEnd)
+                    .offset(x = HubHelpTargetOutset, y = -HubHelpTargetOutset)
                     .size(HubInfoTarget)
-                    .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = onInfo)
+                    .clickable(interactionSource = helpInteraction, indication = null, role = Role.Button, onClick = onInfo)
                     .semantics { contentDescription = infoLabel },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(DeaftlyIcons.Info, contentDescription = null, modifier = Modifier.size(HubInfoGlyph), tint = Deaftly.colors.inkSecondary)
-        }
+        )
+    }
+}
+
+@Composable
+private fun HelpLemon(
+    interactionSource: MutableInteractionSource,
+    modifier: Modifier,
+) {
+    Box(
+        modifier =
+            modifier
+                .size(HubHelpTab)
+                .clip(HubHelpTabShape)
+                .background(Deaftly.colors.accentTint)
+                .indication(interactionSource, ripple()),
+    ) {
+        Icon(
+            imageVector = DeaftlyIcons.Question,
+            contentDescription = null,
+            modifier =
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = HubHelpGlyphInset, end = HubHelpGlyphInset)
+                    .size(HubHelpGlyph),
+            tint = Deaftly.colors.accent,
+        )
     }
 }
 

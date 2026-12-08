@@ -9,11 +9,13 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
 
 private const val VIEWPORT = 24f
-private const val STROKE_WIDTH = 2f
+private const val STROKE_WIDTH = 1.67f
+private const val GLYPH_STROKE_WIDTH = 3f
 
 private fun strokeIcon(
     name: String,
     vararg paths: String,
+    strokeWidth: Float = STROKE_WIDTH,
 ): ImageVector =
     ImageVector
         .Builder(
@@ -27,7 +29,7 @@ private fun strokeIcon(
                 addPath(
                     pathData = PathParser().parsePathString(data).toNodes(),
                     stroke = SolidColor(Color.Black),
-                    strokeLineWidth = STROKE_WIDTH,
+                    strokeLineWidth = strokeWidth,
                     strokeLineCap = StrokeCap.Round,
                     strokeLineJoin = StrokeJoin.Round,
                 )
@@ -75,8 +77,6 @@ object DeaftlyIcons {
 
     val ChevronDown: ImageVector by lazy { strokeIcon("ChevronDown", "M6 9l6 6 6-6") }
 
-    val Info: ImageVector by lazy { strokeIcon("Info", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M12 16v-4M12 8h.01") }
-
     val Close: ImageVector by lazy { strokeIcon("Close", "M6 6l12 12M18 6L6 18") }
 
     val ClearCircle: ImageVector by lazy { strokeIcon("ClearCircle", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M15 9l-6 6M9 9l6 6") }
@@ -94,6 +94,14 @@ object DeaftlyIcons {
     }
 
     val Chat: ImageVector by lazy { strokeIcon("Chat", "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z") }
+
+    val SavedChats: ImageVector by lazy {
+        strokeIcon(
+            "SavedChats",
+            "M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+            "M13 3v7l2.5-2 2.5 2V3",
+        )
+    }
 
     val Search: ImageVector by lazy {
         strokeIcon("Search", "M18 11a7 7 0 1 0-14 0 7 7 0 1 0 14 0", "M20 20l-3.5-3.5")
@@ -160,6 +168,16 @@ object DeaftlyIcons {
         )
     }
 
+    val Transcribe: ImageVector by lazy {
+        strokeIcon(
+            "Transcribe",
+            "M8 3a2 2 0 0 0-2 2v5.5a2 2 0 0 0 4 0V5a2 2 0 0 0-2-2z",
+            "M3 10.5a5 5 0 0 0 10 0",
+            "M8 15.5V21M5.5 21h5",
+            "M16 6.75h5M16 10.25h5M16 13.75h5M16 17.25h3",
+        )
+    }
+
     val Stop: ImageVector by lazy { strokeIcon("Stop", "M8 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z") }
 
     val Send: ImageVector by lazy { strokeIcon("Send", "M22 2L11 13M22 2l-7 20-4-9-9-4z") }
@@ -192,34 +210,46 @@ object DeaftlyIcons {
     val FaceToFace: ImageVector by lazy {
         strokeIcon(
             "FaceToFace",
-            rectPath(x = 6, y = 2, width = 12, height = 20, radius = 2),
-            "M6 12h12M12 9V5M10 7l2-2 2 2M12 15v4M10 17l2 2 2-2",
+            rectPath(x = 4, y = 3, width = 16, height = 18, radius = 3),
+            "M4 12h16",
+            "M12 6h4.5M7.5 9h9",
+            "M7.5 15h.01M10.5 15h.01M13.5 15h.01M16.5 15h.01M9 18h6",
         )
     }
 
     val Keyboard: ImageVector by lazy {
         strokeIcon(
             "Keyboard",
-            rectPath(x = 2, y = 6, width = 20, height = 12, radius = 2),
-            "M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8",
+            "M6 3h12",
+            rectPath(x = 3, y = 8, width = 18, height = 13, radius = 2),
+            "M6.75 11.5h.01M10.25 11.5h.01M13.75 11.5h.01M17.25 11.5h.01M8.5 14.75h.01M12 14.75h.01M15.5 14.75h.01M8.5 18h7",
         )
     }
 
     val TemplateBlank: ImageVector by lazy {
-        strokeIcon("TemplateBlank", rectPath(x = 3, y = 4, width = 18, height = 16, radius = 2), "M7 9h10M7 14h2M11 14h2M15 14h2")
+        strokeIcon(
+            "TemplateBlank",
+            "M3 3h18",
+            "M4.5 6.5h13a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 11V8a1.5 1.5 0 0 1 1.5-1.5z",
+            "M3 17h18M3 21h11",
+        )
     }
 
     val Help: ImageVector by lazy {
-        strokeIcon("Help", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01")
+        strokeIcon("Help", "M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z", "M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z")
+    }
+
+    val Question: ImageVector by lazy {
+        strokeIcon("Question", "M8 8.5a4 4 0 0 1 8 .5c0 2.5-4 3-4 5.5M12 19.5h.01", strokeWidth = GLYPH_STROKE_WIDTH)
     }
 
     val Share: ImageVector by lazy {
         strokeIcon(
             "Share",
-            "M21 5a3 3 0 1 0-6 0 3 3 0 0 0 6 0z",
-            "M9 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0z",
-            "M21 19a3 3 0 1 0-6 0 3 3 0 0 0 6 0z",
-            "M8.6 13.5l6.8 4M15.4 6.5l-6.8 4",
+            "M19.65 6.15a2.25 2.25 0 1 0-4.5 0 2.25 2.25 0 0 0 4.5 0z",
+            "M8.85 12a2.25 2.25 0 1 0-4.5 0 2.25 2.25 0 0 0 4.5 0z",
+            "M19.65 17.85a2.25 2.25 0 1 0-4.5 0 2.25 2.25 0 0 0 4.5 0z",
+            "M8.58 10.93l6.84-3.71M8.58 13.07l6.84 3.71",
         )
     }
 
@@ -230,8 +260,8 @@ object DeaftlyIcons {
     val SideBySide: ImageVector by lazy {
         strokeIcon(
             "SideBySide",
-            "M4 3h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8l-3 3v-3H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
-            "M18 11h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v3l-3-3h-5a2 2 0 0 1-2-2v-2",
+            "M5 3h8a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8.5l-3 3v-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+            "M18 10h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v3l-3-3h-5a2 2 0 0 1-2-2v-2",
         )
     }
 }

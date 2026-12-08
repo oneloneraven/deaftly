@@ -64,6 +64,7 @@ Light and dark themes follow the system setting unless the user picks one in Set
 | `accent` | `#6A4596` | `#C7A8E6` | Primary actions, links, selection and the brand |
 | `accentStrong` | `#4E2F75` | `#E0CCF4` | Pressed or emphasised accent |
 | `accentSoft` | `#EFE7F7` | `#33264A` | Tinted panels, such as the Transcribe sign |
+| `accentTint` | `#DACDE7` | `#514069` | Tabs on `accentSoft`, such as the help tab on a hub card |
 | `onAccent` | `#FFFFFF` | `#1E1030` | Text and icons on `accent` |
 | `highlight` | `#FFE15C` | `#FFE15C` | The highlight mark |
 | `onHighlight` | `#15151A` | `#15151A` | Text on `highlight` |
@@ -102,6 +103,7 @@ High contrast is a checkbox under Appearance. It swaps in a third token set for 
 | `accent` | `#4A2A70` | `#D6BEF0` |
 | `accentStrong` | `#341A55` | `#EDE2FA` |
 | `accentSoft` | `#EFE7F7` | `#2A1D40` |
+| `accentTint` | `#D5C9E1` | `#4C3D63` |
 | `onAccent` | `#FFFFFF` | `#000000` |
 | `cardOutline` | `#8A8884` | `#8A8A94` |
 
@@ -195,6 +197,15 @@ The website uses 28 px (`--radius`) for large panels and 18 px (`--radius-small`
 ## Spacing
 
 The app spaces things in steps of 4, 8, 10, 12, 14, 16, 20, 22 and 24 dp (`DeaftlySpacing.kt`). Screen edges use 16 or 20 dp. Touch targets are at least 48 dp.
+
+## Icons
+
+App icons are line icons in `DeaftlyIcons.kt`, drawn on a 24 unit grid with a 1.67 unit stroke and round caps and joins.
+
+- Keep the ink, stroke included, inside the central 20 by 20 units, so icons carry the same visual weight side by side. Give square shapes the full 20 by 20.
+- At the hub card size of 36 dp, the stroke is 2.5 dp.
+- Home screen shortcut icons use the same paths and stroke as their hub cards.
+- A hub card's help tab is a 32 dp `accentTint` corner with an 18 dp question mark in `accent`, 7 dp in from the top and right edges. Its touch target is 48 dp.
 
 ## Text links
 

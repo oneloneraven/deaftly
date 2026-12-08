@@ -12,17 +12,29 @@
                 android:translateX="33"
                 android:translateY="33">
                 <path
-                    android:pathData="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"
+                    android:pathData="M8 3a2 2 0 0 0-2 2v5.5a2 2 0 0 0 4 0V5a2 2 0 0 0-2-2z"
                     android:strokeColor="@color/shortcut_foreground"
                     android:strokeLineCap="round"
                     android:strokeLineJoin="round"
-                    android:strokeWidth="2" />
+                    android:strokeWidth="1.67" />
                 <path
-                    android:pathData="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"
+                    android:pathData="M3 10.5a5 5 0 0 0 10 0"
                     android:strokeColor="@color/shortcut_foreground"
                     android:strokeLineCap="round"
                     android:strokeLineJoin="round"
-                    android:strokeWidth="2" />
+                    android:strokeWidth="1.67" />
+                <path
+                    android:pathData="M8 15.5V21M5.5 21h5"
+                    android:strokeColor="@color/shortcut_foreground"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:strokeWidth="1.67" />
+                <path
+                    android:pathData="M16 6.75h5M16 10.25h5M16 13.75h5M16 17.25h3"
+                    android:strokeColor="@color/shortcut_foreground"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:strokeWidth="1.67" />
             </group>
         </vector>
     </foreground>

@@ -56,11 +56,11 @@ private val chatOptions =
     listOf(
         HubOption(R.string.hub_face_to_face, R.string.hub_face_to_face_help, DeaftlyIcons.FaceToFace, Route.FaceToFace),
         HubOption(R.string.hub_side_by_side, R.string.hub_side_by_side_help, DeaftlyIcons.SideBySide, Route.Chat()),
-        HubOption(R.string.hub_transcribe, R.string.hub_transcribe_help, DeaftlyIcons.Mic, Route.Transcribe),
+        HubOption(R.string.hub_transcribe, R.string.hub_transcribe_help, DeaftlyIcons.Transcribe, Route.Transcribe),
     )
 
 private val savedChatsOption =
-    HubOption(R.string.hub_saved_chats, R.string.hub_saved_chats_help, DeaftlyIcons.Chat, Route.SavedChats)
+    HubOption(R.string.hub_saved_chats, R.string.hub_saved_chats_help, DeaftlyIcons.SavedChats, Route.SavedChats)
 
 private val supportOptions =
     listOf(
