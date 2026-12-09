@@ -32,7 +32,7 @@ internal val RowBorder = 1.5.dp
 
 @Composable
 internal fun PageGroup(content: @Composable () -> Unit) {
-    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
+    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16)) {
         content()
     }
 }
@@ -42,14 +42,14 @@ internal fun Section(
     title: String,
     content: @Composable () -> Unit,
 ) {
-    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
+    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
         Text(
             text = title.uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = Deaftly.colors.inkMuted,
             modifier = Modifier.semantics { heading() },
         )
-        content()
+        Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16)) { content() }
     }
 }
 

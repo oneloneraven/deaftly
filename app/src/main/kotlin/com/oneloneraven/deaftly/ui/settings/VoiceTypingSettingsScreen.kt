@@ -62,26 +62,26 @@ fun VoiceTypingSettingsContent(
         modifier =
             Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space16),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
+                .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space32),
     ) {
         Section(stringResource(R.string.marking_heading)) {
-            Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16)) {
-                val intro = stringResource(R.string.marking_intro)
-                Text(intro, style = MaterialTheme.typography.bodyLarge, color = Deaftly.colors.ink, modifier = Modifier.spoken(intro))
-                LevelSlider(settings.markingLevel, onLevel)
-                LevelExplanation(settings.markingLevel)
-            }
+            val intro = stringResource(R.string.marking_intro)
+            Text(intro, style = MaterialTheme.typography.bodyLarge, color = Deaftly.colors.ink, modifier = Modifier.spoken(intro))
+            LevelSlider(settings.markingLevel, onLevel)
+            LevelExplanation(settings.markingLevel)
         }
         Section(stringResource(R.string.while_listening_heading)) {
-            CheckRow(settings.keepScreenOn, stringResource(R.string.keep_screen_on_label), onKeepScreenOn)
-            val explanation = stringResource(R.string.keep_screen_on_explanation)
-            Text(
-                explanation,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Deaftly.colors.inkSecondary,
-                modifier = Modifier.spoken(explanation),
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
+                CheckRow(settings.keepScreenOn, stringResource(R.string.keep_screen_on_label), onKeepScreenOn)
+                val explanation = stringResource(R.string.keep_screen_on_explanation)
+                Text(
+                    explanation,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Deaftly.colors.inkSecondary,
+                    modifier = Modifier.spoken(explanation),
+                )
+            }
         }
     }
 }
@@ -95,7 +95,7 @@ private fun LevelSlider(
     val levels = MarkingLevel.entries
     val label = stringResource(R.string.marking_slider_label)
     val state = stringResource(R.string.marking_level, level.ordinal, stringResource(level.nameRes()))
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
         Text(
             text = label,
             style = MaterialTheme.typography.titleSmall,

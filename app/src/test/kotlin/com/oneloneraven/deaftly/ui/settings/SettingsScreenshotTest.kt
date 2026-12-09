@@ -62,6 +62,9 @@ class SettingsScreenshotTest {
     fun showPageLightTheme() = capturePage(SettingsSection.Show)
 
     @Test
+    fun showPageDarkTheme() = capturePage(SettingsSection.Show, dark = true)
+
+    @Test
     fun appearancePageLightTheme() = capturePage(SettingsSection.Appearance)
 
     @Test
