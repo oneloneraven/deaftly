@@ -99,7 +99,7 @@ fun SettingsPageScreen(
                     Modifier
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
-                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space32),
             ) {
                 SectionContent(section, ready, viewModel)
             }
@@ -124,12 +124,7 @@ private fun SectionContent(
         }
 
         SettingsSection.Show -> {
-            PageGroup {
-                ShowSchemePicker(
-                    selected = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current),
-                    onSelect = viewModel::setShowScheme,
-                )
-            }
+            ShowSection(state, viewModel)
         }
 
         SettingsSection.Appearance -> {
@@ -138,6 +133,31 @@ private fun SectionContent(
 
         // Voice typing has its own screen and view model, reached through Route.VoiceTyping.
         SettingsSection.VoiceTyping -> {}
+    }
+}
+
+@Composable
+private fun ShowSection(
+    state: SettingsUiState.Ready,
+    viewModel: SettingsViewModel,
+) {
+    PageGroup {
+        Text(
+            text = stringResource(R.string.settings_show_colours_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = Deaftly.colors.inkSecondary,
+        )
+        ShowSchemePicker(
+            selected = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current),
+            onSelect = viewModel::setShowScheme,
+        )
+    }
+    PageGroup {
+        Text(
+            text = stringResource(R.string.settings_show_size_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = Deaftly.colors.inkSecondary,
+        )
     }
 }
 

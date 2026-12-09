@@ -10,6 +10,7 @@
     <string name="participants_colour_selected">Color: %1$s</string>
     <string name="participants_other_colour_hint">Changing the color here only affects this chat. New chats start with the color set in Settings.</string>
     <string name="settings_other_colour_hint">New chats start with this color for the other person. You can still change it in each chat.</string>
+    <string name="settings_show_colours_hint">Show starts with these colors. You can switch them while a message is showing, with the Change colors button. White or yellow on black is often easier to read in dim light, and black on white in bright light.</string>
     <string name="editor_error_key_braces">The name can’t contain curly braces</string>
     <string name="template_pharmacy_body">Hi! I\'m deaf. I\'m picking up a prescription for {patient}. If you need to reply, please {how to reply}.</string>
     <string-array name="placeholder_thing_options">

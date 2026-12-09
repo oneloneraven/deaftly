@@ -122,6 +122,15 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun theShowPageExplainsColoursAndVolumeKeys() {
+        page(SettingsSection.Show)
+
+        composeRule.onNodeWithText("with the Change colours button", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("volume up makes the text bigger", substring = true).assertIsDisplayed()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
     fun choosingAShowSchemeSavesIt() {
         page(SettingsSection.Show)
         composeRule.onNodeWithContentDescription("Yellow on black").performClick()

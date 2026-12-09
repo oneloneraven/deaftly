@@ -16,6 +16,7 @@ data class DeaftlySpacing(
     val space20: Dp = 20.dp,
     val space22: Dp = 22.dp,
     val space24: Dp = 24.dp,
+    val space32: Dp = 32.dp,
 )
 
 val LocalDeaftlySpacing = staticCompositionLocalOf { DeaftlySpacing() }

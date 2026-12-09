@@ -196,7 +196,18 @@ The website uses 28 px (`--radius`) for large panels and 18 px (`--radius-small`
 
 ## Spacing
 
-The app spaces things in steps of 4, 8, 10, 12, 14, 16, 20, 22 and 24 dp (`DeaftlySpacing.kt`). Screen edges use 16 or 20 dp. Touch targets are at least 48 dp.
+The app spaces things in steps of 4, 8, 10, 12, 14, 16, 20, 22, 24 and 32 dp (`DeaftlySpacing.kt`). Screen edges use 16 or 20 dp. Touch targets are at least 48 dp.
+
+Vertical space shows what belongs together: the closer two things are, the more they belong together. Use these four gaps between the parts of a page:
+
+| Gap | Between |
+|---|---|
+| 4 dp | Parts of one control: a picture and its caption, a label and its slider, a field or checkbox and its helper text |
+| 8 dp | A heading and the first thing under it |
+| 16 dp | Items in one group: a hint and the control it explains, one control and the next |
+| 32 dp | Groups and sections |
+
+A hint sits in the group of the control it explains, above it. A hint about something else starts its own group, 32 dp away, even when it has no heading. On Settings pages, `Section` and `PageGroup` (`SettingsRows.kt`) apply the 8 and 16 dp gaps, and the page applies 32 dp between them.
 
 ## Icons
 
