@@ -1,0 +1,9 @@
+{"model": "Minueza-32M-Base.F16.gguf", "n": 6, "max_abs_diff": 0.001640165615910405, "mean_abs_diff": 0.000717879744076555}
+{"model": "Minueza-32M-Chat.F16.gguf", "n": 6, "max_abs_diff": 0.0020737631321168237, "mean_abs_diff": 0.0009206351807608352}
+{"model": "SmolLM-135M-Instruct.Q8_0.gguf", "n": 6, "max_abs_diff": 0.0017200733704498816, "mean_abs_diff": 0.0012743706049261523}
+{"model": "SmolLM2-135M-Instruct-Q4_K_M.gguf", "n": 6, "max_abs_diff": 0.3965731942641284, "mean_abs_diff": 0.21019231443596453}
+{"model": "SmolLM2-135M-Instruct-Q8_0.gguf", "n": 6, "max_abs_diff": 0.0016039141189807538, "mean_abs_diff": 0.0012249569934290605}
+{"model": "SmolLM2-135M.Q8_0.gguf", "n": 6, "max_abs_diff": 0.0019063175796674159, "mean_abs_diff": 0.001473051729084555}
+{"model": "monad-Q8_0.gguf", "n": 6, "max_abs_diff": 0.00020939803370367827, "mean_abs_diff": 0.00016922731037283256}
+{"model": "pythia-160m-deduped.Q6_K.gguf", "n": 6, "max_abs_diff": 0.41174867757163014, "mean_abs_diff": 0.16160733770954513}
+{"model": "pythia-70m-deduped.Q8_0.gguf", "n": 6, "max_abs_diff": 0.0013151018833994499, "mean_abs_diff": 0.0009895363536323032}

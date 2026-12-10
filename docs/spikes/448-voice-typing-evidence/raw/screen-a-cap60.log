@@ -1,0 +1,41 @@
+/sdcard/Android/data/com.oneloneraven.deaftly.debug/files/edacc-results.jsonl: 1 file pulled, 0 skipped. 41.4 MB/s (5845085 bytes in 0.134s)
+  done 4s
+trigram screen: shown 0.2623, best {'lam': 0.3, 'beta': 0, 'everyday_wer': 0.2523016997167139, 'wer': 0.2574101140017539}
+  done 4s
+trigram ctx screen: shown 0.2623, best {'lam': 0.3, 'beta': 0, 'everyday_wer': 0.2523016997167139, 'wer': 0.2574101140017539}
+  done 0s
+Minueza-32M-Base.F16.gguf screen: shown 0.2623, best {'lam': 1, 'beta': 0, 'everyday_wer': 0.25200661000944286, 'wer': 0.2570593393744519}
+  done 13s
+Minueza-32M-Base.F16.gguf ctx screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25177053824362605, 'wer': 0.2568254896229173}
+  done 0s
+Minueza-32M-Chat.F16.gguf screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25171152030217187, 'wer': 0.25676702718503364}
+  done 13s
+Minueza-32M-Chat.F16.gguf ctx screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25182955618508024, 'wer': 0.25688395206080095}
+  done 0s
+SmolLM-135M-Instruct.Q8_0.gguf screen: shown 0.2623, best {'lam': 1, 'beta': 0, 'everyday_wer': 0.25177053824362605, 'wer': 0.25670856474715}
+  done 41s
+SmolLM-135M-Instruct.Q8_0.gguf ctx screen: shown 0.2623, best {'lam': 1, 'beta': 0.5, 'everyday_wer': 0.25100330500472146, 'wer': 0.25594855305466235}
+  done 0s
+SmolLM2-135M-Instruct-Q4_K_M.gguf screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25171152030217187, 'wer': 0.25670856474715}
+  done 44s
+SmolLM2-135M-Instruct-Q4_K_M.gguf ctx screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25106232294617564, 'wer': 0.25600701549254606}
+  done 0s
+SmolLM2-135M-Instruct-Q8_0.gguf screen: shown 0.2623, best {'lam': 0.3, 'beta': 0, 'everyday_wer': 0.25159348441926344, 'wer': 0.2565916398713826}
+  done 39s
+SmolLM2-135M-Instruct-Q8_0.gguf ctx screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25076723323890465, 'wer': 0.25571470330312773}
+  done 0s
+SmolLM2-135M.Q8_0.gguf screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25147544853635506, 'wer': 0.25641625255773165}
+  done 39s
+SmolLM2-135M.Q8_0.gguf ctx screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25059017941454204, 'wer': 0.25553931598947677}
+  done 0s
+monad-Q8_0.gguf screen: shown 0.2623, best {'lam': 0.75, 'beta': 1, 'everyday_wer': 0.25182955618508024, 'wer': 0.2568254896229173}
+  done 28s
+monad-Q8_0.gguf ctx screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25147544853635506, 'wer': 0.2564747149956153}
+  done 0s
+pythia-160m-deduped.Q6_K.gguf screen: shown 0.2623, best {'lam': 1, 'beta': 0.5, 'everyday_wer': 0.2516525023607177, 'wer': 0.25665010230926627}
+  done 25s
+pythia-160m-deduped.Q6_K.gguf ctx screen: shown 0.2623, best {'lam': 1, 'beta': 0.5, 'everyday_wer': 0.25100330500472146, 'wer': 0.25600701549254606}
+  done 0s
+pythia-70m-deduped.Q8_0.gguf screen: shown 0.2623, best {'lam': 0.5, 'beta': 0.5, 'everyday_wer': 0.2518885741265345, 'wer': 0.25688395206080095}
+  done 15s
+pythia-70m-deduped.Q8_0.gguf ctx screen: shown 0.2623, best {'lam': 0.5, 'beta': 0, 'everyday_wer': 0.25182955618508024, 'wer': 0.2568254896229173}

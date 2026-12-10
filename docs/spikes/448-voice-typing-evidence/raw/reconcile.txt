@@ -1,0 +1,4 @@
+819 clips in both
+#382 phone, 1 path, fp16: simple normaliser 0.0537, #448 normaliser 0.0445
+#448 phone, as shipped: simple normaliser 0.0520, #448 normaliser 0.0444
+identical transcripts (case-insensitive): 798

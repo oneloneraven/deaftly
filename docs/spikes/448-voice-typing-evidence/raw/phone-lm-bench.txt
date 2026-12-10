@@ -1,0 +1,42 @@
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| llama 256M Q8_0                | 136.40 MiB |   134.52 M | CPU        |       2 |            pp64 |     2144.80 ± 118.21 |
+| llama 256M Q8_0                | 136.40 MiB |   134.52 M | CPU        |       2 |           pp256 |      1426.72 ± 49.54 |
+| llama 256M Q8_0                | 136.40 MiB |   134.52 M | CPU        |       4 |            pp64 |      1804.06 ± 58.68 |
+| llama 256M Q8_0                | 136.40 MiB |   134.52 M | CPU        |       4 |           pp256 |      1792.71 ± 16.51 |
+
+build: 8667afc (193)
+VmHWM_kB 316928
+  temperature: 316
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| llama 256M Q4_K - Medium       |  98.87 MiB |   134.52 M | CPU        |       2 |            pp64 |       342.14 ± 14.36 |
+| llama 256M Q4_K - Medium       |  98.87 MiB |   134.52 M | CPU        |       2 |           pp256 |       333.60 ± 16.12 |
+| llama 256M Q4_K - Medium       |  98.87 MiB |   134.52 M | CPU        |       4 |            pp64 |       484.02 ± 11.21 |
+| llama 256M Q4_K - Medium       |  98.87 MiB |   134.52 M | CPU        |       4 |           pp256 |        489.56 ± 1.06 |
+
+build: 8667afc (193)
+VmHWM_kB 187692
+  temperature: 316
+'first-last' or 'first-last+step' or 'first-last*mult'.
+-b 256 -ub 256 -mmp 1 VmHWM_kB 5452
+'first-last' or 'first-last+step' or 'first-last*mult'.
+-b 256 -ub 256 -mmp 0 VmHWM_kB 5324
+build: 8667afc (193)
+-b 256 -ub 256 -lm mmap VmHWM_kB 5368
+build: 8667afc (193)
+-b 256 -ub 256 -lm none VmHWM_kB 5336
+"8667afc","193","CPU","0","0","1","0","0","256","0","0","2026-12-10T05:42:51Z","175201593","36700873"
+-b 256 -ub 256 -lm mmap VmHWM_kB 316816
+"8667afc","193","CPU","0","0","1","0","0","256","0","0","2026-12-10T05:42:53Z","176729416","832236"
+-b 256 -ub 256 -lm none VmHWM_kB 206672
+build_commit,build_number,cpu_info,gpu_info,backends,model_filename,model_type,model_size,model_n_params,n_batch,n_ubatch,n_threads,cpu_mask,cpu_strict,poll,type_k,type_v,n_gpu_layers,n_cpu_moe,split_mode,main_gpu,no_kv_offload,flash_attn,devices,tensor_split,tensor_buft_overrides,load_mode,lazy_mode,embeddings,no_op_offload,no_host,repack,fit_target,fit_min_ctx,n_prompt,n_gen,n_depth,test_time,avg_ns,stddev_ns,avg_ts,stddev_ts
+"8667afc","193","CPU","","CPU","SmolLM2-135M-Instruct-Q8_0.gguf","llama 256M Q8_0","143025408","134515008","256","256","2","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","none","auto","0","0","0","1","0","0","64","0","0","2026-12-10T05:43:03Z","30712849","2377991","2094.765238","157.456350"
+"8667afc","193","CPU","","CPU","SmolLM2-135M-Instruct-Q8_0.gguf","llama 256M Q8_0","143025408","134515008","256","256","2","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","none","auto","0","0","0","1","0","0","256","0","0","2026-12-10T05:43:04Z","180266322","10464984","1423.887349","72.086305"
+-lm none stripped VmHWM_kB 206852
+  temperature: 316
+build_commit,build_number,cpu_info,gpu_info,backends,model_filename,model_type,model_size,model_n_params,n_batch,n_ubatch,n_threads,cpu_mask,cpu_strict,poll,type_k,type_v,n_gpu_layers,n_cpu_moe,split_mode,main_gpu,no_kv_offload,flash_attn,devices,tensor_split,tensor_buft_overrides,load_mode,lazy_mode,embeddings,no_op_offload,no_host,repack,fit_target,fit_min_ctx,n_prompt,n_gen,n_depth,test_time,avg_ns,stddev_ns,avg_ts,stddev_ts
+"8667afc","193","CPU","","CPU","SmolLM2-135M-Instruct-Q8_0.gguf","llama 256M Q8_0","143025408","134515008","256","256","2","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","mmap","auto","0","0","0","1","0","0","64","0","0","2026-12-10T05:43:06Z","41844536","5645443","1553.150698","196.056983"
+"8667afc","193","CPU","","CPU","SmolLM2-135M-Instruct-Q8_0.gguf","llama 256M Q8_0","143025408","134515008","256","256","2","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","mmap","auto","0","0","0","1","0","0","256","0","0","2026-12-10T05:43:07Z","186073833","17458057","1385.462129","114.624290"
+-lm mmap stripped VmHWM_kB 316852
+  temperature: 316

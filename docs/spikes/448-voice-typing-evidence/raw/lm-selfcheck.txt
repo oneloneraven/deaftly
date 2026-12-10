@@ -1,0 +1,9 @@
+{"model": "Minueza-32M-Base.F16.gguf", "tokens": [" Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -64.718, "max_abs_diff_in_top50": 4.291534423828125e-06, "match": true}
+{"model": "Minueza-32M-Chat.F16.gguf", "tokens": [" Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -63.087, "max_abs_diff_in_top50": 1.4781951904296875e-05, "match": true}
+{"model": "SmolLM-135M-Instruct.Q8_0.gguf", "tokens": ["Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -68.835, "max_abs_diff_in_top50": 7.152557373046875e-07, "match": true}
+{"model": "SmolLM2-135M-Instruct-Q4_K_M.gguf", "tokens": ["Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -52.037, "max_abs_diff_in_top50": 1.7642974853515625e-05, "match": true}
+{"model": "SmolLM2-135M-Instruct-Q8_0.gguf", "tokens": ["Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -52.847, "max_abs_diff_in_top50": 7.62939453125e-06, "match": true}
+{"model": "SmolLM2-135M.Q8_0.gguf", "tokens": ["Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -60.875, "max_abs_diff_in_top50": 1.239776611328125e-05, "match": true}
+{"model": "monad-Q8_0.gguf", "tokens": ["Can", " I", " book", " a", " table", " for", " two", " at", " e", "ight", " p", "le", "ase"], "total": -66.729, "max_abs_diff_in_top50": 2.384185791015625e-06, "match": true}
+{"model": "pythia-160m-deduped.Q6_K.gguf", "tokens": ["Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -52.79, "max_abs_diff_in_top50": 2.384185791015625e-06, "match": true}
+{"model": "pythia-70m-deduped.Q8_0.gguf", "tokens": ["Can", " I", " book", " a", " table", " for", " two", " at", " eight", " please"], "total": -61.744, "max_abs_diff_in_top50": 1.6689300537109375e-06, "match": true}
