@@ -11,3 +11,10 @@
 - 2026-12-10 05:42 llama-bench (llama.cpp b12969 source, NDK r30, arm64 armv8.2-a+dotprod+i8mm+fp16, static; its "build 8667afc" label is the enclosing deaftly commit, picked up because the source tarball has no .git) on the OnePlus 13: results in phone-lm-bench.txt. First memory readings with "| tail" measured the tail process and are void. Stripping the binary (130 MB to 5.6 MB) did not change peak RSS.
 - 2026-12-10 05:50 Rescoring test hypotheses failed at 2,000 of 8,860: some message plus context exceeded fastlm's 512-token context. Raised to 1,024 for rescoring; scores do not depend on n_ctx.
 - 2026-12-10 05:55 Context capped at the previous message's last 60 words (one previous segment's transcript is ~7,600 characters; 42 of 1,000 screening clips have more than 60 words of context). Approach A context variants re-scored and re-tuned on the screening clips with the cap before any test pass (screen-a-cap60.log).
+
+## 2026-12-10T11:13:05Z Spike #450 starts
+- Plan committed as 1463ed6 before scoring. harm.py written; inside_marks checked on four hand cases.
+- S uses the Tight marks (the default level), since the plan did not name a level. Decided before scoring.
+- 2026-12-10T11:15:36Z Dev selection done (work/harm-tune-SmolLM2-135M-Instruct-Q8_0.gguf.json): G λ0.75 β1 δ1; K-T λ0.3 β0.5 δ0.5; K-M λ0.5 β1 δ0.5. Test run next, once.
+- 2026-12-10T11:22:39Z Q8 test pass done (work/harm-final-log.jsonl). S on dev: model order lowers one-tap fix rate (work/harm-suggest-SmolLM2-135M-Instruct-Q8_0.gguf-screen.json); running on test and VCTK as planned.
+- 2026-12-10T12:08:08Z Memory units: baseline.py divided PSS KiB by 1,024 (MiB, labelled MB), and the language model's 206,672 KiB was reported as 207 MB. Now MB = 10^6 bytes throughout: PSS 362 and 422 MB, model 212 MB (-lm none), 324 MB (mmap). Baselines regenerated; old copies in superseded-mib/. Only the PSS lines changed; the new VCTK report also has per-accent sections the old copy lacked. The early 4-bit reading (187,692 KiB) is not used: the lab book does not show it was taken without the tail pipe.

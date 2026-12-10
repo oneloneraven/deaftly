@@ -11,7 +11,7 @@
 Beam top against shown: 966 clips better, 1349 worse, sign test p = 1.76e-15; everyday WER difference 95% CI -0.1% to 0.6%
 
 No message: 1271; more than one message: 622
-Real-time factor mean 0.137, p95 0.183; slowest chunk p95 65 ms, max 90 ms; PSS max 403 MB; model load median 1348 ms; last message at median 2.43 s after the audio ends
+Real-time factor mean 0.137, p95 0.183; slowest chunk p95 65 ms, max 90 ms; PSS max 422 MB; model load median 1348 ms; last message at median 2.43 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Real-time factor mean 0.137, p95 0.183; slowest chunk p95 65 ms, max 90 ms; PSS 
 Beam top against shown: 257 clips better, 319 worse, sign test p = 0.011; everyday WER difference 95% CI -0.4% to 0.4%
 
 No message: 319; more than one message: 179
-Real-time factor mean 0.104, p95 0.129; slowest chunk p95 48 ms, max 69 ms; PSS max 377 MB; model load median 1276 ms; last message at median 2.42 s after the audio ends
+Real-time factor mean 0.104, p95 0.129; slowest chunk p95 48 ms, max 69 ms; PSS max 395 MB; model load median 1276 ms; last message at median 2.42 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -53,7 +53,7 @@ Real-time factor mean 0.104, p95 0.129; slowest chunk p95 48 ms, max 69 ms; PSS 
 Beam top against shown: 709 clips better, 1030 worse, sign test p = 1.41e-14; everyday WER difference 95% CI -0.0% to 0.8%
 
 No message: 952; more than one message: 443
-Real-time factor mean 0.149, p95 0.184; slowest chunk p95 66 ms, max 90 ms; PSS max 403 MB; model load median 1512 ms; last message at median 2.44 s after the audio ends
+Real-time factor mean 0.149, p95 0.184; slowest chunk p95 66 ms, max 90 ms; PSS max 422 MB; model load median 1512 ms; last message at median 2.44 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -74,7 +74,7 @@ Real-time factor mean 0.149, p95 0.184; slowest chunk p95 66 ms, max 90 ms; PSS 
 Beam top against shown: 320 clips better, 401 worse, sign test p = 0.00286; everyday WER difference 95% CI -0.7% to 0.7%
 
 No message: 515; more than one message: 171
-Real-time factor mean 0.137, p95 0.183; slowest chunk p95 65 ms, max 77 ms; PSS max 399 MB; model load median 1351 ms; last message at median 2.44 s after the audio ends
+Real-time factor mean 0.137, p95 0.183; slowest chunk p95 65 ms, max 77 ms; PSS max 418 MB; model load median 1351 ms; last message at median 2.44 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -95,7 +95,7 @@ Real-time factor mean 0.137, p95 0.183; slowest chunk p95 65 ms, max 77 ms; PSS 
 Beam top against shown: 41 clips better, 37 worse, sign test p = 0.734; everyday WER difference 95% CI -0.8% to -0.4%
 
 No message: 30; more than one message: 29
-Real-time factor mean 0.119, p95 0.184; slowest chunk p95 65 ms, max 67 ms; PSS max 365 MB; model load median 1318 ms; last message at median 2.37 s after the audio ends
+Real-time factor mean 0.119, p95 0.184; slowest chunk p95 65 ms, max 67 ms; PSS max 383 MB; model load median 1318 ms; last message at median 2.37 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Real-time factor mean 0.119, p95 0.184; slowest chunk p95 65 ms, max 67 ms; PSS 
 Beam top against shown: 104 clips better, 180 worse, sign test p = 7.62e-06; everyday WER difference 95% CI 0.2% to 1.1%
 
 No message: 159; more than one message: 108
-Real-time factor mean 0.144, p95 0.184; slowest chunk p95 65 ms, max 87 ms; PSS max 403 MB; model load median 1474 ms; last message at median 2.41 s after the audio ends
+Real-time factor mean 0.144, p95 0.184; slowest chunk p95 65 ms, max 87 ms; PSS max 422 MB; model load median 1474 ms; last message at median 2.41 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ Real-time factor mean 0.144, p95 0.184; slowest chunk p95 65 ms, max 87 ms; PSS 
 Beam top against shown: 364 clips better, 483 worse, sign test p = 4.89e-05; everyday WER difference 95% CI -0.1% to 0.4%
 
 No message: 454; more than one message: 253
-Real-time factor mean 0.137, p95 0.184; slowest chunk p95 65 ms, max 74 ms; PSS max 402 MB; model load median 1346 ms; last message at median 2.44 s after the audio ends
+Real-time factor mean 0.137, p95 0.184; slowest chunk p95 65 ms, max 74 ms; PSS max 421 MB; model load median 1346 ms; last message at median 2.44 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -158,7 +158,7 @@ Real-time factor mean 0.137, p95 0.184; slowest chunk p95 65 ms, max 74 ms; PSS 
 Beam top against shown: 53 clips better, 145 worse, sign test p = 4.47e-11; everyday WER difference 95% CI -0.2% to 2.1%
 
 No message: 53; more than one message: 14
-Real-time factor mean 0.141, p95 0.183; slowest chunk p95 65 ms, max 90 ms; PSS max 390 MB; model load median 1359 ms; last message at median 2.45 s after the audio ends
+Real-time factor mean 0.141, p95 0.183; slowest chunk p95 65 ms, max 90 ms; PSS max 409 MB; model load median 1359 ms; last message at median 2.45 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|
@@ -179,7 +179,7 @@ Real-time factor mean 0.141, p95 0.183; slowest chunk p95 65 ms, max 90 ms; PSS 
 Beam top against shown: 84 clips better, 103 worse, sign test p = 0.188; everyday WER difference 95% CI -0.6% to 0.9%
 
 No message: 60; more than one message: 47
-Real-time factor mean 0.136, p95 0.183; slowest chunk p95 65 ms, max 75 ms; PSS max 367 MB; model load median 1343 ms; last message at median 2.44 s after the audio ends
+Real-time factor mean 0.136, p95 0.183; slowest chunk p95 65 ms, max 75 ms; PSS max 385 MB; model load median 1343 ms; last message at median 2.44 s after the audio ends
 
 | Level | Marks | Marks on wrong words | Wrong words marked | Correct words marked | Suggestion 1 right | Top 3 right |
 |---|---|---|---|---|---|---|

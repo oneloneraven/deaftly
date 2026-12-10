@@ -80,7 +80,7 @@
   "rtf_p95": 0.18349871358739028,
   "slowest_chunk_ms_p95": 65.297,
   "slowest_chunk_ms_max": 90.5,
-  "pss_mb_max": 402.884765625,
+  "pss_mb_max": 422.455296,
   "load_ms_median": 1348.0,
   "endpoint_after_audio_s_median": 2.4300000000000006,
   "marking": {
@@ -200,7 +200,7 @@
   "rtf_p95": 0.12855515225997205,
   "slowest_chunk_ms_p95": 47.50649999999998,
   "slowest_chunk_ms_max": 68.901,
-  "pss_mb_max": 376.521484375,
+  "pss_mb_max": 394.811392,
   "load_ms_median": 1276.0,
   "endpoint_after_audio_s_median": 2.425,
   "marking": {
@@ -320,7 +320,7 @@
   "rtf_p95": 0.18404459928515501,
   "slowest_chunk_ms_p95": 65.60995,
   "slowest_chunk_ms_max": 90.5,
-  "pss_mb_max": 402.884765625,
+  "pss_mb_max": 422.455296,
   "load_ms_median": 1512.5,
   "endpoint_after_audio_s_median": 2.44,
   "marking": {
@@ -440,7 +440,7 @@
   "rtf_p95": 0.1833079698073234,
   "slowest_chunk_ms_p95": 65.28750000000001,
   "slowest_chunk_ms_max": 76.525,
-  "pss_mb_max": 398.599609375,
+  "pss_mb_max": 417.961984,
   "load_ms_median": 1351.0,
   "endpoint_after_audio_s_median": 2.4400000000000004,
   "marking": {
@@ -560,7 +560,7 @@
   "rtf_p95": 0.18352003665184657,
   "slowest_chunk_ms_p95": 65.01960000000001,
   "slowest_chunk_ms_max": 66.953,
-  "pss_mb_max": 364.822265625,
+  "pss_mb_max": 382.543872,
   "load_ms_median": 1318.0,
   "endpoint_after_audio_s_median": 2.37,
   "marking": {
@@ -680,7 +680,7 @@
   "rtf_p95": 0.18410521571346047,
   "slowest_chunk_ms_p95": 65.4242,
   "slowest_chunk_ms_max": 87.189,
-  "pss_mb_max": 402.884765625,
+  "pss_mb_max": 422.455296,
   "load_ms_median": 1474.5,
   "endpoint_after_audio_s_median": 2.41,
   "marking": {
@@ -800,7 +800,7 @@
   "rtf_p95": 0.18350972216798309,
   "slowest_chunk_ms_p95": 65.28784999999999,
   "slowest_chunk_ms_max": 73.964,
-  "pss_mb_max": 401.810546875,
+  "pss_mb_max": 421.328896,
   "load_ms_median": 1346.0,
   "endpoint_after_audio_s_median": 2.4399999999999995,
   "marking": {
@@ -920,7 +920,7 @@
   "rtf_p95": 0.18323199579805963,
   "slowest_chunk_ms_p95": 65.28009999999999,
   "slowest_chunk_ms_max": 90.5,
-  "pss_mb_max": 390.0859375,
+  "pss_mb_max": 409.034752,
   "load_ms_median": 1359.0,
   "endpoint_after_audio_s_median": 2.45,
   "marking": {
@@ -1040,7 +1040,7 @@
   "rtf_p95": 0.1830069005638494,
   "slowest_chunk_ms_p95": 65.16359999999999,
   "slowest_chunk_ms_max": 75.49,
-  "pss_mb_max": 366.7568359375,
+  "pss_mb_max": 384.572416,
   "load_ms_median": 1343.0,
   "endpoint_after_audio_s_median": 2.4400000000000004,
   "marking": {
