@@ -1,0 +1,1082 @@
+[
+ {
+  "title": "EdAcc, all",
+  "n": 6031,
+  "clusters": 30,
+  "greedy": {
+   "ref": 106981,
+   "sub": 11989,
+   "del": 12920,
+   "ins": 2462,
+   "everyday": 106014,
+   "everyday_err": 24172,
+   "rare": 566,
+   "rare_ok": 172,
+   "unlisted": 401,
+   "unlisted_ok": 58,
+   "exact": 991,
+   "n": 6031,
+   "wer": 0.25584916947869246,
+   "everyday_wer": 0.25123096949459506,
+   "sentence_err": 0.8356823080749461,
+   "rare_recall": 0.303886925795053,
+   "unlisted_recall": 0.14463840399002495
+  },
+  "beam_top": {
+   "ref": 106981,
+   "sub": 12633,
+   "del": 10965,
+   "ins": 3977,
+   "everyday": 106014,
+   "everyday_err": 22874,
+   "rare": 566,
+   "rare_ok": 178,
+   "unlisted": 401,
+   "unlisted_ok": 65,
+   "exact": 877,
+   "n": 6031,
+   "wer": 0.25775605013974445,
+   "everyday_wer": 0.2532778689607033,
+   "sentence_err": 0.854584645995689,
+   "rare_recall": 0.31448763250883394,
+   "unlisted_recall": 0.16209476309226933
+  },
+  "greedy_wer_ci": [
+   0.21620692028179228,
+   0.29483503493635604
+  ],
+  "greedy_everyday_wer_ci": [
+   0.21119506423470794,
+   0.2905686592426789
+  ],
+  "greedy_sentence_err_ci": [
+   0.7990594422085313,
+   0.8691443201475462
+  ],
+  "beam_top_wer_ci": [
+   0.21936636678263682,
+   0.29566185349817614
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.2144713739047332,
+   0.2915239085262665
+  ],
+  "beam_top_sentence_err_ci": [
+   0.8253360725386004,
+   0.8824474121197671
+  ],
+  "beam_vs_greedy": {
+   "better": 966,
+   "worse": 1349,
+   "p": 1.7582170343013277e-15,
+   "diff_everyday_ci": [
+    -0.0006646520012931547,
+    0.00574371957838097
+   ]
+  },
+  "no_message": 1271,
+  "multi_message": 622,
+  "rtf_mean": 0.13742125211183506,
+  "rtf_p95": 0.18349871358739028,
+  "slowest_chunk_ms_p95": 65.297,
+  "slowest_chunk_ms_max": 90.5,
+  "pss_mb_max": 402.884765625,
+  "load_ms_median": 1348.0,
+  "endpoint_after_audio_s_median": 2.4300000000000006,
+  "marking": {
+   "UnknownWords": {
+    "words": 96523,
+    "wrong": 14451,
+    "wrong_marked": 1144,
+    "right_marked": 194,
+    "marks": 1338,
+    "marks_on_wrong": 1144,
+    "marked_sub": 1024,
+    "suggest_top1": 49,
+    "suggest_top3": 67
+   },
+   "Tight": {
+    "words": 96523,
+    "wrong": 14451,
+    "wrong_marked": 4129,
+    "right_marked": 1770,
+    "marks": 4574,
+    "marks_on_wrong": 3335,
+    "marked_sub": 2808,
+    "suggest_top1": 369,
+    "suggest_top3": 423
+   },
+   "Medium": {
+    "words": 96523,
+    "wrong": 14451,
+    "wrong_marked": 4573,
+    "right_marked": 2225,
+    "marks": 5278,
+    "marks_on_wrong": 3694,
+    "marked_sub": 3099,
+    "suggest_top1": 414,
+    "suggest_top3": 478
+   }
+  }
+ },
+ {
+  "title": "EdAcc, dev",
+  "n": 1523,
+  "clusters": 15,
+  "greedy": {
+   "ref": 25129,
+   "sub": 3082,
+   "del": 3046,
+   "ins": 679,
+   "everyday": 24882,
+   "everyday_err": 5933,
+   "rare": 140,
+   "rare_ok": 40,
+   "unlisted": 107,
+   "unlisted_ok": 12,
+   "exact": 298,
+   "n": 1523,
+   "wer": 0.2708822476023718,
+   "everyday_wer": 0.26573426573426573,
+   "sentence_err": 0.804333552199606,
+   "rare_recall": 0.2857142857142857,
+   "unlisted_recall": 0.11214953271028037
+  },
+  "beam_top": {
+   "ref": 25129,
+   "sub": 3208,
+   "del": 2527,
+   "ins": 1054,
+   "everyday": 24882,
+   "everyday_err": 5539,
+   "rare": 140,
+   "rare_ok": 38,
+   "unlisted": 107,
+   "unlisted_ok": 13,
+   "exact": 266,
+   "n": 1523,
+   "wer": 0.2701659437303514,
+   "everyday_wer": 0.2649706615223857,
+   "sentence_err": 0.8253447143795141,
+   "rare_recall": 0.2714285714285714,
+   "unlisted_recall": 0.12149532710280374
+  },
+  "greedy_wer_ci": [
+   0.233383780136208,
+   0.31216044991102426
+  ],
+  "greedy_everyday_wer_ci": [
+   0.2284539925172971,
+   0.30702284160862475
+  ],
+  "greedy_sentence_err_ci": [
+   0.7701219512195122,
+   0.8482148906310492
+  ],
+  "beam_top_wer_ci": [
+   0.23420372799922548,
+   0.31056011171197423
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.22960062518344407,
+   0.30535718459928507
+  ],
+  "beam_top_sentence_err_ci": [
+   0.7914189394399562,
+   0.8712086488258929
+  ],
+  "beam_vs_greedy": {
+   "better": 257,
+   "worse": 319,
+   "p": 0.010969084988224308,
+   "diff_everyday_ci": [
+    -0.0043385629088878806,
+    0.004168875080946502
+   ]
+  },
+  "no_message": 319,
+  "multi_message": 179,
+  "rtf_mean": 0.10419199551057307,
+  "rtf_p95": 0.12855515225997205,
+  "slowest_chunk_ms_p95": 47.50649999999998,
+  "slowest_chunk_ms_max": 68.901,
+  "pss_mb_max": 376.521484375,
+  "load_ms_median": 1276.0,
+  "endpoint_after_audio_s_median": 2.425,
+  "marking": {
+   "UnknownWords": {
+    "words": 22762,
+    "wrong": 3761,
+    "wrong_marked": 312,
+    "right_marked": 51,
+    "marks": 363,
+    "marks_on_wrong": 312,
+    "marked_sub": 273,
+    "suggest_top1": 13,
+    "suggest_top3": 17
+   },
+   "Tight": {
+    "words": 22762,
+    "wrong": 3761,
+    "wrong_marked": 1086,
+    "right_marked": 411,
+    "marks": 1155,
+    "marks_on_wrong": 869,
+    "marked_sub": 722,
+    "suggest_top1": 83,
+    "suggest_top3": 95
+   },
+   "Medium": {
+    "words": 22762,
+    "wrong": 3761,
+    "wrong_marked": 1211,
+    "right_marked": 527,
+    "marks": 1339,
+    "marks_on_wrong": 970,
+    "marked_sub": 804,
+    "suggest_top1": 94,
+    "suggest_top3": 110
+   }
+  }
+ },
+ {
+  "title": "EdAcc, test",
+  "n": 4508,
+  "clusters": 15,
+  "greedy": {
+   "ref": 81852,
+   "sub": 8907,
+   "del": 9874,
+   "ins": 1783,
+   "everyday": 81132,
+   "everyday_err": 18239,
+   "rare": 426,
+   "rare_ok": 132,
+   "unlisted": 294,
+   "unlisted_ok": 46,
+   "exact": 693,
+   "n": 4508,
+   "wer": 0.25123393441821823,
+   "everyday_wer": 0.24678302026327467,
+   "sentence_err": 0.8462732919254659,
+   "rare_recall": 0.30985915492957744,
+   "unlisted_recall": 0.1564625850340136
+  },
+  "beam_top": {
+   "ref": 81852,
+   "sub": 9425,
+   "del": 8438,
+   "ins": 2923,
+   "everyday": 81132,
+   "everyday_err": 17335,
+   "rare": 426,
+   "rare_ok": 140,
+   "unlisted": 294,
+   "unlisted_ok": 52,
+   "exact": 611,
+   "n": 4508,
+   "wer": 0.2539461467038069,
+   "everyday_wer": 0.24969186017847458,
+   "sentence_err": 0.8644631765749778,
+   "rare_recall": 0.3286384976525822,
+   "unlisted_recall": 0.17687074829931973
+  },
+  "greedy_wer_ci": [
+   0.19902142256137917,
+   0.3007057937349931
+  ],
+  "greedy_everyday_wer_ci": [
+   0.19423176888976643,
+   0.2965347690392497
+  ],
+  "greedy_sentence_err_ci": [
+   0.8000990035873091,
+   0.8858865177606142
+  ],
+  "beam_top_wer_ci": [
+   0.20254879713736945,
+   0.30172393914098006
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.19789639717035198,
+   0.29805676953938476
+  ],
+  "beam_top_sentence_err_ci": [
+   0.8299808156808954,
+   0.8965379661289181
+  ],
+  "beam_vs_greedy": {
+   "better": 709,
+   "worse": 1030,
+   "p": 1.413087110429569e-14,
+   "diff_everyday_ci": [
+    -0.00023330145549633463,
+    0.007741447150561516
+   ]
+  },
+  "no_message": 952,
+  "multi_message": 443,
+  "rtf_mean": 0.14864755153590828,
+  "rtf_p95": 0.18404459928515501,
+  "slowest_chunk_ms_p95": 65.60995,
+  "slowest_chunk_ms_max": 90.5,
+  "pss_mb_max": 402.884765625,
+  "load_ms_median": 1512.5,
+  "endpoint_after_audio_s_median": 2.44,
+  "marking": {
+   "UnknownWords": {
+    "words": 73761,
+    "wrong": 10690,
+    "wrong_marked": 832,
+    "right_marked": 143,
+    "marks": 975,
+    "marks_on_wrong": 832,
+    "marked_sub": 751,
+    "suggest_top1": 36,
+    "suggest_top3": 50
+   },
+   "Tight": {
+    "words": 73761,
+    "wrong": 10690,
+    "wrong_marked": 3043,
+    "right_marked": 1359,
+    "marks": 3419,
+    "marks_on_wrong": 2466,
+    "marked_sub": 2086,
+    "suggest_top1": 286,
+    "suggest_top3": 328
+   },
+   "Medium": {
+    "words": 73761,
+    "wrong": 10690,
+    "wrong_marked": 3362,
+    "right_marked": 1698,
+    "marks": 3939,
+    "marks_on_wrong": 2724,
+    "marked_sub": 2295,
+    "suggest_top1": 320,
+    "suggest_top3": 368
+   }
+  }
+ },
+ {
+  "title": "EdAcc, Africa speakers",
+  "n": 1926,
+  "clusters": 5,
+  "greedy": {
+   "ref": 31167,
+   "sub": 4478,
+   "del": 4830,
+   "ins": 623,
+   "everyday": 30897,
+   "everyday_err": 9098,
+   "rare": 173,
+   "rare_ok": 50,
+   "unlisted": 97,
+   "unlisted_ok": 10,
+   "exact": 272,
+   "n": 1926,
+   "wer": 0.31863830333365417,
+   "everyday_wer": 0.3146260154707577,
+   "sentence_err": 0.8587746625129803,
+   "rare_recall": 0.28901734104046245,
+   "unlisted_recall": 0.10309278350515463
+  },
+  "beam_top": {
+   "ref": 31167,
+   "sub": 4704,
+   "del": 4152,
+   "ins": 1049,
+   "everyday": 30897,
+   "everyday_err": 8649,
+   "rare": 173,
+   "rare_ok": 51,
+   "unlisted": 97,
+   "unlisted_ok": 12,
+   "exact": 248,
+   "n": 1926,
+   "wer": 0.3178040876568165,
+   "everyday_wer": 0.31388160662847525,
+   "sentence_err": 0.8712357217030114,
+   "rare_recall": 0.2947976878612717,
+   "unlisted_recall": 0.12371134020618557
+  },
+  "greedy_wer_ci": [
+   0.23393210283454186,
+   0.351707633649712
+  ],
+  "greedy_everyday_wer_ci": [
+   0.2286402925531915,
+   0.3484836099076269
+  ],
+  "greedy_sentence_err_ci": [
+   0.7630662020905923,
+   0.9153122326775022
+  ],
+  "beam_top_wer_ci": [
+   0.24184245220830586,
+   0.34878721505638033
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.23678523936170212,
+   0.3457042426224148
+  ],
+  "beam_top_sentence_err_ci": [
+   0.7839029768467475,
+   0.9234388366124893
+  ],
+  "beam_vs_greedy": {
+   "better": 320,
+   "worse": 401,
+   "p": 0.002862972631883249,
+   "diff_everyday_ci": [
+    -0.006873836459974192,
+    0.006915848379263012
+   ]
+  },
+  "no_message": 515,
+  "multi_message": 171,
+  "rtf_mean": 0.13733617709240956,
+  "rtf_p95": 0.1833079698073234,
+  "slowest_chunk_ms_p95": 65.28750000000001,
+  "slowest_chunk_ms_max": 76.525,
+  "pss_mb_max": 398.599609375,
+  "load_ms_median": 1351.0,
+  "endpoint_after_audio_s_median": 2.4400000000000004,
+  "marking": {
+   "UnknownWords": {
+    "words": 26960,
+    "wrong": 5101,
+    "wrong_marked": 393,
+    "right_marked": 52,
+    "marks": 445,
+    "marks_on_wrong": 393,
+    "marked_sub": 368,
+    "suggest_top1": 15,
+    "suggest_top3": 19
+   },
+   "Tight": {
+    "words": 26960,
+    "wrong": 5101,
+    "wrong_marked": 1482,
+    "right_marked": 588,
+    "marks": 1567,
+    "marks_on_wrong": 1182,
+    "marked_sub": 1045,
+    "suggest_top1": 126,
+    "suggest_top3": 139
+   },
+   "Medium": {
+    "words": 26960,
+    "wrong": 5101,
+    "wrong_marked": 1604,
+    "right_marked": 719,
+    "marks": 1760,
+    "marks_on_wrong": 1283,
+    "marked_sub": 1133,
+    "suggest_top1": 138,
+    "suggest_top3": 154
+   }
+  }
+ },
+ {
+  "title": "EdAcc, Caribbean speakers",
+  "n": 204,
+  "clusters": 2,
+  "greedy": {
+   "ref": 4777,
+   "sub": 721,
+   "del": 392,
+   "ins": 181,
+   "everyday": 4724,
+   "everyday_err": 1079,
+   "rare": 27,
+   "rare_ok": 15,
+   "unlisted": 26,
+   "unlisted_ok": 4,
+   "exact": 39,
+   "n": 204,
+   "wer": 0.27088130625915846,
+   "everyday_wer": 0.26672311600338694,
+   "sentence_err": 0.8088235294117647,
+   "rare_recall": 0.5555555555555556,
+   "unlisted_recall": 0.15384615384615385
+  },
+  "beam_top": {
+   "ref": 4777,
+   "sub": 727,
+   "del": 308,
+   "ins": 235,
+   "everyday": 4724,
+   "everyday_err": 1000,
+   "rare": 27,
+   "rare_ok": 14,
+   "unlisted": 26,
+   "unlisted_ok": 4,
+   "exact": 36,
+   "n": 204,
+   "wer": 0.2658572325727444,
+   "everyday_wer": 0.26143099068585945,
+   "sentence_err": 0.8235294117647058,
+   "rare_recall": 0.5185185185185185,
+   "unlisted_recall": 0.15384615384615385
+  },
+  "greedy_wer_ci": [
+   0.2062415196743555,
+   0.489010989010989
+  ],
+  "greedy_everyday_wer_ci": [
+   0.2045889101338432,
+   0.48071495766698025
+  ],
+  "greedy_sentence_err_ci": [
+   0.7863247863247863,
+   0.8390804597701149
+  ],
+  "beam_top_wer_ci": [
+   0.20189959294436907,
+   0.4816849816849817
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.20021851953018302,
+   0.4722483537158984
+  ],
+  "beam_top_sentence_err_ci": [
+   0.7948717948717949,
+   0.8620689655172413
+  ],
+  "beam_vs_greedy": {
+   "better": 41,
+   "worse": 37,
+   "p": 0.7343420330298468,
+   "diff_everyday_ci": [
+    -0.008466603951081841,
+    -0.004370390603660179
+   ]
+  },
+  "no_message": 30,
+  "multi_message": 29,
+  "rtf_mean": 0.11854816323049777,
+  "rtf_p95": 0.18352003665184657,
+  "slowest_chunk_ms_p95": 65.01960000000001,
+  "slowest_chunk_ms_max": 66.953,
+  "pss_mb_max": 364.822265625,
+  "load_ms_median": 1318.0,
+  "endpoint_after_audio_s_median": 2.37,
+  "marking": {
+   "UnknownWords": {
+    "words": 4566,
+    "wrong": 902,
+    "marks": 78,
+    "marks_on_wrong": 68,
+    "marked_sub": 57,
+    "suggest_top1": 2,
+    "suggest_top3": 3,
+    "wrong_marked": 68,
+    "right_marked": 10
+   },
+   "Tight": {
+    "words": 4566,
+    "wrong": 902,
+    "marks": 244,
+    "marks_on_wrong": 194,
+    "marked_sub": 162,
+    "suggest_top1": 15,
+    "suggest_top3": 18,
+    "wrong_marked": 247,
+    "right_marked": 79
+   },
+   "Medium": {
+    "words": 4566,
+    "wrong": 902,
+    "marks": 282,
+    "marks_on_wrong": 216,
+    "marked_sub": 179,
+    "suggest_top1": 20,
+    "suggest_top3": 24,
+    "wrong_marked": 279,
+    "right_marked": 101
+   }
+  }
+ },
+ {
+  "title": "EdAcc, East and South East Asia speakers",
+  "n": 708,
+  "clusters": 6,
+  "greedy": {
+   "ref": 11933,
+   "sub": 1847,
+   "del": 1632,
+   "ins": 319,
+   "everyday": 11813,
+   "everyday_err": 3367,
+   "rare": 61,
+   "rare_ok": 6,
+   "unlisted": 59,
+   "unlisted_ok": 2,
+   "exact": 88,
+   "n": 708,
+   "wer": 0.31827704684488395,
+   "everyday_wer": 0.3120291204605096,
+   "sentence_err": 0.8757062146892656,
+   "rare_recall": 0.09836065573770492,
+   "unlisted_recall": 0.03389830508474576
+  },
+  "beam_top": {
+   "ref": 11933,
+   "sub": 1968,
+   "del": 1350,
+   "ins": 564,
+   "everyday": 11813,
+   "everyday_err": 3206,
+   "rare": 61,
+   "rare_ok": 6,
+   "unlisted": 59,
+   "unlisted_ok": 2,
+   "exact": 81,
+   "n": 708,
+   "wer": 0.3253163496187044,
+   "everyday_wer": 0.31913993058494877,
+   "sentence_err": 0.885593220338983,
+   "rare_recall": 0.09836065573770492,
+   "unlisted_recall": 0.03389830508474576
+  },
+  "greedy_wer_ci": [
+   0.19749447310243184,
+   0.44390958560066973
+  ],
+  "greedy_everyday_wer_ci": [
+   0.1880973715651135,
+   0.4407957057151879
+  ],
+  "greedy_sentence_err_ci": [
+   0.8264637600616698,
+   0.9032921810699588
+  ],
+  "beam_top_wer_ci": [
+   0.20272660280029478,
+   0.4513394725826706
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.1933990442054958,
+   0.44826860330491525
+  ],
+  "beam_top_sentence_err_ci": [
+   0.8257425742574258,
+   0.9203703703703704
+  ],
+  "beam_vs_greedy": {
+   "better": 104,
+   "worse": 180,
+   "p": 7.618577578857817e-06,
+   "diff_everyday_ci": [
+    0.002045861392890619,
+    0.010558613843515918
+   ]
+  },
+  "no_message": 159,
+  "multi_message": 108,
+  "rtf_mean": 0.14399857156808885,
+  "rtf_p95": 0.18410521571346047,
+  "slowest_chunk_ms_p95": 65.4242,
+  "slowest_chunk_ms_max": 87.189,
+  "pss_mb_max": 402.884765625,
+  "load_ms_median": 1474.5,
+  "endpoint_after_audio_s_median": 2.41,
+  "marking": {
+   "UnknownWords": {
+    "words": 10620,
+    "wrong": 2166,
+    "wrong_marked": 141,
+    "right_marked": 12,
+    "marks": 153,
+    "marks_on_wrong": 141,
+    "marked_sub": 131,
+    "suggest_top1": 8,
+    "suggest_top3": 12
+   },
+   "Tight": {
+    "words": 10620,
+    "wrong": 2166,
+    "wrong_marked": 605,
+    "right_marked": 239,
+    "marks": 623,
+    "marks_on_wrong": 473,
+    "marked_sub": 419,
+    "suggest_top1": 47,
+    "suggest_top3": 61
+   },
+   "Medium": {
+    "words": 10620,
+    "wrong": 2166,
+    "wrong_marked": 668,
+    "right_marked": 300,
+    "marks": 712,
+    "marks_on_wrong": 520,
+    "marked_sub": 461,
+    "suggest_top1": 51,
+    "suggest_top3": 65
+   }
+  }
+ },
+ {
+  "title": "EdAcc, Europe, US and other speakers",
+  "n": 2284,
+  "clusters": 17,
+  "greedy": {
+   "ref": 41445,
+   "sub": 3505,
+   "del": 4217,
+   "ins": 997,
+   "everyday": 41096,
+   "everyday_err": 7464,
+   "rare": 210,
+   "rare_ok": 67,
+   "unlisted": 139,
+   "unlisted_ok": 24,
+   "exact": 398,
+   "n": 2284,
+   "wer": 0.2103751960429485,
+   "everyday_wer": 0.2058837843099085,
+   "sentence_err": 0.8257443082311734,
+   "rare_recall": 0.319047619047619,
+   "unlisted_recall": 0.17266187050359713
+  },
+  "beam_top": {
+   "ref": 41445,
+   "sub": 3741,
+   "del": 3543,
+   "ins": 1510,
+   "everyday": 41096,
+   "everyday_err": 7031,
+   "rare": 210,
+   "rare_ok": 71,
+   "unlisted": 139,
+   "unlisted_ok": 25,
+   "exact": 370,
+   "n": 2284,
+   "wer": 0.21218482325974183,
+   "everyday_wer": 0.2078304457854779,
+   "sentence_err": 0.8380035026269702,
+   "rare_recall": 0.3380952380952381,
+   "unlisted_recall": 0.17985611510791366
+  },
+  "greedy_wer_ci": [
+   0.20089432660171816,
+   0.22197018227576523
+  ],
+  "greedy_everyday_wer_ci": [
+   0.19584405881519434,
+   0.21741645040869234
+  ],
+  "greedy_sentence_err_ci": [
+   0.7895594316393046,
+   0.8511374670359377
+  ],
+  "beam_top_wer_ci": [
+   0.2026871542330545,
+   0.22411830263118876
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.19789631219012416,
+   0.21983629778679814
+  ],
+  "beam_top_sentence_err_ci": [
+   0.8003056062594598,
+   0.8647981729489401
+  ],
+  "beam_vs_greedy": {
+   "better": 364,
+   "worse": 483,
+   "p": 4.891943397233208e-05,
+   "diff_everyday_ci": [
+    -0.0005669460258611841,
+    0.004400830628983664
+   ]
+  },
+  "no_message": 454,
+  "multi_message": 253,
+  "rtf_mean": 0.13680274056176714,
+  "rtf_p95": 0.18350972216798309,
+  "slowest_chunk_ms_p95": 65.28784999999999,
+  "slowest_chunk_ms_max": 73.964,
+  "pss_mb_max": 401.810546875,
+  "load_ms_median": 1346.0,
+  "endpoint_after_audio_s_median": 2.4399999999999995,
+  "marking": {
+   "UnknownWords": {
+    "words": 38225,
+    "wrong": 4502,
+    "wrong_marked": 380,
+    "right_marked": 72,
+    "marks": 452,
+    "marks_on_wrong": 380,
+    "marked_sub": 315,
+    "suggest_top1": 15,
+    "suggest_top3": 23
+   },
+   "Tight": {
+    "words": 38225,
+    "wrong": 4502,
+    "wrong_marked": 1277,
+    "right_marked": 623,
+    "marks": 1527,
+    "marks_on_wrong": 1063,
+    "marked_sub": 828,
+    "suggest_top1": 127,
+    "suggest_top3": 149
+   },
+   "Medium": {
+    "words": 38225,
+    "wrong": 4502,
+    "wrong_marked": 1454,
+    "right_marked": 797,
+    "marks": 1811,
+    "marks_on_wrong": 1212,
+    "marked_sub": 943,
+    "suggest_top1": 144,
+    "suggest_top3": 171
+   }
+  }
+ },
+ {
+  "title": "EdAcc, South Asia speakers",
+  "n": 454,
+  "clusters": 3,
+  "greedy": {
+   "ref": 9439,
+   "sub": 540,
+   "del": 901,
+   "ins": 177,
+   "everyday": 9366,
+   "everyday_err": 1389,
+   "rare": 41,
+   "rare_ok": 16,
+   "unlisted": 32,
+   "unlisted_ok": 5,
+   "exact": 103,
+   "n": 454,
+   "wer": 0.1714164636084331,
+   "everyday_wer": 0.1672005124919923,
+   "sentence_err": 0.7731277533039648,
+   "rare_recall": 0.3902439024390244,
+   "unlisted_recall": 0.15625
+  },
+  "beam_top": {
+   "ref": 9439,
+   "sub": 582,
+   "del": 813,
+   "ins": 327,
+   "everyday": 9366,
+   "everyday_err": 1345,
+   "rare": 41,
+   "rare_ok": 17,
+   "unlisted": 32,
+   "unlisted_ok": 6,
+   "exact": 65,
+   "n": 454,
+   "wer": 0.18243457993431508,
+   "everyday_wer": 0.178518043988896,
+   "sentence_err": 0.8568281938325991,
+   "rare_recall": 0.4146341463414634,
+   "unlisted_recall": 0.1875
+  },
+  "greedy_wer_ci": [
+   0.08040500297796307,
+   0.3111111111111111
+  ],
+  "greedy_everyday_wer_ci": [
+   0.07565295706994897,
+   0.3081081081081081
+  ],
+  "greedy_sentence_err_ci": [
+   0.7593123209169055,
+   0.9
+  ],
+  "beam_top_wer_ci": [
+   0.07772483621203097,
+   0.3218390804597701
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.07355148604022815,
+   0.31891891891891894
+  ],
+  "beam_top_sentence_err_ci": [
+   0.8538681948424068,
+   0.9
+  ],
+  "beam_vs_greedy": {
+   "better": 53,
+   "worse": 145,
+   "p": 4.466253524273267e-11,
+   "diff_everyday_ci": [
+    -0.0021014710297208167,
+    0.02088607594936709
+   ]
+  },
+  "no_message": 53,
+  "multi_message": 14,
+  "rtf_mean": 0.14082967373230684,
+  "rtf_p95": 0.18323199579805963,
+  "slowest_chunk_ms_p95": 65.28009999999999,
+  "slowest_chunk_ms_max": 90.5,
+  "pss_mb_max": 390.0859375,
+  "load_ms_median": 1359.0,
+  "endpoint_after_audio_s_median": 2.45,
+  "marking": {
+   "UnknownWords": {
+    "words": 8715,
+    "wrong": 717,
+    "wrong_marked": 70,
+    "right_marked": 22,
+    "marks": 92,
+    "marks_on_wrong": 70,
+    "marked_sub": 64,
+    "suggest_top1": 5,
+    "suggest_top3": 5
+   },
+   "Tight": {
+    "words": 8715,
+    "wrong": 717,
+    "wrong_marked": 197,
+    "right_marked": 126,
+    "marks": 277,
+    "marks_on_wrong": 175,
+    "marked_sub": 140,
+    "suggest_top1": 27,
+    "suggest_top3": 28
+   },
+   "Medium": {
+    "words": 8715,
+    "wrong": 717,
+    "wrong_marked": 222,
+    "right_marked": 159,
+    "marks": 327,
+    "marks_on_wrong": 196,
+    "marked_sub": 154,
+    "suggest_top1": 32,
+    "suggest_top3": 33
+   }
+  }
+ },
+ {
+  "title": "EdAcc, UK and Ireland speakers",
+  "n": 455,
+  "clusters": 5,
+  "greedy": {
+   "ref": 8220,
+   "sub": 898,
+   "del": 948,
+   "ins": 165,
+   "everyday": 8118,
+   "everyday_err": 1775,
+   "rare": 54,
+   "rare_ok": 18,
+   "unlisted": 48,
+   "unlisted_ok": 13,
+   "exact": 91,
+   "n": 455,
+   "wer": 0.24464720194647202,
+   "everyday_wer": 0.2389751170238975,
+   "sentence_err": 0.8,
+   "rare_recall": 0.3333333333333333,
+   "unlisted_recall": 0.2708333333333333
+  },
+  "beam_top": {
+   "ref": 8220,
+   "sub": 911,
+   "del": 799,
+   "ins": 292,
+   "everyday": 8118,
+   "everyday_err": 1643,
+   "rare": 54,
+   "rare_ok": 19,
+   "unlisted": 48,
+   "unlisted_ok": 16,
+   "exact": 77,
+   "n": 455,
+   "wer": 0.2435523114355231,
+   "everyday_wer": 0.23835920177383593,
+   "sentence_err": 0.8307692307692307,
+   "rare_recall": 0.35185185185185186,
+   "unlisted_recall": 0.3333333333333333
+  },
+  "greedy_wer_ci": [
+   0.18119423472889498,
+   0.29411764705882354
+  ],
+  "greedy_everyday_wer_ci": [
+   0.17848917549516352,
+   0.29002557544757035
+  ],
+  "greedy_sentence_err_ci": [
+   0.7456896551724138,
+   0.8541666666666666
+  ],
+  "beam_top_wer_ci": [
+   0.18897277510867078,
+   0.2943711967545639
+  ],
+  "beam_top_everyday_wer_ci": [
+   0.1858590511285122,
+   0.29053708439897696
+  ],
+  "beam_top_sentence_err_ci": [
+   0.8069565217391305,
+   0.8841201716738197
+  ],
+  "beam_vs_greedy": {
+   "better": 84,
+   "worse": 103,
+   "p": 0.1879332627414171,
+   "diff_everyday_ci": [
+    -0.005805805805805808,
+    0.00882775610757544
+   ]
+  },
+  "no_message": 60,
+  "multi_message": 47,
+  "rtf_mean": 0.13571241564774641,
+  "rtf_p95": 0.1830069005638494,
+  "slowest_chunk_ms_p95": 65.16359999999999,
+  "slowest_chunk_ms_max": 75.49,
+  "pss_mb_max": 366.7568359375,
+  "load_ms_median": 1343.0,
+  "endpoint_after_audio_s_median": 2.4400000000000004,
+  "marking": {
+   "UnknownWords": {
+    "words": 7437,
+    "wrong": 1063,
+    "wrong_marked": 92,
+    "right_marked": 26,
+    "marks": 118,
+    "marks_on_wrong": 92,
+    "marked_sub": 89,
+    "suggest_top1": 4,
+    "suggest_top3": 5
+   },
+   "Tight": {
+    "words": 7437,
+    "wrong": 1063,
+    "marks": 336,
+    "marks_on_wrong": 248,
+    "wrong_marked": 321,
+    "right_marked": 115,
+    "marked_sub": 214,
+    "suggest_top1": 27,
+    "suggest_top3": 28
+   },
+   "Medium": {
+    "words": 7437,
+    "wrong": 1063,
+    "marks": 386,
+    "marks_on_wrong": 267,
+    "wrong_marked": 346,
+    "right_marked": 149,
+    "marked_sub": 229,
+    "suggest_top1": 29,
+    "suggest_top3": 31
+   }
+  }
+ }
+]

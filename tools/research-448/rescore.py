@@ -27,8 +27,13 @@ def cased(text):
     return s[:1].upper() + s[1:]
 
 
+CONTEXT_WORDS = 60
+
+
 def prefix(row, context):
-    return "\n" + (cased(row["context"]) + "\n" if context and row["context"] else "")
+    # Only the last 60 words of the previous message: a few earlier segments run to over a thousand words.
+    recent = " ".join(row["context"].split()[-CONTEXT_WORDS:])
+    return "\n" + (cased(recent) + "\n" if context and recent else "")
 
 
 def cache_path(model, context):
@@ -86,7 +91,7 @@ def score(model, context, which="screen"):
     else:
         from fastlm import Model
 
-        with Model(model) as m:
+        with Model(model, n_ctx=1024) as m:
             for i, it in enumerate(todo):
                 cache[json.dumps(list(it))] = m.score(*it)[0]
                 if (i + 1) % 2000 == 0:
@@ -96,7 +101,9 @@ def score(model, context, which="screen"):
     print(f"  done {time.time() - t0:.0f}s", flush=True)
 
 
-def choose(row, cache, context, lam, beta):
+def choose(row, cache, context, lam, beta, gate=None):
+    """Pick a hypothesis per message by am + lam*lm + beta*words. With a gate, the shown text is kept unless it is
+    one of the hypotheses and the best one beats it by more than gate; otherwise the best hypothesis is taken."""
     out = []
     for m in row["messages"]:
         hyps = [h for h in m["hypotheses"] if h["text"]]
@@ -104,17 +111,23 @@ def choose(row, cache, context, lam, beta):
             out.append(m["text"])
             continue
         p = prefix(row, context)
-        best = max(hyps, key=lambda h: h["score"] + lam * cache[json.dumps([p, cased(h["text"])])] + beta * len(h["text"].split()))
+        total = lambda h: h["score"] + lam * cache[json.dumps([p, cased(h["text"])])] + beta * len(h["text"].split())
+        best = max(hyps, key=total)
+        if gate is not None:
+            current = next((h for h in hyps if h["text"].lower() == m["text"].lower()), None)
+            if current is None or total(best) - total(current) <= gate:
+                out.append(m["text"])
+                continue
         out.append(best["text"])
     return " ".join(out)
 
 
-def evaluate(rows, cache, context, lam, beta):
+def evaluate(rows, cache, context, lam, beta, gate=None):
     base, new = [], []
     for r in rows:
         ref = words(r["ref"])
         base.append(counts(ref, words(shown(r))))
-        new.append(counts(ref, words(choose(r, cache, context, lam, beta))))
+        new.append(counts(ref, words(choose(r, cache, context, lam, beta, gate))))
     return base, new
 
 
@@ -152,12 +165,13 @@ def tune(model, context, which="screen"):
 
 
 def final(model, context, which=None):
-    tuned = json.load(open(WORK / f"rescore-dev-{model}{'-ctx' if context else ''}.json"))["best"]
+    # λ and β come from tuning on the 1,000-clip dev screening subsample (strategy amendment 4).
+    tuned = json.load(open(WORK / f"rescore-screen-{model}{'-ctx' if context else ''}.json"))["best"]
     cache = json.load(open(cache_path(model, context)))
     rows = load()
     results = {}
-    for part in ("test", "vctk"):
-        rs = [r for r in rows if r["part"] == part]
+    for part in ("screen", "test", "vctk"):
+        rs = rows_for("screen") if part == "screen" else [r for r in rows if r["part"] == part]
         base, new = evaluate(rs, cache, context, tuned["lam"], tuned["beta"])
         results[part] = compare(rs, base, new)
     entry = {"approach": "A", "model": model, "context": context, "lam": tuned["lam"], "beta": tuned["beta"],

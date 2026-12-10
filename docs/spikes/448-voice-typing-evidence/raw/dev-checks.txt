@@ -1,0 +1,7 @@
+shown text among hypotheses (screen): 594 of 969
+gate, SmolLM2-135M-Instruct-Q8_0.gguf: base 0.2623, best (0.2603281397544854, 6, 0.5, 1, 1), best with harm <= 5: (0.26044617563739375, 5, 0.75, 1, 1)
+gate, SmolLM2-135M.Q8_0.gguf: base 0.2623, best (0.260505193578848, 4, 0.75, 1, 2), best with harm <= 5: (0.260505193578848, 4, 0.75, 1, 2)
+tokens per message (screen): median 57, p95 219, max 337
+marking time vctk: median 0.5 ms, p95 189.2 ms, max 457.4 ms over 818 messages
+marking time test: median 3.6 ms, p95 1179.1 ms, max 3900.2 ms over 4254 messages
+no message (test): 952 of 4508; by reference words (6 = 6+) [(0, 237), (1, 422), (2, 95), (3, 67), (4, 28), (5, 14), (6, 89)]; 2367 of 81852 reference words; median duration 0.28 s
