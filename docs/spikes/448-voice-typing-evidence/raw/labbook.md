@@ -1,0 +1,20 @@
+# Spike #448 lab book (UTC)
+
+- 2026-12-10 01:26 C/D trial at 21 s per call: llama-server 4 slots x 8 threads contended with a rescoring run on 8 cores. Output discarded; servers now use 6 threads and C/D runs alone. Uncontended: 0.7 s median per call.
+- 2026-12-10 01:37 D variants used a fixed 48-token generation cap; 30 of the 397 tuning messages are longer than 48 tokens (max 72), so rewrites of long messages were truncated. Cap changed to 1.5x the shown text's tokens + 16. Outputs moved to work/correct/superseded-cap48/; tune-log.jsonl entries for D variants before 01:37Z are superseded.
+- 2026-12-10 01:17 Context for approach A and C/D changed to the desktop (#398) greedy transcript of the previous EdAcc segment of the same conversation, so it no longer depends on which phone clips have run. Approach A runs before this (screen-a-partial.log) were debugging on partial data and are not used.
+- 2026-12-10 02:52 C/D grid finished (4 instruct models x 10 variants, guards 1-3, label cleaning). No variant reduces everyday WER on the 400 tuning clips; see tune-log.jsonl entries from 01:37Z on. Stopped there: no candidate for a test-set pass.
+- 2026-12-10 04:11 Approach A, E, B screening finished (pipeline.log, screen-a.log, surprisal-screen.log, suggest-screen.log).
+- 2026-12-10 04:20 rescore.final() read rescore-dev-*.json, which tuning never writes; it now reads the screening tuning (rescore-screen-*.json, strategy amendment 4) and also reports the screening rows. Added a confidence gate to choose() as an exploratory variant (keep the shown text unless a hypothesis beats it by more than gate); shown text is among the beam hypotheses for only 594 of 969 screening messages.
+- 2026-12-10 04:25 Control: lambda=0 (beam scores alone) reduces screening everyday WER by 2.1% against the greedy shown text; the best language model setting by 4.4%. Report both.
+- 2026-12-10 05:41 EdAcc test half complete on the phone (4,508 segments). Instrumentation stopped for the language model benchmark, phone idle 60 s first (battery 31.6 C).
+- 2026-12-10 05:42 llama-bench (llama.cpp b12969 source, NDK r30, arm64 armv8.2-a+dotprod+i8mm+fp16, static; its "build 8667afc" label is the enclosing deaftly commit, picked up because the source tarball has no .git) on the OnePlus 13: results in phone-lm-bench.txt. First memory readings with "| tail" measured the tail process and are void. Stripping the binary (130 MB to 5.6 MB) did not change peak RSS.
+- 2026-12-10 05:50 Rescoring test hypotheses failed at 2,000 of 8,860: some message plus context exceeded fastlm's 512-token context. Raised to 1,024 for rescoring; scores do not depend on n_ctx.
+- 2026-12-10 05:55 Context capped at the previous message's last 60 words (one previous segment's transcript is ~7,600 characters; 42 of 1,000 screening clips have more than 60 words of context). Approach A context variants re-scored and re-tuned on the screening clips with the cap before any test pass (screen-a-cap60.log).
+
+## 2026-12-10T11:13:05Z Spike #450 starts
+- Plan committed as 1463ed6 before scoring. harm.py written; inside_marks checked on four hand cases.
+- S uses the Tight marks (the default level), since the plan did not name a level. Decided before scoring.
+- 2026-12-10T11:15:36Z Dev selection done (work/harm-tune-SmolLM2-135M-Instruct-Q8_0.gguf.json): G λ0.75 β1 δ1; K-T λ0.3 β0.5 δ0.5; K-M λ0.5 β1 δ0.5. Test run next, once.
+- 2026-12-10T11:22:39Z Q8 test pass done (work/harm-final-log.jsonl). S on dev: model order lowers one-tap fix rate (work/harm-suggest-SmolLM2-135M-Instruct-Q8_0.gguf-screen.json); running on test and VCTK as planned.
+- 2026-12-10T12:08:08Z Memory units: baseline.py divided PSS KiB by 1,024 (MiB, labelled MB), and the language model's 206,672 KiB was reported as 207 MB. Now MB = 10^6 bytes throughout: PSS 362 and 422 MB, model 212 MB (-lm none), 324 MB (mmap). Baselines regenerated; old copies in superseded-mib/. Only the PSS lines changed; the new VCTK report also has per-accent sections the old copy lacked. The early 4-bit reading (187,692 KiB) is not used: the lab book does not show it was taken without the tail pipe.

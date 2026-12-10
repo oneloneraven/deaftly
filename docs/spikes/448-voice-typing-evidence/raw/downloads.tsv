@@ -1,0 +1,12 @@
+file	source	bytes	sha256	downloaded
+SmolLM2-135M-Instruct-Q8_0.gguf	https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q8_0.gguf	144811360	5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83	2026-12-10T00:43:44+00:00
+SmolLM2-135M-Instruct-Q4_K_M.gguf	https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf	105454432	2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d	2026-12-10T00:43:48+00:00
+SmolLM2-135M.Q8_0.gguf	https://huggingface.co/prithivMLmods/SmolLM2-135M-GGUF/resolve/main/SmolLM2-135M.Q8_0.gguf	144810496	89bfee7d74067bc53337abe97285ed9c6f70470cc4229d697c35f1318c9a1ceb	2026-12-10T00:43:55+00:00
+monad-Q8_0.gguf	https://huggingface.co/typeof/Monad-GGUF/resolve/main/monad-Q8_0.gguf	60609024	b56a447a16b354038289a62dcc7fbcf05905d55aba664aab56718e64e1e910c5	2026-12-10T00:43:59+00:00
+Minueza-32M-Base.F16.gguf	https://huggingface.co/Felladrin/gguf-Minueza-32M-Base/resolve/main/Minueza-32M-Base.F16.gguf	66322016	d5de2cdc924ca5adb28bc47ec6989f111e976b2f0cdd39d93da9eb150332f2be	2026-12-10T00:44:02+00:00
+Minueza-32M-Chat.F16.gguf	https://huggingface.co/Felladrin/gguf-Minueza-32M-Chat/resolve/main/Minueza-32M-Chat.F16.gguf	66322016	a88205def04626ebaf07c3e35cbb67fd45d809628ae84ebca9bad0dca3bc1b11	2026-12-10T00:44:07+00:00
+SmolLM-135M-Instruct.Q8_0.gguf	https://huggingface.co/Felladrin/gguf-SmolLM-135M-Instruct/resolve/main/SmolLM-135M-Instruct.Q8_0.gguf	144811104	9a52bfd224798f162cd2b11856f2b92ae7ff5db8dfba6a7b53e0e5c287d7a135	2026-12-10T00:44:14+00:00
+pythia-160m-deduped.Q6_K.gguf	https://huggingface.co/mradermacher/pythia-160m-deduped-GGUF/resolve/main/pythia-160m-deduped.Q6_K.gguf	135319168	1be7aceac8b649caed89b5294b207193e8857383f765039267dc10689af4b8b7	2026-12-10T00:44:20+00:00
+pythia-70m-deduped.Q8_0.gguf	https://huggingface.co/mradermacher/pythia-70m-deduped-GGUF/resolve/main/pythia-70m-deduped.Q8_0.gguf	76722400	94788a58bb81431b7058837ec2371c303edb20384b615f0afabfa81539294e0d	2026-12-10T00:44:25+00:00
+llama.h	https://raw.githubusercontent.com/ggml-org/llama.cpp/b12969/include/llama.h	91980	c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0	2026-12-10T00:55:06+00:00
+llama.cpp-b12969.tar.gz	https://github.com/ggml-org/llama.cpp/archive/refs/tags/b12969.tar.gz	40262136	5a86c144dc62012b29a43b0a597bf003779a7dfb50931fbcd70f00c726d017d5	2026-12-10T01:40:38+00:00

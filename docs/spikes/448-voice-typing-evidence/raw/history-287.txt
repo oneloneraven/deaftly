@@ -1,0 +1,2 @@
+clean: clips 117, words 934, libri-giga errors 38 (4.07%), Google en-GB errors 36 (3.85%); difference +0.21%, 95% speaker-clustered CI [-1.09%, +1.48%]; clips better 14, worse 14, sign test p=1.000
+pcafeter-5db: clips 117, words 934, libri-giga errors 64 (6.85%), Google en-GB errors 89 (9.53%); difference -2.68%, 95% speaker-clustered CI [-5.24%, -0.11%]; clips better 29, worse 16, sign test p=0.072

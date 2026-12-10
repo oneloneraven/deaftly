@@ -1,0 +1,35 @@
+SmolLM2-135M-Instruct-Q8_0.gguf 2026-12-10T11:15:38Z
+  G (λ 0.75, β 1, δ 1; dev harm 0.5%)
+    screen 26.23% -> 26.04% (-0.7%), CI of difference -0.37 to +0.00 points, better/worse 52/25, sign p 0.0028, harm 0.50% (5), fixed 12
+    test   24.68% -> 24.66% (-0.1%), CI of difference -0.07 to +0.03 points, better/worse 177/164, sign p 0.52, harm 0.58% (26), fixed 35
+    vctk   4.44% -> 3.70% (-16.6%), CI of difference -1.22 to -0.29 points, better/worse 48/13, sign p 7.7e-06, harm 0.49% (4), fixed 45
+    Holm-adjusted test p 0.52; decision: no-go (needs ≤ −5% with CI below 0, harm ≤ 0.5%, VCTK not worse)
+  K-T (λ 0.3, β 0.5, δ 0.5; dev harm 0.2%)
+    screen 26.23% -> 25.58% (-2.5%), CI of difference -1.09 to -0.26 points, better/worse 113/46, sign p 1.1e-07, harm 0.20% (2), fixed 16
+    test   24.68% -> 24.35% (-1.3%), CI of difference -0.44 to -0.20 points, better/worse 406/266, sign p 7.4e-08, harm 0.38% (17), fixed 29
+    vctk   4.44% -> 4.13% (-6.9%), CI of difference -0.63 to -0.02 points, better/worse 25/11, sign p 0.029, harm 0.61% (5), fixed 20
+    Holm-adjusted test p 2.2e-07; decision: no-go (needs ≤ −5% with CI below 0, harm ≤ 0.5%, VCTK not worse)
+  K-M (λ 0.5, β 1, δ 0.5; dev harm 0.4%)
+    screen 26.23% -> 25.51% (-2.7%), CI of difference -1.13 to -0.36 points, better/worse 123/48, sign p 8.9e-09, harm 0.40% (4), fixed 16
+    test   24.68% -> 24.34% (-1.4%), CI of difference -0.45 to -0.19 points, better/worse 448/305, sign p 2.1e-07, harm 0.51% (23), fixed 34
+    vctk   4.44% -> 3.92% (-11.7%), CI of difference -0.92 to -0.17 points, better/worse 38/13, sign p 0.00062, harm 0.61% (5), fixed 32
+    Holm-adjusted test p 4.2e-07; decision: no-go (needs ≤ −5% with CI below 0, harm ≤ 0.5%, VCTK not worse)
+SmolLM2-135M-Instruct-Q4_K_M.gguf 2026-12-10T12:03:50Z
+  G (λ 0.75, β 1, δ 1; dev harm 0.5%)
+    screen 26.23% -> 26.03% (-0.8%), CI of difference -0.37 to -0.02 points, better/worse 54/26, sign p 0.0023, harm 0.50% (5), fixed 13
+    test   24.68% -> 24.65% (-0.1%), CI of difference -0.09 to +0.03 points, better/worse 177/157, sign p 0.3, harm 0.53% (24), fixed 36
+    vctk   4.44% -> 3.62% (-18.3%), CI of difference -1.32 to -0.33 points, better/worse 51/12, sign p 7.5e-07, harm 0.49% (4), fixed 47
+    Holm-adjusted test p 0.3; decision: no-go (needs ≤ −5% with CI below 0, harm ≤ 0.5%, VCTK not worse)
+  K-T (λ 0.3, β 0.5, δ 0.5; dev harm 0.2%)
+    screen 26.23% -> 25.58% (-2.5%), CI of difference -1.12 to -0.25 points, better/worse 113/46, sign p 1.1e-07, harm 0.10% (1), fixed 16
+    test   24.68% -> 24.36% (-1.3%), CI of difference -0.43 to -0.20 points, better/worse 409/270, sign p 1.1e-07, harm 0.38% (17), fixed 31
+    vctk   4.44% -> 4.08% (-7.9%), CI of difference -0.68 to -0.05 points, better/worse 27/10, sign p 0.0076, harm 0.61% (5), fixed 22
+    Holm-adjusted test p 3.2e-07; decision: no-go (needs ≤ −5% with CI below 0, harm ≤ 0.5%, VCTK not worse)
+  K-M (λ 0.5, β 1, δ 0.5; dev harm 0.4%)
+    screen 26.23% -> 25.51% (-2.7%), CI of difference -1.15 to -0.35 points, better/worse 122/47, sign p 7.2e-09, harm 0.30% (3), fixed 16
+    test   24.68% -> 24.34% (-1.4%), CI of difference -0.45 to -0.20 points, better/worse 449/303, sign p 1.1e-07, harm 0.51% (23), fixed 34
+    vctk   4.44% -> 3.87% (-12.8%), CI of difference -0.99 to -0.20 points, better/worse 39/12, sign p 0.0002, harm 0.61% (5), fixed 33
+    Holm-adjusted test p 3.2e-07; decision: no-go (needs ≤ −5% with CI below 0, harm ≤ 0.5%, VCTK not worse)
+S screen: 737 Tight marks (656 with more than one alternative); one-tap fix 25.4% shipped, 22.5% model (CI -4.3 to -0.6 points); one-tap harm 25.9% shipped, 24.6% model (CI -2.5 to -0.4); model better/worse 40/44, sign p 0.74
+S test: 3303 Tight marks (2960 with more than one alternative); one-tap fix 25.3% shipped, 22.0% model (CI -4.0 to -2.2 points); one-tap harm 27.9% shipped, 26.9% model (CI -1.6 to -0.4); model better/worse 154/210, sign p 0.0039
+S vctk: 150 Tight marks (141 with more than one alternative); one-tap fix 24.0% shipped, 23.3% model (CI -3.4 to +1.6 points); one-tap harm 66.0% shipped, 64.7% model (CI -5.0 to +0.0); model better/worse 4/2, sign p 0.69

@@ -1,0 +1,27 @@
+screen beam-only vs shown                            0.2623 -> 0.2569 rel=-0.0207 ci=[-0.0098,-0.0004] b/w=167/151 harm=0.0180 fixed=12 p=0.4 holm=nan
+screen SmolLM2-135M.Q8_0.gguf vs shown               0.2623 -> 0.2506 rel=-0.0448 ci=[-0.0169,-0.0066] b/w=202/94 harm=0.0080 fixed=20 p=3.2e-10 holm=nan
+screen SmolLM2-135M.Q8_0.gguf vs beam-only           0.2569 -> 0.2506 ci=[-0.0091,-0.0037] b/w=145/42 p=1.8e-14
+screen SmolLM2-135M-Instruct-Q8_0.gguf vs shown      0.2623 -> 0.2508 rel=-0.0441 ci=[-0.0168,-0.0065] b/w=204/96 harm=0.0080 fixed=22 p=4.3e-10 holm=nan
+screen SmolLM2-135M-Instruct-Q8_0.gguf vs beam-only  0.2569 -> 0.2508 ci=[-0.0091,-0.0034] b/w=144/41 p=1.3e-14
+screen trigram vs shown                              0.2623 -> 0.2523 rel=-0.0382 ci=[-0.0144,-0.0050] b/w=186/105 harm=0.0110 fixed=13 p=2.4e-06 holm=nan
+screen trigram vs beam-only                          0.2569 -> 0.2523 ci=[-0.0065,-0.0029] b/w=119/44 p=3.6e-09
+screen SmolLM2-135M.Q8_0.gguf vs trigram             0.2523 -> 0.2506 ci=[-0.0036,+0.0000] b/w=70/40 p=0.0054
+screen SmolLM2-135M-Instruct-Q8_0.gguf vs trigram    0.2523 -> 0.2508 ci=[-0.0038,+0.0006] b/w=72/43 p=0.0087
+test   beam-only vs shown                            0.2468 -> 0.2462 rel=-0.0024 ci=[-0.0032,+0.0031] b/w=720/814 harm=0.0228 fixed=56 p=0.018 holm=0.035
+test   SmolLM2-135M.Q8_0.gguf vs shown               0.2468 -> 0.2410 rel=-0.0234 ci=[-0.0076,-0.0035] b/w=784/564 harm=0.0106 fixed=59 p=2.3e-09 holm=1.6e-08
+test   SmolLM2-135M.Q8_0.gguf vs beam-only           0.2462 -> 0.2410 ci=[-0.0073,-0.0038] b/w=604/224 p=4.7e-41
+test   SmolLM2-135M-Instruct-Q8_0.gguf vs shown      0.2468 -> 0.2407 rel=-0.0246 ci=[-0.0079,-0.0038] b/w=790/548 harm=0.0113 fixed=61 p=3.9e-11 holm=3.2e-10
+test   SmolLM2-135M-Instruct-Q8_0.gguf vs beam-only  0.2462 -> 0.2407 ci=[-0.0074,-0.0042] b/w=631/228 p=1.9e-44
+test   trigram vs shown                              0.2468 -> 0.2425 rel=-0.0175 ci=[-0.0061,-0.0022] b/w=744/589 harm=0.0102 fixed=51 p=2.4e-05 holm=9.7e-05
+test   trigram vs beam-only                          0.2462 -> 0.2425 ci=[-0.0057,-0.0024] b/w=550/230 p=4.6e-31
+test   SmolLM2-135M.Q8_0.gguf vs trigram             0.2425 -> 0.2410 ci=[-0.0021,-0.0006] b/w=277/206 p=0.0014
+test   SmolLM2-135M-Instruct-Q8_0.gguf vs trigram    0.2425 -> 0.2407 ci=[-0.0022,-0.0011] b/w=295/200 p=2.3e-05
+vctk   beam-only vs shown                            0.0444 -> 0.0497 rel=+0.1207 ci=[+0.0003,+0.0110] b/w=13/52 harm=0.0598 fixed=8 p=1.2e-06 holm=7e-06
+vctk   SmolLM2-135M.Q8_0.gguf vs shown               0.0444 -> 0.0378 rel=-0.1483 ci=[-0.0116,-0.0021] b/w=49/19 harm=0.0110 fixed=43 p=0.00036 holm=0.0011
+vctk   SmolLM2-135M.Q8_0.gguf vs beam-only           0.0497 -> 0.0378 ci=[-0.0175,-0.0072] b/w=79/11 p=7.8e-14
+vctk   SmolLM2-135M-Instruct-Q8_0.gguf vs shown      0.0444 -> 0.0366 rel=-0.1759 ci=[-0.0129,-0.0032] b/w=54/17 harm=0.0085 fixed=48 p=1.3e-05 holm=6.3e-05
+vctk   SmolLM2-135M-Instruct-Q8_0.gguf vs beam-only  0.0497 -> 0.0366 ci=[-0.0187,-0.0083] b/w=86/10 p=3.2e-16
+vctk   trigram vs shown                              0.0444 -> 0.0439 rel=-0.0103 ci=[-0.0049,+0.0038] b/w=22/23 harm=0.0220 fixed=15 p=1 holm=1
+vctk   trigram vs beam-only                          0.0497 -> 0.0439 ci=[-0.0087,-0.0030] b/w=43/5 p=1.4e-08
+vctk   SmolLM2-135M.Q8_0.gguf vs trigram             0.0439 -> 0.0378 ci=[-0.0110,-0.0019] b/w=46/17 p=0.00034
+vctk   SmolLM2-135M-Instruct-Q8_0.gguf vs trigram    0.0439 -> 0.0366 ci=[-0.0122,-0.0029] b/w=52/15 p=6.5e-06
