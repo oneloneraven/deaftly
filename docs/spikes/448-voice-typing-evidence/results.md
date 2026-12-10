@@ -10,6 +10,7 @@ Re-measures the shipped voice typing on a phone, and tests whether a language mo
   - EdAcc test split: 9,228 segments, 30 conversations, split by conversation and accent family with seed 448 into dev (15 conversations, 4,720 segments) and test (15, 4,508).
   - Phone results cover all of VCTK, all of EdAcc test, and 1,523 dev segments at the time of writing. The dev run continues; nothing here depends on the rest of dev.
 - **Metric:** everyday WER. Errors on reference words at SCOWL level 50 or below, plus all insertions, over everyday reference words. Normalisation is in `tools/research-448/common.py`.
+- **Memory:** MB means 10⁶ bytes, converted from the kibibytes Android reports. An earlier version of this page divided by 1,024 and so gave mebibytes labelled MB (345 and 403 for PSS), and gave 207 MB for the language model's 206,672 KiB.
 - **Statistics:** 95% cluster bootstrap (10,000 resamples, seed 448; clusters are speakers for VCTK, conversations for EdAcc), exact sign test, Holm correction on the test set.
 - **Decision rules, fixed before any language model experiment:** at least 5% relative everyday-WER reduction with the interval below 0; harm at most 0.5% of messages; phone p95 at most 300 ms per message; file at most 150 MB; at most 200 MB extra memory.
 
@@ -24,7 +25,7 @@ Re-measures the shipped voice typing on a phone, and tests whether a language mo
 | Segments with no message | 1 | 952 (median 0.28 s long; 2.9% of reference words) |
 | Real-time factor, mean / p95 | 0.116 / 0.132 | 0.149 / 0.184 |
 | Slowest chunk, p95 / max | 52 / 57 ms | 66 / 90 ms |
-| PSS max | 345 MB | 403 MB |
+| PSS max | 362 MB | 422 MB |
 | Model load, median | 781 ms | 1,512 ms |
 
 Under the #448 normaliser, the #382 phone transcripts (fp16, before British spelling) score 4.45% and this run's score 4.44%; 798 of 819 are identical (`raw/reconcile.txt`). The 4.9% and 5.4% in earlier docs were a scoring difference.
@@ -68,14 +69,14 @@ Holm-adjusted sign tests on test: both SmolLM2 models p < 10⁻⁷; trigram p = 
 
 | SmolLM2-135M-Instruct | pp64 | pp256 | Peak RSS |
 |---|---|---|---|
-| Q8_0 | about 2,100 t/s | about 1,420 t/s (0.18 s) | 207 MB (`-lm none`), 317 MB (mmap) |
-| Q4_K_M | about 340 t/s | about 330 t/s | not measured |
+| Q8_0 | about 2,100 t/s | about 1,420 t/s (0.18 s) | 212 MB (`-lm none`), 324 MB (mmap) |
+| Q4_K_M | about 340 t/s | about 330 t/s | not measured reliably |
 
 Rescoring reads a median of 57 tokens per message (p95 219, max 337; `raw/dev-checks.txt`).
 
 ## Decision
 
-No approach meets the decision rules. Rescoring with SmolLM2-135M(-Instruct) is the only one that helps: −2.5% relative on held-out conversation, against a 5% threshold. Harm is 1.1%, against a 0.5% limit, and memory is 207 MB, against a 200 MB limit. Speed (0.18 s at p95) and file size (145 MB) pass. C and D make transcripts worse in every configuration.
+No approach meets the decision rules. Rescoring with SmolLM2-135M(-Instruct) is the only one that helps: −2.5% relative on held-out conversation, against a 5% threshold. Harm is 1.1%, against a 0.5% limit, and memory is 212 MB, against a 200 MB limit. Speed (0.18 s at p95) and file size (145 MB) pass. C and D make transcripts worse in every configuration.
 
 ## Findings to raise, not fixed here
 

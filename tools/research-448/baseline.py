@@ -116,7 +116,7 @@ def report(rows, title):
     slow = np.array([r["slowest_chunk_us"] for r in rows]) / 1000
     res["rtf_mean"], res["rtf_p95"] = float(rtf.mean()), float(np.percentile(rtf, 95))
     res["slowest_chunk_ms_p95"], res["slowest_chunk_ms_max"] = float(np.percentile(slow, 95)), float(slow.max())
-    res["pss_mb_max"] = max(r["pss_kb"] for r in rows) / 1024
+    res["pss_mb_max"] = max(r["pss_kb"] for r in rows) * 1024 / 1e6  # Android reports KiB; MB here is 10^6 bytes.
     res["load_ms_median"] = float(np.median([r["load_ms"] for r in rows]))
     ends = [(m["end_sample"] / 16000 - r["audio_s"]) for r in rows for m in r["messages"][-1:]]
     res["endpoint_after_audio_s_median"] = float(np.median(ends)) if ends else None
