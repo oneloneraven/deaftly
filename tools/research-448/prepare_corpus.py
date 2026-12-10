@@ -38,8 +38,7 @@ def main(out):
         clip = f"vctk.{condition}.{cid}"
         write(out / f"{clip}.pcm", audio)
         m = texts[cid]
-        meta.append({"clip": clip, "set": "vctk", "condition": condition, "speaker": m["speaker"], "accent": m["accent"],
-                     "gender": m["gender"], "ref": m["text"], "audio_s": len(audio) / 16000})
+        meta.append({"clip": clip, "set": "vctk", "condition": condition, "speaker": m["speaker"], "accent": m["accent"], "ref": m["text"], "audio_s": len(audio) / 16000})
         vctk.append(clip)
     for parquet in sorted((SPIKE / "dl/edacc").glob("test-*.parquet")):
         f = pq.ParquetFile(parquet)

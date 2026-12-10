@@ -57,6 +57,8 @@ def rows_for(which):
         return [r for r in rows if r["part"] == "dev"]
     if which == "final":
         return [r for r in rows if r["part"] in ("test", "vctk")]
+    if which in ("test", "vctk"):
+        return [r for r in rows if r["part"] == which]
     if which == "all":
         return rows
     raise ValueError(which)

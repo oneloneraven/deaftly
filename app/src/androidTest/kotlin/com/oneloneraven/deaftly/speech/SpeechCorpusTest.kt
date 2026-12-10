@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.speech
 import android.os.Debug
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.speech.SPEECH_CHUNK_SAMPLES
 import com.oneloneraven.deaftly.core.speech.SPEECH_SAMPLE_RATE
@@ -24,6 +25,8 @@ class SpeechCorpusTest {
     private val arguments = InstrumentationRegistry.getArguments()
     private val context = instrumentation.targetContext
 
+    private val levels = listOf(MarkingLevel.UnknownWords, MarkingLevel.Tight, MarkingLevel.Medium)
+
     @Test
     fun transcribeCorpus() {
         assumeTrue(arguments.getString("speechCorpus") == "true")
@@ -32,78 +35,91 @@ class SpeechCorpusTest {
         val manifest = File(corpus, "manifest.txt")
         assumeTrue("No manifest at $manifest", manifest.exists())
         val results = File(root, arguments.getString("out", "corpus-results.jsonl"))
-        val done =
-            if (results.exists()) {
-                results.readLines().mapNotNull { runCatching { JSONObject(it).getString("clip") }.getOrNull() }.toSet()
-            } else {
-                emptySet()
-            }
+        val done = completedClips(results)
         val spelling = loadSpelling(context)
         val markers = Markers(context).also { it.prepare() }
-        val levels = listOf(MarkingLevel.UnknownWords, MarkingLevel.Tight, MarkingLevel.Medium)
         manifest.readLines().map(String::trim).filter { it.isNotEmpty() && it !in done }.forEach { clip ->
             val samples = readPcm(File(corpus, "$clip.pcm"))
             val loadStart = System.nanoTime()
             val recogniser = SpellingSpeechRecogniser(SherpaSpeechRecogniser(context), spelling)
             val loadMillis = (System.nanoTime() - loadStart) / NANOS_PER_MILLI
-            val audio = samples + FloatArray(SILENCE_SECONDS * SPEECH_SAMPLE_RATE)
-            var total = 0L
-            var slowest = 0L
-            val messages = JSONArray()
-            recogniser.use {
-                var start = 0
-                while (start < audio.size) {
-                    val chunk = audio.copyOfRange(start, minOf(start + SPEECH_CHUNK_SAMPLES, audio.size))
-                    val began = System.nanoTime()
-                    val event = recogniser.accept(chunk)
-                    val spent = System.nanoTime() - began
-                    total += spent
-                    slowest = maxOf(slowest, spent)
-                    if (event is SpeechEvent.Utterance) {
-                        val markStart = System.nanoTime()
-                        val marks = JSONObject()
-                        levels.forEach { level ->
-                            marks.put(
-                                level.name,
-                                JSONArray(
-                                    markers.mark(event, level).map { mark ->
-                                        JSONObject()
-                                            .put("start", mark.start)
-                                            .put("end", mark.end)
-                                            .put("word", event.text.substring(mark.start, mark.end))
-                                            .put("alternatives", JSONArray(mark.alternatives))
-                                    },
-                                ),
-                            )
-                        }
-                        messages.put(
-                            JSONObject()
-                                .put("text", event.text)
-                                .put("end_sample", start + chunk.size)
-                                .put("endpoint_us", spent / NANOS_PER_MICRO)
-                                .put("mark_us", (System.nanoTime() - markStart) / NANOS_PER_MICRO)
-                                .put(
-                                    "hypotheses",
-                                    JSONArray(event.hypotheses.map { JSONObject().put("text", it.text).put("score", it.logProbability.toDouble()) }),
-                                ).put("marks", marks),
-                        )
-                    }
-                    start += SPEECH_CHUNK_SAMPLES
-                }
-            }
-            val row =
-                JSONObject()
-                    .put("clip", clip)
-                    .put("audio_s", samples.size.toDouble() / SPEECH_SAMPLE_RATE)
-                    .put("load_ms", loadMillis)
-                    .put("rtf", total / NANOS_PER_SECOND / (audio.size.toDouble() / SPEECH_SAMPLE_RATE))
-                    .put("slowest_chunk_us", slowest / NANOS_PER_MICRO)
-                    .put("pss_kb", Debug.getPss())
-                    .put("paths", ACTIVE_PATHS)
-                    .put("messages", messages)
+            val row = recogniser.use { transcribe(it, markers, samples) }
+            row.put("clip", clip).put("load_ms", loadMillis)
             results.appendText(row.toString() + "\n")
         }
     }
+
+    private fun completedClips(results: File): Set<String> =
+        if (results.exists()) {
+            results.readLines().mapNotNull { runCatching { JSONObject(it).getString("clip") }.getOrNull() }.toSet()
+        } else {
+            emptySet()
+        }
+
+    private fun transcribe(
+        recogniser: SpellingSpeechRecogniser,
+        markers: Markers,
+        samples: FloatArray,
+    ): JSONObject {
+        val audio = samples + FloatArray(SILENCE_SECONDS * SPEECH_SAMPLE_RATE)
+        var total = 0L
+        var slowest = 0L
+        val messages = JSONArray()
+        var start = 0
+        while (start < audio.size) {
+            val chunk = audio.copyOfRange(start, minOf(start + SPEECH_CHUNK_SAMPLES, audio.size))
+            val began = System.nanoTime()
+            val event = recogniser.accept(chunk)
+            val spent = System.nanoTime() - began
+            total += spent
+            slowest = maxOf(slowest, spent)
+            if (event is SpeechEvent.Utterance) {
+                messages.put(message(event, markers, start + chunk.size, spent))
+            }
+            start += SPEECH_CHUNK_SAMPLES
+        }
+        return JSONObject()
+            .put("audio_s", samples.size.toDouble() / SPEECH_SAMPLE_RATE)
+            .put("rtf", total / NANOS_PER_SECOND / (audio.size.toDouble() / SPEECH_SAMPLE_RATE))
+            .put("slowest_chunk_us", slowest / NANOS_PER_MICRO)
+            .put("pss_kb", Debug.getPss())
+            .put("paths", ACTIVE_PATHS)
+            .put("messages", messages)
+    }
+
+    private fun message(
+        event: SpeechEvent.Utterance,
+        markers: Markers,
+        endSample: Int,
+        spent: Long,
+    ): JSONObject {
+        val markStart = System.nanoTime()
+        val marks = JSONObject()
+        levels.forEach { level -> marks.put(level.name, marksJson(event, markers.mark(event, level))) }
+        val markMicros = (System.nanoTime() - markStart) / NANOS_PER_MICRO
+        val hypotheses = event.hypotheses.map { JSONObject().put("text", it.text).put("score", it.logProbability.toDouble()) }
+        return JSONObject()
+            .put("text", event.text)
+            .put("end_sample", endSample)
+            .put("endpoint_us", spent / NANOS_PER_MICRO)
+            .put("mark_us", markMicros)
+            .put("hypotheses", JSONArray(hypotheses))
+            .put("marks", marks)
+    }
+
+    private fun marksJson(
+        event: SpeechEvent.Utterance,
+        marks: List<WordMark>,
+    ): JSONArray =
+        JSONArray(
+            marks.map { mark ->
+                JSONObject()
+                    .put("start", mark.start)
+                    .put("end", mark.end)
+                    .put("word", event.text.substring(mark.start, mark.end))
+                    .put("alternatives", JSONArray(mark.alternatives))
+            },
+        )
 
     private fun readPcm(file: File): FloatArray {
         val buffer = ByteBuffer.wrap(file.readBytes()).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()

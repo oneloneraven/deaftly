@@ -2,7 +2,8 @@
 
 C (choice): the model sees the shown text and the distinct alternatives as numbered options; a grammar allows only an
   option number, so it can't produce anything else.
-D (rewrite): the model writes the corrected sentence; generation stops at the first newline or 48 tokens.
+D (rewrite): the model writes the corrected sentence; generation stops at the first newline or at 1.5 times the
+  shown text's length in tokens plus 16.
   An optional guard keeps the shown text if the rewrite changes more than G words (exploratory).
 
 Every prompt is built here from committed text; examples come from EdAcc dev clips outside the tuning subsample.
@@ -60,11 +61,12 @@ def user_d(msg, context):
 
 
 def example_pool(rows, tuning):
-    """Dev clips outside the tuning subsample with one message, in a fixed shuffled order."""
+    """Clips of the 1,000-clip dev subsample outside the 400 used for tuning, with one message, in a fixed shuffled
+    order. Drawn from a fixed set so the examples are the same whenever the prompts are built."""
     import random
 
     skip = {r["clip"] for r in tuning}
-    pool = sorted((r for r in rows if r["part"] == "dev" and r["clip"] not in skip and len(r["messages"]) == 1
+    pool = sorted((r for r in subsample(rows, 1000) if r["clip"] not in skip and len(r["messages"]) == 1
                    and len(words(r["ref"])) >= 4), key=lambda r: r["clip"])
     random.Random(448).shuffle(pool)
     return pool
@@ -133,7 +135,7 @@ def run(model, variant, which):
     todo = [r for r in target if r["clip"] not in done]
     print(f"{model} {variant} {which}: {len(todo)} clips", flush=True)
     t0 = time.time()
-    with Server(model, slots=4, threads=8, ctx=4096) as s:
+    with Server(model, slots=4, threads=6, ctx=4096) as s:
         def one(r):
             texts, secs, raws = [], [], []
             for m in r["messages"]:
@@ -150,7 +152,9 @@ def run(model, variant, which):
                     pick = int(raw.strip()) - 1 if raw.strip().isdigit() and 0 < int(raw.strip()) <= len(opts) else 0
                     texts.append(opts[pick])
                 else:
-                    raw, timing = s.generate(prompt, n_predict=48, stop=("\n",))
+                    # Room for the message plus half again, so long messages are never cut off by the cap.
+                    cap = len(s.ids(m["text"])) * 3 // 2 + 16
+                    raw, timing = s.generate(prompt, n_predict=cap, stop=("\n",))
                     texts.append(raw.strip() or m["text"])
                 raws.append(raw)
                 secs.append((timing.get("prompt_ms", 0) + timing.get("predicted_ms", 0)) / 1000)
@@ -174,7 +178,15 @@ def changed_words(a, b):
     return o.substitutions + o.deletions + o.insertions
 
 
-def evaluate(model, variant, which, guard=None):
+LABEL = __import__("re").compile(r"^\s*(best guess|other guess|guess|message|answer|corrected( message)?)\s*[:\-]\s*", __import__("re").I)
+
+
+def clean(text):
+    """Strip a leading prompt label the model echoed ("Other guess: ..."), which is formatting, not a correction."""
+    return LABEL.sub("", text).strip().strip('"').strip()
+
+
+def evaluate(model, variant, which, guard=None, cleaned=False):
     rows, _, target = rows_for(which)
     got = {}
     for line in open(path(model, variant, which)):
@@ -192,6 +204,8 @@ def evaluate(model, variant, which, guard=None):
             for m, t in zip(r["messages"], texts):
                 if any(tag in t.lower() for tag in ("guess", "message", "<|", "assistant", "user:")):
                     leaks += 1
+                if cleaned:
+                    t = clean(t) or m["text"]
                 if guard is not None and changed_words(m["text"], t) > guard:
                     t = m["text"]
                 final.append(t)
@@ -217,7 +231,7 @@ def evaluate(model, variant, which, guard=None):
             "host_secs_median": secs[len(secs) // 2] if secs else None,
             "host_secs_p95": secs[int(len(secs) * 0.95)] if secs else None,
         }
-    entry = {"approach": "C" if variant[0] == "c" else "D", "model": model, "variant": variant, "guard": guard,
+    entry = {"approach": "C" if variant[0] == "c" else "D", "model": model, "variant": variant, "guard": guard, "cleaned": cleaned,
              "rows": which, "leaks": leaks, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "results": results}
     with open(WORK / ("final-log.jsonl" if which == "final" else "tune-log.jsonl"), "a") as fh:
         fh.write(json.dumps(entry) + "\n")
@@ -230,4 +244,4 @@ if __name__ == "__main__":
     if cmd == "run":
         run(model, variant, which)
     else:
-        print(json.dumps(evaluate(model, variant, which, guard), indent=1))
+        print(json.dumps(evaluate(model, variant, which, guard, "--clean" in sys.argv), indent=1))
