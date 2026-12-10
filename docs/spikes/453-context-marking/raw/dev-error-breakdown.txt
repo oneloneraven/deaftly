@@ -1,0 +1,25 @@
+correct 19001
+del 2465
+fa_disagree 360
+fa_proper 5
+fa_unknown 51
+ins 656
+ins_marked 165
+skip 339
+sub_everyday_nonword 232
+sub_everyday_nonword_marked 232
+sub_everyday_realword 2699
+sub_everyday_realword_marked 620
+sub_rare_nonword 22
+sub_rare_nonword_marked 22
+sub_rare_realword 50
+sub_rare_realword_marked 10
+sub_unlisted_nonword 18
+sub_unlisted_nonword_marked 18
+sub_unlisted_realword 61
+sub_unlisted_realword_marked 12
+missed_real [('i->and', 15), ('in->and', 9), ('they->the', 7), ('the->that', 7), ('these->this', 7), ('were->are', 7), ('you->and', 6), ('the->they', 6), ('would->will', 6), ('you->yeah', 6), ('a->the', 6), ('is->this', 5), ('cause->because', 5), ('the->and', 5), ('through->to', 5), ('the->this', 5), ('yeah->and', 5), ('i->they', 5), ('no->not', 4), ('too->to', 4), ('it->a', 4), ('yes->yeah', 4), ('that->it', 4), ('yeah->i', 4), ('the->their', 4)]
+hit_rare [('gandia->gandhia', 2), ('shawarma->shawama', 1), ('que->capasa', 1), ('hobbits->hobbage', 1), ('hobbits->state', 1), ('rohan->rokan', 1), ('kiswahili->soili', 1), ('kitt->kit', 1), ('gara->garla', 1), ('shawarma->son', 1), ('jenga->jinga', 1), ('resei->nobody', 1), ('ame->m', 1), ('catched->on', 1), ('unchained->tenant', 1), ('thornberrys->thornburys', 1), ('wildmutt->wildman', 1), ('sean->charlesa', 1), ('thingy->pingy', 1), ('creedence->that', 1), ('macgyver->macyvory', 1), ('dev->up', 1), ('winkler->wrinkler', 1), ('creedence->ensky', 1), ('thi->viz', 1)]
+missed_rare [('howaya->yeah', 2), ('galactik->galactic', 2), ('kandy->candy', 2), ('shawarma->my', 1), ('pasa->i', 1), ('adsense->sense', 1), ('adsense->access', 1), ('adsense->a', 1), ('wildmutt->mat', 1), ('kitt->kit', 1), ('metacritic->critic', 1), ('imessage->message', 1), ("why're->was", 1), ('iphone->or', 1), ('jenga->django', 1), ('iphone->everything', 1), ('edinborough->it', 1), ('epito->of', 1), ('difficultest->list', 1), ("they's->heat", 1), ('shein->and', 1), ('shein->sheen', 1), ('detektif->detective', 1), ('dwight->rights', 1), ('sean->in', 1)]
+fa_disagree [('i', 21), ('okay', 18), ('is', 17), ('it', 14), ('you', 13), ('the', 13), ('a', 12), ('and', 10), ('that', 10), ('we', 7), ('yeah', 5), ('are', 5), ('food', 5), ('have', 4), ('was', 4), ('know', 4), ('they', 4), ('to', 4), ('at', 4), ('can', 4), ('this', 3), ('yes', 3), ('english', 3), ('there', 3), ('he', 3)]
+fa_unknown [('tv', 11), ('uk', 4), ('ecommerce', 3), ('covid', 2), ('tiktok', 2), ('aku', 2), ('girona', 1), ('catched', 1), ('mrs', 1), ('hrs', 1), ('usa', 1), ('bro', 1), ('destressing', 1), ('blondeness', 1), ('storyline', 1), ('touristic', 1), ('facetime', 1), ('rpg', 1), ('msmr', 1), ('reus', 1), ('maasai', 1), ('rewatch', 1), ('sandler', 1), ('melodical', 1), ('mr', 1)]
