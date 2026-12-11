@@ -87,4 +87,21 @@ class SessionRecorderTest {
             assertEquals(chunk.size * 2 * Short.SIZE_BYTES.toLong(), folder.resolve("audio.pcm").length())
             assertNull(SessionRecorder.current)
         }
+
+    @Test
+    fun listeningChangesAreLoggedWithOrWithoutASession() {
+        RecordingSpeechTrace.note("chat", "turned on") { temp.root }
+        val recorder = SessionRecorder.open(temp.root, "chat", JSONObject(), clock = { 0L })
+        RecordingSpeechTrace.note("chat", "listening started") { temp.root }
+        SessionRecorder.finish(recorder, IllegalStateException("gone"))
+        val log =
+            temp.root
+                .resolve("listening.jsonl")
+                .readLines()
+                .map { JSONObject(it).getString("event") }
+        assertEquals(listOf("turned on", "listening started"), log)
+        val session = events(recorder)
+        assertEquals("listening started", session.single { it.getString("type") == "listening" }.getString("event"))
+        assertEquals("IllegalStateException: gone", session.last().getString("cause"))
+    }
 }

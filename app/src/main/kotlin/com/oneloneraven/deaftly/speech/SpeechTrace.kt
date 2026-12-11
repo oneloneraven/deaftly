@@ -18,6 +18,12 @@ internal interface SpeechTrace {
 
     fun cleaned(recogniser: SpeechRecogniser): SpeechRecogniser = recogniser
 
+    fun note(
+        screen: String,
+        event: String,
+        recordings: () -> File,
+    ) = Unit
+
     fun marked(
         utterance: SpeechEvent.Utterance,
         shown: MarkingLevel,

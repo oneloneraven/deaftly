@@ -51,6 +51,7 @@ class TranscribeViewModel(
     audio: AudioSource,
     speechWork: CoroutineDispatcher = Dispatchers.Default,
     markTranscript: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
+    traceListening: (String) -> Unit = {},
 ) : ViewModel() {
     // What they said is kept as their voice-typed messages, so it corrects and carries into a chat like Side by side.
     private val transcript =
@@ -60,7 +61,7 @@ class TranscribeViewModel(
     private val heard = transcript.map { chat -> chat.messages.map { Heard(it.plainText, it.marks) } }
 
     val voice =
-        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio, markTranscript) { said ->
+        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio, markTranscript, traceListening) { said ->
             change { it.appendVoiceTyped(said.text, said.marks) }
         }
 

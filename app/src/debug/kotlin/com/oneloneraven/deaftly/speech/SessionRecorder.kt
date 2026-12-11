@@ -89,9 +89,12 @@ internal class SessionRecorder(
     }
 
     @Synchronized
-    override fun close() {
+    override fun close() = close(null)
+
+    @Synchronized
+    fun close(cause: Throwable?) {
         if (closed) return
-        event(JSONObject().put("type", "stop"))
+        event(JSONObject().put("type", "stop").put("cause", cause?.let { "${it::class.simpleName}: ${it.message}" } ?: "ended"))
         closed = true
         audio.close()
         events.close()
@@ -117,9 +120,23 @@ internal class SessionRecorder(
             }
         }
 
-        fun finish(recorder: SessionRecorder) {
+        fun finish(
+            recorder: SessionRecorder,
+            cause: Throwable? = null,
+        ) {
             if (current === recorder) current = null
-            recorder.close()
+            recorder.close(cause)
+        }
+
+        @Synchronized
+        fun note(
+            root: File,
+            json: JSONObject,
+            clock: () -> Long = System::currentTimeMillis,
+        ) {
+            current?.event(JSONObject(json.toString()))
+            root.mkdirs()
+            File(root, "listening.jsonl").appendText(json.put("time", clock()).toString() + "\n")
         }
 
         private fun hypotheses(event: SpeechEvent.Utterance) =

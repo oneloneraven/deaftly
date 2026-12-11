@@ -144,6 +144,7 @@ class AppContainer(
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = microphone("transcribe"),
                     markTranscript = ::mark,
+                    traceListening = { speechTrace.note("transcribe", it, recordings) },
                 )
             }
         }
@@ -186,6 +187,7 @@ class AppContainer(
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = microphone("chat"),
                     markTranscript = ::mark,
+                    traceListening = { speechTrace.note("chat", it, recordings) },
                 )
             }
         }
@@ -205,10 +207,9 @@ class AppContainer(
         return speechTrace.cleaned(SpellingSpeechRecogniser(speechTrace.raw(SherpaSpeechRecogniser(context.applicationContext)), spelling))
     }
 
-    private fun microphone(screen: String) =
-        speechTrace.audio(MicrophoneAudioSource(Dispatchers.IO), screen) {
-            File(checkNotNull(context.getExternalFilesDir(null)), "recordings")
-        }
+    private fun microphone(screen: String) = speechTrace.audio(MicrophoneAudioSource(Dispatchers.IO), screen, recordings)
+
+    private val recordings = { File(checkNotNull(context.getExternalFilesDir(null)), "recordings") }
 
     private fun mark(utterance: SpeechEvent.Utterance): List<WordMark> {
         val level = markingLevel.value

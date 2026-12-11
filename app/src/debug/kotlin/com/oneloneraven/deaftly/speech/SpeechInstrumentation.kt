@@ -7,7 +7,10 @@ import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onEach
 import org.json.JSONObject
 import java.io.File
 
@@ -25,6 +28,12 @@ internal object RecordingSpeechTrace : SpeechTrace {
     override fun raw(recogniser: SpeechRecogniser): SpeechRecogniser = TracingRecogniser(recogniser, "raw")
 
     override fun cleaned(recogniser: SpeechRecogniser): SpeechRecogniser = TracingRecogniser(recogniser, "cleaned")
+
+    override fun note(
+        screen: String,
+        event: String,
+        recordings: () -> File,
+    ) = SessionRecorder.note(recordings(), JSONObject().put("type", "listening").put("screen", screen).put("event", event))
 
     override fun marked(
         utterance: SpeechEvent.Utterance,
@@ -48,14 +57,12 @@ internal class RecordingAudioSource(
     override fun chunks(): Flow<FloatArray> =
         flow {
             val recorder = open()
-            try {
-                source.chunks().collect { chunk ->
-                    recorder.audio(chunk)
-                    emit(chunk)
-                }
-            } finally {
-                SessionRecorder.finish(recorder)
-            }
+            emitAll(
+                source
+                    .chunks()
+                    .onEach(recorder::audio)
+                    .onCompletion { cause -> SessionRecorder.finish(recorder, cause) },
+            )
         }
 }
 
