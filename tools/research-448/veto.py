@@ -134,7 +134,14 @@ def vetoed_rows(rows, preps, level, feats, t1, t2):
 
 
 def matched(pts, fa):
-    return min(pts, key=lambda p: (abs(p["false_alarm"] - fa), p["margin"] if p["margin"] is not None else -1))
+    """Nearest shipped margin by false-alarm rate; the made-up-words level is excluded (D166: no comparison across the gap)."""
+    return min((p for p in pts if p["margin"] is not None), key=lambda p: (abs(p["false_alarm"] - fa), p["margin"]))
+
+
+def line(pts, fa):
+    """Errors marked on the straight line between the made-up-words level and margin 0, for settings inside the gap."""
+    a, b = pts[0], next(p for p in pts if p["margin"] == 0)
+    return a["errors_marked"] + (fa - a["false_alarm"]) * (b["errors_marked"] - a["errors_marked"]) / (b["false_alarm"] - a["false_alarm"])
 
 
 def contexts():
@@ -161,8 +168,14 @@ def tune():
                     grid.append({"variant": name, "t1": t1, "t2": t2, **r, "matched_margin": m["margin"],
                                  "matched_errors_marked": m["errors_marked"], "gain": r["errors_marked"] - m["errors_marked"]})
             out["grid"] += grid
-            out["chosen"][name] = max(grid, key=lambda g: (round(g["gain"], 12), g["t1"], g["t2"]))
-            print(name, json.dumps(out["chosen"][name]), flush=True)
+            floor = next(p for p in pts if p["margin"] == 0)["false_alarm"]
+            measured = [g for g in grid if g["false_alarm"] >= floor]
+            out["chosen"][name] = max(measured, key=lambda g: (round(g["gain"], 12), g["t1"], g["t2"]))
+            gap = [dict(g, line_errors_marked=line(pts, g["false_alarm"])) for g in grid if g["false_alarm"] < floor]
+            for g in gap:
+                g["line_gain"] = g["errors_marked"] - g["line_errors_marked"]
+            out.setdefault("gap_chosen", {})[name] = max(gap, key=lambda g: (round(g["line_gain"], 12), g["t1"], g["t2"])) if gap else None
+            print(name, json.dumps(out["chosen"][name]), json.dumps(out["gap_chosen"][name]), flush=True)
     json.dump(out, open(WORK / "veto-tune.json", "w"), indent=1)
 
 
@@ -187,6 +200,13 @@ def final():
             base = with_marks(rows, preps, g["matched_margin"])
             out["results"].setdefault(name, {})[part] = compare(rows, base, new)
             print(part, name, json.dumps(out["results"][name][part]), flush=True)
+            gg = tuned["gap_chosen"].get(name)
+            if gg:
+                r = rates(vetoed_rows(rows, preps, level, feats, gg["t1"], gg["t2"]))
+                out.setdefault("gap", {}).setdefault(name, {})[part] = {
+                    **r, "line_errors_marked": line(out["curve"][part], r["false_alarm"]),
+                    "line_gain": r["errors_marked"] - line(out["curve"][part], r["false_alarm"])}
+                print(part, name, "gap", json.dumps(out["gap"][name][part]), flush=True)
     json.dump(out, open(WORK / "veto-final.json", "w"), indent=1)
 
 

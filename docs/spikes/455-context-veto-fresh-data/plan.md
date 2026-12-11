@@ -44,3 +44,7 @@ Differences with 95% cluster bootstrap intervals, resampling speakers' conversat
 - The curve itself is reported for both data sets.
 
 Anything that changes after scoring starts goes in the lab book with the time and reason.
+
+## Amendment, 11 December 2026, before any scoring on the validation split
+
+Tuning showed the shipped curve has a gap: no margin gives false alarms between the made-up-words level (0.24%) and margin 0 (1.64%). Every veto setting selected under the rule above landed in that gap and was matched to the made-up-words level, a distant point, so its gain was an artefact. With the owner's agreement (D166), selection is restricted to veto settings whose false-alarm rate on the tuning data is at least that of margin 0, and the matched margin is taken from the 0 to 2 grid only. The best setting inside the gap is reported separately as exploratory, against the straight line between the made-up-words level and margin 0, without an interval.
