@@ -8,6 +8,7 @@ style:
   MagicNumber:
     excludes:
       - "**/test/**"
+      - "**/testDebug/**"
       - "**/testFixtures/**"
       - "**/androidTest/**"
       - "**/ui/theme/**"

@@ -5,8 +5,10 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
+import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.core.spelling.SpellingSpeechRecogniser
 import com.oneloneraven.deaftly.core.template.TemplateRepository
@@ -21,6 +23,7 @@ import com.oneloneraven.deaftly.speech.Markers
 import com.oneloneraven.deaftly.speech.MicrophoneAudioSource
 import com.oneloneraven.deaftly.speech.SherpaSpeechRecogniser
 import com.oneloneraven.deaftly.speech.loadSpelling
+import com.oneloneraven.deaftly.speech.speechTrace
 import com.oneloneraven.deaftly.storage.DataStoreSettingsRepository
 import com.oneloneraven.deaftly.storage.DataStoreTemplateRepository
 import com.oneloneraven.deaftly.storage.FileSavedChatStore
@@ -139,8 +142,8 @@ class AppContainer(
                     settingsRepository,
                     createSavedStateHandle(),
                     createSpeechRecogniser = ::speechRecogniser,
-                    audio = MicrophoneAudioSource(Dispatchers.IO),
-                    markTranscript = { markers.mark(it, markingLevel.value) },
+                    audio = microphone("transcribe"),
+                    markTranscript = ::mark,
                 )
             }
         }
@@ -181,11 +184,13 @@ class AppContainer(
                     savedChatStore,
                     appScope,
                     createSpeechRecogniser = ::speechRecogniser,
-                    audio = MicrophoneAudioSource(Dispatchers.IO),
-                    markTranscript = { markers.mark(it, markingLevel.value) },
+                    audio = microphone("chat"),
+                    markTranscript = ::mark,
                 )
             }
         }
+
+    private val speechTrace = speechTrace()
 
     private val markers by lazy { Markers(context.applicationContext) }
 
@@ -197,7 +202,18 @@ class AppContainer(
     private fun speechRecogniser(): SpeechRecogniser {
         appScope.launch(Dispatchers.Default) { markers.prepare() }
         val spelling = loadSpelling(context.applicationContext)
-        return SpellingSpeechRecogniser(SherpaSpeechRecogniser(context.applicationContext), spelling)
+        return speechTrace.cleaned(SpellingSpeechRecogniser(speechTrace.raw(SherpaSpeechRecogniser(context.applicationContext)), spelling))
+    }
+
+    private fun microphone(screen: String) =
+        speechTrace.audio(MicrophoneAudioSource(Dispatchers.IO), screen) {
+            File(checkNotNull(context.getExternalFilesDir(null)), "recordings")
+        }
+
+    private fun mark(utterance: SpeechEvent.Utterance): List<WordMark> {
+        val level = markingLevel.value
+        speechTrace.marked(utterance, level) { markers.mark(utterance, it) }
+        return markers.mark(utterance, level)
     }
 
     fun fillViewModelFactory(templateId: String) =

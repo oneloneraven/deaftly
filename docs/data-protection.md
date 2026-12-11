@@ -29,11 +29,14 @@ All processing happens on the user's device, except a feedback or issue report t
 | Kept chats: messages, both people's names and colours, and when the chat last changed | Reading a chat again later, or carrying it on | As above: kept on the device only when the user chooses Keep, and included in the user's Android backup at their choice (ADR-0012 (in the vault)) | Until the user deletes the chat or the app | The user, and anyone they show the phone to |
 | Camera frames and recognised text | Lifting text into a template | As above | Frames: never stored. Text: only if the user inserts it into a template | The user |
 | Microphone audio and recognised speech | Letting the hearing person speak their replies in a side by side chat, or speak to the user in Transcribe | As above | Audio: processed in memory only and never stored or sent. Recognised text: in Transcribe, held only on that screen (in memory and its saved state) until the user ends it or continues to side by side; in side by side, stored as a chat message, so it is discarded when the chat ends unless the user keeps it, and a kept chat can reach the user's Android backup at their choice (ADR-0012 (in the vault)) | The two people in the conversation, and anyone the user shows a kept chat to |
+| Debug build only: session recordings (microphone audio, recognised text, the recogniser's alternatives and the marks) | Research to improve voice typing and marking | To be settled (see Gaps to settle). The debug build is never distributed and runs only on the project's own test phones; the recordings stay on that phone and are copied off it only by the project over a USB cable | Until the project deletes them or the debug app is removed. Excluded from Android backup | The project |
 | Feedback and issue reports sent from the app: the message and app version, plus an email address, quote consent, credit choice and name if the user gives them. The request's IP address is used for rate limiting | Understanding and fixing problems, improving Deaftly, replying when asked, and quoting people who agreed | Consent: sent only when the user writes a report and taps Send | 12 months after it's dealt with, or after its last update if not. Spam is deleted after 30 days. A quote lasts until the person asks us to stop or the report is deleted | One Lone Raven |
 
 ## Gaps to settle
 
-None. Stored conversations are covered by the Kept chats row and ADR-0012 (in the vault). Revisit if any other feature adds network access or a processor.
+- Debug build session recordings capture the voices of people other than the project, such as the other person in a conversation or audio playing nearby. The lawful basis for keeping them for research, and what those people are told, are to be settled.
+
+Stored conversations are covered by the Kept chats row and ADR-0012 (in the vault). Revisit if any other feature adds network access or a processor.
 
 ## Security measures
 

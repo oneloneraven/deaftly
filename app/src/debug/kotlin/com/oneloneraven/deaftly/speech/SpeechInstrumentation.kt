@@ -1,0 +1,100 @@
+package com.oneloneraven.deaftly.speech
+
+import android.os.Build
+import com.oneloneraven.deaftly.core.chat.WordMark
+import com.oneloneraven.deaftly.core.marking.MarkingLevel
+import com.oneloneraven.deaftly.core.speech.AudioSource
+import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import org.json.JSONObject
+import java.io.File
+
+private const val NANOS_PER_MICRO = 1_000L
+
+internal fun speechTrace(): SpeechTrace = RecordingSpeechTrace
+
+internal object RecordingSpeechTrace : SpeechTrace {
+    override fun audio(
+        source: AudioSource,
+        screen: String,
+        recordings: () -> File,
+    ): AudioSource = RecordingAudioSource(source) { SessionRecorder.open(recordings(), screen, details()) }
+
+    override fun raw(recogniser: SpeechRecogniser): SpeechRecogniser = TracingRecogniser(recogniser, "raw")
+
+    override fun cleaned(recogniser: SpeechRecogniser): SpeechRecogniser = TracingRecogniser(recogniser, "cleaned")
+
+    override fun marked(
+        utterance: SpeechEvent.Utterance,
+        shown: MarkingLevel,
+        markAt: (MarkingLevel) -> List<WordMark>,
+    ) {
+        val recorder = SessionRecorder.current ?: return
+        recorder.marked(utterance, shown, MarkingLevel.entries.filter { it != MarkingLevel.Off }.associateWith(markAt))
+    }
+
+    private fun details() =
+        JSONObject()
+            .put("device", "${Build.MANUFACTURER} ${Build.MODEL}")
+            .put("android", Build.VERSION.SDK_INT)
+}
+
+internal class RecordingAudioSource(
+    private val source: AudioSource,
+    private val open: () -> SessionRecorder,
+) : AudioSource {
+    override fun chunks(): Flow<FloatArray> =
+        flow {
+            val recorder = open()
+            try {
+                source.chunks().collect { chunk ->
+                    recorder.audio(chunk)
+                    emit(chunk)
+                }
+            } finally {
+                SessionRecorder.finish(recorder)
+            }
+        }
+}
+
+internal class TracingRecogniser(
+    private val recogniser: SpeechRecogniser,
+    private val stage: String,
+    private val recorder: () -> SessionRecorder? = { SessionRecorder.current },
+) : SpeechRecogniser {
+    private var lastPartial = ""
+    private var chunks = 0
+    private var totalNanos = 0L
+    private var slowestNanos = 0L
+
+    override fun accept(samples: FloatArray): SpeechEvent? {
+        val began = System.nanoTime()
+        val event = recogniser.accept(samples)
+        val spent = System.nanoTime() - began
+        chunks++
+        totalNanos += spent
+        slowestNanos = maxOf(slowestNanos, spent)
+        val target = recorder() ?: return event
+        if (event is SpeechEvent.Partial && event.text != lastPartial) {
+            lastPartial = event.text
+            target.recognised(stage, event, null)
+        } else if (event is SpeechEvent.Utterance) {
+            target.recognised(stage, event, timing())
+            lastPartial = ""
+            chunks = 0
+            totalNanos = 0
+            slowestNanos = 0
+        }
+        return event
+    }
+
+    private fun timing() =
+        JSONObject()
+            .put("chunks", chunks)
+            .put("totalMicros", totalNanos / NANOS_PER_MICRO)
+            .put("slowestMicros", slowestNanos / NANOS_PER_MICRO)
+
+    override fun close() = recogniser.close()
+}
