@@ -25,12 +25,6 @@ processed, and by whom, is in [data protection](data-protection.md).
 - Microphone audio is processed in memory on the phone to turn speech into
   text. It is never written to a file, a log, saved state or a chat, and
   never sent anywhere.
-- The exception is the debug build, which is never distributed and is
-  installed only on the project's own test phones. For research, it records
-  every voice typing and Transcribe session (the audio, everything the
-  recogniser produced and the marks) to the app's own external files folder.
-  The recordings are never sent anywhere, are excluded from Android backup,
-  and are removed with the debug app. The release build records nothing.
 - The microphone is used only while voice typing is on and the app is in the
   foreground: in Side by side, on the hearing person's turn; in Transcribe,
   until the user pauses it or leaves the screen. The screen shows when it
