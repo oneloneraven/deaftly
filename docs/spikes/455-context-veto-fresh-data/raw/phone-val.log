@@ -1,0 +1,18 @@
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+attempt 1 ended 2026-12-10T16:15:49+00:00 temp=346
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+attempt 1 ended 2026-12-10T21:57:22+00:00 temp=216
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:.
+
+Time: 20,254.886
+
+OK (1 test)
+
+
+attempt 2 ended 2026-12-11T03:34:58+00:00 temp=250
