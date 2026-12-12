@@ -22,6 +22,7 @@ internal interface SpeechTrace {
         screen: String,
         event: String,
         recordings: () -> File,
+        details: Map<String, Any> = emptyMap(),
     ) = Unit
 
     fun marked(

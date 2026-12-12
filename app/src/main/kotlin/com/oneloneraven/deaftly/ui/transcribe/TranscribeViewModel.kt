@@ -19,6 +19,8 @@ import com.oneloneraven.deaftly.ui.chat.ChatCodec
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoiceTyping
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
+import com.oneloneraven.deaftly.ui.chat.correction
+import com.oneloneraven.deaftly.ui.chat.toggle
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +53,7 @@ class TranscribeViewModel(
     audio: AudioSource,
     speechWork: CoroutineDispatcher = Dispatchers.Default,
     markTranscript: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
-    traceListening: (String) -> Unit = {},
+    private val trace: (String, Map<String, Any>) -> Unit = { _, _ -> },
 ) : ViewModel() {
     // What they said is kept as their voice-typed messages, so it corrects and carries into a chat like Side by side.
     private val transcript =
@@ -61,7 +63,15 @@ class TranscribeViewModel(
     private val heard = transcript.map { chat -> chat.messages.map { Heard(it.plainText, it.marks) } }
 
     val voice =
-        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio, markTranscript, traceListening) { said ->
+        VoiceTyping(
+            savedState,
+            viewModelScope,
+            speechWork,
+            createSpeechRecogniser,
+            audio,
+            markTranscript,
+            { trace(it, emptyMap()) },
+        ) { said ->
             change { it.appendVoiceTyped(said.text, said.marks) }
         }
 
@@ -103,7 +113,7 @@ class TranscribeViewModel(
     }
 
     fun toggleListening() {
-        if (voice.state.value.on) voice.turnOff() else voice.turnOn()
+        voice.toggle()
     }
 
     fun flipBanner() {
@@ -119,6 +129,7 @@ class TranscribeViewModel(
         start: Int,
         word: String,
     ) {
+        transcript.value.correction(messageId, start, word)?.let { trace("corrected", it) }
         change { it.correctWord(messageId, start, word) }
     }
 
@@ -126,6 +137,7 @@ class TranscribeViewModel(
         messageId: Int,
         start: Int,
     ) {
+        transcript.value.correction(messageId, start, null)?.let { trace("kept", it) }
         change { it.keepWord(messageId, start) }
     }
 
