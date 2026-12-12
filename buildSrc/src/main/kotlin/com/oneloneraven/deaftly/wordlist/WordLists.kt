@@ -5,6 +5,13 @@ import java.io.File
 private val SCOWL_TYPES = listOf("words", "contractions", "upper", "proper-names")
 private const val MAX_LEVEL = 70
 
+// House spellings override every variety: the replaced form is never shown, marked or suggested.
+private val HOUSE_SPELLINGS = mapOf("okay" to "ok")
+
+fun withoutHouseReplaced(words: Map<String, Int>): Map<String, Int> = (words - HOUSE_SPELLINGS.keys).toSortedMap()
+
+fun withHouseSpellings(conversions: Map<String, String>): Map<String, String> = (conversions + HOUSE_SPELLINGS).toSortedMap()
+
 fun wordLevels(
     finalDir: File,
     categories: List<String>,

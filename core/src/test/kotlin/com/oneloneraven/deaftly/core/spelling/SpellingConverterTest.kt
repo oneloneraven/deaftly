@@ -20,4 +20,9 @@ class SpellingConverterTest {
     fun leavesOtherWordsAndPunctuationAlone() {
         assertEquals("check, the colourful color's", british.convert("check, the colourful color's"))
     }
+
+    @Test
+    fun okayBecomesOkInTheSameCase() {
+        assertEquals("Ok OK ok", SpellingConverter(mapOf("okay" to "ok")).convert("Okay OKAY okay"))
+    }
 }
