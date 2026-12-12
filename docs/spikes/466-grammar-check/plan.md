@@ -67,11 +67,11 @@ G7 is expected to be weak on conversational speech, where fragments are normal, 
 
 - **Development**, used to write rules and set any thresholds:
   - EdAcc test, all 6,031 segments with phone results.
-  - The AMI meeting transcripts from series ES and IS (392 meeting files). They are cased and keep apostrophes.
+  - The AMI meeting transcripts from series ES and IS (392 per-speaker transcript files). They are cased and keep apostrophes.
   - The owner's debug recordings, as cases to read only. Never quoted, counted publicly or committed.
 - **Held out**, scored once at the end:
   - EdAcc validation, 9,786 segments with phone results. It was used once by #455 to validate the veto, never for grammar.
-  - The AMI meetings from series TS, EN, IN and IB (295 meeting files).
+  - The AMI meetings from series TS, EN, IN and IB (295 per-speaker transcript files).
   - VCTK, 819 clips of read speech with cased, punctuated prompts.
 
 EdAcc's references are all capitals, so they can't measure names. They hold only 5 plural possessives in about 108,000 words. Names and possessives are therefore measured on AMI and VCTK text, where the counts are reported before scoring. AMI also has few plural possessives (about 15 in 978,000 words), so G1's plural result may be too thin to decide on.
