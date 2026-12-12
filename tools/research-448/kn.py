@@ -4,6 +4,7 @@ Usage: kn.py build    reads tools/stt-spike/dl/ami/ami_public_manual_1.6.2.zip; 
 """
 import collections
 import gzip
+import html
 import math
 import re
 import sys
@@ -26,7 +27,7 @@ def sentences():
             for line in z.read(name).decode("latin-1").splitlines():
                 if "<w " not in line:
                     continue
-                text = re.sub(r"<[^>]+>", "", line).strip()
+                text = html.unescape(re.sub(r"<[^>]+>", "", line)).strip()
                 if 'punc="true"' in line:
                     if text in (".", "?", "!") and current:
                         yield current
