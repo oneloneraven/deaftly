@@ -37,6 +37,7 @@ class VoiceTyping(
     private val createRecogniser: () -> SpeechRecogniser,
     private val audio: AudioSource,
     private val mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
+    private val trace: (String) -> Unit = {},
     private val onUtterance: (Heard) -> Unit,
 ) : AutoCloseable {
     private val mutableState = MutableStateFlow(VoiceTypingState(on = savedState[VOICE_TYPING_KEY] ?: false))
@@ -51,12 +52,14 @@ class VoiceTyping(
     private var generation = 0
 
     fun turnOn() {
+        trace("turned on")
         setOn(true)
         mutableState.update { it.copy(unavailable = false) }
         reconcile()
     }
 
     fun turnOff() {
+        trace("turned off")
         stop()
         closeRecogniser()
         setOn(false)
@@ -64,6 +67,7 @@ class VoiceTyping(
 
     fun update(canListen: Boolean = this.canListen) {
         if (canListen && !this.canListen) mutableState.update { it.copy(unavailable = false) }
+        if (canListen != this.canListen) trace(if (canListen) "can listen" else "cannot listen")
         this.canListen = canListen
         reconcile()
     }
@@ -89,6 +93,7 @@ class VoiceTyping(
 
     private fun startListening() {
         val id = ++generation
+        trace("listening started")
         mutableState.update { it.copy(listening = true, live = "") }
         job =
             scope.launch {
@@ -119,6 +124,7 @@ class VoiceTyping(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
+                    trace("unavailable")
                     if (id == generation) {
                         stop()
                         closeRecogniser()
@@ -143,6 +149,7 @@ class VoiceTyping(
     }
 
     fun stop() {
+        if (job != null) trace("listening stopped")
         generation++
         job?.cancel()
         job = null
