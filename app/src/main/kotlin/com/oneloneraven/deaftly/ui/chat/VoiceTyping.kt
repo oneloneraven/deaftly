@@ -51,14 +51,16 @@ class VoiceTyping(
     @Volatile
     private var generation = 0
 
-    fun turnOn() {
+    fun turnOn(tapped: Boolean = false) {
+        if (tapped) trace("tapped start")
         trace("turned on")
         setOn(true)
         mutableState.update { it.copy(unavailable = false) }
         reconcile()
     }
 
-    fun turnOff() {
+    fun turnOff(tapped: Boolean = false) {
+        if (tapped) trace("tapped stop")
         trace("turned off")
         stop()
         closeRecogniser()
@@ -168,3 +170,5 @@ class VoiceTyping(
         }
     }
 }
+
+fun VoiceTyping.toggle() = if (state.value.on) turnOff(tapped = true) else turnOn(tapped = true)

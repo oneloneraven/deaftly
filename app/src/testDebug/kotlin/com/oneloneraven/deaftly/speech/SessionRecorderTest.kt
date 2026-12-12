@@ -90,9 +90,9 @@ class SessionRecorderTest {
 
     @Test
     fun listeningChangesAreLoggedWithOrWithoutASession() {
-        RecordingSpeechTrace.note("chat", "turned on") { temp.root }
+        RecordingSpeechTrace.note("chat", "turned on", { temp.root })
         val recorder = SessionRecorder.open(temp.root, "chat", JSONObject(), clock = { 0L })
-        RecordingSpeechTrace.note("chat", "listening started") { temp.root }
+        RecordingSpeechTrace.note("chat", "listening started", { temp.root })
         SessionRecorder.finish(recorder, IllegalStateException("gone"))
         val log =
             temp.root
@@ -103,5 +103,20 @@ class SessionRecorderTest {
         val session = events(recorder)
         assertEquals("listening started", session.single { it.getString("type") == "listening" }.getString("event"))
         assertEquals("IllegalStateException: gone", session.last().getString("cause"))
+    }
+
+    @Test
+    fun correctionDetailsAreWrittenWithTheirLists() {
+        RecordingSpeechTrace.note("chat", "corrected", { temp.root }, mapOf("marked" to "bouque", "alternatives" to listOf("book", "bike")))
+
+        val note =
+            JSONObject(
+                temp.root
+                    .resolve("listening.jsonl")
+                    .readLines()
+                    .single(),
+            )
+        assertEquals("bouque", note.getString("marked"))
+        assertEquals("bike", note.getJSONArray("alternatives").getString(1))
     }
 }

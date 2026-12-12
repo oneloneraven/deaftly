@@ -144,7 +144,7 @@ class AppContainer(
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = microphone("transcribe"),
                     markTranscript = ::mark,
-                    traceListening = { speechTrace.note("transcribe", it, recordings) },
+                    trace = { event, details -> speechTrace.note("transcribe", event, recordings, details) },
                 )
             }
         }
@@ -187,7 +187,7 @@ class AppContainer(
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = microphone("chat"),
                     markTranscript = ::mark,
-                    traceListening = { speechTrace.note("chat", it, recordings) },
+                    trace = { event, details -> speechTrace.note("chat", event, recordings, details) },
                 )
             }
         }

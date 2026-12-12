@@ -266,7 +266,7 @@ private fun rememberVoiceControls(
             }
 
             microphone.access == PermissionAccess.Granted -> {
-                if (current.voice.on) voice.turnOff() else voice.turnOn()
+                voice.toggle()
             }
 
             microphone.access == PermissionAccess.DeniedForGood -> {

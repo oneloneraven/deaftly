@@ -68,17 +68,25 @@ class ChatViewModel(
     audio: AudioSource,
     speechWork: CoroutineDispatcher = Dispatchers.Default,
     markTranscript: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
-    traceListening: (String) -> Unit = {},
+    trace: (String, Map<String, Any>) -> Unit = { _, _ -> },
 ) : ViewModel() {
     private val conversation = MutableStateFlow(ChatCodec.decode(savedState[CONVERSATION_KEY]))
     val display = ChatDisplay(settings, viewModelScope)
     val drafts = ChatDrafts(savedState) { conversation.value?.turn }
     val keeper = ChatKeeper(store, savedState, writeScope)
     val voice =
-        VoiceTyping(savedState, viewModelScope, speechWork, createSpeechRecogniser, audio, markTranscript, traceListening) { heard ->
+        VoiceTyping(
+            savedState,
+            viewModelScope,
+            speechWork,
+            createSpeechRecogniser,
+            audio,
+            markTranscript,
+            { trace(it, emptyMap()) },
+        ) { heard ->
             change { it.appendVoiceTyped(heard.text, heard.marks) }
         }
-    val words = WordChecks(::change)
+    val words = WordChecks(::change, { conversation.value }, trace)
     val dedede = DededeCheat()
     private val listeningAllowed = MutableStateFlow(false to false)
 

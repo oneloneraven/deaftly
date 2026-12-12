@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
@@ -33,7 +34,12 @@ internal object RecordingSpeechTrace : SpeechTrace {
         screen: String,
         event: String,
         recordings: () -> File,
-    ) = SessionRecorder.note(recordings(), JSONObject().put("type", "listening").put("screen", screen).put("event", event))
+        details: Map<String, Any>,
+    ) {
+        val json = JSONObject().put("type", "listening").put("screen", screen).put("event", event)
+        details.forEach { (key, value) -> json.put(key, if (value is List<*>) JSONArray(value) else value) }
+        SessionRecorder.note(recordings(), json)
+    }
 
     override fun marked(
         utterance: SpeechEvent.Utterance,
