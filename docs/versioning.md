@@ -26,7 +26,7 @@ Every PR needs exactly one label before it can merge. A required check
   could see or feel that doesn't clear the minor bar: polish, copy, small
   refinements.
 - **`release: none`**: only for changes that never reach users: docs,
-  workflows, tests, editor and repo config. Nothing that's deployed, applied
+  workflows, tests, debug-only code, editor and repo config. Nothing that's deployed, applied
   or built into what users run qualifies, however small. CI rejects
   `release: none` when any changed file is outside the allowlist in
   `.github/release-paths.json`, and always on paths that deploy on their own
