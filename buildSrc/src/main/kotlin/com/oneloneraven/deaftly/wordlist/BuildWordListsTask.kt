@@ -28,9 +28,12 @@ abstract class BuildWordListsTask : DefaultTask() {
         val varcon = varconDir.get().asFile
         val varconLines = varcon.resolve("varcon.txt").readLines(Charsets.ISO_8859_1)
         VARIETIES.forEach { variety ->
-            val words = wordLevels(scowl.resolve("final"), variety.scowlCategories)
+            val words = withoutHouseReplaced(wordLevels(scowl.resolve("final"), variety.scowlCategories))
             writeTable(out.resolve("${variety.name}-words.tsv"), words)
-            writeTable(out.resolve("${variety.name}-spelling.tsv"), spellingConversions(varconLines, variety.varconColumn, words.keys))
+            writeTable(
+                out.resolve("${variety.name}-spelling.tsv"),
+                withHouseSpellings(spellingConversions(varconLines, variety.varconColumn, words.keys)),
+            )
         }
         scowl.resolve("Copyright").copyTo(out.resolve("SCOWL-NOTICE.txt"))
         varcon.resolve("README").copyTo(out.resolve("VARCON-NOTICE.txt"))

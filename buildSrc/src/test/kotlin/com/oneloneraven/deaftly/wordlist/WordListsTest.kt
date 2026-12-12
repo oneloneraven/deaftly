@@ -100,4 +100,10 @@ class WordListsTest {
             wordLevels(final, listOf("english", "british")),
         )
     }
+
+    @Test
+    fun okayIsNeverAWordAndAlwaysBecomesOk() {
+        assertEquals(mapOf("hello" to 10, "ok" to 35), withoutHouseReplaced(mapOf("hello" to 10, "ok" to 35, "okay" to 35)))
+        assertEquals(mapOf("color" to "colour", "okay" to "ok"), withHouseSpellings(mapOf("color" to "colour")))
+    }
 }
