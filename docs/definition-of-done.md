@@ -20,10 +20,16 @@ which their plans and results must meet: [research spikes](spikes/README.md).
    (ADR-0002 (in the vault)).
 6. **Documented.** Docs and ADRs are updated where behaviour or a decision
    changed, and the diff adds no narrative comments.
-7. **Clean.** Nothing the change replaced is left behind: no unused exports,
+7. **Website.** When a change renames a feature, changes what a feature does,
+   or changes a screen that deaftly.com or the Instagram posts show, the PR
+   links a deaftly-website PR or issue that brings the site's copy and
+   screenshots into line, and a oneloneraven-brand issue for the posts.
+   deaftly.com pulls only help, the version and What's new from releases;
+   its other copy and its screenshots are copied by hand.
+8. **Clean.** Nothing the change replaced is left behind: no unused exports,
    styles, fixtures, scripts or tests.
-8. **Labelled.** The PR has the right release label ([versioning](versioning.md)).
-9. **Announced.** Every PR that makes a release has a "What's new" heading,
+9. **Labelled.** The PR has the right release label ([versioning](versioning.md)).
+10. **Announced.** Every PR that makes a release has a "What's new" heading,
    with one plain sentence per change someone using Deaftly will notice,
    written for them: each line becomes a bullet in the release notes. Leave
    it empty only when they won't notice anything. CI fails a released PR
