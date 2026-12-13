@@ -141,11 +141,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.send(403, {"error": "local only"})
         return False
 
-    def session_message(self, name, index):
-        if name not in sessions():
-            return None
-        ms = messages(name)
-        return next((m for m in ms if m["id"] == index), None)
+    def session_message(self, requested, index):
+        """The session's own name from the folder listing, never the request's, with the message, or (None, None)."""
+        name = next((s for s in sessions() if s == requested), None)
+        if name is None:
+            return None, None
+        return name, next((m for m in messages(name) if m["id"] == index), None)
 
     def do_GET(self):
         if not self.local():
@@ -163,8 +164,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(200, out)
         match = re.fullmatch(r"/api/audio/([^/]+)/(\d+)\.wav", self.path)
         if match:
-            m = self.session_message(match[1], int(match[2]))
-            return self.send(200, wav(match[1], m), "audio/wav") if m else self.send(404, {"error": "no such message"})
+            name, m = self.session_message(match[1], int(match[2]))
+            return self.send(200, wav(name, m), "audio/wav") if m else self.send(404, {"error": "no such message"})
         return self.send(404, {"error": "not found"})
 
     def do_POST(self):
@@ -178,7 +179,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         match = re.fullmatch(r"/api/annotation/([^/]+)/(\d+)", self.path)
         if not match:
             return self.send(404, {"error": "not found"})
-        m = self.session_message(match[1], int(match[2]))
+        name, m = self.session_message(match[1], int(match[2]))
         if not m:
             return self.send(404, {"error": "no such message"})
         status = body.get("status")
@@ -193,7 +194,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         value = {"status": status, "said": said if status != "skipped" else None,
                  "changes": found if status == "corrected" else [],
                  "tags": tags if status == "corrected" else [], "unclear": "[unclear]" in said}
-        save_annotation(match[1], int(match[2]), value)
+        save_annotation(name, m["id"], value)
         return self.send(200, value)
 
 
