@@ -3,6 +3,9 @@
 A PR is ready for review when every item holds. The PR template carries the
 same list.
 
+Research and development spikes also have their own definition of done,
+which their plans and results must meet: [research spikes](spikes/README.md).
+
 1. **Tracked.** An issue exists, the branch is linked to it and named with
    the right prefix, and the issue is on the board ([workflow](workflow.md)).
 2. **Reviewed.** The diff has had a `/code-review` run against the
