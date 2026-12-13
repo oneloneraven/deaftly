@@ -465,7 +465,7 @@ def tree_model(params):
     return HistGradientBoostingClassifier(**params)
 
 
-def cv_threshold(train, cols, params):
+def cv_threshold(train, cols, params, pick=None):
     names, X, y = matrix(train)
     X = X[:, cols]
     groups = sorted({s["cluster"] for s in train})
@@ -474,9 +474,12 @@ def cv_threshold(train, cols, params):
     oof = np.zeros(len(y))
     for k in range(5):
         oof[segfold == k] = tree_model(params).fit(X[segfold != k], y[segfold != k]).predict_proba(X[segfold == k])[:, 1]
+    scored = list(zip(train, split_scores(train, oof)))
+    if pick is not None:
+        scored = [(s, sc) for s, sc in scored if s["set"] in pick]
     res = []
     for t in THRESHOLDS:
-        r = evaluate(train, split_scores(train, oof), t)
+        r = evaluate([s for s, _ in scored], [sc for _, sc in scored], t)
         r["threshold"] = t
         res.append(r)
     return pick_threshold(res)["threshold"]
@@ -490,7 +493,7 @@ def final_cmd():
     names, X, y = matrix(train)
     keep = keep_fn(frozen["features"])
     cols = [i for i, n in enumerate(names) if keep(n)]
-    t = cv_threshold(train, cols, frozen["params"])
+    t = cv_threshold(train, cols, frozen["params"], frozen.get("threshold_from"))
     m = tree_model(frozen["params"]).fit(X[:, cols], y)
     pickle.dump((m, [names[i] for i in cols], t), open(OUT / f"model-final{TAG}.pkl", "wb"))
     out = {"frozen": frozen, "threshold": t, "features": [names[i] for i in cols]}
