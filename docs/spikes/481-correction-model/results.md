@@ -139,7 +139,8 @@ Made worse:
 - the post-scoring analyses (`post-scoring.json`, `curve.log`, `clean.log`);
 - the training-set comparison (`trainsets.log`) and feature ablation (`ablate-edacc_train.json`);
 - the phone benchmark (`bench-result.txt`) and laptop timing (`time.log`);
+- the audit: every edit applied on held-out data and every segment's errors before and after, re-scored independently (`audit/`);
 - the downloads list with SHA-256 (`downloads.tsv`);
 - checksums (`checksums.txt`).
 
-The code is in `tools/research-448/`: `corr.py`, `ablate.py`, `corr_trainsets.py`, `corr_curve.py`, `corr_clean.py`, `corr_time.py`, `prepare_ami.py` and `run_phone_ami.sh`. The phone benchmark is `TreeModelBenchmarkTest` on the spike branch.
+The code is in `tools/research-448/`: `corr.py`, `ablate.py`, `corr_trainsets.py`, `corr_curve.py`, `corr_clean.py`, `corr_time.py`, `audit_481.py`, `prepare_ami.py` and `run_phone_ami.sh`. The phone benchmark is `TreeModelBenchmarkTest` on the spike branch.
