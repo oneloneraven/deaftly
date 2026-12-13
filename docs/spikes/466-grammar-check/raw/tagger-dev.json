@@ -1,0 +1,134 @@
+{
+ "released": {
+  "written": {
+   "accuracy": 0.9160871367383595,
+   "tokens": 21713,
+   "names_found": 0.8230726566833056,
+   "names": 1803,
+   "clash_names_found": 0.8495145631067961,
+   "clash_names": 206,
+   "ordinary_called_name": 16,
+   "ordinary": 983
+  },
+  "engine": {
+   "accuracy": 0.8601146449704142,
+   "tokens": 21632,
+   "names_found": 0.1403216860787576,
+   "names": 1803,
+   "clash_names_found": 0.16990291262135923,
+   "clash_names": 206,
+   "ordinary_called_name": 1,
+   "ordinary": 983
+  }
+ },
+ "cased-maxent": {
+  "written": {
+   "accuracy": 0.9174687974945885,
+   "tokens": 21713,
+   "names_found": 0.8402662229617305,
+   "names": 1803,
+   "clash_names_found": 0.8786407766990292,
+   "clash_names": 206,
+   "ordinary_called_name": 18,
+   "ordinary": 983
+  },
+  "engine": {
+   "accuracy": 0.8593287721893491,
+   "tokens": 21632,
+   "names_found": 0.11647254575707154,
+   "names": 1803,
+   "clash_names_found": 0.1407766990291262,
+   "clash_names": 206,
+   "ordinary_called_name": 1,
+   "ordinary": 983
+  }
+ },
+ "engine-maxent": {
+  "written": {
+   "accuracy": 0.8760189748077188,
+   "tokens": 21713,
+   "names_found": 0.6056572379367721,
+   "names": 1803,
+   "clash_names_found": 0.5679611650485437,
+   "clash_names": 206,
+   "ordinary_called_name": 28,
+   "ordinary": 983
+  },
+  "engine": {
+   "accuracy": 0.9092548076923077,
+   "tokens": 21632,
+   "names_found": 0.7298946200776484,
+   "names": 1803,
+   "clash_names_found": 0.7233009708737864,
+   "clash_names": 206,
+   "ordinary_called_name": 23,
+   "ordinary": 983
+  }
+ },
+ "engine-perceptron": {
+  "written": {
+   "accuracy": 0.8489844793441716,
+   "tokens": 21713,
+   "names_found": 0.40266222961730447,
+   "names": 1803,
+   "clash_names_found": 0.3786407766990291,
+   "clash_names": 206,
+   "ordinary_called_name": 22,
+   "ordinary": 983
+  },
+  "engine": {
+   "accuracy": 0.9072670118343196,
+   "tokens": 21632,
+   "names_found": 0.7132556849694953,
+   "names": 1803,
+   "clash_names_found": 0.6796116504854369,
+   "clash_names": 206,
+   "ordinary_called_name": 24,
+   "ordinary": 983
+  }
+ },
+ "mixed-maxent": {
+  "written": {
+   "accuracy": 0.9190346796849813,
+   "tokens": 21713,
+   "names_found": 0.8347199112590128,
+   "names": 1803,
+   "clash_names_found": 0.8155339805825242,
+   "clash_names": 206,
+   "ordinary_called_name": 27,
+   "ordinary": 983
+  },
+  "engine": {
+   "accuracy": 0.9093472633136095,
+   "tokens": 21632,
+   "names_found": 0.6772046589018302,
+   "names": 1803,
+   "clash_names_found": 0.6747572815533981,
+   "clash_names": 206,
+   "ordinary_called_name": 15,
+   "ordinary": 983
+  }
+ },
+ "mixed-perceptron": {
+  "written": {
+   "accuracy": 0.9138764795283931,
+   "tokens": 21713,
+   "names_found": 0.8530227398779812,
+   "names": 1803,
+   "clash_names_found": 0.8446601941747572,
+   "clash_names": 206,
+   "ordinary_called_name": 34,
+   "ordinary": 983
+  },
+  "engine": {
+   "accuracy": 0.9055565828402367,
+   "tokens": 21632,
+   "names_found": 0.7337770382695508,
+   "names": 1803,
+   "clash_names_found": 0.7087378640776699,
+   "clash_names": 206,
+   "ordinary_called_name": 28,
+   "ordinary": 983
+  }
+ }
+}
