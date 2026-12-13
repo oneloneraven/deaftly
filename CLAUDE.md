@@ -11,6 +11,7 @@ Read a doc when the work touches it, not up front.
 - Branches are named by what the change does for users: `feature/`, `fix/`, `ci/`, `chore/`, `spike/`, `docs/`: [workflow](docs/workflow.md#branches).
 - Open every PR as a draft with its `release:` label set at creation, then mark it ready: [versioning](docs/versioning.md).
 - Work through the definition of done before marking a PR ready: [definition of done](docs/definition-of-done.md).
+- Research and development spikes follow their own directive and definition of done, not just the general one: [research spikes](docs/spikes/README.md).
 - Merge a PR yourself once it meets the definition of done and every required check passes, release PRs included; this is standing approval: [workflow](docs/workflow.md#pull-requests).
 - Never force-push without asking first, every time. Update a pushed branch by merging `main`, not rebasing: [workflow](docs/workflow.md#git).
 - Pace GitHub API mutations and never retry into a rate limit: [workflow](docs/workflow.md#github-api).
