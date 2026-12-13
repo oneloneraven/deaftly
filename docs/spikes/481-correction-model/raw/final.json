@@ -1,0 +1,442 @@
+{
+ "frozen": {
+  "train": [
+   "edacc_train",
+   "ami"
+  ],
+  "threshold_from": [
+   "edacc"
+  ],
+  "features": {
+   "plus": [
+    "lm_ami"
+   ]
+  },
+  "lm": "AMI trigram without the 19 training meetings, pruned to trigrams seen more than once (CORR_PRUNE=1)",
+  "params": {
+   "max_iter": 200,
+   "early_stopping": false,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "random_state": 481
+  }
+ },
+ "threshold": 0.675,
+ "features": [
+  "ami_gain",
+  "ami_new",
+  "ami_old",
+  "at_end",
+  "at_start",
+  "dele",
+  "disputed",
+  "edge_ins",
+  "filler_new",
+  "filler_old",
+  "freq_new",
+  "freq_old",
+  "from_hyps",
+  "hyp_share",
+  "hyps",
+  "ins",
+  "length",
+  "mark_max",
+  "mark_near",
+  "n_hyps",
+  "n_new",
+  "n_old",
+  "pos",
+  "rank",
+  "repeat_new",
+  "repeat_old",
+  "score_gap",
+  "shown_is_top",
+  "spread",
+  "sub",
+  "top_gap"
+ ],
+ "edacc_val": {
+  "segments": 9786,
+  "ref_words": 154087,
+  "before": 40611,
+  "after": 40263,
+  "better": 308,
+  "worse": 48,
+  "changed": 439,
+  "applied": 445,
+  "net": -348,
+  "rate_before": 26.355889854432885,
+  "rate_after": 26.130043417030638,
+  "worse_share": 0.49049662783568365,
+  "net_interval": [
+   -435.0,
+   -268.0
+  ],
+  "net_without_fillers": -341,
+  "examples": {
+   "better": [
+    {
+     "edits": [
+      [
+       "",
+       "well"
+      ]
+     ],
+     "shown": "i do not actually",
+     "corrected": "well i do not actually",
+     "reference": "well i do not like"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "going to be"
+      ]
+     ],
+     "shown": "making the other stuff as well so it'll take time",
+     "corrected": "going to be making the other stuff as well so it'll take time",
+     "reference": "yeah but you are going to be making the other stuff as well so it will take time"
+    },
+    {
+     "edits": [
+      [
+       "i",
+       "yeah"
+      ]
+     ],
+     "shown": "i",
+     "corrected": "yeah",
+     "reference": "yeah"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "i"
+      ]
+     ],
+     "shown": "i do not think",
+     "corrected": "i i do not think",
+     "reference": "i i do not think"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "yeah"
+      ]
+     ],
+     "shown": "and i have another life a zooter life you know you have fish your meals are secure",
+     "corrected": "yeah and i have another life a zooter life you know you have fish your meals are secure",
+     "reference": "yeah i know i have an otter life a zoo otter life you know you have fish your meals are secure"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "not"
+      ]
+     ],
+     "shown": "going to say name",
+     "corrected": "not going to say name",
+     "reference": "not going to say names of course"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "i"
+      ],
+      [
+       "",
+       "but"
+      ]
+     ],
+     "shown": "you have the finger i do not know why they tell you like if you go on on the website of the play of the playing company they tell you please fill this form at this link da but no one checked this but even in the worst period of covid like you had to feel so many forms but no one checked anything i remember so when covid hit i was living abroad and i had to go back home and i had to feel when i took the plane to go home i have had to feel so many forms so many like i had so much paperwork and no one checked anything at all nothing let us just say and and i remember like here in the worst time of covid every every time we went out you had to go out with the paper stating the reason why you were going out but it never happened to me a single time to be packed on those papers this paper waste if you ask me",
+     "corrected": "but you have the finger i do not know why they tell you like if you go on on the website of the play of the playing company they tell you please fill this form at this link da but no one checked this but even in the worst period of covid like you had to feel so many forms but no one checked anything i remember so when covid hit i i was living abroad and i had to go back home and i had to feel when i took the plane to go home i have had to feel so many forms so many like i had so much paperwork and no one checked anything at all nothing let us just say and and i remember like here in the worst time of covid every every time we went out you had to go out with the paper stating the reason why you were going out but it never happened to me a single time to be packed on those papers this paper waste if you ask me",
+     "reference": "there are two you have to do this thing uh i do not know why they tell you like if you go on on the website of the plane of the plane company they tell you please fill this form at this link ta da da but no one check this but even in the worst period of covid uh like you had to fill so many forms but no one checked anything i remember so when covid hit i i i was living abroad and i had to go back home and a and i had to fill when when i took the plane to go home i had to fill so many forms so many like i had so much paperwork and no one checked anything at all nothing and it is just like and and i remember like here in the worst time of covid every ti every time we went out you had to go out with the paper stating the the reason why you were going out but it never happened to me a single time to be checked on those papers just paper waste if you ask me"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "yeah"
+      ]
+     ],
+     "shown": "that is good i ran",
+     "corrected": "yeah that is good i ran",
+     "reference": "oh yeah that is good i have been"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "they were"
+      ]
+     ],
+     "shown": "like you can just fetch and he did lessons",
+     "corrected": "they were like you can just fetch and he did lessons",
+     "reference": "they were like you can just fish do not need a license"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "to"
+      ]
+     ],
+     "shown": "watch it a few years back but it is still really good",
+     "corrected": "to watch it a few years back but it is still really good",
+     "reference": "i used to watch it a few years back but it is still really good yeah"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "yeah that is"
+      ]
+     ],
+     "shown": "that is all important advantages you have more control",
+     "corrected": "yeah that is that is all important advantages you have more control",
+     "reference": "yeah tha that is that is a very important advantage yes you have more control"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "yeah"
+      ]
+     ],
+     "shown": "definitely and especially for a woman",
+     "corrected": "yeah definitely and especially for a woman",
+     "reference": "yeah definitely and especially for a woman"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "no"
+      ]
+     ],
+     "shown": "no no another one for really big tight assets",
+     "corrected": "no no no another one for really big tight assets",
+     "reference": "no no no no another one for really big data sets"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "i"
+      ]
+     ],
+     "shown": "so what i did is i went to seaside and it was a sandy beach of course what happened is that little parts of sand got into my hair because you know i started running with my dog we were play ing south sand was everywhere and it started to make my head itch it was terrible um and then i used olive oil just to cover all of the mistake i had made i have been mating before and some part of it was ok but i think i have to do better i have to increase the times when i do it in the week because it is with the fact that it is really hard i think this condition is getting worse and worse they right i can fill it and my hair is like really damaged yeah i feel like he has to go to a doctor probably",
+     "corrected": "so what i did is i went to seaside and it was a sandy beach of course what happened is that little parts of sand got into my hair because you know i started running with my dog we were play ing south sand was everywhere and it started to make my head itch it was terrible um and then i used olive oil just to cover all of the mistake i i had made i have been mating before and some part of it was ok but i think i have to do better i have to increase the times when i do it in the week because it is with the fact that it is really hard i think this condition is getting worse and worse they right i can fill it and my hair is like really damaged yeah i feel like he has to go to a doctor probably",
+     "reference": "so what i did is i went to the seaside and it was a sandy beach of course what happened is that little parts of sand got into my hair because you know i started running with my dog we were playing so sand was everywhere and it um started to make my mm head itch um it was terrible um and then i used olive oil just to cover all of the mistake i have i had made i have been madeing before and some part of it was ok but i think i have to to to to do better i have to increase the times when i do it in the week because it is with the fact that it is really hot i think this condition is getting worse and worse day by day i can feel it and my hair is like really damaged um yeah i feel like i have to go to a doctor totally"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "um and"
+      ]
+     ],
+     "shown": "and i did some like i am more like admin work um ppe like peecheck and i sent it to our manager i also spoke to the manager she came over and and we discussed like the recent incident a little bit she asked like how this affected me um and i also like ask her if i can get some extra shifts because i have a little bit more time now",
+     "corrected": "and i did some like i am more like admin work um ppe like peecheck and i sent it to our manager i also spoke to the manager she came over and and we discussed like the recent incident a little bit she asked like how this affected me um and um and i also like ask her if i can get some extra shifts because i have a little bit more time now",
+     "reference": "too and i did some like i do not know like admin work um ppe like ppe check and i send it to our manager i also spoke to the manager she came over um and we discussed like there is an incident a little bit she asked like how this affected me um and um and i also like ask her if i can get some extra shifts because um i have a little bit more time now"
+    }
+   ],
+   "worse": [
+    {
+     "edits": [
+      [
+       "",
+       "um and"
+      ]
+     ],
+     "shown": "like this",
+     "corrected": "um and like this",
+     "reference": "coming like this"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "for"
+      ]
+     ],
+     "shown": "oh i do not know um i like to go as many times as possible um but sometime like i would typically go in the afternoon because i feel like um i am the i am the type of like worker or like like my work ha bit is that like it needs i require a lot of time to sort of get in the mood of working and once i am there i am like so fixated on what i am doing but any interruption will just like rick me out of that so if i try to like split the data with like pre workout then post workout it is like it has never worked for me so i tried to do it either before i started working or after i work so it is either going to be you know in the morning or in the in the afternoon for me yeah",
+     "corrected": "oh i do not know um i like to go as many times as possible um but sometime like i would typically go in the afternoon because i feel like um i am the i am the type of like worker or like like my work ha bit is that like it needs i require a lot of time to sort of get in the mood of working and once i am there i am like so fixated on what i am doing but any interruption will just like rick me out of that so if i try to like split the data with like pre workout then post workout it is like it has never worked for for me so i tried to do it either before i started working or after i work so it is either going to be you know in the morning or in the in the afternoon for me yeah",
+     "reference": "oh oh i do not know um i like to go as many times as possible um but some time like i i i would typically go in the afternoon because i feel like um i i am the i am the type of like worker or like um like my work habit is that like it needs i require a lot of time to sort of get in the mood of working and once i am there i am like so fixated on what i am doing but any interruption will just like rip me out of that so if i try to like split the day up with like pre workout then post workout it is like it has never worked for me so i try to do it either before i start working or after i work so it is either going to be you know in the morning or in the in the afternoon for me yeah"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "i am"
+      ]
+     ],
+     "shown": "yes a not quite sure when it is going to be here on two but um i am not planning and i never i am not planning in long term because i everyday changes for me so i am planning maximum two months yeah and the next month it is going to be the ct close to jacarta by the capital of indonesia and yeah so it is beautiful because it is in asian island and yeah it is quite nice i think i am going good",
+     "corrected": "yes a not quite sure when it is going to be here on two but um i am not planning and i never i am not planning in long term because i everyday changes for me so i am planning maximum two months yeah and the next month it is i am going to be the ct close to jacarta by the capital of indonesia and yeah so it is beautiful because it is in asian island and yeah it is quite nice i think i am going good",
+     "reference": "yes uh i am not quite sure when i want to be here until but um my i am not planning and i never i am not planning in long term because i everyday changes for me so i am planning maximum two months yeah and the next month indonesia um a city close to um jakarta that is the capital of indonesia and yeah so it is beautiful cause it is an asian island and uh yeah it is quite nice i think i am going to enjoy it good"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "here"
+      ]
+     ],
+     "shown": "one week or keeping our off from work and when i notice is a red friday again and i did just this stuff from college so i am literally i student now here is fairsty here and since i arrived here and i have tall like in september last year and literally a student that",
+     "corrected": "one week or keeping our off from work and when i notice is a red friday again and i did just this stuff from college so i am literally i student now here here is fairsty here and since i arrived here and i have tall like in september last year and literally a student that",
+     "reference": "i can say i just ended one week working or off from work and when i notice it is already friday again and i did just this stuff from college so i am literally a student now here this past year and since i arrived here uh and i have to like in september last year i am literally a student that"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "if it"
+      ]
+     ],
+     "shown": "as i found recently a diving bell on the butterfly but that your mum who like had locked in syndrome because i totally paralysed and like he could not do anything to ever blink but like a pione is a treasore like the film's a twey but it is true story and the film where he like gave up his seat on an aeroplane to one of his colleagues who has gone on the trip and then the plane was was hijacked by terrorists and then they like took him out hostage and so like it was it was kind of like the epid for them to kind of have like a whole subtext where like your man was like ah yeah mind it but was how toss is for five years before he was released but like iman visits him in the film and he is like you know like i was kind of like a prisoner too and now you are a prisoner because he is yeah like this guy was a prisoner the terrorists and the new de guy was a prisoner in his own body i guess",
+     "corrected": "as i found recently a diving bell on the butterfly but that your mum who like had locked in syndrome because i totally paralysed and like he could not do anything to ever blink but like a pione is a treasore like the film's a twey but it is true story and the film where he like gave up his seat on an aeroplane to one of his colleagues who has gone on the trip and then the plane was was hijacked by terrorists and then they like took him out hostage and so like it was it was kind of like the epid for them to kind of have like a whole subtext where like your man was like ah yeah mind it but if it was how toss is for five years before he was released but like iman visits him in the film and he is like you know like i was kind of like a prisoner too and now you are a prisoner because he is yeah like this guy was a prisoner the terrorists and the new de guy was a prisoner in his own body i guess",
+     "reference": "mm i was watching a a film recently uh the diving bell and the butterfly about about your man who like had locked in syndrome he was like totally paralysed and like he could not do anything except for blink but like apparently like it is a true story like the the film's a true story but it is a true story in the film where he like gave up his seat on an aeroplane to one of his colleagues who was going on a trip and then the plane was was hijacked by terrorists and then they like took your man hostage uh and so like it was it was kinda like the in the film they kinda had like a whole subtext where like your man was like uh uh your man it was like was held hostage for five years before he was released but like your man visits him in the film and he was like you know like i was kind of like a prisoner too and now you are a prisoner um because he is you know like thi this guy was a prisoner the terrorist and then the other guy was a prisoner in his own body i guess so"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "things that is"
+      ]
+     ],
+     "shown": "the thing how i do some people yeah i would love to apply for a degree in psychology and",
+     "corrected": "things that is the thing how i do some people yeah i would love to apply for a degree in psychology and",
+     "reference": "thing sort of thing about why do some people yeah i would love to apply for a degree in psychology and yeah"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "yeah"
+      ]
+     ],
+     "shown": "i know that i know that accident yeah",
+     "corrected": "yeah i know that i know that accident yeah",
+     "reference": "i know that i know that actually"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "like ah"
+      ]
+     ],
+     "shown": "many um so our first pet was so we have always had dogs cats um my mum became a bit of a collector of cats so she would any cat that she would find strays um she would come home with so we had a lot of cats and hamsters my sister always had rabbits which i did not really like they are always kickers um and yeah what else we always we grew up in a bit of like a ah rural kind of ah area where there was a bit more wildlife than you would get in a city um so we would sometimes get like a dussi we once had a baby dussie with",
+     "corrected": "many um so our first pet was so we have always had dogs cats um my mum became a bit of a collector of cats so she would any cat that she would find strays um she would come home with so we had a lot of cats and hamsters my sister always had rabbits which i did not really like they are always kickers um and yeah what else we always we grew up in a bit of like a ah rural kind of ah area where there was a bit more wildlife than you would get in a city um so we would sometimes get like like ah a dussi we once had a baby dussie with",
+     "reference": "many um so our first pet was so we have always had dogs cats um my mum became a bit of a collector of cats so she would any cat that she would find strays um she would come home with uh so we had a lot of cats and hamsters my sister always had rabbits uh which i did not really like they are always ki kickers um and yeah what else we always we grew up in a bit of like a a rural kind of uh area where there was a bit more wildlife than you would get in the city um so we would sometimes get like uh a dassie we once had a baby dassie um"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "let him in"
+      ]
+     ],
+     "shown": "a little bit of battery system",
+     "corrected": "let him in a little bit of battery system",
+     "reference": "that would've been a better system"
+    },
+    {
+     "edits": [
+      [
+       "i",
+       ""
+      ]
+     ],
+     "shown": "yeah it blows it out yeah i",
+     "corrected": "yeah it blows it out yeah",
+     "reference": "yeah it blows it out yeah i i saw it"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "like you"
+      ]
+     ],
+     "shown": "so take take care c franstein",
+     "corrected": "like you so take take care c franstein",
+     "reference": "trust uh take take kfc for instance"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "um for"
+      ]
+     ],
+     "shown": "words up a foot",
+     "corrected": "um for words up a foot",
+     "reference": "do you have a favourite type of food"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "ah do"
+      ]
+     ],
+     "shown": "you still do it",
+     "corrected": "ah do you still do it",
+     "reference": "but you still do it"
+    },
+    {
+     "edits": [
+      [
+       "",
+       "you can"
+      ]
+     ],
+     "shown": "down to the stairs cars",
+     "corrected": "you can down to the stairs cars",
+     "reference": "you counted the stairs and the stars"
+    },
+    {
+     "edits": [
+      [
+       "and",
+       ""
+      ]
+     ],
+     "shown": "so it is it is the the island the main island is very hilly so yeah it is it is everything as you are going up and down up and down and",
+     "corrected": "so it is it is the the island the main island is very hilly so yeah it is it is everything as you are going up and down up and down",
+     "reference": "so it is it is it is the the the the island the main island is very hilly so uh yeah it is it is everything is you are going up and down up and down and"
+    }
+   ]
+  }
+ },
+ "vctk": {
+  "segments": 819,
+  "ref_words": 6538,
+  "before": 290,
+  "after": 290,
+  "better": 0,
+  "worse": 0,
+  "changed": 1,
+  "applied": 1,
+  "net": 0,
+  "rate_before": 4.4356072193331295,
+  "rate_after": 4.4356072193331295,
+  "worse_share": 0.0,
+  "net_interval": [
+   0.0,
+   0.0
+  ],
+  "net_without_fillers": 0,
+  "examples": {
+   "better": [],
+   "worse": []
+  }
+ }
+}
