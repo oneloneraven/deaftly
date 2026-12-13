@@ -1,0 +1,40 @@
+edacc tight {"false_alarm": 0.02218919749923132, "errors_marked": 0.2792731103502765, "precision": 0.6972213350367295, "marks": 6262, "fix_right": 0.0, "fixable": 0, "words": 136069, "wrong": 18985}
+edacc G1 curve gain -0.010 [-0.032, 0.0] undefined 0
+edacc G1 FA +0.002 [0.0, 0.005] EM +0.000 [0.0, 0.0] alone marks 4 precision 0.50 fix 0.00 of 2 refs/1000 0.03
+edacc G2 curve gain -0.053 [-0.148, -0.003] undefined 0
+edacc G2 FA +0.017 [0.009, 0.026] EM +0.047 [0.017, 0.081] alone marks 19 precision 0.89 fix 0.29 of 17 refs/1000 0.19
+edacc G3 curve gain -0.047 [-0.158, 0.031] undefined 0
+edacc G3 FA +0.019 [0.01, 0.029] EM +0.063 [0.028, 0.107] alone marks 36 precision 0.39 fix 0.14 of 14 refs/1000 0.14
+edacc G4 curve gain -0.020 [-0.062, 0.007] undefined 0
+edacc G4 FA +0.004 [0.001, 0.009] EM +0.005 [0.0, 0.018] alone marks 7 precision 0.43 fix 0.00 of 3 refs/1000 0.06
+edacc G5 curve gain -0.075 [-0.187, 0.023] undefined 0
+edacc G5 FA +0.031 [0.021, 0.041] EM +0.105 [0.067, 0.147] alone marks 97 precision 0.57 fix 0.03 of 30 refs/1000 0.48
+edacc G6 curve gain -0.015 [-0.067, 0.013] undefined 0
+edacc G6 FA +0.004 [0.0, 0.011] EM +0.011 [0.0, 0.028] alone marks 8 precision 0.38 fix 0.33 of 3 refs/1000 0.08
+edacc G7 curve gain -0.160 [-0.329, -0.048] undefined 0
+edacc G7 FA +0.030 [0.014, 0.048] EM +0.016 [0.0, 0.044] alone marks 13 precision 0.23 fix 0.00 of 0 refs/1000 0.11
+edacc LT curve gain outside the curve
+edacc LT FA +2.173 [1.94, 2.434] EM +2.207 [2.003, 2.449] alone marks 1535 precision 0.31 fix 0.08 of 444 refs/1000 55.80
+edacc LTall curve gain outside the curve
+edacc LTall FA +7.758 [7.074, 8.675] EM +5.531 [5.05, 6.123] alone marks 8606 precision 0.28 fix 0.08 of 2332 refs/1000 145.41
+vctk tight {"false_alarm": 0.016568424406563646, "errors_marked": 0.2674897119341564, "precision": 0.37254901960784315, "marks": 153, "fix_right": 0.0, "fixable": 0, "words": 6520, "wrong": 243}
+vctk G1 curve gain +0.000 [0.0, 0.0] undefined 0
+vctk G1 FA +0.000 [0.0, 0.0] EM +0.000 [0.0, 0.0] alone marks 0 precision 0.00 fix 0.00 of 0 refs/1000 0.00
+vctk G2 curve gain +0.000 [0.0, 0.0] undefined 0
+vctk G2 FA +0.000 [0.0, 0.0] EM +0.000 [0.0, 0.0] alone marks 0 precision 0.00 fix 0.00 of 0 refs/1000 0.00
+vctk G3 curve gain -1.529 [-4.044, 0.0] undefined 0
+vctk G3 FA +0.112 [0.0, 0.312] EM +0.000 [0.0, 0.0] alone marks 7 precision 0.00 fix 0.00 of 0 refs/1000 0.00
+vctk G4 curve gain +0.000 [0.0, 0.0] undefined 0
+vctk G4 FA +0.000 [0.0, 0.0] EM +0.000 [0.0, 0.0] alone marks 0 precision 0.00 fix 0.00 of 0 refs/1000 0.00
+vctk G5 curve gain +0.000 [0.0, 0.0] undefined 0
+vctk G5 FA +0.000 [0.0, 0.0] EM +0.000 [0.0, 0.0] alone marks 1 precision 1.00 fix 0.00 of 1 refs/1000 0.00
+vctk G6 curve gain +0.000 [0.0, 0.0] undefined 0
+vctk G6 FA +0.000 [0.0, 0.0] EM +0.000 [0.0, 0.0] alone marks 0 precision 0.00 fix 0.00 of 0 refs/1000 0.00
+vctk G7 curve gain +0.000 [0.0, 0.0] undefined 0
+vctk G7 FA +0.000 [0.0, 0.0] EM +0.000 [0.0, 0.0] alone marks 0 precision 0.00 fix 0.00 of 0 refs/1000 0.00
+vctk LT curve gain -2.469 [-11.36, 3.414] undefined 511
+vctk LT FA +0.669 [0.047, 1.686] EM +2.469 [0.0, 7.36] alone marks 27 precision 0.37 fix 0.00 of 5 refs/1000 23.84
+vctk LTall curve gain outside the curve
+vctk LTall FA +2.868 [1.713, 4.112] EM +11.111 [3.636, 18.71] alone marks 213 precision 0.24 fix 0.13 of 46 refs/1000 157.10
+ami {"words": 515396, "G1": {"marks": 8, "per_1000": 0.015522045184673533}, "G2": {"marks": 193, "per_1000": 0.37446934008024896}, "G3": {"marks": 104, "per_1000": 0.20178658740075592}, "G4": {"marks": 34, "per_1000": 0.06596869203486251}, "G5": {"marks": 431, "per_1000": 0.8362501843242865}, "G6": {"marks": 46, "per_1000": 0.08925175981187282}, "G7": {"marks": 90, "per_1000": 0.17462300832757724}, "G8": {"marks": 589, "per_1000": 1.1428105767215888}, "LT": {"marks": 19379, "per_1000": 37.60021420422355}, "LTall": {"marks": 74793, "per_1000": 145.11754068716095}} {"G1": {"instances": 242, "plural_instances": 13, "fires": 13, "right": 5, "fix_right": 5, "precision": 0.38461538461538464, "fix_precision": 0.38461538461538464, "recall": 0.02066115702479339}, "G8": {"instances": 869, "fires": 546, "right": 401, "precision": 0.7344322344322345, "recall": 0.4614499424626007}}
+vctk text {"restoration": {"G1": {"instances": 0, "plural_instances": 0, "fires": 0, "right": 0, "fix_right": 0, "precision": 0.0, "fix_precision": 0.0, "recall": 0.0}, "G8": {"instances": 56, "fires": 14, "right": 14, "precision": 1.0, "recall": 0.25}}}
