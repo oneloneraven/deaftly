@@ -1,0 +1,20 @@
+edacc tight {"false_alarm": 0.024038867255783674, "errors_marked": 0.28588210904567757, "precision": 0.7047036490191942, "marks": 4741, "fix_right": 0.0, "fixable": 0, "words": 97420, "wrong": 14471}
+edacc G1 curve gain -0.028 [-0.07, 0.004] undefined 0
+edacc G1 FA +0.007 [0.002, 0.013] EM +0.014 [0.0, 0.05] alone marks 8 precision 0.25 fix 0.00 of 2 refs/1000 0.07
+edacc G2 curve gain -0.014 [-0.061, 0.04] undefined 0
+edacc G2 FA +0.012 [0.005, 0.02] EM +0.055 [0.012, 0.119] alone marks 13 precision 0.77 fix 0.30 of 10 refs/1000 0.14
+edacc G3 curve gain -0.055 [-0.162, 0.018] undefined 0
+edacc G3 FA +0.019 [0.011, 0.029] EM +0.055 [0.025, 0.089] alone marks 28 precision 0.43 fix 0.42 of 12 refs/1000 0.13
+edacc G4 curve gain -0.014 [-0.059, 0.016] undefined 0
+edacc G4 FA +0.005 [0.0, 0.011] EM +0.014 [0.0, 0.03] alone marks 6 precision 0.50 fix 0.00 of 3 refs/1000 0.09
+edacc G5 curve gain +0.000 [-0.131, 0.089] undefined 0
+edacc G5 FA +0.023 [0.015, 0.032] EM +0.131 [0.078, 0.187] alone marks 65 precision 0.69 fix 0.13 of 31 refs/1000 0.36
+edacc G6 curve gain +0.007 [-0.026, 0.046] undefined 0
+edacc G6 FA +0.002 [0.0, 0.006] EM +0.021 [0.0, 0.051] alone marks 5 precision 0.60 fix 0.00 of 3 refs/1000 0.02
+edacc G7 curve gain -0.062 [-0.118, 0.0] undefined 0
+edacc G7 FA +0.013 [0.0, 0.028] EM +0.014 [0.0, 0.05] alone marks 5 precision 0.40 fix 0.00 of 0 refs/1000 0.07
+edacc LT curve gain outside the curve
+edacc LT FA +2.623 [2.292, 2.89] EM +2.274 [1.954, 2.662] alone marks 1241 precision 0.28 fix 0.11 of 323 refs/1000 57.53
+edacc LTall curve gain outside the curve
+edacc LTall FA +7.940 [7.132, 8.855] EM +5.549 [5.027, 6.201] alone marks 6244 precision 0.31 fix 0.07 of 1850 refs/1000 138.13
+ami {"words": 443580, "G1": {"marks": 4, "per_1000": 0.009017539113575905}, "G2": {"marks": 148, "per_1000": 0.3336489472023085}, "G3": {"marks": 71, "per_1000": 0.1600613192659723}, "G4": {"marks": 26, "per_1000": 0.05861400423824338}, "G5": {"marks": 209, "per_1000": 0.47116641868434106}, "G6": {"marks": 45, "per_1000": 0.10144731502772893}, "G7": {"marks": 76, "per_1000": 0.1713332431579422}, "G8": {"marks": 230, "per_1000": 0.5185084990306146}, "LT": {"marks": 14956, "per_1000": 33.71657874566031}, "LTall": {"marks": 55703, "per_1000": 125.57599531087966}} {"G1": {"instances": 241, "plural_instances": 15, "fires": 15, "right": 11, "fix_right": 9, "precision": 0.7333333333333333, "fix_precision": 0.6, "recall": 0.04564315352697095}, "G8": {"instances": 430, "fires": 214, "right": 199, "precision": 0.9299065420560748, "recall": 0.4627906976744186}}

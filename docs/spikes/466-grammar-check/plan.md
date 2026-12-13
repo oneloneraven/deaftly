@@ -91,10 +91,10 @@ EdAcc's references are all capitals, so they can't measure names. They hold only
 
 Differences come with 95% cluster bootstrap intervals, resampling conversations (EdAcc) or meetings (AMI).
 
-- **Marking rules (G1 to G7):**
-  - **Adopt:** errors marked go up with the interval above zero; false alarms do not go up (interval includes zero or below); VCTK is not worse on either measure; and on correct speech (measure 3) the rule fires no more than once per 1,000 words.
-  - **More research:** one measure is better and the other worse, or the rule passes but its fix is right less than half the time.
-  - **Drop:** neither measure is better.
+- **Marking rules (G1 to G7),** changed by the owner before held-out scoring (D182). Any rule that adds marks adds some false alarms, so the original rule ("false alarms do not go up") would have needed near-perfect precision. Instead, as in #455, each rule is compared with the shipped trade-off curve: the shipped marker recomputed at margins 0 to 2 in steps of 0.05. A rule's gain is the errors it marks above what the curve marks at the same false-alarm rate, interpolated between neighbouring margins.
+  - **Adopt:** the gain's interval is above zero on EdAcc validation; VCTK's gain interval is not wholly below zero; and on correct speech (measure 3) the rule fires no more than once per 1,000 words.
+  - **More research:** the gain is above zero but its interval includes zero, or the rule passes but its fix is right less than half the time.
+  - **Drop:** the gain is zero or below.
 - **Restoration rules (G1 and G8):** a wrong capital or apostrophe is visible harm.
   - **Adopt:** precision is at least 95% over at least 30 instances.
   - **More research:** precision is 85% to 95%, or there are fewer than 30 instances.
