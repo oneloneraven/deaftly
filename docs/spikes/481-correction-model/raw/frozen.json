@@ -1,0 +1,8 @@
+{
+ "train": ["edacc_train", "ami"],
+ "threshold_from": ["edacc"],
+ "features": {"plus": ["lm_ami"]},
+ "lm": "AMI trigram without the 19 training meetings, pruned to trigrams seen more than once (CORR_PRUNE=1)",
+ "params": {"max_iter": 200, "early_stopping": false, "learning_rate": 0.05, "max_leaf_nodes": 15,
+            "min_samples_leaf": 40, "l2_regularization": 1.0, "random_state": 481}
+}
