@@ -352,7 +352,7 @@ def interval(per_seg):
 
 
 def ceiling_cmd():
-    for name in ("edacc_dev", "edacc_train", "ami", "vctk"):
+    for name in ("edacc_dev", "edacc_train", "ami", "edacc_val", "vctk"):
         try:
             segs = cached(name)
         except FileNotFoundError:
@@ -444,12 +444,13 @@ def export(m, names, segs, path):
                       "r": n["right"].tolist(), "leaf": n["is_leaf"].astype(int).tolist(), "v": n["value"].tolist(),
                       "ml": n["missing_go_to_left"].astype(int).tolist()})
     model = {"baseline": float(np.ravel(m._baseline_prediction)[0]), "features": names, "trees": trees}
-    _, X, _ = matrix(segs)
+    every, X, _ = matrix(segs)
+    X = X[:, [every.index(n) for n in names]]
     p = m.predict_proba(X)[:, 1]
     (path / "tree-model.json").write_text(json.dumps(model))
     with open(path / "tree-features.csv", "w") as fh:
         for row, q in zip(X, p):
-            fh.write(",".join(repr(float(v)) for v in row) + f",{q!r}\n")
+            fh.write(",".join(repr(float(v)) for v in row) + f",{float(q)!r}\n")
     return len(trees), sum(len(t["f"]) for t in trees)
 
 

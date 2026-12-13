@@ -1,0 +1,4 @@
+edacc_val t=0.6 clean scoring: rate 23.447% net -305 better 309 worse 83
+edacc_val t=0.675 clean scoring: rate 23.447% net -176 better 171 worse 41
+[('yeah', 77), ('i', 46), ('(delete)', 20), ('it is', 20), ('but', 13), ('so', 13), ('it', 13), ('you', 11), ('what', 8), ('no', 7), ('the', 6), ('that is', 6), ('you know', 6), ('well', 5), ('to', 4), ('that', 4), ('we', 4), ('i mean', 4), ('because', 3), ('is', 3), ('do', 3), ('a', 3), ('um and', 2), ('not', 2), ('yeah i', 2)]
+edacc_val t=0.7 clean scoring: rate 23.447% net -157 better 140 worse 29
