@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
+import com.oneloneraven.deaftly.core.speech.FillerSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.core.spelling.SpellingSpeechRecogniser
@@ -201,10 +202,17 @@ class AppContainer(
         settingsRepository.voiceTyping.map { it.markingLevel }.stateIn(appScope, SharingStarted.Eagerly, MarkingLevel.Default)
     }
 
+    private val hideFillerWords by lazy {
+        settingsRepository.voiceTyping.map { it.hideFillerWords }.stateIn(appScope, SharingStarted.Eagerly, true)
+    }
+
     private fun speechRecogniser(): SpeechRecogniser {
         appScope.launch(Dispatchers.Default) { markers.prepare() }
         val spelling = loadSpelling(context.applicationContext)
-        return speechTrace.cleaned(SpellingSpeechRecogniser(speechTrace.raw(SherpaSpeechRecogniser(context.applicationContext)), spelling))
+        return speechTrace.cleaned(SpellingSpeechRecogniser(
+                FillerSpeechRecogniser(speechTrace.raw(SherpaSpeechRecogniser(context.applicationContext))) { hideFillerWords.value },
+                spelling,
+            ))
     }
 
     private fun microphone(screen: String) = speechTrace.audio(MicrophoneAudioSource(Dispatchers.IO), screen, recordings)

@@ -121,7 +121,12 @@ class DataStoreSettingsRepository(
         store.updateData { document ->
             val changed = change(document.settings.voiceTyping())
             document.copy(
-                settings = document.settings.copy(markingLevel = changed.markingLevel.toDto(), keepScreenOn = changed.keepScreenOn),
+                settings =
+                    document.settings.copy(
+                        markingLevel = changed.markingLevel.toDto(),
+                        keepScreenOn = changed.keepScreenOn,
+                        hideFillerWords = changed.hideFillerWords,
+                    ),
             )
         }
     }
@@ -148,4 +153,4 @@ private fun SettingsDto.personalNames() = PersonalNames(firstName, lastName, leg
 
 private fun SettingsDto.appearance() = AppearanceSettings(themeMode?.toDomain() ?: ThemeMode.System, hubWelcomeHidden, highContrast)
 
-private fun SettingsDto.voiceTyping() = VoiceTypingSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn)
+private fun SettingsDto.voiceTyping() = VoiceTypingSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn, hideFillerWords)
