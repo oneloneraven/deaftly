@@ -110,3 +110,25 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.site-token.outputs.token }}
         run: gh api repos/oneloneraven/deaftly-website/dispatches -f event_type=app-released
+      - name: Warn if the brand repository can't be told about this release
+        if: vars.BRAND_DISPATCH_ENABLED != 'true'
+        run: echo "::warning::BRAND_DISPATCH_ENABLED isn't 'true', so oneloneraven-brand won't be told about $TAG."
+      - name: Mint a token that can only reach oneloneraven-brand
+        if: vars.BRAND_DISPATCH_ENABLED == 'true'
+        id: brand-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.SITE_DISPATCH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SITE_DISPATCH_APP_PRIVATE_KEY }}
+          owner: oneloneraven
+          repositories: oneloneraven-brand
+          permission-contents: write
+      - name: Tell oneloneraven-brand about this release
+        if: vars.BRAND_DISPATCH_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ steps.brand-token.outputs.token }}
+        run: |
+          gh api repos/oneloneraven/oneloneraven-brand/dispatches \
+            -f event_type=app-released \
+            -f 'client_payload[product]=deaftly' \
+            -f "client_payload[tag]=$TAG"

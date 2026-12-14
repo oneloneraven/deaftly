@@ -197,6 +197,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         // Robolectric reaches into JDK internals: https://robolectric.org/getting-started/
         unitTests.all {
+            if (it.name == "testDebugUnitTest") it.exclude("**/MarketingScreenshotTest*")
             it.jvmArgs(
                 "--add-opens=java.base/java.lang=ALL-UNNAMED",
                 "--add-opens=java.base/java.util=ALL-UNNAMED",
@@ -342,6 +343,22 @@ androidComponents {
             }
         tasks.named("check") { dependsOn(verify) }
     }
+}
+
+tasks.register<Test>("captureMarketingScreens") {
+    val unitTest = tasks.named<Test>("testDebugUnitTest").get()
+    val outDir = providers.gradleProperty("outDir").map { File(it).absolutePath }
+    description = "Renders the marketing screens to -PoutDir; not part of check."
+    group = "verification"
+    testClassesDirs = unitTest.testClassesDirs
+    classpath = unitTest.classpath
+    jvmArgumentProviders.addAll(unitTest.jvmArgumentProviders)
+    jvmArgs(unitTest.jvmArgs.orEmpty())
+    filter.includeTestsMatching("com.oneloneraven.deaftly.ui.website.MarketingScreenshotTest")
+    inputs.property("outDir", outDir)
+    outDir.orNull?.let { systemProperty("deaftly.captureDir", it) }
+    systemProperty("roborazzi.test.record", "true")
+    outputs.upToDateWhen { false }
 }
 
 tasks.named("check") {
