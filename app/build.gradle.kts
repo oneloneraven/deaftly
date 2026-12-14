@@ -197,7 +197,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         // Robolectric reaches into JDK internals: https://robolectric.org/getting-started/
         unitTests.all {
-            if (it.name == "testDebugUnitTest") it.exclude("**/MarketingScreenshotTest*")
+            if (it.name == "testDebugUnitTest") it.exclude("**/MarketingScreenshotTest*", "**/PlayScreenshotTest*")
             it.jvmArgs(
                 "--add-opens=java.base/java.lang=ALL-UNNAMED",
                 "--add-opens=java.base/java.util=ALL-UNNAMED",
@@ -345,21 +345,49 @@ androidComponents {
     }
 }
 
-tasks.register<Test>("captureMarketingScreens") {
+fun registerCapture(
+    name: String,
+    subdirectory: String,
+    description: String,
+    vararg tests: String,
+) = tasks.register<Test>(name) {
     val unitTest = tasks.named<Test>("testDebugUnitTest").get()
-    val outDir = providers.gradleProperty("outDir").map { File(it).absolutePath }
-    description = "Renders the marketing screens to -PoutDir; not part of check."
+    val outDir = providers.gradleProperty("outDir").map { File(it, subdirectory).absolutePath }
+    this.description = description
     group = "verification"
     testClassesDirs = unitTest.testClassesDirs
     classpath = unitTest.classpath
     jvmArgumentProviders.addAll(unitTest.jvmArgumentProviders)
     jvmArgs(unitTest.jvmArgs.orEmpty())
-    filter.includeTestsMatching("com.oneloneraven.deaftly.ui.website.MarketingScreenshotTest")
+    tests.forEach { filter.includeTestsMatching(it) }
     inputs.property("outDir", outDir)
     outDir.orNull?.let { systemProperty("deaftly.captureDir", it) }
     systemProperty("roborazzi.test.record", "true")
     outputs.upToDateWhen { false }
 }
+
+val websitePackage = "com.oneloneraven.deaftly.ui.website"
+
+registerCapture(
+    "captureMarketingScreens",
+    "",
+    "Renders the marketing screens to -PoutDir; not part of check.",
+    "$websitePackage.MarketingScreenshotTest",
+)
+
+registerCapture(
+    "capturePlayScreens",
+    "play",
+    "Renders the Google Play screenshots to -PoutDir/play; not part of check.",
+    *listOf(
+        "hub",
+        "show",
+        "fill",
+        "faceToFace",
+        "sideBySide",
+        "transcribe",
+    ).map { "$websitePackage.PlayScreenshotTest.$it" }.toTypedArray(),
+)
 
 tasks.named("check") {
     dependsOn("verifyRoborazziDebug", "assembleRelease")

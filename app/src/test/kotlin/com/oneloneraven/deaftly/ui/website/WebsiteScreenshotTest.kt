@@ -200,7 +200,7 @@ open class WebsiteScreenshotTest {
     ) = !source.lines[index].isPrice() && source.lines.getOrNull(index + 1)?.isPrice() == true
 
     @Test
-    fun hub() = shot { HubScreen(onNavigate = {}, showWelcome = false) }
+    open fun hub() = shot { HubScreen(onNavigate = {}, showWelcome = false) }
 
     @Test
     fun typeAndShow() = shot { TypeShowContent(TextFieldState(MESSAGE), onShow = {}, onClose = {}) }
