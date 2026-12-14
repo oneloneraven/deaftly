@@ -347,19 +347,18 @@ androidComponents {
 
 fun registerCapture(
     name: String,
-    subdirectory: String,
     description: String,
-    vararg tests: String,
+    outDir: Provider<String>,
+    test: String,
 ) = tasks.register<Test>(name) {
     val unitTest = tasks.named<Test>("testDebugUnitTest").get()
-    val outDir = providers.gradleProperty("outDir").map { File(it, subdirectory).absolutePath }
     this.description = description
     group = "verification"
     testClassesDirs = unitTest.testClassesDirs
     classpath = unitTest.classpath
     jvmArgumentProviders.addAll(unitTest.jvmArgumentProviders)
     jvmArgs(unitTest.jvmArgs.orEmpty())
-    tests.forEach { filter.includeTestsMatching(it) }
+    filter.includeTestsMatching(test)
     inputs.property("outDir", outDir)
     outDir.orNull?.let { systemProperty("deaftly.captureDir", it) }
     systemProperty("roborazzi.test.record", "true")
@@ -367,26 +366,26 @@ fun registerCapture(
 }
 
 val websitePackage = "com.oneloneraven.deaftly.ui.website"
+val requestedOutDir = providers.gradleProperty("outDir")
 
 registerCapture(
     "captureMarketingScreens",
-    "",
     "Renders the marketing screens to -PoutDir; not part of check.",
+    requestedOutDir.map { File(it).absolutePath },
     "$websitePackage.MarketingScreenshotTest",
 )
 
 registerCapture(
     "capturePlayScreens",
-    "play",
-    "Renders the Google Play screenshots to -PoutDir/play; not part of check.",
-    *listOf(
-        "hub",
-        "show",
-        "fill",
-        "faceToFace",
-        "sideBySide",
-        "transcribe",
-    ).map { "$websitePackage.PlayScreenshotTest.$it" }.toTypedArray(),
+    "Renders the Google Play screenshots into the fastlane listing, or into -PoutDir/play; not part of check.",
+    requestedOutDir
+        .map { File(it, "play") }
+        .orElse(
+            rootProject.layout.projectDirectory
+                .dir("fastlane/metadata/android/en-GB/images/phoneScreenshots")
+                .asFile,
+        ).map { it.absolutePath },
+    "$websitePackage.PlayScreenshotTest",
 )
 
 tasks.named("check") {

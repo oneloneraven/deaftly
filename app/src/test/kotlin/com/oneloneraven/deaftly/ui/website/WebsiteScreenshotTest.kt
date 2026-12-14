@@ -151,16 +151,24 @@ open class WebsiteScreenshotTest {
     }
 
     protected fun shot(content: @Composable () -> Unit) {
-        composeRule.setContent { AppTheme(darkTheme = false) { content() } }
+        composeRule.setContent { AppTheme(darkTheme = darkTheme) { content() } }
         composeRule.waitForIdle()
         capture()
     }
 
+    protected open val darkTheme = false
+
+    protected open fun captureName(method: String): String? = method.replace(CAMEL_BOUNDARY, "-").lowercase()
+
     protected fun capture() {
         val method = testName.methodName
+        val dir = System.getProperty(CAPTURE_DIR_PROPERTY)
         val path =
-            System.getProperty(CAPTURE_DIR_PROPERTY)?.let { "$it/${method.replace(CAMEL_BOUNDARY, "-").lowercase()}.png" }
-                ?: "$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.$method.png"
+            if (dir == null) {
+                "$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.$method.png"
+            } else {
+                "$dir/${captureName(method) ?: return}.png"
+            }
         composeRule.onRoot().captureRoboImage(path)
     }
 
@@ -229,7 +237,7 @@ open class WebsiteScreenshotTest {
     fun fill() {
         val viewModel = FillViewModel(BuiltInIds.ORDER_FOOD, FakeTemplateRepository(builtIns), FakeSettingsRepository(), SavedStateHandle())
         composeRule.setContent {
-            AppTheme(darkTheme = false) { FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate = {}, onBack = {}) }
+            AppTheme(darkTheme = darkTheme) { FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate = {}, onBack = {}) }
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithText("menu item").performClick()

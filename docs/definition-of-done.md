@@ -27,7 +27,9 @@ which their plans and results must meet: [research spikes](spikes/README.md).
    or issue that brings the site's copy and screenshots into line and, where
    the posts are affected, a oneloneraven-brand issue for them.
    deaftly.com pulls only help, the version and What's new from releases;
-   its other copy and its screenshots are copied by hand.
+   its other copy and its screenshots are copied by hand. When a shown
+   screen changes, regenerate the Play screenshots with
+   `./gradlew capturePlayScreens`.
 8. **Clean.** Nothing the change replaced is left behind: no unused exports,
    styles, fixtures, scripts or tests.
 9. **Labelled.** The PR has the right release label ([versioning](versioning.md)).
