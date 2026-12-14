@@ -9,6 +9,7 @@ import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.speech.FillerSpeechRecogniser
+import com.oneloneraven.deaftly.core.speech.PrimedSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.core.spelling.SpellingSpeechRecogniser
@@ -211,7 +212,9 @@ class AppContainer(
         val spelling = loadSpelling(context.applicationContext)
         return speechTrace.cleaned(
             SpellingSpeechRecogniser(
-                FillerSpeechRecogniser(speechTrace.raw(SherpaSpeechRecogniser(context.applicationContext))) { hideFillerWords.value },
+                FillerSpeechRecogniser(
+                    speechTrace.raw(PrimedSpeechRecogniser(SherpaSpeechRecogniser(context.applicationContext))),
+                ) { hideFillerWords.value },
                 spelling,
             ),
         )
