@@ -67,7 +67,10 @@ class DataStoreSettingsRepositoryTest {
             }
             firstRun.cancelAndJoin()
 
-            assertEquals(VoiceTypingSettings(MarkingLevel.Off, keepScreenOn = false, hideFillerWords = false), repository(backgroundScope).voiceTyping.first())
+            assertEquals(
+                VoiceTypingSettings(MarkingLevel.Off, keepScreenOn = false, hideFillerWords = false),
+                repository(backgroundScope).voiceTyping.first(),
+            )
         }
 
     @Test

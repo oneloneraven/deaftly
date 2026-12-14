@@ -209,10 +209,12 @@ class AppContainer(
     private fun speechRecogniser(): SpeechRecogniser {
         appScope.launch(Dispatchers.Default) { markers.prepare() }
         val spelling = loadSpelling(context.applicationContext)
-        return speechTrace.cleaned(SpellingSpeechRecogniser(
+        return speechTrace.cleaned(
+            SpellingSpeechRecogniser(
                 FillerSpeechRecogniser(speechTrace.raw(SherpaSpeechRecogniser(context.applicationContext))) { hideFillerWords.value },
                 spelling,
-            ))
+            ),
+        )
     }
 
     private fun microphone(screen: String) = speechTrace.audio(MicrophoneAudioSource(Dispatchers.IO), screen, recordings)
