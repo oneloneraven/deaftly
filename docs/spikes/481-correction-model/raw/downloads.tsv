@@ -1,0 +1,6 @@
+file	source	bytes	sha256	downloaded
+train-00000-of-00042.parquet	https://huggingface.co/datasets/edinburghcstr/ami/resolve/main/ihm/train-00000-of-00042.parquet	296004645	782e6f65089b2b1de0be54f279bed4c08c262748ce71591b69bd27ff44811676	2026-12-13T01:34:51+00:00
+train-00010-of-00042.parquet	https://huggingface.co/datasets/edinburghcstr/ami/resolve/main/ihm/train-00010-of-00042.parquet	260955067	8fe00d60c86fce1382e60fea0a791d7527a4f52f2e37448d995238a583045639	2026-12-13T01:39:44+00:00
+train-00020-of-00042.parquet	https://huggingface.co/datasets/edinburghcstr/ami/resolve/main/ihm/train-00020-of-00042.parquet	387168759	4e5ffdb78754cca3a4c2fdefac4c7600ab2d6ea68398c4ab8ddf93b444d1ceee	2026-12-13T01:47:16+00:00
+train-00030-of-00042.parquet	https://huggingface.co/datasets/edinburghcstr/ami/resolve/main/ihm/train-00030-of-00042.parquet	379979535	e0e270d847a5f89aef7fcf6a0a489696402c8bdbbeba07f8645856f223aa5886	2026-12-13T01:54:18+00:00
+train-00040-of-00042.parquet	https://huggingface.co/datasets/edinburghcstr/ami/resolve/main/ihm/train-00040-of-00042.parquet	244326435	e4f9b5b9bd47201249c7a0e3dbcee05d30286dce61aa33e821b38d039e505ca9	2026-12-13T01:58:38+00:00

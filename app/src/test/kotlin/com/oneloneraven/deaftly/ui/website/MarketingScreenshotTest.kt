@@ -5,12 +5,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.SavedStateHandle
+import com.oneloneraven.deaftly.core.chat.ChatProfile
+import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.hub.HubScreen
+import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
+import com.oneloneraven.deaftly.ui.settings.SettingsSection
+import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -34,6 +39,13 @@ class MarketingScreenshotTest : WebsiteScreenshotTest() {
         composeRule.onNodeWithText("type here").performClick()
         composeRule.waitForIdle()
         capture()
+    }
+
+    @Test
+    fun names() {
+        val settings = FakeSettingsRepository(ChatProfile("Me", ColourRole.Blue), names = EXAMPLE_NAMES)
+        val viewModel = SettingsViewModel(settings, FakeTemplateRepository(emptyList(), emptyList()))
+        shot { SettingsPageScreen(SettingsSection.Templates, viewModel, onBack = {}) }
     }
 
     @Test

@@ -76,6 +76,7 @@ fun HubScreen(
     hasSavedChats: Boolean = false,
     savedChatsLoaded: Boolean = true,
     showWelcome: Boolean = true,
+    showSupport: Boolean = true,
     addToHomeScreen: ((Route) -> Unit)? = null,
 ) {
     var helpLabel by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -100,8 +101,8 @@ fun HubScreen(
                     )
                 }
                 if (savedChatsLoaded) {
-                    HubCards(hasSavedChats, onNavigate) { helpLabel = it.label }
-                    PatreonFooter()
+                    HubCards(hasSavedChats, showSupport, onNavigate) { helpLabel = it.label }
+                    if (showSupport) PatreonFooter()
                 }
             }
         }
@@ -149,6 +150,7 @@ private fun Header(onSettings: () -> Unit) {
 @Composable
 private fun HubCards(
     hasSavedChats: Boolean,
+    showSupport: Boolean,
     onNavigate: (Route) -> Unit,
     onHelp: (HubOption) -> Unit,
 ) {
@@ -157,7 +159,7 @@ private fun HubCards(
             Group(R.string.hub_show_heading, showOptions, grid, onNavigate, onHelp)
             val chats = if (hasSavedChats) chatOptions + savedChatsOption else chatOptions
             Group(R.string.hub_chat_heading, chats, grid, onNavigate, onHelp)
-            Group(R.string.hub_support_heading, supportOptions, grid, onNavigate, onHelp)
+            if (showSupport) Group(R.string.hub_support_heading, supportOptions, grid, onNavigate, onHelp)
         }
     }
 }

@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
@@ -55,9 +54,7 @@ import com.oneloneraven.deaftly.ui.hub.HubScreen
 import com.oneloneraven.deaftly.ui.ocr.OcrActions
 import com.oneloneraven.deaftly.ui.ocr.OcrCameraContent
 import com.oneloneraven.deaftly.ui.ocr.OcrContent
-import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
-import com.oneloneraven.deaftly.ui.settings.SettingsSection
-import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
+import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowContent
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -78,12 +75,14 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 private const val SCREENSHOT_DIR = "src/test/screenshots"
+private const val CAPTURE_DIR_PROPERTY = "deaftly.captureDir"
 private const val PACKAGE = "com.oneloneraven.deaftly.ui.website"
 private const val FIXTURES = "src/androidTest/assets/ocr-fixtures"
 private const val MESSAGE = "Could I have a table for two by the window, please?"
 private const val VIEWPORT_WIDTH = 390f
 private const val VIEWPORT_HEIGHT = 600f
 internal val EXAMPLE_NAMES = PersonalNames(firstName = "Keisha", lastName = "Grant", useFirstNameInChats = true)
+private val CAMEL_BOUNDARY = Regex("(?<=[a-z0-9])(?=[A-Z])")
 private val PRICE = Regex("^£\\d+(\\.\\d{2})?$")
 
 private class Fixture(
@@ -152,13 +151,25 @@ open class WebsiteScreenshotTest {
     }
 
     protected fun shot(content: @Composable () -> Unit) {
-        composeRule.setContent { AppTheme(darkTheme = false) { content() } }
+        composeRule.setContent { AppTheme(darkTheme = darkTheme) { content() } }
         composeRule.waitForIdle()
         capture()
     }
 
+    protected open val darkTheme = false
+
+    protected open fun captureName(method: String): String? = method.replace(CAMEL_BOUNDARY, "-").lowercase()
+
     protected fun capture() {
-        composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
+        val method = testName.methodName
+        val dir = System.getProperty(CAPTURE_DIR_PROPERTY)
+        val path =
+            if (dir == null) {
+                "$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.$method.png"
+            } else {
+                "$dir/${captureName(method) ?: return}.png"
+            }
+        composeRule.onRoot().captureRoboImage(path)
     }
 
     private fun camera(
@@ -197,7 +208,7 @@ open class WebsiteScreenshotTest {
     ) = !source.lines[index].isPrice() && source.lines.getOrNull(index + 1)?.isPrice() == true
 
     @Test
-    fun hub() = shot { HubScreen(onNavigate = {}) }
+    open fun hub() = shot { HubScreen(onNavigate = {}, showWelcome = false) }
 
     @Test
     fun typeAndShow() = shot { TypeShowContent(TextFieldState(MESSAGE), onShow = {}, onClose = {}) }
@@ -226,7 +237,7 @@ open class WebsiteScreenshotTest {
     fun fill() {
         val viewModel = FillViewModel(BuiltInIds.ORDER_FOOD, FakeTemplateRepository(builtIns), FakeSettingsRepository(), SavedStateHandle())
         composeRule.setContent {
-            AppTheme(darkTheme = false) { FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate = {}, onBack = {}) }
+            AppTheme(darkTheme = darkTheme) { FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate = {}, onBack = {}) }
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithText("menu item").performClick()
@@ -284,11 +295,7 @@ open class WebsiteScreenshotTest {
         }
 
     @Test
-    fun settings() {
-        val settings = FakeSettingsRepository(ChatProfile("Me", ColourRole.Blue), names = EXAMPLE_NAMES)
-        val viewModel = SettingsViewModel(settings, FakeTemplateRepository(emptyList(), emptyList()))
-        shot { SettingsPageScreen(SettingsSection.Templates, viewModel, onBack = {}) }
-    }
+    fun settings() = shot { SettingsScreen(onClose = {}, onOpen = {}) }
 
     @Test
     fun cameraPharmacy() =

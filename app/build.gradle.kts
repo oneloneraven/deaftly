@@ -197,6 +197,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         // Robolectric reaches into JDK internals: https://robolectric.org/getting-started/
         unitTests.all {
+            if (it.name == "testDebugUnitTest") it.exclude("**/MarketingScreenshotTest*", "**/PlayScreenshotTest*")
             it.jvmArgs(
                 "--add-opens=java.base/java.lang=ALL-UNNAMED",
                 "--add-opens=java.base/java.util=ALL-UNNAMED",
@@ -343,6 +344,49 @@ androidComponents {
         tasks.named("check") { dependsOn(verify) }
     }
 }
+
+fun registerCapture(
+    name: String,
+    description: String,
+    outDir: Provider<String>,
+    test: String,
+) = tasks.register<Test>(name) {
+    val unitTest = tasks.named<Test>("testDebugUnitTest").get()
+    this.description = description
+    group = "verification"
+    testClassesDirs = unitTest.testClassesDirs
+    classpath = unitTest.classpath
+    jvmArgumentProviders.addAll(unitTest.jvmArgumentProviders)
+    jvmArgs(unitTest.jvmArgs.orEmpty())
+    filter.includeTestsMatching(test)
+    inputs.property("outDir", outDir)
+    outDir.orNull?.let { systemProperty("deaftly.captureDir", it) }
+    systemProperty("roborazzi.test.record", "true")
+    outputs.upToDateWhen { false }
+}
+
+val websitePackage = "com.oneloneraven.deaftly.ui.website"
+val requestedOutDir = providers.gradleProperty("outDir")
+
+registerCapture(
+    "captureMarketingScreens",
+    "Renders the marketing screens to -PoutDir; not part of check.",
+    requestedOutDir.map { File(it).absolutePath },
+    "$websitePackage.MarketingScreenshotTest",
+)
+
+registerCapture(
+    "capturePlayScreens",
+    "Renders the Google Play screenshots into the fastlane listing, or into -PoutDir/play; not part of check.",
+    requestedOutDir
+        .map { File(it, "play") }
+        .orElse(
+            rootProject.layout.projectDirectory
+                .dir("fastlane/metadata/android/en-GB/images/phoneScreenshots")
+                .asFile,
+        ).map { it.absolutePath },
+    "$websitePackage.PlayScreenshotTest",
+)
 
 tasks.named("check") {
     dependsOn("verifyRoborazziDebug", "assembleRelease")
