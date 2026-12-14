@@ -49,4 +49,20 @@ class PrimedSpeechRecogniserTest {
 
         assertTrue(inner.closed)
     }
+
+    @Test
+    fun `primes for the length it is given`() {
+        val inner = Recording()
+        PrimedSpeechRecogniser(inner, seconds = 1.25f)
+
+        assertEquals(20_000, inner.chunks.single().size)
+    }
+
+    @Test
+    fun `sends nothing first when priming is off`() {
+        val inner = Recording()
+        PrimedSpeechRecogniser(inner, seconds = 0f)
+
+        assertTrue(inner.chunks.isEmpty())
+    }
 }
