@@ -98,4 +98,17 @@ class VoiceTypingSettingsScreenTest {
         assertFalse(runBlocking { settings.voiceTyping.first().keepScreenOn })
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
+
+    @Test
+    fun hidesFillerWordsByDefaultAndCanBeTurnedOff() {
+        val tickBox = composeRule.onNode(hasText("Hide filler words") and isToggleable())
+        tickBox.performScrollTo().assertIsOn()
+
+        tickBox.performClick()
+        composeRule.waitForIdle()
+
+        tickBox.assertIsOff()
+        assertFalse(runBlocking { settings.voiceTyping.first().hideFillerWords })
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
 }

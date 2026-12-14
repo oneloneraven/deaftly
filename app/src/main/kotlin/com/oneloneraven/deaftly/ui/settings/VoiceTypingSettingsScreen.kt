@@ -47,7 +47,7 @@ fun VoiceTypingSettingsScreen(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(title = stringResource(R.string.voice_typing_title), onNavigate = onBack)
-            settings?.let { VoiceTypingSettingsContent(it, viewModel::setLevel, viewModel::setKeepScreenOn) }
+            settings?.let { VoiceTypingSettingsContent(it, viewModel::setLevel, viewModel::setKeepScreenOn, viewModel::setHideFillerWords) }
         }
     }
 }
@@ -57,6 +57,7 @@ fun VoiceTypingSettingsContent(
     settings: VoiceTypingSettings,
     onLevel: (MarkingLevel) -> Unit,
     onKeepScreenOn: (Boolean) -> Unit,
+    onHideFillerWords: (Boolean) -> Unit,
 ) {
     Column(
         modifier =
@@ -72,17 +73,37 @@ fun VoiceTypingSettingsContent(
             LevelExplanation(settings.markingLevel)
         }
         Section(stringResource(R.string.while_listening_heading)) {
-            Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
-                CheckRow(settings.keepScreenOn, stringResource(R.string.keep_screen_on_label), onKeepScreenOn)
-                val explanation = stringResource(R.string.keep_screen_on_explanation)
-                Text(
-                    explanation,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Deaftly.colors.inkSecondary,
-                    modifier = Modifier.spoken(explanation),
-                )
-            }
+            CheckSetting(
+                settings.keepScreenOn,
+                stringResource(R.string.keep_screen_on_label),
+                stringResource(R.string.keep_screen_on_explanation),
+                onKeepScreenOn,
+            )
+            CheckSetting(
+                settings.hideFillerWords,
+                stringResource(R.string.hide_filler_words_label),
+                stringResource(R.string.hide_filler_words_explanation),
+                onHideFillerWords,
+            )
         }
+    }
+}
+
+@Composable
+private fun CheckSetting(
+    checked: Boolean,
+    label: String,
+    explanation: String,
+    onChange: (Boolean) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
+        CheckRow(checked, label, onChange)
+        Text(
+            explanation,
+            style = MaterialTheme.typography.bodyMedium,
+            color = Deaftly.colors.inkSecondary,
+            modifier = Modifier.spoken(explanation),
+        )
     }
 }
 
