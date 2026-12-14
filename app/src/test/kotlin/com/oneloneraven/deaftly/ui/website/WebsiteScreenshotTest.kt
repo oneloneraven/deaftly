@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
@@ -55,9 +54,7 @@ import com.oneloneraven.deaftly.ui.hub.HubScreen
 import com.oneloneraven.deaftly.ui.ocr.OcrActions
 import com.oneloneraven.deaftly.ui.ocr.OcrCameraContent
 import com.oneloneraven.deaftly.ui.ocr.OcrContent
-import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
-import com.oneloneraven.deaftly.ui.settings.SettingsSection
-import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
+import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowContent
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -197,7 +194,7 @@ open class WebsiteScreenshotTest {
     ) = !source.lines[index].isPrice() && source.lines.getOrNull(index + 1)?.isPrice() == true
 
     @Test
-    fun hub() = shot { HubScreen(onNavigate = {}) }
+    fun hub() = shot { HubScreen(onNavigate = {}, showWelcome = false) }
 
     @Test
     fun typeAndShow() = shot { TypeShowContent(TextFieldState(MESSAGE), onShow = {}, onClose = {}) }
@@ -284,11 +281,7 @@ open class WebsiteScreenshotTest {
         }
 
     @Test
-    fun settings() {
-        val settings = FakeSettingsRepository(ChatProfile("Me", ColourRole.Blue), names = EXAMPLE_NAMES)
-        val viewModel = SettingsViewModel(settings, FakeTemplateRepository(emptyList(), emptyList()))
-        shot { SettingsPageScreen(SettingsSection.Templates, viewModel, onBack = {}) }
-    }
+    fun settings() = shot { SettingsScreen(onClose = {}, onOpen = {}) }
 
     @Test
     fun cameraPharmacy() =
