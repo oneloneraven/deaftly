@@ -18,7 +18,7 @@ See [the definition of done](../docs/definition-of-done.md).
 - [ ] Verified: user-facing changes driven in a browser, light and dark, desktop and phone
 - [ ] Screened: new dependencies and vendors checked and recorded
 - [ ] Documented: docs and ADRs updated; no narrative comments
-- [ ] Website: deaftly-website and brand PRs or issues linked if feature names, behaviour or shown screens changed
+- [ ] Website: Play listing updated, and deaftly-website and brand PRs or issues linked, if feature names, behaviour or shown screens changed
 - [ ] Clean: nothing the change replaced is left behind
 - [ ] Labelled: correct release label
 - [ ] Announced: "What's new" filled in if someone using Deaftly will notice the change, empty if not

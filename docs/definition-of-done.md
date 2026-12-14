@@ -21,10 +21,11 @@ which their plans and results must meet: [research spikes](spikes/README.md).
 6. **Documented.** Docs and ADRs are updated where behaviour or a decision
    changed, and the diff adds no narrative comments.
 7. **Website.** When a change renames a feature, changes what a feature does,
-   or changes a screen that deaftly.com or the Instagram posts show, the PR
-   links a deaftly-website PR or issue that brings the site's copy and
-   screenshots into line, and, where the posts are affected, a
-   oneloneraven-brand issue for them.
+   or changes a screen that deaftly.com, the Google Play listing or the
+   Instagram posts show, the PR updates the Play listing in
+   `fastlane/metadata/android/en-GB/` itself, and links a deaftly-website PR
+   or issue that brings the site's copy and screenshots into line and, where
+   the posts are affected, a oneloneraven-brand issue for them.
    deaftly.com pulls only help, the version and What's new from releases;
    its other copy and its screenshots are copied by hand.
 8. **Clean.** Nothing the change replaced is left behind: no unused exports,
