@@ -186,11 +186,13 @@ class TranscribeScreenTest {
 
         val node = composeRule.onNodeWithText("I can bouque a table", useUnmergedTree = true)
         val layouts = mutableListOf<TextLayoutResult>()
-        node
-            .fetchSemanticsNode()
-            .config[SemanticsActions.GetTextLayoutResult]
-            .action
-            ?.invoke(layouts)
+        check(
+            node
+                .fetchSemanticsNode()
+                .config[SemanticsActions.GetTextLayoutResult]
+                .action
+                ?.invoke(layouts) == true,
+        )
         node.performTouchInput { click(layouts.single().getBoundingBox(8).center) }
         composeRule.onNodeWithText("Might be").assertExists()
         composeRule.onNodeWithText("book").performClick()

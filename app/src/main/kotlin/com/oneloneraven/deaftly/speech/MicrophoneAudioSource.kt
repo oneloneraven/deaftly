@@ -30,7 +30,11 @@ class MicrophoneAudioSource(
                     if (read == buffer.size) emit(buffer.copyOf())
                 }
             } finally {
-                runCatching { record.stop() }
+                try {
+                    record.stop()
+                } catch (_: IllegalStateException) {
+                    // Already stopped, or never started recording.
+                }
                 record.release()
             }
         }.flowOn(io)

@@ -64,14 +64,14 @@ class VoiceTypingSettingsScreenTest {
 
     @Test
     fun movingTheSliderSavesTheLevelAndExplainsIt() {
-        composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+        composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { check(it(0f)) }
         composeRule.waitForIdle()
 
         assertEquals(MarkingLevel.Off, runBlocking { settings.voiceTyping.first().markingLevel })
         composeRule.onNode(slider).assert(levelIs("Level 0, Off"))
         composeRule.onNodeWithText("No words are underlined,", substring = true).assertExists()
 
-        composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
+        composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { check(it(3f)) }
         composeRule.waitForIdle()
 
         assertEquals(MarkingLevel.Medium, runBlocking { settings.voiceTyping.first().markingLevel })

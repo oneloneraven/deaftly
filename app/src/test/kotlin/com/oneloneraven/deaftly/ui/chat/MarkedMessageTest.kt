@@ -89,11 +89,13 @@ class MarkedMessageTest {
         )
         val node = composeRule.onNodeWithText("I can book a table", useUnmergedTree = true)
         val layouts = mutableListOf<TextLayoutResult>()
-        node
-            .fetchSemanticsNode()
-            .config[SemanticsActions.GetTextLayoutResult]
-            .action
-            ?.invoke(layouts)
+        check(
+            node
+                .fetchSemanticsNode()
+                .config[SemanticsActions.GetTextLayoutResult]
+                .action
+                ?.invoke(layouts) == true,
+        )
         val word = layouts.single().getBoundingBox(11)
 
         node.performTouchInput { click(Offset(word.right + word.width, word.center.y)) }

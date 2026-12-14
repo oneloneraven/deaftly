@@ -270,12 +270,14 @@ class ShowScreenTest {
 
     private fun layoutOf(text: String): TextLayoutResult {
         val results = mutableListOf<TextLayoutResult>()
-        composeRule
-            .onNodeWithText(text)
-            .fetchSemanticsNode()
-            .config[SemanticsActions.GetTextLayoutResult]
-            .action
-            ?.invoke(results)
+        check(
+            composeRule
+                .onNodeWithText(text)
+                .fetchSemanticsNode()
+                .config[SemanticsActions.GetTextLayoutResult]
+                .action
+                ?.invoke(results) == true,
+        )
         return results.single()
     }
 
