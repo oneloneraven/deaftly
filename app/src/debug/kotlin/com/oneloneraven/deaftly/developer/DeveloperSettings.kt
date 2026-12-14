@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.developer
 
 import android.content.Context
+import androidx.core.content.edit
 import com.oneloneraven.deaftly.speech.SpeechTuning
 
 internal class DeveloperSettings(
@@ -16,15 +17,14 @@ internal class DeveloperSettings(
         )
 
     fun save(tuning: SpeechTuning) {
-        preferences
-            .edit()
-            .putFloat(PAUSE, tuning.pauseSeconds)
-            .putFloat(PRIMING, tuning.primingSeconds)
-            .apply()
+        preferences.edit {
+            putFloat(PAUSE, tuning.pauseSeconds)
+            putFloat(PRIMING, tuning.primingSeconds)
+        }
     }
 
     fun reset() {
-        preferences.edit().clear().apply()
+        preferences.edit { clear() }
     }
 
     companion object {
