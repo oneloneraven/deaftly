@@ -75,12 +75,14 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 private const val SCREENSHOT_DIR = "src/test/screenshots"
+private const val CAPTURE_DIR_PROPERTY = "deaftly.captureDir"
 private const val PACKAGE = "com.oneloneraven.deaftly.ui.website"
 private const val FIXTURES = "src/androidTest/assets/ocr-fixtures"
 private const val MESSAGE = "Could I have a table for two by the window, please?"
 private const val VIEWPORT_WIDTH = 390f
 private const val VIEWPORT_HEIGHT = 600f
 internal val EXAMPLE_NAMES = PersonalNames(firstName = "Keisha", lastName = "Grant", useFirstNameInChats = true)
+private val CAMEL_BOUNDARY = Regex("(?<=[a-z0-9])(?=[A-Z])")
 private val PRICE = Regex("^£\\d+(\\.\\d{2})?$")
 
 private class Fixture(
@@ -155,7 +157,11 @@ open class WebsiteScreenshotTest {
     }
 
     protected fun capture() {
-        composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
+        val method = testName.methodName
+        val path =
+            System.getProperty(CAPTURE_DIR_PROPERTY)?.let { "$it/${method.replace(CAMEL_BOUNDARY, "-").lowercase()}.png" }
+                ?: "$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.$method.png"
+        composeRule.onRoot().captureRoboImage(path)
     }
 
     private fun camera(
