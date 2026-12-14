@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
+import com.oneloneraven.deaftly.core.speech.PrimedSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.core.spelling.SpellingSpeechRecogniser
@@ -204,7 +205,9 @@ class AppContainer(
     private fun speechRecogniser(): SpeechRecogniser {
         appScope.launch(Dispatchers.Default) { markers.prepare() }
         val spelling = loadSpelling(context.applicationContext)
-        return speechTrace.cleaned(SpellingSpeechRecogniser(speechTrace.raw(SherpaSpeechRecogniser(context.applicationContext)), spelling))
+        return speechTrace.cleaned(
+            SpellingSpeechRecogniser(speechTrace.raw(PrimedSpeechRecogniser(SherpaSpeechRecogniser(context.applicationContext))), spelling),
+        )
     }
 
     private fun microphone(screen: String) = speechTrace.audio(MicrophoneAudioSource(Dispatchers.IO), screen, recordings)
