@@ -25,4 +25,8 @@ class VoiceTypingSettingsViewModel(
     fun setKeepScreenOn(keep: Boolean) {
         viewModelScope.launch { settings.updateVoiceTyping { it.copy(keepScreenOn = keep) } }
     }
+
+    fun setHideFillerWords(hide: Boolean) {
+        viewModelScope.launch { settings.updateVoiceTyping { it.copy(hideFillerWords = hide) } }
+    }
 }

@@ -55,6 +55,7 @@ class DataStoreSettingsRepositoryTest {
 
             assertEquals(MarkingLevel.Default, settings.markingLevel)
             assertTrue(settings.keepScreenOn)
+            assertTrue(settings.hideFillerWords)
         }
 
     @Test
@@ -62,11 +63,14 @@ class DataStoreSettingsRepositoryTest {
         runTest {
             val firstRun = Job()
             repository(CoroutineScope(firstRun)).updateVoiceTyping {
-                it.copy(markingLevel = MarkingLevel.Off, keepScreenOn = false)
+                it.copy(markingLevel = MarkingLevel.Off, keepScreenOn = false, hideFillerWords = false)
             }
             firstRun.cancelAndJoin()
 
-            assertEquals(VoiceTypingSettings(MarkingLevel.Off, keepScreenOn = false), repository(backgroundScope).voiceTyping.first())
+            assertEquals(
+                VoiceTypingSettings(MarkingLevel.Off, keepScreenOn = false, hideFillerWords = false),
+                repository(backgroundScope).voiceTyping.first(),
+            )
         }
 
     @Test

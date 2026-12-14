@@ -50,6 +50,8 @@
     <string name="while_listening_heading">While listening</string>
     <string name="keep_screen_on_label">Keep the screen on</string>
     <string name="keep_screen_on_explanation">Stops the screen dimming or locking while voice typing is listening.</string>
+    <string name="hide_filler_words_label">Hide filler words</string>
+    <string name="hide_filler_words_explanation">Sounds like um and er are not transcribed. Turn this off to include them in the transcription.</string>
     <string name="marking_intro">Deaftly can underline words it may have heard wrong, so you know which ones to check. Tap an underlined word to see what else it might be.</string>
     <string name="marking_slider_label">Fuzzy marking</string>
     <string name="marking_level">Level %1$d, %2$s</string>
