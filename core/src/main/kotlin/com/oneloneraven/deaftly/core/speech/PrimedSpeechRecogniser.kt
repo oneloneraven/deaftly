@@ -1,13 +1,15 @@
 package com.oneloneraven.deaftly.core.speech
 
-private const val PRIMING_SAMPLES: Int = SPEECH_SAMPLE_RATE / 2
+public const val PRIMING_SECONDS: Float = 0.5f
 
 // The model drops words that start in its first frames, so it hears silence before the microphone.
 public class PrimedSpeechRecogniser(
     private val recogniser: SpeechRecogniser,
+    seconds: Float = PRIMING_SECONDS,
 ) : SpeechRecogniser {
     init {
-        recogniser.accept(FloatArray(PRIMING_SAMPLES))
+        val samples = (seconds * SPEECH_SAMPLE_RATE).toInt()
+        if (samples > 0) recogniser.accept(FloatArray(samples))
     }
 
     override fun accept(samples: FloatArray): SpeechEvent? = recogniser.accept(samples)

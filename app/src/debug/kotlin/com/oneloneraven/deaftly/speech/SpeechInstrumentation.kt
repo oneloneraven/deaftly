@@ -6,6 +6,7 @@ import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
+import com.oneloneraven.deaftly.developer.DeveloperSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
@@ -54,6 +55,9 @@ internal object RecordingSpeechTrace : SpeechTrace {
         JSONObject()
             .put("device", "${Build.MANUFACTURER} ${Build.MODEL}")
             .put("android", Build.VERSION.SDK_INT)
+            .apply {
+                DeveloperSettings.inUse?.let { put("pause_s", it.pauseSeconds.toDouble()).put("priming_s", it.primingSeconds.toDouble()) }
+            }
 }
 
 internal class RecordingAudioSource(

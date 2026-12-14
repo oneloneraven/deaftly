@@ -23,9 +23,11 @@ import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.ocr.paddle.PaddleOcrNcnnRecogniser
 import com.oneloneraven.deaftly.speech.Markers
 import com.oneloneraven.deaftly.speech.MicrophoneAudioSource
+import com.oneloneraven.deaftly.speech.SherpaConfig
 import com.oneloneraven.deaftly.speech.SherpaSpeechRecogniser
 import com.oneloneraven.deaftly.speech.loadSpelling
 import com.oneloneraven.deaftly.speech.speechTrace
+import com.oneloneraven.deaftly.speech.speechTuning
 import com.oneloneraven.deaftly.storage.DataStoreSettingsRepository
 import com.oneloneraven.deaftly.storage.DataStoreTemplateRepository
 import com.oneloneraven.deaftly.storage.FileSavedChatStore
@@ -210,11 +212,11 @@ class AppContainer(
     private fun speechRecogniser(): SpeechRecogniser {
         appScope.launch(Dispatchers.Default) { markers.prepare() }
         val spelling = loadSpelling(context.applicationContext)
+        val tuning = speechTuning(context.applicationContext)
+        val engine = SherpaSpeechRecogniser(context.applicationContext, SherpaConfig(trailingSilenceSeconds = tuning.pauseSeconds))
         return speechTrace.cleaned(
             SpellingSpeechRecogniser(
-                FillerSpeechRecogniser(
-                    speechTrace.raw(PrimedSpeechRecogniser(SherpaSpeechRecogniser(context.applicationContext))),
-                ) { hideFillerWords.value },
+                FillerSpeechRecogniser(speechTrace.raw(PrimedSpeechRecogniser(engine, tuning.primingSeconds))) { hideFillerWords.value },
                 spelling,
             ),
         )
