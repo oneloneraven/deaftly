@@ -184,7 +184,7 @@ class HelpScreenTest {
         val config = node.fetchSemanticsNode().config
         val offset = config[SemanticsProperties.Text].joinToString("") { it.text }.indexOf(linkText)
         val layouts = mutableListOf<TextLayoutResult>()
-        config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        check(config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts) == true)
         val target = layouts.first().getBoundingBox(offset + 1).center
         node.performTouchInput { click(target) }
     }

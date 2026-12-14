@@ -21,7 +21,7 @@ public class Suggester(
     }
 
     public fun prepare() {
-        bySound.size
+        val _ = bySound
     }
 
     public fun suggest(
