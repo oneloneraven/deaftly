@@ -1,5 +1,8 @@
 package com.oneloneraven.deaftly.speech
 
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
 import android.os.Debug
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -40,7 +43,8 @@ class SpeechCorpusTest {
         val done = completedClips(results)
         val spelling = loadSpelling(context)
         val markers = Markers(context).also { it.prepare() }
-        manifest.readLines().map(String::trim).filter { it.isNotEmpty() && it !in done }.forEach { clip ->
+        val remaining = manifest.readLines().map(String::trim).filter { it.isNotEmpty() && it !in done }
+        remaining.asSequence().takeWhile { onPower() }.forEach { clip ->
             val samples = readPcm(File(corpus, "$clip.pcm"))
             val loadStart = System.nanoTime()
             val recogniser = SpellingSpeechRecogniser(SherpaSpeechRecogniser(context), spelling)
@@ -50,6 +54,12 @@ class SpeechCorpusTest {
             results.appendText(separator(results) + row.toString() + "\n")
         }
     }
+
+    // Unplugging leaves the test running on battery; stop at the next clip and let the runner resume once the phone is back.
+    private fun onPower(): Boolean =
+        context
+            .registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            ?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
 
     // A run stopped mid-write can leave a partial line; start the next result on its own line.
     private fun separator(results: File): String =
