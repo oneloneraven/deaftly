@@ -23,7 +23,7 @@ Deaftly is an Android app that helps deaf people communicate quickly and with li
 | ID | Constraint |
 |----|------------|
 | C1 | Android only. |
-| C2 | English only, localised for en-GB (the default), en-US, en-AU, en-CA, en-NZ and en-IE: spelling, vocabulary and the name of the local official sign language (BSL, ASL, Auslan, NZSL, ISL). Other English locales use en-GB. OCR reads English text (#217). |
+| C2 | English only, localised for en-GB (the default), en-US, en-AU, en-CA, en-NZ, en-IE and en-ZA: spelling, vocabulary and the name of the local official sign language (BSL, ASL, Auslan, NZSL, ISL, SASL). Other English locales use en-GB. OCR reads English text (#217, #388). |
 | C3 | No accounts, app-run sync or backend in the MVP. The user's own Android backup of templates and settings is allowed (decision D7). |
 | C4 | All processing, including OCR, runs on the device. |
 | C5 | Free, with no paid third-party services. |

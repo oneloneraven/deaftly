@@ -131,7 +131,7 @@ class SpellingTest {
     fun otherEnglishLocalesFollowTheBritishDefault() {
         val default = texts(resourcesFor("fr"))
 
-        listOf("en-rGB", "en-rIN", "en-rZA", "en-rSG").forEach { assertEquals(default, texts(resourcesFor(it)), it) }
+        listOf("en-rGB", "en-rIN", "en-rSG").forEach { assertEquals(default, texts(resourcesFor(it)), it) }
     }
 
     @Test
@@ -154,4 +154,7 @@ class SpellingTest {
 
     @Test
     fun irishEnglishHasNoAmericanSpellings() = assertNone("en-rIE", usSpellings)
+
+    @Test
+    fun southAfricanEnglishHasNoAmericanSpellings() = assertNone("en-rZA", usSpellings)
 }

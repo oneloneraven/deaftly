@@ -53,10 +53,11 @@ class LocalisedBuiltInsTest {
             "en-rAU" to "Auslan",
             "en-rNZ" to "NZSL",
             "en-rIE" to "ISL",
+            "en-rZA" to "SASL",
         ).forEach { (qualifiers, language) ->
             val templates = shippedFor(qualifiers)
             val interpreter = templates.byId(BuiltInIds.BSL_INTERPRETER)
-            val article = if (language == "BSL") "a" else "an"
+            val article = if (language in setOf("BSL", "SASL")) "a" else "an"
 
             assertEquals("$language interpreter", interpreter.title, qualifiers)
             assertEquals(
@@ -75,6 +76,19 @@ class LocalisedBuiltInsTest {
                 qualifiers,
             )
         }
+    }
+
+    @Test
+    fun southAfricanFoodAllergyNamesTreeNuts() {
+        val allergens =
+            shippedFor("en-rZA")
+                .byId(BuiltInIds.FOOD_ALLERGY)
+                .placeholders
+                .getValue("allergen")
+                .options
+
+        assertTrue("tree nuts" in allergens)
+        assertEquals(14, allergens.size)
     }
 
     @Test
