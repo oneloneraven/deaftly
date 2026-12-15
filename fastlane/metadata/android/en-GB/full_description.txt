@@ -1,4 +1,4 @@
-Deaftly helps deaf people communicate with hearing people quickly and easily, in person, using text on your own device. Get your message across your way, whatever the moment: at the doctor's, the pharmacy, a restaurant, a shop counter or on your travels.
+Deaftly helps deaf people communicate with hearing people quickly and easily, in person, using text on your own device. Get your message across your way, whatever the moment: at the doctor's, the pharmacy, a restaurant, a checkout or when you travel.
 
 Start typing
 Type anything and show it full screen in large, clear text that someone can read from across a desk. In a dim room, switch to white on black or yellow on black. Use the volume keys to change the text size.
@@ -10,7 +10,7 @@ Face to face
 Type to someone standing opposite you while you keep a secure grip on your device. Your words appear upside down at the top of the screen, facing them, so they read along as you type instead of waiting for you to finish.
 
 Side by side
-When it turns into a conversation, pass your device back and forth and take turns to type. The conversation is laid out like a script, one colour each, with a clear prompt showing the other person where to type. Add bold and highlights, quote a message or drop in a template. If they'd rather talk, they can tap the microphone and speak, and their words appear as text.
+When it turns into a conversation, pass your device back and forth and take turns to type. The conversation is laid out like a script, so it's easy to see who said what, with a clear prompt showing the other person where to type. Add bold and highlights, quote a message or drop in a template. If they'd rather talk, they can tap the microphone and speak, and their words appear as text.
 
 Transcribe
 When someone wants to talk to you, their words appear on your screen as they speak. It all happens on your device, and the audio isn't kept. If you want to reply, switch to Side by side and what they said comes with you.
@@ -23,5 +23,7 @@ Text uses Atkinson Hyperlegible Next, a typeface designed for legibility. Choose
 
 Free, with no ads
 Deaftly is made by One Lone Raven. It's free, with no ads or paywalls, and we don't harvest or sell your data. We can do this because of the generosity of our patrons.
+
+Deaftly works in English only: the app, voice typing and reading text with the camera.
 
 Find out more at deaftly.com.
