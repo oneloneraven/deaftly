@@ -28,7 +28,7 @@ SESSION_NAME = re.compile(r"^\d{8}-\d{6}-\d{3}-[a-z]+$")
 PAD_SECONDS = 0.25
 LEAD_SECONDS = 1.5
 LEVELS = ("UnknownWords", "Tight", "Medium")
-TAGS = ("grammar", "garble", "other")
+TAGS = ("grammar", "garble", "false start", "other")
 
 
 def adb():
@@ -123,11 +123,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
-    def send(self, status, body, kind="application/json"):
+    def send(self, status, body, kind="application/json", headers=()):
         if isinstance(body, (dict, list)):
             body = json.dumps(body).encode()
         self.send_response(status)
         self.send_header("Content-Type", kind)
+        for header, value in headers:
+            self.send_header(header, value)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -165,8 +167,23 @@ class Handler(http.server.BaseHTTPRequestHandler):
         match = re.fullmatch(r"/api/audio/([^/]+)/(\d+)\.wav", self.path)
         if match:
             name, m = self.session_message(match[1], int(match[2]))
-            return self.send(200, wav(name, m), "audio/wav") if m else self.send(404, {"error": "no such message"})
+            return self.send_audio(wav(name, m)) if m else self.send(404, {"error": "no such message"})
         return self.send(404, {"error": "not found"})
+
+    def send_audio(self, body):
+        """Answers byte-range requests too: without them the browser cannot seek within the clip."""
+        size = len(body)
+        match = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "").strip())
+        if not match or match[1] == match[2] == "":
+            return self.send(200, body, "audio/wav", [("Accept-Ranges", "bytes")])
+        if match[1] == "":
+            first, last = max(size - int(match[2]), 0), size - 1
+        else:
+            first, last = int(match[1]), min(int(match[2]) if match[2] else size - 1, size - 1)
+        if first >= size or first > last:
+            return self.send(416, b"", "audio/wav", [("Content-Range", f"bytes */{size}")])
+        return self.send(206, body[first:last + 1], "audio/wav",
+                         [("Accept-Ranges", "bytes"), ("Content-Range", f"bytes {first}-{last}/{size}")])
 
     def do_POST(self):
         if not self.local():
