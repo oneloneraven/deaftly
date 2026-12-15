@@ -24,4 +24,6 @@ Text uses Atkinson Hyperlegible Next, a typeface designed for legibility. Choose
 Free, with no ads
 Deaftly is made by One Lone Raven. It's free, with no ads or paywalls, and we don't harvest or sell your data. We can do this because of the generosity of our patrons.
 
+Deaftly works in English only: the app, voice typing and reading text with the camera.
+
 Find out more at deaftly.com.
