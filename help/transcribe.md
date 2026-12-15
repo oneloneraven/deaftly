@@ -11,7 +11,7 @@ Transcribe is for when someone wants to talk to you. Deaftly turns what they say
 
 1. On the home screen, tap **Transcribe**.
 2. The first time, Android asks to use the microphone. Tap **Allow microphone**. If it's blocked, the screen offers to open settings.
-3. Show the other person the message at the top: "I'm deaf. Please speak and I'll read what you say here."
+3. Show the other person the message at the top: "Please speak clearly and I'll read what you say above." When you turn it to face you, it says "below" instead.
 4. Their words appear as they speak. A pause starts a new line.
 
 ## The message for the other person
