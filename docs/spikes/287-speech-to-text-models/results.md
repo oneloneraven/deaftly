@@ -6,7 +6,7 @@ Follow-up to [#285](../285-speech-to-text/results.md), for #59. The harness is o
 
 - **A sherpa-ncnn model trained on LibriSpeech and GigaSpeech is as accurate as Google's recogniser in clean speech, and more accurate in café noise.** On a real phone it got 4.2% of words wrong in clean speech against Google's 4.1%, and 6.8% in café noise against Google's 9.6%.
 - **It's big:** about 124 MB compressed, which takes the APK from 15 MB to about 140 MB.
-- **It can't be shrunk with int8 quantisation.** ncnn's conversion tools corrupt the Zipformer encoder (see below). Even a working int8 conversion would only bring it to about 84 MB, because most of its weights sit in layer types that ncnn doesn't quantise.
+- **It can't be shrunk with int8 quantisation.** ncnn's conversion tools corrupt the Zipformer encoder (see below).
 - **sherpa-ncnn runs on stock ncnn 20261020,** the version the app already ships. The app and the speech engine can share one ncnn, so the native code adds about 1 MB.
 
 ### Models tested
@@ -37,7 +37,7 @@ Word error rate. Lower is better. 120 clips per condition: read speech from 20 s
 | Vosk small | 6.8% | 19.3% | 6.8% | 19.2% | 11.7% |
 
 - **The libri-giga model holds up across every noise type** on the desktop: café, street and station, at both 10 dB and 5 dB. Its error rate stays between 4.7% and 7.0% throughout.
-- **Per-accent results** are in `raw/`, but with 1 to 4 speakers per accent they're indicative only. On the phone, the libri-giga model is ahead of or level with Google for every accent except English in noise (9.6% against 9.1%).
+- **Per-accent results** are in `raw/`, but with 1 to 4 speakers per accent they're indicative only. On the phone, the libri-giga model is worse than Google in four cells: clean Scottish (2.6% against 1.5%), clean Indian (3.3% against 1.3%), café Indian (8.0% against 5.3%) and café English (9.6% against 9.1%).
 - **The desktop harness from #285 had a bug,** now fixed. sherpa's Python `reset()` didn't clear its buffers, so the end of one clip leaked into the next. With that fixed, the desktop figures for the #285 sherpa models also come down: the 20M model from 13.5% to 11.1% across the noisy conditions. The emulator figures in #285 were unaffected.
 
 | Engine on the OnePlus 13 | Real-time factor | First words after speech starts, median / p95 | Final text after audio ends, median | App memory, PSS max | Added to the APK, compressed |
@@ -57,7 +57,7 @@ Word error rate. Lower is better. 120 clips per condition: read speech from 20 s
 - **Calibration:** the scale tables were generated from 40 clips of 8 VCTK speakers who aren't in the test set, half of them mixed with noise.
 - **The joiner quantises and runs correctly.**
 - **The encoder doesn't.** Every int8 encoder fails to load ("ModelBin read weight_data failed"). The cause is that ncnn's model writer doesn't know the weights of sherpa's custom layers, so any rewrite of the encoder misplaces the weight data that follows them. Even a plain fp32 round trip through `ncnnoptimize`, with no quantisation, produces garbage output. That's likely why k2-fsa has never published an int8 Zipformer for ncnn.
-- **Fixing it** would mean teaching ncnn's writer about those custom layers. Even then, only the 181 linear layers would shrink, leaving the libri-giga encoder at about 84 MB rather than 133 MB.
+- **Fixing it** would mean teaching ncnn's writer about those custom layers. Even then, only the 181 linear layers would shrink.
 
 ### Real-world recordings
 

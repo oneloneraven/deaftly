@@ -14,7 +14,7 @@ Don't build it. The error is real but rare in conversational speech, and when it
 
 Two sets of audio, both run through the shipped speech model (the app's sherpa-ncnn zipformer, greedy search):
 
-- **EdAcc test split:** 9,228 segments of video calls between friends, with 138,728 words across first- and second-language varieties of English. This is the conversational speech the #382 corpus lacks.
+- **EdAcc test split:** 9,228 segments of video calls between friends, with 149,882 reference words after normalisation, across first- and second-language varieties of English. This is the conversational speech the #382 corpus lacks.
 - **The #382 corpus:** 840 VCTK read-speech clips, 6,600 words.
 
 The method:
@@ -42,7 +42,7 @@ The open source used here is the LibriSpeech pruned trigram model (OpenSLR resou
 
 #### 3. How often does the error happen, and does marking catch it?
 
-Rarely. Of 1,931 errors on rare words in EdAcc, 49 have a reference that is a sound-alike phrase of two or three common words. 29 of those are contractions or compounds scored as errors ("I'm" for "I am", "anytime" for "any time"), which a reader understands. That leaves **20 genuine cases in 138,728 words, about 1 in 7,000**. Examples:
+Rarely. Of 1,931 errors on rare words in EdAcc, 49 have a reference that is a sound-alike phrase of two or three common words. 29 of those are contractions or compounds scored as errors ("I'm" for "I am", "anytime" for "any time"), which a reader understands. That leaves **20 to 23 genuine cases, depending on how contractions are counted, in 149,882 reference words: about 1 in 6,500 to 7,500**. Examples:
 
 | Heard | Said |
 |---|---|

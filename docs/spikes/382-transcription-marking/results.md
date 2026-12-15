@@ -26,12 +26,12 @@ Not recommended:
 
 Two sets of audio:
 
-- **The owner's own speech:** 12 scripted sentences read into Side by side on a OnePlus 13, giving 15 messages with 8 misheard words or phrases. The recordings and transcripts stay out of git.
+- **The owner's own speech:** 12 scripted sentences read into Side by side on a OnePlus 13, giving 15 messages with 11 misheard words or phrases. The recordings and transcripts stay out of git.
 - **The #383 corpus:** 819 VCTK clips from 20 speakers, clean and with DEMAND noise at 5 and 10 dB, run on the same phone with beam search at 4 active paths. The log is `raw/phone-4-paths.log`.
 
 #### 1. Do the other hypotheses offer useful alternatives?
 
-Rarely. In the owner's messages, the second hypothesis held the right word for 2 of the 8 errors ("can i book" for "kind of book", "council" for "counsel"). Most alternatives differ only in a trailing word or a spelling variant. The engine can't propose a word it never learnt, so names, places and unusual words ("Okonkwo", "Loughborough", "garni") never appear.
+Rarely. In the owner's messages, the second hypothesis held the right word for only 2 errors ("can i book" for "kind of book", "council" for "counsel"). Most alternatives differ only in a trailing word or a spelling variant. The engine can't propose a word it never learnt, so names, places and unusual words ("Okonkwo", "Loughborough", "garni") never appear.
 
 #### 2. Is disagreement a usable signal?
 
@@ -46,7 +46,7 @@ Yes, with a threshold. A word is marked when a hypothesis within *m* log-probabi
 | 5 | 61% | 8.3% | 24% |
 | No limit | 61% | 9.5% | 22% |
 
-Adding the word list check raises errors marked at *m* = 1 from 21% to 25%, without marking any more correct words. In the owner's messages, disagreement and the word list together marked 7 of the 8 errors.
+Adding the word list check raises errors marked at *m* = 1 from 21% to 25%, without marking any more correct words. In the owner's messages, the default level marked 6 of the 11 errors, too few to report as a rate.
 
 #### 3. Does a word list help?
 
@@ -55,14 +55,7 @@ Yes, for invented spellings, and it never marks a correct word. Using an en_GB w
 - **Owner's messages:** it marked all 5 invented spellings ("bouque"-style errors such as "ghany", "luffborough", "ockon kwo") and 1 correct word, the place name "Peckham". It can't see real-word errors ("I like" for "I'd like", "counsel tax").
 - **Corpus:** it marked 27 of 261 errors (10%) and 0 of 6,304 correct words. Most errors on read speech are real words. 16 more "errors" were US spellings ("color", "recognize"), which should be converted to British spelling rather than marked.
 
-**Suggestions** for a marked word come from real words with the same Double Metaphone code or within two edits, ranked by sound match, then by commonness (SCOWL size level), then by edit distance:
-
-| Heard | Ranked by spelling only | Ranked by sound, then commonness |
-|---|---|---|
-| bouque (book) | bougie, pique, boche | book, bug, back |
-| gimmo (game) | gimme, gamma, gumma | game, come, came |
-| cott (cut) | cot, coth, coat | cut, code, cat |
-| petul (petrol) | petal, betel, pedal | bottle, badly, pedal |
+**Suggestions** for a marked word come from real words with the same Double Metaphone code or within two edits, ranked by sound match, then by commonness (SCOWL size level), then by edit distance.
 
 On the corpus, the right word was in the top 3 for 6 of 21 marked single-word errors (4 when ranked by spelling only). Badly garbled words ("azeal" for "will deal") can't be recovered from spelling or sound.
 

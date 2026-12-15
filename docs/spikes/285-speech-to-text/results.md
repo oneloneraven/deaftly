@@ -67,7 +67,7 @@ By noise type (desktop, so sherpa reads high):
 | Vosk small | 10.4% / 19.1% | 8.7% / 9.3% | 9.5% / 13.5% |
 | Vosk large | 11.0% / 22.0% | 6.9% / 8.7% | 8.2% / 12.6% |
 
-- **Google's recogniser makes roughly half the errors of the best open engine in noise.** Its en-GB pack is slightly better than en-US in noise and the same in clean audio.
+- **Google's recogniser makes fewer errors than the best open engine in noise:** in café noise at 5 dB, 9.3% against 11.9%, 22% fewer, comparing like for like. Its en-GB pack is slightly better than en-US in noise and the same in clean audio.
 - **The open engines are within about 3 points of each other in clean audio, and split by noise type:**
   - Vosk holds up better in steady noise (street, station).
   - sherpa-ncnn holds up much better in café babble: the other voices that make a café hard. Café babble is the most likely setting for this feature.
