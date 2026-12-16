@@ -11,99 +11,147 @@ private const val TOP_BUCKET = 3
 private const val DISCOUNT_COUNTS = 4
 private const val DEFAULT_DISCOUNT = 0.5
 private const val CACHE_LIMIT = 50_000
+private const val ID_BITS = 20
+private const val ORDER_SHIFT = 60
+private const val START = "<s>"
 
-private class History {
-    var total = 0
-    val buckets = IntArray(TOP_BUCKET + 1)
+// Word ids packed into one Long, last word in the lowest bits.
+private fun pack(ids: IntArray): Long = ids.fold(0L) { key, id -> (key shl ID_BITS) or id.toLong() }
+
+// Sorted keys with their values, looked up by binary search, so the counts take little memory.
+private class Table(
+    entries: Map<Long, Int>,
+) {
+    val keys: LongArray = entries.keys.sorted().toLongArray()
+    val values: IntArray = IntArray(keys.size) { entries.getValue(keys[it]) }
+
+    fun index(key: Long): Int = keys.binarySearch(key)
+
+    operator fun get(key: Long): Int = index(key).let { if (it >= 0) values[it] else 0 }
+}
+
+// For each context: the total count after it, and how many words follow it once, twice and three times or more.
+private class Histories(
+    counts: Table,
+) {
+    private val table: Table
+    private val buckets: Array<IntArray>
+
+    init {
+        val totals = HashMap<Long, Int>()
+        val raw = HashMap<Long, IntArray>()
+        counts.keys.forEachIndexed { i, key ->
+            val context = key ushr ID_BITS
+            val v = counts.values[i]
+            totals.merge(context, v, Int::plus)
+            raw.getOrPut(context) { IntArray(TOP_BUCKET + 1) }[min(v, TOP_BUCKET)]++
+        }
+        table = Table(totals)
+        buckets = Array(table.keys.size) { raw.getValue(table.keys[it]) }
+    }
+
+    fun total(context: Long): Int = table[context]
+
+    fun bucket(
+        context: Long,
+        k: Int,
+    ): Int = table.index(context).let { if (it >= 0) buckets[it][k] else 0 }
 }
 
 // Interpolated modified Kneser-Ney over trigram counts, as tools/research-448/kn.py computes it, in log10.
 internal class Trigram(
-    trigrams: Map<List<String>, Int>,
+    private val ids: Map<String, Int>,
+    trigrams: Map<Long, Int>,
 ) {
-    private val counts: List<Map<List<String>, Int>>
-    private val histories: List<Map<List<String>, History>>
+    private val unknown = ids.size
+    private val counts: List<Table>
+    private val histories: List<Histories>
     private val discounts: List<DoubleArray>
-    private val vocabulary: Set<String>
-    private val cache = HashMap<List<String>, Double>()
+    private val vocabulary: Int
+    private val inVocabulary = BooleanArray(ids.size + 1)
+    private val cache = HashMap<Long, Double>()
 
     init {
-        val bigrams = continuation(trigrams)
-        val unigrams = continuation(bigrams)
-        counts = listOf(unigrams, bigrams, trigrams)
-        histories = counts.map(::histories)
-        discounts = counts.map(::discounts)
-        vocabulary = unigrams.keys.mapTo(HashSet()) { it[0] }
+        val bigrams = continuation(trigrams.keys, ORDER)
+        val unigrams = continuation(bigrams.keys, ORDER - 1)
+        counts = listOf(Table(unigrams), Table(bigrams), Table(trigrams))
+        histories = counts.map(::Histories)
+        discounts = listOf(unigrams.values, bigrams.values, trigrams.values).map(::discounts)
+        unigrams.keys.forEach { inVocabulary[it.toInt()] = true }
+        vocabulary = unigrams.size
     }
 
-    val unigramCounts: Map<String, Int> = counts[0].mapKeys { it.key[0] }
+    fun continuationCount(word: String): Int = ids[word]?.let { counts[0][it.toLong()] } ?: 0
 
     fun logp(
         word: String,
         context: List<String>,
     ): Double {
-        if (word !in vocabulary) return UNKNOWN_LOG_PROBABILITY
-        val padded = List(max(0, 2 - context.size)) { "<s>" } + context.takeLast(2)
-        return log10(probability(word, padded))
+        val w = id(word)
+        if (!inVocabulary[w]) return UNKNOWN_LOG_PROBABILITY
+        val padded = List(max(0, 2 - context.size)) { START } + context.takeLast(2)
+        return log10(probability(w, IntArray(padded.size) { id(padded[it]) }))
     }
 
+    private fun id(word: String) = ids[word] ?: unknown
+
     private fun probability(
-        word: String,
-        context: List<String>,
+        word: Int,
+        context: IntArray,
     ): Double {
-        val key = context + word
-        cache[key]?.let { return it }
         val n = context.size + 1
-        val lower = if (n > 1) probability(word, context.drop(1)) else 1.0 / vocabulary.size
-        val h = histories[n - 1][context]
+        val gram = pack(context + word)
+        val cacheKey = (n.toLong() shl ORDER_SHIFT) or gram
+        cache[cacheKey]?.let { return it }
+        val lower = if (n > 1) probability(word, context.copyOfRange(1, context.size)) else 1.0 / vocabulary
+        val history = pack(context)
+        val total = histories[n - 1].total(history)
         val p =
-            if (h == null || h.total == 0) {
+            if (total == 0) {
                 lower
             } else {
                 val d = discounts[n - 1]
-                val c = counts[n - 1][key] ?: 0
-                val gamma = (d[1] * h.buckets[1] + d[2] * h.buckets[2] + d[TOP_BUCKET] * h.buckets[TOP_BUCKET]) / h.total
-                max(c - d[min(c, TOP_BUCKET)], 0.0) / h.total + gamma * lower
+                val h = histories[n - 1]
+                val c = counts[n - 1][gram]
+                val gamma =
+                    (d[1] * h.bucket(history, 1) + d[2] * h.bucket(history, 2) + d[TOP_BUCKET] * h.bucket(history, TOP_BUCKET)) / total
+                max(c - d[min(c, TOP_BUCKET)], 0.0) / total + gamma * lower
             }
         // Bounded so a long session cannot grow it without limit; the values only save recomputing.
         if (cache.size >= CACHE_LIMIT) cache.clear()
-        cache[key] = p
+        cache[cacheKey] = p
         return p
     }
 
     companion object {
         fun read(input: InputStream): Trigram {
-            val trigrams = HashMap<List<String>, Int>()
+            val ids = HashMap<String, Int>()
+            val trigrams = HashMap<Long, Int>()
             input.bufferedReader().forEachLine { line ->
                 val (gram, count) = line.split('\t')
-                trigrams[gram.split(' ')] = count.toInt()
+                val words = gram.split(' ')
+                check(words.size == ORDER) { "Every line must hold a trigram" }
+                trigrams[pack(IntArray(ORDER) { ids.getOrPut(words[it]) { ids.size } })] = count.toInt()
             }
-            check(trigrams.keys.all { it.size == ORDER }) { "Every line must hold a trigram" }
-            return Trigram(trigrams)
+            return Trigram(ids, trigrams)
         }
     }
 }
 
 // How many distinct words precede each shorter n-gram: the lower orders' continuation counts.
-private fun continuation(counts: Map<List<String>, Int>): Map<List<String>, Int> {
-    val out = LinkedHashMap<List<String>, Int>()
-    for (key in counts.keys) out.merge(key.drop(1), 1, Int::plus)
+private fun continuation(
+    keys: Collection<Long>,
+    order: Int,
+): Map<Long, Int> {
+    val mask = (1L shl (ID_BITS * (order - 1))) - 1
+    val out = HashMap<Long, Int>()
+    for (key in keys) out.merge(key and mask, 1, Int::plus)
     return out
 }
 
-private fun histories(counts: Map<List<String>, Int>): Map<List<String>, History> {
-    val out = HashMap<List<String>, History>()
-    for ((key, v) in counts) {
-        val h = out.getOrPut(key.dropLast(1)) { History() }
-        h.total += v
-        h.buckets[min(v, TOP_BUCKET)]++
-    }
-    return out
-}
-
-private fun discounts(counts: Map<List<String>, Int>): DoubleArray {
+private fun discounts(values: Collection<Int>): DoubleArray {
     val n = IntArray(DISCOUNT_COUNTS + 1)
-    for (v in counts.values) if (v <= DISCOUNT_COUNTS) n[v]++
+    for (v in values) if (v <= DISCOUNT_COUNTS) n[v]++
     val y = if (n[1] + 2 * n[2] > 0) n[1].toDouble() / (n[1] + 2 * n[2]) else DEFAULT_DISCOUNT
     return DoubleArray(TOP_BUCKET + 1) { k ->
         when {

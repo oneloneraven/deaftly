@@ -110,8 +110,6 @@ private fun written(
 internal class Featurer(
     private val trigram: Trigram,
 ) {
-    private val frequency = trigram.unigramCounts
-
     fun features(
         message: Message,
         edit: Edit,
@@ -157,7 +155,7 @@ internal class Featurer(
         return f
     }
 
-    private fun ln1p(word: String) = kotlin.math.ln1p((frequency[word] ?: 0).toDouble())
+    private fun ln1p(word: String) = kotlin.math.ln1p(trigram.continuationCount(word).toDouble())
 
     // Sum of log10 p over positions lo until hi of the sequence, with sentence boundaries, as corr.Featurer.lm.
     private fun logp(

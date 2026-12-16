@@ -9,7 +9,6 @@ import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.zip.GZIPInputStream
 import kotlin.test.assertTrue
 
 // Times the correction model on the phone over the EdAcc development messages, with the marks the model reads.
@@ -24,7 +23,11 @@ class CorrectionBenchmarkTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
 
     private fun cases(): List<Case> {
-        val lines = GZIPInputStream(instrumentation.context.assets.open("correction/parity-edacc-dev.tsv.gz")).bufferedReader().readLines()
+        val lines =
+            instrumentation.context.assets
+                .open("correction/parity-edacc-dev.tsv")
+                .bufferedReader()
+                .readLines()
         val out = ArrayList<Case>()
         var current: Case? = null
         for (line in lines) {
@@ -65,7 +68,7 @@ class CorrectionBenchmarkTest {
             for (case in cases) {
                 val markStart = System.nanoTime()
                 val utterance = SpeechEvent.Utterance(case.text, case.hypotheses)
-                listOf(MarkingLevel.Medium, MarkingLevel.Tight, MarkingLevel.UnknownWords).forEach { markers.mark(utterance, it) }
+                listOf(MarkingLevel.Medium, MarkingLevel.Tight, MarkingLevel.UnknownWords).forEach { markers.spans(utterance, it) }
                 val start = System.nanoTime()
                 val out = corrector.correct(case.text, case.hypotheses) { case.marks[it].orEmpty() }
                 val end = System.nanoTime()

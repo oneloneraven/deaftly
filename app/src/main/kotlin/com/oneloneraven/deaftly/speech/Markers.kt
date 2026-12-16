@@ -23,6 +23,12 @@ internal class Markers(
         level: MarkingLevel = MarkingLevel.Default,
     ): List<WordMark> = marker().mark(utterance.text, utterance.hypotheses, level)
 
+    @Synchronized
+    fun spans(
+        utterance: SpeechEvent.Utterance,
+        level: MarkingLevel,
+    ): List<IntRange> = marker().spans(utterance.text, utterance.hypotheses, level)
+
     private fun marker(): TranscriptMarker {
         val variety = englishVariety(context)
         cached?.takeIf { it.first == variety }?.let { return it.second }

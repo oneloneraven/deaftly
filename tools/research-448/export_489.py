@@ -1,14 +1,13 @@
 """#489: export the re-measured #481 correction model for the app, and a parity fixture for the Kotlin port.
 
 Writes, with CORR_TAG=-lead-p1 and CORR_PRUNE=1 (the frozen configuration retrained on the run with silence first):
-  <out>/trees.tsv.gz       the baseline, threshold and feature names, then each tree's nodes as rows
-  <out>/trigram.tsv.gz     the pruned AMI trigram's counts, one "w1 w2 w3<TAB>count" per line
+  <out>/trees.tsv       the baseline, threshold and feature names, then each tree's nodes as rows
+  <out>/trigram.tsv     the pruned AMI trigram's counts, one "w1 w2 w3<TAB>count" per line
   <fixture>                for every EdAcc development message: its input and Python's candidates, features and probabilities,
                            as tab-separated records (S us gb for the spelling entries the messages use, then M text, H score text, K level start end, T tokens, C start end words features p)
 
 Usage: export_489.py <out dir> <fixture path>
 """
-import gzip
 import json
 import pickle
 import sys
@@ -23,7 +22,7 @@ from dataset import load
 def main(out, fixture):
     out.mkdir(parents=True, exist_ok=True)
     m, names, threshold = pickle.load(open(corr.OUT / f"model-final{corr.TAG}.pkl", "rb"))
-    with gzip.open(out / "trees.tsv.gz", "wt", encoding="utf-8") as f:
+    with open(out / "trees.tsv", "w", encoding="utf-8") as f:
         f.write(f"baseline\t{float(m._baseline_prediction.ravel()[0])!r}\n")
         f.write(f"threshold\t{threshold!r}\n")
         f.write("features\t" + ",".join(names) + "\n")
@@ -36,7 +35,7 @@ def main(out, fixture):
     featurer = corr.Featurer.__new__(corr.Featurer)
     featurer.ami = corr.ami_lm()
     featurer.freq = __import__("collections").Counter({k[0]: v for k, v in featurer.ami.c1.items()})
-    with gzip.open(out / "trigram.tsv.gz", "wt", encoding="utf-8") as f:
+    with open(out / "trigram.tsv", "w", encoding="utf-8") as f:
         for k in sorted(featurer.ami.c3):
             f.write(f"{' '.join(k)}\t{featurer.ami.c3[k]}\n")
     rows = [r for r in load() if r["set"] == "edacc" and r["part"] == "dev"]
@@ -44,7 +43,7 @@ def main(out, fixture):
     texts = [t for r in rows for msg in r["messages"] for t in [msg["text"]] + [h["text"] for h in msg.get("hypotheses", [])]]
     used = sorted({p for t in texts for m in gs.TOKEN.finditer(fold(t).lower().replace("\u2019", "'"))
                    for p in raw_parts(m.group()) if gs.SPELLING.get(p, p) != p})
-    with gzip.open(fixture, "wt", encoding="utf-8") as f:
+    with open(fixture, "w", encoding="utf-8") as f:
         for w in used:
             f.write(f"S\t{w}\t{gs.SPELLING[w]}\n")
         for r in rows:
