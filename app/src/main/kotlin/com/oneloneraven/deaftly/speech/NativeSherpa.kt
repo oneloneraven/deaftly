@@ -16,6 +16,11 @@ internal class NativeSherpa {
         samples: FloatArray,
     ): Int
 
+    external fun splitAfter(
+        handle: Long,
+        seconds: Float,
+    ): Boolean
+
     external fun text(handle: Long): String
 
     external fun hypothesisTexts(handle: Long): Array<String>

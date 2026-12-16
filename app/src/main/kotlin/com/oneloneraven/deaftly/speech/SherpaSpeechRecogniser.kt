@@ -9,11 +9,13 @@ import java.io.IOException
 
 internal const val PAUSE_SECONDS = 2.0f
 internal const val ACTIVE_PATHS = 4
+internal const val LONG_MESSAGE_SECONDS = 20.0f
 
 internal data class SherpaConfig(
     val threads: Int = 2,
     val trailingSilenceSeconds: Float = PAUSE_SECONDS,
     val activePaths: Int = ACTIVE_PATHS,
+    val longMessageSeconds: Float = LONG_MESSAGE_SECONDS,
     val modelDir: String = MODEL_DIR,
 )
 
@@ -48,8 +50,16 @@ internal class SherpaSpeechRecogniser(
     init {
         val assets = context.applicationContext.assets
         checkModel(context, config.modelDir)
-        handle = native.create(assets, config.modelDir, config.threads, config.trailingSilenceSeconds, config.activePaths)
+        handle =
+            native.create(
+                assets,
+                config.modelDir,
+                config.threads,
+                config.trailingSilenceSeconds,
+                config.activePaths,
+            )
         check(handle != 0L) { "The speech engine could not be created" }
+        check(native.splitAfter(handle, config.longMessageSeconds)) { "The long message length must be positive" }
     }
 
     @Synchronized

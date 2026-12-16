@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <set>
@@ -28,6 +30,7 @@ constexpr jint kEndpoint = 2;
 constexpr jint kMaxPaths = 8;
 constexpr int32_t kSubsampling = 4;
 constexpr float kFrameShiftSeconds = 0.01f;
+constexpr float kNever = std::numeric_limits<float>::infinity();
 
 // Beam search misbehaves in silence, so greedy search gives the text and endpoint and beam search only adds hypotheses.
 struct Engine {
@@ -39,6 +42,7 @@ struct Engine {
     sherpa_ncnn::DecoderResult beamResult;
     sherpa_ncnn::SymbolTable symbols;
     int32_t paths = 1;
+    float longMessageSeconds = kNever;
     std::string last;
     std::string current;
     std::vector<std::string> hypothesisTexts;
@@ -54,10 +58,19 @@ Engine* lookup(jlong handle) {
     return registry.count(engine) ? engine : nullptr;
 }
 
-std::string textOf(const Engine* engine, const std::vector<int32_t>& tokens, size_t from) {
+std::string textOf(const Engine* engine, const std::vector<int32_t>& tokens, size_t from, size_t to) {
     std::string text;
-    for (size_t i = from; i < tokens.size(); ++i) text += engine->symbols[tokens[i]];
+    for (size_t i = from; i < to; ++i) text += engine->symbols[tokens[i]];
     return text;
+}
+
+std::string textOf(const Engine* engine, const std::vector<int32_t>& tokens, size_t from) {
+    return textOf(engine, tokens, from, tokens.size());
+}
+
+bool startsWord(const Engine* engine, int32_t token) {
+    const std::string& piece = engine->symbols[token];
+    return !piece.empty() && piece[0] == ' ';
 }
 
 bool isFinite(const ncnn::Mat& mat) {
@@ -121,6 +134,73 @@ sherpa_ncnn::DecoderResult restarted(const sherpa_ncnn::Decoder& decoder, const 
     return next;
 }
 
+bool isLong(Engine* engine) {
+    return (float)engine->stream->GetNumProcessedFrames() * kFrameShiftSeconds >= engine->longMessageSeconds;
+}
+
+size_t lastWordStart(const Engine* engine, const std::vector<int32_t>& tokens, size_t context) {
+    for (size_t i = tokens.size(); i > context + 1; --i) {
+        if (startsWord(engine, tokens[i - 1])) return i - 1;
+    }
+    return context;
+}
+
+// Each path may place the word a frame or two apart, so it splits at its own word start nearest the greedy one.
+size_t nearestWordStart(const Engine* engine, const sherpa_ncnn::Hypothesis& hyp, int32_t frame, size_t context) {
+    size_t best = hyp.ys.size();
+    int32_t bestDistance = std::numeric_limits<int32_t>::max();
+    for (size_t i = context + 1; i < hyp.ys.size(); ++i) {
+        const int32_t distance = std::abs(hyp.timestamps[i - context] - frame);
+        if (startsWord(engine, hyp.ys[i]) && distance < bestDistance) {
+            best = i;
+            bestDistance = distance;
+        }
+    }
+    return best;
+}
+
+template <typename T>
+void dropFront(std::vector<T>& values, size_t count) {
+    values.erase(values.begin(), values.begin() + (std::ptrdiff_t)count);
+}
+
+void splitHypotheses(Engine* engine, int32_t frame) {
+    const size_t context = (size_t)engine->model->ContextSize();
+    std::vector<sherpa_ncnn::Hypothesis> hyps = engine->beamResult.hyps.GetTopK(engine->paths, true);
+    engine->hypothesisTexts.clear();
+    engine->hypothesisScores.clear();
+    double best = -std::numeric_limits<double>::infinity();
+    for (const auto& hyp : hyps) best = std::max(best, hyp.log_prob);
+    sherpa_ncnn::Hypotheses carried;
+    for (auto& hyp : hyps) {
+        const size_t word = nearestWordStart(engine, hyp, frame, context);
+        engine->hypothesisTexts.push_back(textOf(engine, hyp.ys, context, word));
+        engine->hypothesisScores.push_back((float)hyp.log_prob);
+        dropFront(hyp.ys, word - context);
+        dropFront(hyp.timestamps, word - context);
+        // Shifting every path by the same amount keeps their order while the next message's scores start near zero.
+        hyp.log_prob -= best;
+        carried.Add(std::move(hyp));
+    }
+    engine->beamResult.hyps = std::move(carried);
+    engine->beamResult.decoder_out = ncnn::Mat();
+}
+
+// Carrying the last word into the next message keeps the cut between words and the decoding unbroken.
+bool splitBeforeLastWord(Engine* engine) {
+    sherpa_ncnn::Stream* stream = engine->stream.get();
+    sherpa_ncnn::DecoderResult& result = stream->GetResult();
+    const size_t context = (size_t)engine->model->ContextSize();
+    const size_t word = lastWordStart(engine, result.tokens, context);
+    if (word == context) return false;
+    engine->current = textOf(engine, result.tokens, context, word);
+    if (engine->beam) splitHypotheses(engine, result.timestamps[word - context]);
+    dropFront(result.tokens, word - context);
+    dropFront(result.timestamps, word - context);
+    stream->Reset();
+    return true;
+}
+
 void reset(Engine* engine) {
     sherpa_ncnn::Stream* stream = engine->stream.get();
     stream->SetResult(restarted(*engine->greedy, stream->GetResult()));
@@ -164,7 +244,8 @@ JNIEXPORT jlong JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_create
     }
     const sherpa_ncnn::EndpointConfig endpoint(sherpa_ncnn::EndpointRule(false, 2.4f, 0.0f),
                                                sherpa_ncnn::EndpointRule(true, trailingSilence, 0.0f),
-                                               sherpa_ncnn::EndpointRule(false, 0.0f, 20.0f));
+                                               // Long messages are split between words in accept instead.
+                                               sherpa_ncnn::EndpointRule(false, 0.0f, kNever));
 
     auto engine = std::make_unique<Engine>();
     engine->model = sherpa_ncnn::Model::Create(assets, model);
@@ -206,9 +287,21 @@ JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_accept(
         engine->last.clear();
         return kEndpoint;
     }
+    if (isLong(engine) && splitBeforeLastWord(engine)) {
+        engine->last.clear();
+        return kEndpoint;
+    }
     if (engine->current == engine->last) return kNoChange;
     engine->last = engine->current;
     return kPartial;
+}
+
+JNIEXPORT jboolean JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_splitAfter(
+    JNIEnv*, jobject, jlong handle, jfloat seconds) {
+    Engine* engine = lookup(handle);
+    if (engine == nullptr || !(seconds > 0.0f)) return JNI_FALSE;
+    engine->longMessageSeconds = seconds;
+    return JNI_TRUE;
 }
 
 JNIEXPORT jstring JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_text(JNIEnv* env, jobject, jlong handle) {
