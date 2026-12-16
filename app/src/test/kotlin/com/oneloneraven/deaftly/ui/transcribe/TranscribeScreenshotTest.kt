@@ -29,7 +29,7 @@ class TranscribeScreenshotTest {
             Heard("Lovely. We have a table by the window if you'd like it."),
         )
 
-    private val listening = VoiceTypingState(on = true, listening = true, live = "Can I get you any drinks while")
+    private val listening = VoiceTypingState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while")
 
     private fun capture(
         dark: Boolean = false,
@@ -68,7 +68,10 @@ class TranscribeScreenshotTest {
     fun smallTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.Small))
 
     @Test
-    fun waitingLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(on = true, listening = true)))
+    fun waitingLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(on = true, listening = true, hearing = true)))
+
+    @Test
+    fun startingLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(on = true, listening = true)))
 
     @Test
     fun pausedDarkTheme() = capture(dark = true, state = TranscribeUiState(heard, VoiceTypingState(on = false)))

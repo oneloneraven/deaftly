@@ -287,7 +287,7 @@ open class WebsiteScreenshotTest {
                             Heard("Hi, welcome in. A table for two by the window?"),
                             Heard("Of course. Follow me, it's just over here."),
                         ),
-                    voice = VoiceTypingState(on = true, listening = true, live = "Can I get you any drinks while"),
+                    voice = VoiceTypingState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while"),
                 ),
                 permissionPrompt = null,
                 actions = TranscribeActions({}, {}, {}, {}, { false }),

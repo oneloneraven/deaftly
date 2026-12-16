@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.ParticipantId
@@ -298,9 +298,9 @@ private fun VoiceEffects(
     val voiceOn = current.voice.on
     val editing = current.draft.editing != null
     val hearingPersonsTurn = current.conversation.turn == ParticipantId.B
-    LifecycleResumeEffect(granted) {
+    LifecycleStartEffect(granted) {
         viewModel.setListeningAllowed(foreground = true, permitted = granted)
-        onPauseOrDispose { viewModel.setListeningAllowed(foreground = false, permitted = granted) }
+        onStopOrDispose { viewModel.setListeningAllowed(foreground = false, permitted = granted) }
     }
     LaunchedEffect(granted) {
         if (!granted && voiceOn) viewModel.voice.turnOff()
