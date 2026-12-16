@@ -27,6 +27,7 @@ constexpr jint kMaxSamples = 10 * kSampleRate;
 constexpr jint kNoChange = 0;
 constexpr jint kPartial = 1;
 constexpr jint kEndpoint = 2;
+constexpr jint kSplit = 3;
 constexpr jint kMaxPaths = 8;
 constexpr int32_t kSubsampling = 4;
 constexpr float kFrameShiftSeconds = 0.01f;
@@ -289,7 +290,7 @@ JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_accept(
     }
     if (isLong(engine) && splitBeforeLastWord(engine)) {
         engine->last.clear();
-        return kEndpoint;
+        return kSplit;
     }
     if (engine->current == engine->last) return kNoChange;
     engine->last = engine->current;

@@ -45,6 +45,7 @@ class SherpaSpeechRecogniserTest {
         assertTrue(split.size > 1, "split into ${split.size}")
         assertEquals(whole.single().text.lowercase(), split.joinToString(" ") { it.text.lowercase() })
         assertTrue(split.all { it.hypotheses.isNotEmpty() })
+        assertTrue(split.drop(1).all { it.text.first().isLowerCase() || it.text.startsWith("I") }, "continuations stay lower case")
     }
 
     private fun utterances(

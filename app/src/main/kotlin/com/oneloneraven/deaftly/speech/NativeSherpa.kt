@@ -33,6 +33,7 @@ internal class NativeSherpa {
         const val NO_CHANGE = 0
         const val PARTIAL = 1
         const val ENDPOINT = 2
+        const val SPLIT = 3
 
         init {
             System.loadLibrary("deaftly_native")

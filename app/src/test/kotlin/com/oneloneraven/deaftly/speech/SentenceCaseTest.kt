@@ -23,4 +23,10 @@ class SentenceCaseTest {
     fun keepsBlankTextBlank() {
         assertEquals("", toSentenceCase("   "))
     }
+
+    @Test
+    fun continuationKeepsItsFirstWordLowerCaseButNotI() {
+        assertEquals("words which was correct", toSentenceCase("WORDS WHICH WAS CORRECT", capitalise = false))
+        assertEquals("I think so", toSentenceCase("I THINK SO", capitalise = false))
+    }
 }
