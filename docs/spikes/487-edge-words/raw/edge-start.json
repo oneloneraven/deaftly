@@ -1,0 +1,8302 @@
+[
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-224",
+  "group": "lost",
+  "ref_words": 10,
+  "phone_errors": 3,
+  "ref_first": [
+   "yeah",
+   "i",
+   "remember"
+  ],
+  "phone_first": [
+   "the",
+   "series",
+   "that"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "the",
+   "series",
+   "that"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "yeah",
+   "the",
+   "series"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "yeah",
+   "the",
+   "series"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-253",
+  "group": "lost",
+  "ref_words": 9,
+  "phone_errors": 5,
+  "ref_first": [
+   "no",
+   "she",
+   "has"
+  ],
+  "phone_first": [
+   "she",
+   "has",
+   "made"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "she",
+   "has",
+   "made"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "no",
+   "she",
+   "has"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "no",
+   "she",
+   "has"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-324",
+  "group": "lost",
+  "ref_words": 3,
+  "phone_errors": 2,
+  "ref_first": [
+   "that",
+   "sounds",
+   "cool"
+  ],
+  "phone_first": [
+   "cool"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "cool"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "that",
+   "sounds",
+   "cool"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "that",
+   "sounds",
+   "cool"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-374",
+  "group": "lost",
+  "ref_words": 36,
+  "phone_errors": 4,
+  "ref_first": [
+   "as",
+   "the",
+   "first"
+  ],
+  "phone_first": [
+   "first",
+   "square",
+   "and"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "first",
+   "square",
+   "and"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "was",
+   "the",
+   "first"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "was",
+   "the",
+   "first"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-535",
+  "group": "lost",
+  "ref_words": 21,
+  "phone_errors": 10,
+  "ref_first": [
+   "about",
+   "anything",
+   "if"
+  ],
+  "phone_first": [
+   "anything",
+   "about",
+   "him"
+  ],
+  "errors_0.0": 10,
+  "first_0.0": [
+   "anything",
+   "about",
+   "him"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "about",
+   "anything",
+   "if"
+  ],
+  "errors_1.0": 9,
+  "first_1.0": [
+   "about",
+   "anything",
+   "if"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-608",
+  "group": "lost",
+  "ref_words": 34,
+  "phone_errors": 12,
+  "ref_first": [
+   "and",
+   "and",
+   "um"
+  ],
+  "phone_first": [
+   "and",
+   "i",
+   "really"
+  ],
+  "errors_0.0": 12,
+  "first_0.0": [
+   "and",
+   "i",
+   "really"
+  ],
+  "errors_0.5": 13,
+  "first_0.5": [
+   "and",
+   "and",
+   "i"
+  ],
+  "errors_1.0": 9,
+  "first_1.0": [
+   "and",
+   "and",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-719",
+  "group": "lost",
+  "ref_words": 5,
+  "phone_errors": 5,
+  "ref_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "phone_first": [
+   "want",
+   "to",
+   "play"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "want",
+   "to",
+   "play"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "like"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "when",
+   "i",
+   "putting"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-266",
+  "group": "lost",
+  "ref_words": 15,
+  "phone_errors": 5,
+  "ref_first": [
+   "no",
+   "like",
+   "is"
+  ],
+  "phone_first": [
+   "is",
+   "it",
+   "still"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "is",
+   "it",
+   "still"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "no",
+   "is",
+   "it"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "no",
+   "there",
+   "is"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-279",
+  "group": "lost",
+  "ref_words": 8,
+  "phone_errors": 4,
+  "ref_first": [
+   "yeah",
+   "and",
+   "i"
+  ],
+  "phone_first": [
+   "and",
+   "oh",
+   "runny"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "and",
+   "oh",
+   "runny"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah",
+   "and",
+   "i"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "there",
+   "and",
+   "a"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-305",
+  "group": "lost",
+  "ref_words": 17,
+  "phone_errors": 5,
+  "ref_first": [
+   "like",
+   "i",
+   "i"
+  ],
+  "phone_first": [
+   "i",
+   "still",
+   "have"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "i",
+   "still",
+   "have"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "i",
+   "have",
+   "i"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "i",
+   "have",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-327",
+  "group": "lost",
+  "ref_words": 14,
+  "phone_errors": 4,
+  "ref_first": [
+   "i",
+   "was",
+   "like"
+  ],
+  "phone_first": [
+   "like",
+   "oh",
+   "yeah"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "like",
+   "oh",
+   "yeah"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "i",
+   "was",
+   "like"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "i",
+   "was",
+   "like"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-421",
+  "group": "lost",
+  "ref_words": 7,
+  "phone_errors": 4,
+  "ref_first": [
+   "how",
+   "do",
+   "you"
+  ],
+  "phone_first": [
+   "you",
+   "know",
+   "that"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "you",
+   "know",
+   "that"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "you",
+   "know",
+   "that"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "i",
+   "know",
+   "that"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-438",
+  "group": "lost",
+  "ref_words": 17,
+  "phone_errors": 5,
+  "ref_first": [
+   "you",
+   "know",
+   "and"
+  ],
+  "phone_first": [
+   "and",
+   "i",
+   "am"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "and",
+   "i",
+   "am"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "and",
+   "i",
+   "am"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "you",
+   "know",
+   "and"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-444",
+  "group": "lost",
+  "ref_words": 18,
+  "phone_errors": 5,
+  "ref_first": [
+   "and",
+   "they",
+   "have"
+  ],
+  "phone_first": [
+   "had",
+   "these",
+   "lab"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "had",
+   "these",
+   "lab"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "and",
+   "we",
+   "have"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "and",
+   "they",
+   "had"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-463",
+  "group": "lost",
+  "ref_words": 5,
+  "phone_errors": 3,
+  "ref_first": [
+   "i",
+   "mean",
+   "it"
+  ],
+  "phone_first": [
+   "it",
+   "is",
+   "definitely"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "it",
+   "is",
+   "definitely"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "it",
+   "is",
+   "definite"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "it",
+   "is",
+   "definitely"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-503",
+  "group": "lost",
+  "ref_words": 8,
+  "phone_errors": 1,
+  "ref_first": [
+   "and",
+   "so",
+   "have"
+  ],
+  "phone_first": [
+   "so",
+   "have",
+   "you"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "so",
+   "have",
+   "you"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "so",
+   "have",
+   "you"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "so",
+   "have",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-128",
+  "group": "lost",
+  "ref_words": 7,
+  "phone_errors": 2,
+  "ref_first": [
+   "you",
+   "have",
+   "to"
+  ],
+  "phone_first": [
+   "have",
+   "to",
+   "you"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "have",
+   "to",
+   "you"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "you",
+   "have",
+   "to"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "you",
+   "have",
+   "to"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-155",
+  "group": "lost",
+  "ref_words": 8,
+  "phone_errors": 2,
+  "ref_first": [
+   "all",
+   "right",
+   "all"
+  ],
+  "phone_first": [
+   "all",
+   "right",
+   "i"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "all",
+   "right",
+   "i"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "all",
+   "right",
+   "all"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "all",
+   "right",
+   "all"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-210",
+  "group": "lost",
+  "ref_words": 3,
+  "phone_errors": 1,
+  "ref_first": [
+   "ok",
+   "so",
+   "that"
+  ],
+  "phone_first": [
+   "so",
+   "that"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "so",
+   "that"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "ok",
+   "so",
+   "that"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "ok",
+   "so",
+   "that"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-217",
+  "group": "lost",
+  "ref_words": 5,
+  "phone_errors": 3,
+  "ref_first": [
+   "yeah",
+   "can",
+   "you"
+  ],
+  "phone_first": [
+   "and",
+   "you",
+   "had"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "and",
+   "you",
+   "had"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "and",
+   "you",
+   "had"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "yeah",
+   "and",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-218",
+  "group": "lost",
+  "ref_words": 8,
+  "phone_errors": 5,
+  "ref_first": [
+   "yeah",
+   "i",
+   "am"
+  ],
+  "phone_first": [
+   "yeah",
+   "i",
+   "can"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "yeah",
+   "i",
+   "can"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "can"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "yeah",
+   "i",
+   "can"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-25",
+  "group": "lost",
+  "ref_words": 34,
+  "phone_errors": 8,
+  "ref_first": [
+   "so",
+   "can",
+   "you"
+  ],
+  "phone_first": [
+   "can",
+   "you",
+   "please"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "can",
+   "you",
+   "please"
+  ],
+  "errors_0.5": 9,
+  "first_0.5": [
+   "so",
+   "can",
+   "you"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "so",
+   "can",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-915",
+  "group": "lost",
+  "ref_words": 2,
+  "phone_errors": 1,
+  "ref_first": [
+   "i",
+   "know"
+  ],
+  "phone_first": [
+   "know"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "know"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "i",
+   "know"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "i",
+   "know"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-179",
+  "group": "lost",
+  "ref_words": 5,
+  "phone_errors": 3,
+  "ref_first": [
+   "why",
+   "are",
+   "you"
+  ],
+  "phone_first": [
+   "so",
+   "quiet"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "so",
+   "quiet"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "twice",
+   "so",
+   "quiet"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "twice",
+   "so",
+   "quiet"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-180",
+  "group": "lost",
+  "ref_words": 23,
+  "phone_errors": 1,
+  "ref_first": [
+   "we",
+   "could",
+   "go"
+  ],
+  "phone_first": [
+   "could",
+   "go",
+   "on"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "could",
+   "go",
+   "on"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "we",
+   "could",
+   "go"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "we",
+   "could",
+   "go"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-198",
+  "group": "lost",
+  "ref_words": 16,
+  "phone_errors": 5,
+  "ref_first": [
+   "oh",
+   "yeah",
+   "just"
+  ],
+  "phone_first": [
+   "just",
+   "when",
+   "i"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "just",
+   "when",
+   "i"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "oh",
+   "yeah",
+   "just"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "oh",
+   "yeah",
+   "just"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-321",
+  "group": "lost",
+  "ref_words": 5,
+  "phone_errors": 4,
+  "ref_first": [
+   "never",
+   "met",
+   "one"
+  ],
+  "phone_first": [
+   "ok"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "ok"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "never",
+   "left",
+   "one"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "never",
+   "left",
+   "one"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-442",
+  "group": "lost",
+  "ref_words": 45,
+  "phone_errors": 8,
+  "ref_first": [
+   "so",
+   "he",
+   "has"
+  ],
+  "phone_first": [
+   "he",
+   "has",
+   "a"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "he",
+   "has",
+   "a"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "who",
+   "he",
+   "has"
+  ],
+  "errors_1.0": 9,
+  "first_1.0": [
+   "who",
+   "he",
+   "has"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-443",
+  "group": "lost",
+  "ref_words": 3,
+  "phone_errors": 1,
+  "ref_first": [
+   "that",
+   "is",
+   "cruel"
+  ],
+  "phone_first": [
+   "is",
+   "cruel"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "is",
+   "cruel"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "that",
+   "is",
+   "cruel"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "that",
+   "is",
+   "cruel"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-595",
+  "group": "lost",
+  "ref_words": 2,
+  "phone_errors": 1,
+  "ref_first": [
+   "and",
+   "that"
+  ],
+  "phone_first": [
+   "that"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "that"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "and",
+   "that"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "and",
+   "that"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-721",
+  "group": "lost",
+  "ref_words": 11,
+  "phone_errors": 4,
+  "ref_first": [
+   "so",
+   "it",
+   "has"
+  ],
+  "phone_first": [
+   "he",
+   "does",
+   "those"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "he",
+   "does",
+   "those"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "so",
+   "he",
+   "does"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "so",
+   "he",
+   "does"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-780",
+  "group": "lost",
+  "ref_words": 10,
+  "phone_errors": 5,
+  "ref_first": [
+   "some",
+   "hormones",
+   "it"
+  ],
+  "phone_first": [
+   "four",
+   "month",
+   "slick"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "four",
+   "month",
+   "slick"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "some",
+   "four",
+   "models"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "some",
+   "formordinance",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-793",
+  "group": "lost",
+  "ref_words": 30,
+  "phone_errors": 6,
+  "ref_first": [
+   "it",
+   "was",
+   "fictional"
+  ],
+  "phone_first": [
+   "fictional",
+   "but",
+   "it"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "fictional",
+   "but",
+   "it"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "it",
+   "was",
+   "fictional"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "it",
+   "was",
+   "fictional"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-817",
+  "group": "lost",
+  "ref_words": 13,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah",
+   "but",
+   "at"
+  ],
+  "phone_first": [
+   "but",
+   "at",
+   "the"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "but",
+   "at",
+   "the"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah",
+   "but",
+   "at"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "yeah",
+   "but",
+   "at"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-883",
+  "group": "lost",
+  "ref_words": 11,
+  "phone_errors": 5,
+  "ref_first": [
+   "i",
+   "remember",
+   "it"
+  ],
+  "phone_first": [
+   "remember",
+   "it",
+   "was"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "remember",
+   "it",
+   "was"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "i",
+   "remember",
+   "it"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "i",
+   "remember",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-100",
+  "group": "lost",
+  "ref_words": 3,
+  "phone_errors": 3,
+  "ref_first": [
+   "yeah",
+   "of",
+   "course"
+  ],
+  "phone_first": [
+   "but",
+   "but"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "but",
+   "but"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "yeah",
+   "but"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "yeah",
+   "but",
+   "but"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-170",
+  "group": "lost",
+  "ref_words": 9,
+  "phone_errors": 2,
+  "ref_first": [
+   "on",
+   "a",
+   "blink"
+  ],
+  "phone_first": [
+   "a",
+   "blink",
+   "of"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "a",
+   "blink",
+   "of"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "on",
+   "a",
+   "brink"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "on",
+   "a",
+   "bank"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-313",
+  "group": "lost",
+  "ref_words": 26,
+  "phone_errors": 7,
+  "ref_first": [
+   "let",
+   "us",
+   "talk"
+  ],
+  "phone_first": [
+   "because",
+   "we",
+   "have"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "because",
+   "we",
+   "have"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "think",
+   "about",
+   "it"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "think",
+   "about",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-382",
+  "group": "lost",
+  "ref_words": 18,
+  "phone_errors": 6,
+  "ref_first": [
+   "i",
+   "think",
+   "it"
+  ],
+  "phone_first": [
+   "think",
+   "it",
+   "is"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "think",
+   "it",
+   "is"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "i",
+   "think",
+   "it"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "i",
+   "think",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-420",
+  "group": "lost",
+  "ref_words": 3,
+  "phone_errors": 1,
+  "ref_first": [
+   "oh",
+   "my",
+   "god"
+  ],
+  "phone_first": [
+   "my",
+   "god"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "my",
+   "god"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "oh",
+   "my",
+   "god"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "oh",
+   "my",
+   "god"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-450",
+  "group": "lost",
+  "ref_words": 14,
+  "phone_errors": 5,
+  "ref_first": [
+   "mon",
+   "dieu",
+   "this"
+  ],
+  "phone_first": [
+   "dieu",
+   "this",
+   "is"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "dieu",
+   "this",
+   "is"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "mon",
+   "dieu",
+   "this"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "mon",
+   "dieu",
+   "this"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-53",
+  "group": "lost",
+  "ref_words": 16,
+  "phone_errors": 3,
+  "ref_first": [
+   "so",
+   "if",
+   "i"
+  ],
+  "phone_first": [
+   "if",
+   "i",
+   "if"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "if",
+   "i",
+   "if"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "so",
+   "if",
+   "i"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "so",
+   "if",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-750",
+  "group": "lost",
+  "ref_words": 12,
+  "phone_errors": 3,
+  "ref_first": [
+   "so",
+   "have",
+   "you"
+  ],
+  "phone_first": [
+   "have",
+   "you",
+   "seen"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "have",
+   "you",
+   "seen"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "so",
+   "have",
+   "you"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "so",
+   "have",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-782",
+  "group": "lost",
+  "ref_words": 25,
+  "phone_errors": 17,
+  "ref_first": [
+   "i",
+   "i",
+   "i"
+  ],
+  "phone_first": [
+   "i",
+   "was",
+   "not"
+  ],
+  "errors_0.0": 17,
+  "first_0.0": [
+   "i",
+   "was",
+   "not"
+  ],
+  "errors_0.5": 14,
+  "first_0.5": [
+   "i",
+   "was",
+   "not"
+  ],
+  "errors_1.0": 15,
+  "first_1.0": [
+   "i",
+   "i",
+   "was"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-804",
+  "group": "lost",
+  "ref_words": 14,
+  "phone_errors": 7,
+  "ref_first": [
+   "so",
+   "apart",
+   "from"
+  ],
+  "phone_first": [
+   "apart",
+   "from",
+   "that"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "apart",
+   "from",
+   "that"
+  ],
+  "errors_0.5": 7,
+  "first_0.5": [
+   "so",
+   "apart",
+   "from"
+  ],
+  "errors_1.0": 10,
+  "first_1.0": [
+   "the",
+   "whole",
+   "apart"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-829",
+  "group": "lost",
+  "ref_words": 39,
+  "phone_errors": 11,
+  "ref_first": [
+   "i",
+   "think",
+   "i"
+  ],
+  "phone_first": [
+   "i",
+   "can",
+   "make"
+  ],
+  "errors_0.0": 11,
+  "first_0.0": [
+   "i",
+   "can",
+   "make"
+  ],
+  "errors_0.5": 11,
+  "first_0.5": [
+   "i",
+   "think",
+   "i"
+  ],
+  "errors_1.0": 10,
+  "first_1.0": [
+   "i",
+   "think",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-880",
+  "group": "lost",
+  "ref_words": 6,
+  "phone_errors": 3,
+  "ref_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "phone_first": [
+   "do",
+   "not",
+   "love"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "do",
+   "not",
+   "love"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "i",
+   "do",
+   "not"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-235",
+  "group": "lost",
+  "ref_words": 31,
+  "phone_errors": 15,
+  "ref_first": [
+   "there",
+   "are",
+   "some"
+  ],
+  "phone_first": [
+   "you",
+   "have",
+   "to"
+  ],
+  "errors_0.0": 14,
+  "first_0.0": [
+   "you",
+   "have",
+   "to"
+  ],
+  "errors_0.5": 13,
+  "first_0.5": [
+   "pass",
+   "you",
+   "have"
+  ],
+  "errors_1.0": 15,
+  "first_1.0": [
+   "definitely",
+   "positive",
+   "pass"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-254",
+  "group": "lost",
+  "ref_words": 40,
+  "phone_errors": 14,
+  "ref_first": [
+   "yeah",
+   "yeah",
+   "yeah"
+  ],
+  "phone_first": [
+   "yeah",
+   "yeah",
+   "the"
+  ],
+  "errors_0.0": 14,
+  "first_0.0": [
+   "yeah",
+   "yeah",
+   "the"
+  ],
+  "errors_0.5": 16,
+  "first_0.5": [
+   "yeah",
+   "yeah",
+   "the"
+  ],
+  "errors_1.0": 17,
+  "first_1.0": [
+   "yeah",
+   "yeah",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-282",
+  "group": "lost",
+  "ref_words": 110,
+  "phone_errors": 53,
+  "ref_first": [
+   "yeah",
+   "i",
+   "was"
+  ],
+  "phone_first": [
+   "i",
+   "will",
+   "speak"
+  ],
+  "errors_0.0": 53,
+  "first_0.0": [
+   "i",
+   "will",
+   "speak"
+  ],
+  "errors_0.5": 48,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "will"
+  ],
+  "errors_1.0": 52,
+  "first_1.0": [
+   "and",
+   "i",
+   "will"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-321",
+  "group": "lost",
+  "ref_words": 12,
+  "phone_errors": 1,
+  "ref_first": [
+   "well",
+   "you",
+   "have"
+  ],
+  "phone_first": [
+   "you",
+   "have",
+   "answered"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "you",
+   "have",
+   "answered"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "well",
+   "you",
+   "have"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "well",
+   "you",
+   "have"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-362",
+  "group": "lost",
+  "ref_words": 9,
+  "phone_errors": 6,
+  "ref_first": [
+   "and",
+   "i",
+   "actually"
+  ],
+  "phone_first": [
+   "i",
+   "actually",
+   "been"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "i",
+   "actually",
+   "been"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "and",
+   "i",
+   "actually"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "and",
+   "i",
+   "actually"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-39",
+  "group": "lost",
+  "ref_words": 31,
+  "phone_errors": 2,
+  "ref_first": [
+   "you",
+   "just",
+   "have"
+  ],
+  "phone_first": [
+   "just",
+   "have",
+   "to"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "just",
+   "have",
+   "to"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "you",
+   "just",
+   "have"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "you",
+   "just",
+   "have"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-402",
+  "group": "lost",
+  "ref_words": 13,
+  "phone_errors": 3,
+  "ref_first": [
+   "so",
+   "i",
+   "would"
+  ],
+  "phone_first": [
+   "i",
+   "would",
+   "be"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "i",
+   "would",
+   "be"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "so",
+   "i",
+   "would"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "so",
+   "i",
+   "would"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-631",
+  "group": "lost",
+  "ref_words": 26,
+  "phone_errors": 3,
+  "ref_first": [
+   "all",
+   "right",
+   "no"
+  ],
+  "phone_first": [
+   "no",
+   "problem",
+   "um"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "no",
+   "problem",
+   "um"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "all",
+   "right",
+   "no"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "all",
+   "right",
+   "no"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-656",
+  "group": "lost",
+  "ref_words": 13,
+  "phone_errors": 5,
+  "ref_first": [
+   "it",
+   "is",
+   "still"
+  ],
+  "phone_first": [
+   "still",
+   "is",
+   "still"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "still",
+   "is",
+   "still"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "is",
+   "still",
+   "is"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "is",
+   "still",
+   "is"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-803",
+  "group": "lost",
+  "ref_words": 4,
+  "phone_errors": 2,
+  "ref_first": [
+   "yes",
+   "i",
+   "i"
+  ],
+  "phone_first": [
+   "i",
+   "know"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "i",
+   "know"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "i",
+   "know"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "i",
+   "know"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-903",
+  "group": "lost",
+  "ref_words": 20,
+  "phone_errors": 6,
+  "ref_first": [
+   "like",
+   "i",
+   "cannot"
+  ],
+  "phone_first": [
+   "i",
+   "cannot",
+   "really"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "i",
+   "cannot",
+   "really"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "like",
+   "i",
+   "cannot"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "like",
+   "i",
+   "cannot"
+  ]
+ },
+ {
+  "clip": "edacc.test-00008-of-00010-d1aa19b51ad423da-1",
+  "group": "lost",
+  "ref_words": 9,
+  "phone_errors": 3,
+  "ref_first": [
+   "ok",
+   "we",
+   "will"
+  ],
+  "phone_first": [
+   "we",
+   "do",
+   "that"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "we",
+   "do",
+   "that"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "ok",
+   "we",
+   "will"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "ok",
+   "we",
+   "do"
+  ]
+ },
+ {
+  "clip": "edacc.test-00008-of-00010-d1aa19b51ad423da-16",
+  "group": "lost",
+  "ref_words": 7,
+  "phone_errors": 2,
+  "ref_first": [
+   "yeah",
+   "i",
+   "know"
+  ],
+  "phone_first": [
+   "i",
+   "know",
+   "why"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "i",
+   "know",
+   "why"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "know"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "yeah",
+   "i",
+   "know"
+  ]
+ },
+ {
+  "clip": "edacc.test-00008-of-00010-d1aa19b51ad423da-31",
+  "group": "lost",
+  "ref_words": 14,
+  "phone_errors": 7,
+  "ref_first": [
+   "it",
+   "is",
+   "it"
+  ],
+  "phone_first": [
+   "it",
+   "pretty",
+   "amazing"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "it",
+   "pretty",
+   "amazing"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "it",
+   "is",
+   "it"
+  ],
+  "errors_1.0": 10,
+  "first_1.0": [
+   "if",
+   "it",
+   "pretty"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-512",
+  "group": "lost",
+  "ref_words": 3,
+  "phone_errors": 3,
+  "ref_first": [
+   "what",
+   "is",
+   "jenga"
+  ],
+  "phone_first": [
+   "anger"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "anger"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "what",
+   "is",
+   "your"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "what",
+   "is",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-634",
+  "group": "lost",
+  "ref_words": 5,
+  "phone_errors": 5,
+  "ref_first": [
+   "mm",
+   "yeah",
+   "that"
+  ],
+  "phone_first": [
+   "it",
+   "was",
+   "change"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "it",
+   "was",
+   "change"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "very",
+   "saint"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-741",
+  "group": "lost",
+  "ref_words": 22,
+  "phone_errors": 5,
+  "ref_first": [
+   "and",
+   "yeah",
+   "once"
+  ],
+  "phone_first": [
+   "yeah",
+   "once",
+   "they"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "yeah",
+   "once",
+   "they"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "and",
+   "yeah",
+   "once"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "and",
+   "yeah",
+   "once"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-758",
+  "group": "lost",
+  "ref_words": 11,
+  "phone_errors": 9,
+  "ref_first": [
+   "yeah",
+   "yeah",
+   "if"
+  ],
+  "phone_first": [
+   "yeah",
+   "if",
+   "yeah"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "yeah",
+   "if",
+   "yeah"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "yeah",
+   "yeah",
+   "if"
+  ],
+  "errors_1.0": 9,
+  "first_1.0": [
+   "yeah",
+   "if",
+   "yeah"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-765",
+  "group": "lost",
+  "ref_words": 17,
+  "phone_errors": 3,
+  "ref_first": [
+   "and",
+   "and",
+   "it"
+  ],
+  "phone_first": [
+   "and",
+   "super",
+   "spicy"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "and",
+   "super",
+   "spicy"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "in",
+   "in",
+   "super"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "and",
+   "super",
+   "spicy"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-767",
+  "group": "lost",
+  "ref_words": 34,
+  "phone_errors": 5,
+  "ref_first": [
+   "no",
+   "no",
+   "no"
+  ],
+  "phone_first": [
+   "no",
+   "no",
+   "it"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "no",
+   "no",
+   "it"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "no",
+   "no",
+   "it"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "no",
+   "no",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-784",
+  "group": "lost",
+  "ref_words": 9,
+  "phone_errors": 4,
+  "ref_first": [
+   "mm",
+   "so",
+   "would"
+  ],
+  "phone_first": [
+   "know",
+   "how",
+   "to"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "know",
+   "how",
+   "to"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "do",
+   "know",
+   "how"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "you",
+   "know",
+   "how"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-794",
+  "group": "lost",
+  "ref_words": 6,
+  "phone_errors": 1,
+  "ref_first": [
+   "like",
+   "grind",
+   "it"
+  ],
+  "phone_first": [
+   "grind",
+   "it",
+   "like"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "grind",
+   "it",
+   "like"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "thanks",
+   "grind",
+   "it"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "grind",
+   "it",
+   "like"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-867",
+  "group": "lost",
+  "ref_words": 8,
+  "phone_errors": 3,
+  "ref_first": [
+   "oh",
+   "that",
+   "is"
+  ],
+  "phone_first": [
+   "that",
+   "said",
+   "that"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "that",
+   "said",
+   "that"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "coal",
+   "bit",
+   "said"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "coal",
+   "bit",
+   "said"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-878",
+  "group": "control",
+  "ref_words": 12,
+  "phone_errors": 1,
+  "ref_first": [
+   "hi",
+   "my",
+   "participant's"
+  ],
+  "phone_first": [
+   "hi",
+   "my",
+   "participant's"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "hi",
+   "my",
+   "participant's"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "hi",
+   "my",
+   "participant"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "hi",
+   "my",
+   "participant"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-452",
+  "group": "control",
+  "ref_words": 22,
+  "phone_errors": 4,
+  "ref_first": [
+   "in",
+   "twenty",
+   "years"
+  ],
+  "phone_first": [
+   "twenty",
+   "years",
+   "too"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "twenty",
+   "years",
+   "too"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "in",
+   "twenty",
+   "years"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "in",
+   "twenty",
+   "years"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-887",
+  "group": "control",
+  "ref_words": 28,
+  "phone_errors": 13,
+  "ref_first": [
+   "mm",
+   "i",
+   "loved"
+  ],
+  "phone_first": [
+   "i",
+   "loved",
+   "tomanjay"
+  ],
+  "errors_0.0": 13,
+  "first_0.0": [
+   "i",
+   "loved",
+   "tomanjay"
+  ],
+  "errors_0.5": 12,
+  "first_0.5": [
+   "i",
+   "loved",
+   "tomanjay"
+  ],
+  "errors_1.0": 11,
+  "first_1.0": [
+   "i",
+   "loved",
+   "tomanjay"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-155",
+  "group": "control",
+  "ref_words": 21,
+  "phone_errors": 9,
+  "ref_first": [
+   "i",
+   "think",
+   "even"
+  ],
+  "phone_first": [
+   "even",
+   "if",
+   "only"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "even",
+   "if",
+   "only"
+  ],
+  "errors_0.5": 10,
+  "first_0.5": [
+   "things",
+   "even",
+   "he"
+  ],
+  "errors_1.0": 10,
+  "first_1.0": [
+   "things",
+   "even",
+   "he"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-868",
+  "group": "control",
+  "ref_words": 20,
+  "phone_errors": 9,
+  "ref_first": [
+   "oh",
+   "i",
+   "saw"
+  ],
+  "phone_first": [
+   "so",
+   "flight",
+   "changed"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "so",
+   "flight",
+   "changed"
+  ],
+  "errors_0.5": 9,
+  "first_0.5": [
+   "always",
+   "so",
+   "flight"
+  ],
+  "errors_1.0": 10,
+  "first_1.0": [
+   "always",
+   "so",
+   "flight"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-315",
+  "group": "control",
+  "ref_words": 22,
+  "phone_errors": 1,
+  "ref_first": [
+   "oh",
+   "yeah",
+   "but"
+  ],
+  "phone_first": [
+   "ah",
+   "yeah",
+   "but"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "ah",
+   "yeah",
+   "but"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "oh",
+   "yeah",
+   "but"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "oh",
+   "yeah",
+   "but"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-868",
+  "group": "control",
+  "ref_words": 29,
+  "phone_errors": 5,
+  "ref_first": [
+   "wow",
+   "that",
+   "is"
+  ],
+  "phone_first": [
+   "that",
+   "is",
+   "good"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "that",
+   "is",
+   "good"
+  ],
+  "errors_0.5": 11,
+  "first_0.5": [
+   "as",
+   "good",
+   "you"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "that",
+   "is",
+   "good"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-276",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 2,
+  "ref_first": [
+   "at",
+   "an",
+   "airport"
+  ],
+  "phone_first": [
+   "on",
+   "airport"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "an",
+   "airport"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "i",
+   "have",
+   "done"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "i",
+   "have",
+   "done"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-280",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-922",
+  "group": "control",
+  "ref_words": 9,
+  "phone_errors": 1,
+  "ref_first": [
+   "uh",
+   "maybe",
+   "some"
+  ],
+  "phone_first": [
+   "ah",
+   "maybe",
+   "some"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "ah",
+   "maybe",
+   "some"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "or",
+   "maybe",
+   "some"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "our",
+   "movies",
+   "and"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-344",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 1,
+  "ref_first": [
+   "still",
+   "read",
+   "them"
+  ],
+  "phone_first": [
+   "read",
+   "them",
+   "to"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "read",
+   "them",
+   "to"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "still",
+   "read",
+   "them"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "still",
+   "read",
+   "them"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-179",
+  "group": "control",
+  "ref_words": 7,
+  "phone_errors": 4,
+  "ref_first": [
+   "aw",
+   "but",
+   "your"
+  ],
+  "phone_first": [
+   "when",
+   "your",
+   "food"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "when",
+   "your",
+   "food"
+  ],
+  "errors_0.5": 7,
+  "first_0.5": [
+   "when",
+   "your",
+   "food"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "when",
+   "your",
+   "food"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-562",
+  "group": "control",
+  "ref_words": 102,
+  "phone_errors": 22,
+  "ref_first": [
+   "yeah",
+   "well",
+   "they"
+  ],
+  "phone_first": [
+   "yeah",
+   "well",
+   "they"
+  ],
+  "errors_0.0": 12,
+  "first_0.0": [
+   "yeah",
+   "well",
+   "they"
+  ],
+  "errors_0.5": 14,
+  "first_0.5": [
+   "yeah",
+   "well",
+   "if"
+  ],
+  "errors_1.0": 11,
+  "first_1.0": [
+   "yeah",
+   "well",
+   "they"
+  ]
+ },
+ {
+  "clip": "edacc.test-00005-of-00010-9c97c4c4c8d01f82-887",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 0,
+  "ref_first": [
+   "all",
+   "right",
+   "we"
+  ],
+  "phone_first": [
+   "all",
+   "right",
+   "we"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "all",
+   "right",
+   "we"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "all",
+   "right",
+   "we"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "all",
+   "right",
+   "we"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-268",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 2,
+  "ref_first": [
+   "what'd",
+   "you",
+   "say"
+  ],
+  "phone_first": [
+   "because",
+   "what",
+   "you"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "because",
+   "what",
+   "you"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "discuss",
+   "what",
+   "you"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "because",
+   "what",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-692",
+  "group": "control",
+  "ref_words": 12,
+  "phone_errors": 4,
+  "ref_first": [
+   "oh",
+   "my",
+   "my"
+  ],
+  "phone_first": [
+   "my",
+   "my",
+   "face"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "my",
+   "my",
+   "face"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "oh",
+   "my",
+   "my"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "oh",
+   "my",
+   "my"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-139",
+  "group": "control",
+  "ref_words": 30,
+  "phone_errors": 8,
+  "ref_first": [
+   "in",
+   "fact",
+   "if"
+  ],
+  "phone_first": [
+   "if",
+   "i",
+   "was"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "if",
+   "i",
+   "was"
+  ],
+  "errors_0.5": 12,
+  "first_0.5": [
+   "but",
+   "if",
+   "i"
+  ],
+  "errors_1.0": 11,
+  "first_1.0": [
+   "but",
+   "if",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-750",
+  "group": "control",
+  "ref_words": 26,
+  "phone_errors": 5,
+  "ref_first": [
+   "let",
+   "us",
+   "see"
+  ],
+  "phone_first": [
+   "see",
+   "this",
+   "one"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "see",
+   "this",
+   "one"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "let",
+   "us",
+   "see"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "let",
+   "us",
+   "see"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-380",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 3,
+  "ref_first": [
+   "oh",
+   "same",
+   "oh"
+  ],
+  "phone_first": [
+   "ok"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "ok"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "yes",
+   "aunt",
+   "ok"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "a",
+   "sam",
+   "ok"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-542",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 5,
+  "ref_first": [
+   "sound",
+   "table",
+   "no"
+  ],
+  "phone_first": [
+   "no",
+   "how",
+   "we"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "no",
+   "how",
+   "we"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "so",
+   "table",
+   "no"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "song",
+   "table",
+   "no"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-224",
+  "group": "control",
+  "ref_words": 17,
+  "phone_errors": 12,
+  "ref_first": [
+   "yeah",
+   "wait",
+   "how"
+  ],
+  "phone_first": [
+   "at",
+   "the",
+   "point"
+  ],
+  "errors_0.0": 12,
+  "first_0.0": [
+   "at",
+   "the",
+   "point"
+  ],
+  "errors_0.5": 12,
+  "first_0.5": [
+   "can",
+   "you",
+   "at"
+  ],
+  "errors_1.0": 10,
+  "first_1.0": [
+   "can",
+   "you",
+   "how"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-193",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "ok"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-125",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "all",
+   "right"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "ok"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "oh"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-458",
+  "group": "control",
+  "ref_words": 16,
+  "phone_errors": 1,
+  "ref_first": [
+   "in",
+   "english",
+   "my"
+  ],
+  "phone_first": [
+   "in",
+   "english",
+   "my"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "in",
+   "english",
+   "my"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "in",
+   "english",
+   "my"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "in",
+   "english",
+   "my"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-690",
+  "group": "control",
+  "ref_words": 20,
+  "phone_errors": 4,
+  "ref_first": [
+   "he",
+   "is",
+   "american"
+  ],
+  "phone_first": [
+   "he",
+   "is",
+   "american"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "he",
+   "is",
+   "american"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "he",
+   "is",
+   "american"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "he",
+   "is",
+   "american"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-758",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-707",
+  "group": "control",
+  "ref_words": 46,
+  "phone_errors": 9,
+  "ref_first": [
+   "yes",
+   "the",
+   "main"
+  ],
+  "phone_first": [
+   "yes",
+   "the",
+   "main"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "yes",
+   "the",
+   "main"
+  ],
+  "errors_0.5": 12,
+  "first_0.5": [
+   "yes",
+   "the",
+   "main"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "yes",
+   "the",
+   "main"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-741",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 7,
+  "ref_first": [
+   "do",
+   "you",
+   "think"
+  ],
+  "phone_first": [
+   "think",
+   "was",
+   "what"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "think",
+   "was",
+   "what"
+  ],
+  "errors_0.5": 7,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "think"
+  ],
+  "errors_1.0": 7,
+  "first_1.0": [
+   "yeah",
+   "you",
+   "think"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-814",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 1,
+  "ref_first": [
+   "my",
+   "worst",
+   "subject"
+  ],
+  "phone_first": [
+   "my",
+   "worst",
+   "subject"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "my",
+   "worst",
+   "subject"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "my",
+   "worst",
+   "subject"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "my",
+   "worst",
+   "subject"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-372",
+  "group": "control",
+  "ref_words": 82,
+  "phone_errors": 11,
+  "ref_first": [
+   "and",
+   "i",
+   "forgot"
+  ],
+  "phone_first": [
+   "i",
+   "forgot",
+   "this"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "i",
+   "forgot",
+   "this"
+  ],
+  "errors_0.5": 9,
+  "first_0.5": [
+   "and",
+   "i",
+   "have"
+  ],
+  "errors_1.0": 11,
+  "first_1.0": [
+   "and",
+   "i",
+   "forgotis"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-542",
+  "group": "control",
+  "ref_words": 29,
+  "phone_errors": 2,
+  "ref_first": [
+   "and",
+   "then",
+   "all"
+  ],
+  "phone_first": [
+   "and",
+   "then",
+   "all"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "and",
+   "then",
+   "all"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "and",
+   "then",
+   "all"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "and",
+   "then",
+   "all"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-885",
+  "group": "control",
+  "ref_words": 99,
+  "phone_errors": 30,
+  "ref_first": [
+   "mm",
+   "there",
+   "are"
+  ],
+  "phone_first": [
+   "there",
+   "are",
+   "so"
+  ],
+  "errors_0.0": 30,
+  "first_0.0": [
+   "there",
+   "are",
+   "so"
+  ],
+  "errors_0.5": 31,
+  "first_0.5": [
+   "there",
+   "are",
+   "so"
+  ],
+  "errors_1.0": 30,
+  "first_1.0": [
+   "there",
+   "are",
+   "so"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-179",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 2,
+  "ref_first": [
+   "this",
+   "is",
+   "french"
+  ],
+  "phone_first": [
+   "this",
+   "is",
+   "ah"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "this",
+   "is",
+   "a"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "as",
+   "this",
+   "is"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "as",
+   "this",
+   "is"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-670",
+  "group": "control",
+  "ref_words": 17,
+  "phone_errors": 17,
+  "ref_first": [
+   "so",
+   "they",
+   "thought"
+  ],
+  "phone_first": [],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "so",
+   "this",
+   "was"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "so",
+   "it",
+   "was"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "so",
+   "this",
+   "was"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-256",
+  "group": "control",
+  "ref_words": 29,
+  "phone_errors": 6,
+  "ref_first": [
+   "my",
+   "favourite",
+   "food"
+  ],
+  "phone_first": [
+   "my",
+   "favourite",
+   "food"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "my",
+   "favourite",
+   "food"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "my",
+   "favourite",
+   "food"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "my",
+   "favourite",
+   "food"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-928",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 5,
+  "ref_first": [
+   "did",
+   "you",
+   "have"
+  ],
+  "phone_first": [
+   "books",
+   "are",
+   "ever"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "books",
+   "are",
+   "ever"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "you",
+   "have",
+   "a"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "you",
+   "have",
+   "a"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-313",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 0,
+  "ref_first": [
+   "and",
+   "of",
+   "like"
+  ],
+  "phone_first": [
+   "and",
+   "of",
+   "like"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "and",
+   "of",
+   "like"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "and",
+   "of",
+   "like"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "and",
+   "of",
+   "like"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-360",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 3,
+  "ref_first": [
+   "requirement"
+  ],
+  "phone_first": [
+   "i",
+   "am",
+   "in"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "i",
+   "am",
+   "in"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "am",
+   "and"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "i",
+   "mean"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-202",
+  "group": "control",
+  "ref_words": 9,
+  "phone_errors": 1,
+  "ref_first": [
+   "we",
+   "would",
+   "star"
+  ],
+  "phone_first": [
+   "we",
+   "would",
+   "start"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "we",
+   "would",
+   "start"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "we",
+   "would",
+   "start"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "we",
+   "would",
+   "start"
+  ]
+ },
+ {
+  "clip": "edacc.test-00008-of-00010-d1aa19b51ad423da-12",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "it",
+   "is"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-148",
+  "group": "control",
+  "ref_words": 9,
+  "phone_errors": 0,
+  "ref_first": [
+   "yeah",
+   "i",
+   "hear"
+  ],
+  "phone_first": [
+   "yeah",
+   "i",
+   "hear"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "yeah",
+   "i",
+   "hear"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "hear"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "yeah",
+   "i",
+   "hear"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-836",
+  "group": "control",
+  "ref_words": 8,
+  "phone_errors": 6,
+  "ref_first": [
+   "but",
+   "it",
+   "has"
+  ],
+  "phone_first": [
+   "outcomes",
+   "you",
+   "know"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "outcomes",
+   "you",
+   "know"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "outcomes",
+   "you",
+   "know"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "outcomes",
+   "you",
+   "know"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-541",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "uh",
+   "huh"
+  ],
+  "phone_first": [
+   "and"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "and"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "and"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "and"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-431",
+  "group": "control",
+  "ref_words": 7,
+  "phone_errors": 6,
+  "ref_first": [
+   "yes",
+   "and",
+   "they"
+  ],
+  "phone_first": [
+   "jungle"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "jungle"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "definitely",
+   "jungle"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "definitely",
+   "jungle"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-338",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 0,
+  "ref_first": [
+   "sounds",
+   "dangerous"
+  ],
+  "phone_first": [
+   "sounds",
+   "dangerous"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "sounds",
+   "dangerous"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "sounds",
+   "dangerous"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "sounds",
+   "dangerous"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-239",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 0,
+  "ref_first": [
+   "how",
+   "do",
+   "you"
+  ],
+  "phone_first": [
+   "how",
+   "do",
+   "you"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "how",
+   "do",
+   "you"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "i",
+   "feel",
+   "about"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "how",
+   "do",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-749",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-71",
+  "group": "control",
+  "ref_words": 8,
+  "phone_errors": 7,
+  "ref_first": [
+   "all",
+   "their",
+   "code"
+  ],
+  "phone_first": [
+   "footnames",
+   "for",
+   "that"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "footnames",
+   "approved",
+   "for"
+  ],
+  "errors_0.5": 7,
+  "first_0.5": [
+   "quitonym",
+   "swapping",
+   "for"
+  ],
+  "errors_1.0": 7,
+  "first_1.0": [
+   "quit",
+   "name",
+   "swapped"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-846",
+  "group": "control",
+  "ref_words": 9,
+  "phone_errors": 6,
+  "ref_first": [
+   "mm",
+   "hmm",
+   "mm"
+  ],
+  "phone_first": [
+   "it",
+   "is",
+   "a"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "it",
+   "is",
+   "a"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "it",
+   "is",
+   "a"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "it",
+   "is",
+   "a"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-408",
+  "group": "control",
+  "ref_words": 67,
+  "phone_errors": 15,
+  "ref_first": [
+   "i",
+   "also",
+   "really"
+  ],
+  "phone_first": [
+   "sorry",
+   "liked",
+   "chicken"
+  ],
+  "errors_0.0": 17,
+  "first_0.0": [
+   "sorry",
+   "liked",
+   "chicken"
+  ],
+  "errors_0.5": 23,
+  "first_0.5": [
+   "how",
+   "sorry",
+   "liked"
+  ],
+  "errors_1.0": 19,
+  "first_1.0": [
+   "a",
+   "sorry",
+   "liked"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-920",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 13,
+  "ref_first": [
+   "oh",
+   "yeah",
+   "uh"
+  ],
+  "phone_first": [
+   "and",
+   "you",
+   "i"
+  ],
+  "errors_0.0": 13,
+  "first_0.0": [
+   "and",
+   "you",
+   "i"
+  ],
+  "errors_0.5": 15,
+  "first_0.5": [
+   "at",
+   "under",
+   "you"
+  ],
+  "errors_1.0": 14,
+  "first_1.0": [
+   "and",
+   "you",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-263",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 2,
+  "ref_first": [
+   "oh",
+   "i",
+   "am"
+  ],
+  "phone_first": [
+   "i",
+   "am",
+   "so"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "i",
+   "am",
+   "so"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "i",
+   "am",
+   "so"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "i",
+   "was",
+   "so"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-773",
+  "group": "control",
+  "ref_words": 13,
+  "phone_errors": 4,
+  "ref_first": [
+   "he",
+   "just",
+   "wants"
+  ],
+  "phone_first": [
+   "that",
+   "is",
+   "on"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "that",
+   "is",
+   "on"
+  ],
+  "errors_0.5": 7,
+  "first_0.5": [
+   "the",
+   "best",
+   "one"
+  ],
+  "errors_1.0": 7,
+  "first_1.0": [
+   "become",
+   "in",
+   "food"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-301",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "swahili"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "say"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "say"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-841",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 0,
+  "ref_first": [
+   "why",
+   "the",
+   "the"
+  ],
+  "phone_first": [
+   "why",
+   "the",
+   "the"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "why",
+   "the",
+   "the"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "why",
+   "the",
+   "the"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "why",
+   "the",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-12",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [
+   "yeah"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "yeah"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-423",
+  "group": "control",
+  "ref_words": 0,
+  "phone_errors": 0,
+  "ref_first": [],
+  "phone_first": [],
+  "errors_0.0": 0,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "that",
+   "i"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "that",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-403",
+  "group": "control",
+  "ref_words": 9,
+  "phone_errors": 0,
+  "ref_first": [
+   "but",
+   "at",
+   "least"
+  ],
+  "phone_first": [
+   "but",
+   "at",
+   "least"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "but",
+   "at",
+   "least"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "but",
+   "at",
+   "least"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "but",
+   "at",
+   "least"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-248",
+  "group": "control",
+  "ref_words": 19,
+  "phone_errors": 1,
+  "ref_first": [
+   "maybe",
+   "uh",
+   "do"
+  ],
+  "phone_first": [
+   "maybe",
+   "do",
+   "you"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "maybe",
+   "do",
+   "you"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "maybe",
+   "do",
+   "you"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "maybe",
+   "do",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-327",
+  "group": "control",
+  "ref_words": 16,
+  "phone_errors": 4,
+  "ref_first": [
+   "can",
+   "we",
+   "classify"
+  ],
+  "phone_first": [
+   "can",
+   "we",
+   "classify"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "can",
+   "we",
+   "classify"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "can",
+   "we",
+   "classify"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "can",
+   "we",
+   "classify"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-749",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 6,
+  "ref_first": [
+   "but",
+   "i",
+   "love"
+  ],
+  "phone_first": [
+   "but",
+   "i",
+   "love"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "but",
+   "i",
+   "love"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "but",
+   "i",
+   "love"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "but",
+   "i",
+   "love"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-894",
+  "group": "control",
+  "ref_words": 18,
+  "phone_errors": 7,
+  "ref_first": [
+   "well",
+   "then",
+   "i"
+  ],
+  "phone_first": [
+   "yeah",
+   "then",
+   "i"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "yeah",
+   "then",
+   "i"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "then",
+   "i",
+   "then"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "yeah",
+   "then",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00008-of-00010-d1aa19b51ad423da-6",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 5,
+  "ref_first": [
+   "yeah",
+   "so",
+   "i"
+  ],
+  "phone_first": [
+   "yeah",
+   "it",
+   "is"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "yeah",
+   "it",
+   "is"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "thought"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "yeah",
+   "thought",
+   "that"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-526",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 1,
+  "ref_first": [
+   "uh",
+   "germany"
+  ],
+  "phone_first": [
+   "germany"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "germany"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "germany"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "germany"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-1",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 1,
+  "ref_first": [
+   "and",
+   "that",
+   "is"
+  ],
+  "phone_first": [
+   "that",
+   "is",
+   "about"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "that",
+   "is",
+   "about"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "that",
+   "is",
+   "about"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "that",
+   "is",
+   "about"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-486",
+  "group": "control",
+  "ref_words": 67,
+  "phone_errors": 17,
+  "ref_first": [
+   "i",
+   "dunno",
+   "i"
+  ],
+  "phone_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.0": 18,
+  "first_0.0": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.5": 14,
+  "first_0.5": [
+   "i",
+   "dunno",
+   "i"
+  ],
+  "errors_1.0": 14,
+  "first_1.0": [
+   "i",
+   "dunno",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-739",
+  "group": "control",
+  "ref_words": 22,
+  "phone_errors": 0,
+  "ref_first": [
+   "and",
+   "then",
+   "yeah"
+  ],
+  "phone_first": [
+   "and",
+   "then",
+   "yeah"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "and",
+   "then",
+   "yeah"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "and",
+   "then",
+   "yeah"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "and",
+   "then",
+   "yeah"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-37",
+  "group": "control",
+  "ref_words": 22,
+  "phone_errors": 2,
+  "ref_first": [
+   "that",
+   "did",
+   "not"
+  ],
+  "phone_first": [
+   "that",
+   "did",
+   "not"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "that",
+   "did",
+   "not"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "that",
+   "did",
+   "not"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "that",
+   "did",
+   "not"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-47",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 4,
+  "ref_first": [
+   "um",
+   "break",
+   "the"
+  ],
+  "phone_first": [
+   "and",
+   "break",
+   "that"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "and",
+   "break",
+   "that"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "and",
+   "break",
+   "the"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "and",
+   "break",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-419",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "up"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-261",
+  "group": "control",
+  "ref_words": 7,
+  "phone_errors": 6,
+  "ref_first": [
+   "ok",
+   "so",
+   "have"
+  ],
+  "phone_first": [
+   "samien",
+   "to",
+   "edinburgh"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "samien",
+   "to",
+   "edinburgh"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "samined",
+   "to",
+   "edinburgh"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "sambing",
+   "to",
+   "edinburgh"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-35",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "all",
+   "right"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "next"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "next"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-909",
+  "group": "control",
+  "ref_words": 0,
+  "phone_errors": 0,
+  "ref_first": [],
+  "phone_first": [],
+  "errors_0.0": 0,
+  "first_0.0": [],
+  "errors_0.5": 0,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "and"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-596",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 1,
+  "ref_first": [
+   "when",
+   "i",
+   "was"
+  ],
+  "phone_first": [
+   "i",
+   "was",
+   "growing"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "i",
+   "was",
+   "growing"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "i",
+   "was",
+   "growing"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "i",
+   "was",
+   "growing"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-821",
+  "group": "control",
+  "ref_words": 24,
+  "phone_errors": 11,
+  "ref_first": [
+   "among",
+   "us",
+   "is"
+  ],
+  "phone_first": [
+   "among",
+   "us",
+   "is"
+  ],
+  "errors_0.0": 12,
+  "first_0.0": [
+   "among",
+   "us",
+   "is"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "among",
+   "us",
+   "is"
+  ],
+  "errors_1.0": 9,
+  "first_1.0": [
+   "among",
+   "us",
+   "is"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-30",
+  "group": "control",
+  "ref_words": 37,
+  "phone_errors": 11,
+  "ref_first": [
+   "basketball",
+   "as",
+   "well"
+  ],
+  "phone_first": [
+   "all",
+   "as",
+   "well"
+  ],
+  "errors_0.0": 12,
+  "first_0.0": [
+   "all",
+   "as",
+   "well"
+  ],
+  "errors_0.5": 12,
+  "first_0.5": [
+   "all",
+   "it",
+   "is"
+  ],
+  "errors_1.0": 11,
+  "first_1.0": [
+   "it",
+   "all",
+   "as"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-579",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "hmm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-82",
+  "group": "control",
+  "ref_words": 0,
+  "phone_errors": 0,
+  "ref_first": [],
+  "phone_first": [],
+  "errors_0.0": 0,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "something",
+   "else"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "everything",
+   "else"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-534",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 10,
+  "ref_first": [
+   "uh",
+   "some",
+   "topics"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "some",
+   "topics",
+   "yes"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "yeah",
+   "some",
+   "topics"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "some",
+   "topics",
+   "yes"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-547",
+  "group": "control",
+  "ref_words": 20,
+  "phone_errors": 14,
+  "ref_first": [
+   "is",
+   "it",
+   "uh"
+  ],
+  "phone_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.0": 14,
+  "first_0.0": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.5": 13,
+  "first_0.5": [
+   "it",
+   "did",
+   "mf"
+  ],
+  "errors_1.0": 14,
+  "first_1.0": [
+   "did",
+   "but",
+   "in"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-279",
+  "group": "control",
+  "ref_words": 51,
+  "phone_errors": 18,
+  "ref_first": [
+   "it",
+   "is",
+   "really"
+  ],
+  "phone_first": [
+   "it",
+   "is",
+   "really"
+  ],
+  "errors_0.0": 18,
+  "first_0.0": [
+   "it",
+   "is",
+   "really"
+  ],
+  "errors_0.5": 20,
+  "first_0.5": [
+   "it",
+   "is",
+   "really"
+  ],
+  "errors_1.0": 18,
+  "first_1.0": [
+   "it",
+   "is",
+   "really"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-12",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-464",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 1,
+  "ref_first": [
+   "so",
+   "it",
+   "is"
+  ],
+  "phone_first": [
+   "it",
+   "is",
+   "good"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "it",
+   "is",
+   "good"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "sounds",
+   "good"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "sounds",
+   "good"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-882",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-485",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 0,
+  "ref_first": [
+   "exactly",
+   "a",
+   "thief"
+  ],
+  "phone_first": [
+   "exactly",
+   "a",
+   "thief"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "exactly",
+   "a",
+   "thief"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "exactly",
+   "at",
+   "the"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "exactly",
+   "at",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-468",
+  "group": "control",
+  "ref_words": 35,
+  "phone_errors": 5,
+  "ref_first": [
+   "i",
+   "think",
+   "it"
+  ],
+  "phone_first": [
+   "i",
+   "think",
+   "it"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "i",
+   "think",
+   "it"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "i",
+   "think",
+   "it"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "i",
+   "think",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-10",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 3,
+  "ref_first": [
+   "uh",
+   "stom",
+   "stomach"
+  ],
+  "phone_first": [
+   "stop",
+   "stomach",
+   "stomach"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "stop",
+   "stomach",
+   "stomach"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "stump",
+   "stomach",
+   "stomach"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "i",
+   "stump",
+   "stomach"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-380",
+  "group": "control",
+  "ref_words": 23,
+  "phone_errors": 4,
+  "ref_first": [
+   "and",
+   "and",
+   "my"
+  ],
+  "phone_first": [
+   "and",
+   "and",
+   "my"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "and",
+   "and",
+   "my"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "and",
+   "and",
+   "my"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "and",
+   "and",
+   "my"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-377",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 3,
+  "ref_first": [
+   "a",
+   "contraction"
+  ],
+  "phone_first": [
+   "i",
+   "can",
+   "attraction"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "like",
+   "a",
+   "traction"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "i",
+   "could",
+   "attraction"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "i",
+   "contraction"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-294",
+  "group": "control",
+  "ref_words": 15,
+  "phone_errors": 5,
+  "ref_first": [
+   "mood",
+   "right",
+   "and"
+  ],
+  "phone_first": [
+   "and",
+   "i",
+   "have"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "and",
+   "i",
+   "have"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "good",
+   "and",
+   "i"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "wood",
+   "rag",
+   "and"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-31",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-259",
+  "group": "control",
+  "ref_words": 35,
+  "phone_errors": 7,
+  "ref_first": [
+   "no",
+   "really",
+   "it"
+  ],
+  "phone_first": [
+   "it",
+   "is",
+   "a"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "it",
+   "is",
+   "a"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "no",
+   "it",
+   "is"
+  ],
+  "errors_1.0": 11,
+  "first_1.0": [
+   "nearly",
+   "it",
+   "is"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-195",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 5,
+  "ref_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "phone_first": [
+   "like"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "like"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "diagnosed"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-785",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 2,
+  "ref_first": [
+   "everyone",
+   "everyone",
+   "in"
+  ],
+  "phone_first": [
+   "everyone",
+   "everyone",
+   "in"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "everyone",
+   "everyone",
+   "in"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "everyone",
+   "everyone",
+   "in"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "everyone",
+   "everyone",
+   "in"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-829",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "that",
+   "is"
+  ],
+  "phone_first": [
+   "at",
+   "least"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "at",
+   "least"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "but",
+   "this",
+   "big"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "but",
+   "this",
+   "big"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-403",
+  "group": "control",
+  "ref_words": 29,
+  "phone_errors": 9,
+  "ref_first": [
+   "that",
+   "is",
+   "what"
+  ],
+  "phone_first": [
+   "but",
+   "when",
+   "i"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "but",
+   "when",
+   "i"
+  ],
+  "errors_0.5": 10,
+  "first_0.5": [
+   "it",
+   "is",
+   "about"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "it",
+   "is",
+   "about"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-291",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 1,
+  "ref_first": [
+   "no",
+   "you"
+  ],
+  "phone_first": [
+   "no"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "no"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "you"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "no"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-404",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 1,
+  "ref_first": [
+   "the",
+   "five",
+   "minute"
+  ],
+  "phone_first": [
+   "and",
+   "five",
+   "minute"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "and",
+   "five",
+   "minute"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "than",
+   "five",
+   "minute"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "less",
+   "than",
+   "five"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-614",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 1,
+  "ref_first": [
+   "or",
+   "something"
+  ],
+  "phone_first": [
+   "something"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "something"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "something"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "or",
+   "something"
+  ]
+ },
+ {
+  "clip": "edacc.test-00005-of-00010-9c97c4c4c8d01f82-161",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 4,
+  "ref_first": [
+   "thank",
+   "you",
+   "thank"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "you",
+   "thank",
+   "you"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "thank",
+   "you",
+   "thank"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "thank",
+   "you",
+   "thank"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-405",
+  "group": "control",
+  "ref_words": 13,
+  "phone_errors": 2,
+  "ref_first": [
+   "well",
+   "i",
+   "still"
+  ],
+  "phone_first": [
+   "i",
+   "still",
+   "like"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "i",
+   "still",
+   "like"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "i",
+   "still",
+   "like"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "i",
+   "still",
+   "like"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-436",
+  "group": "control",
+  "ref_words": 8,
+  "phone_errors": 0,
+  "ref_first": [
+   "read",
+   "and",
+   "in"
+  ],
+  "phone_first": [
+   "read",
+   "and",
+   "in"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "read",
+   "and",
+   "in"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "read",
+   "and",
+   "in"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "read",
+   "and",
+   "in"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-716",
+  "group": "control",
+  "ref_words": 89,
+  "phone_errors": 19,
+  "ref_first": [
+   "no",
+   "no",
+   "it"
+  ],
+  "phone_first": [
+   "have",
+   "to",
+   "think"
+  ],
+  "errors_0.0": 17,
+  "first_0.0": [
+   "have",
+   "to",
+   "think"
+  ],
+  "errors_0.5": 18,
+  "first_0.5": [
+   "the",
+   "the",
+   "chances"
+  ],
+  "errors_1.0": 18,
+  "first_1.0": [
+   "no",
+   "not",
+   "to"
+  ]
+ },
+ {
+  "clip": "edacc.test-00005-of-00010-9c97c4c4c8d01f82-163",
+  "group": "control",
+  "ref_words": 8,
+  "phone_errors": 0,
+  "ref_first": [
+   "thank",
+   "you",
+   "thank"
+  ],
+  "phone_first": [
+   "thank",
+   "you",
+   "thank"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "thank",
+   "you",
+   "thank"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "thank",
+   "you",
+   "thank"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "thank",
+   "you",
+   "thank"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-730",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "uh",
+   "huh"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "o"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-273",
+  "group": "control",
+  "ref_words": 8,
+  "phone_errors": 8,
+  "ref_first": [
+   "i",
+   "mean",
+   "like"
+  ],
+  "phone_first": [],
+  "errors_0.0": 8,
+  "first_0.0": [],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "implementing"
+  ],
+  "errors_1.0": 7,
+  "first_1.0": [
+   "the",
+   "men",
+   "then"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-221",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 0,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [
+   "yeah"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "yeah"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "yeah"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-406",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 0,
+  "ref_first": [
+   "tiny",
+   "tiny"
+  ],
+  "phone_first": [
+   "tiny",
+   "tiny"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "tiny",
+   "tiny"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "tiny",
+   "tiny"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "tiny",
+   "tiny"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-263",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "creedence"
+  ],
+  "phone_first": [
+   "that"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "that"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "prevent"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "present"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-54",
+  "group": "control",
+  "ref_words": 24,
+  "phone_errors": 4,
+  "ref_first": [
+   "and",
+   "you",
+   "always"
+  ],
+  "phone_first": [
+   "you",
+   "always",
+   "can"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "you",
+   "always",
+   "can"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "and",
+   "you",
+   "always"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "and",
+   "you",
+   "always"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-542",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "ah",
+   "ok"
+  ],
+  "phone_first": [
+   "um"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "um"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "um"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "um"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-878",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "what"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-869",
+  "group": "control",
+  "ref_words": 12,
+  "phone_errors": 3,
+  "ref_first": [
+   "yeah",
+   "i",
+   "think"
+  ],
+  "phone_first": [
+   "yeah",
+   "i",
+   "think"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "yeah",
+   "i",
+   "think"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "think"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "yeah",
+   "i",
+   "think"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-459",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 3,
+  "ref_first": [
+   "not",
+   "another",
+   "degree"
+  ],
+  "phone_first": [
+   "again"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "again"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "again"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-715",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 2,
+  "ref_first": [
+   "because",
+   "um",
+   "some"
+  ],
+  "phone_first": [
+   "was",
+   "um",
+   "some"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "was",
+   "um",
+   "some"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "those",
+   "um",
+   "some"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "those",
+   "um",
+   "some"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-653",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "mm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "and"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "and"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-307",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 0,
+  "ref_first": [
+   "not",
+   "enough"
+  ],
+  "phone_first": [
+   "not",
+   "enough"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "none",
+   "of",
+   "us"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "not",
+   "enough"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "it",
+   "is",
+   "not"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-368",
+  "group": "control",
+  "ref_words": 55,
+  "phone_errors": 18,
+  "ref_first": [
+   "several",
+   "women",
+   "had"
+  ],
+  "phone_first": [
+   "several",
+   "women",
+   "had"
+  ],
+  "errors_0.0": 18,
+  "first_0.0": [
+   "several",
+   "women",
+   "had"
+  ],
+  "errors_0.5": 13,
+  "first_0.5": [
+   "several",
+   "women",
+   "had"
+  ],
+  "errors_1.0": 15,
+  "first_1.0": [
+   "several",
+   "women",
+   "had"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-254",
+  "group": "control",
+  "ref_words": 21,
+  "phone_errors": 5,
+  "ref_first": [
+   "i",
+   "want",
+   "to"
+  ],
+  "phone_first": [
+   "monetary",
+   "learning",
+   "like"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "monetary",
+   "learning",
+   "like"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "infortary",
+   "learning",
+   "like"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "i",
+   "want",
+   "to"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-415",
+  "group": "control",
+  "ref_words": 23,
+  "phone_errors": 7,
+  "ref_first": [
+   "and",
+   "you",
+   "are"
+  ],
+  "phone_first": [
+   "and",
+   "you",
+   "are"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "and",
+   "you",
+   "are"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "and",
+   "you",
+   "are"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "and",
+   "you",
+   "are"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-444",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 0,
+  "ref_first": [
+   "yeah",
+   "he",
+   "wants"
+  ],
+  "phone_first": [
+   "yeah",
+   "he",
+   "wants"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "yeah",
+   "he",
+   "wants"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah",
+   "he",
+   "wants"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "yeah",
+   "he",
+   "wants"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-130",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 2,
+  "ref_first": [
+   "balanced",
+   "diet",
+   "yeah"
+  ],
+  "phone_first": [
+   "valleys",
+   "died",
+   "yeah"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "valleys",
+   "died",
+   "yeah"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "the",
+   "valleys",
+   "died"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "valleys",
+   "died",
+   "yeah"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-757",
+  "group": "control",
+  "ref_words": 15,
+  "phone_errors": 4,
+  "ref_first": [
+   "there",
+   "is",
+   "a"
+  ],
+  "phone_first": [
+   "there",
+   "is",
+   "a"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "there",
+   "is",
+   "a"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "there",
+   "is",
+   "a"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "there",
+   "is",
+   "a"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-484",
+  "group": "control",
+  "ref_words": 34,
+  "phone_errors": 1,
+  "ref_first": [
+   "um",
+   "well",
+   "believe"
+  ],
+  "phone_first": [
+   "um",
+   "well",
+   "believe"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "um",
+   "well",
+   "believe"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "some",
+   "well",
+   "believe"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "come",
+   "well",
+   "believe"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-121",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 4,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [
+   "and",
+   "i",
+   "am"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "and",
+   "i",
+   "am"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-323",
+  "group": "control",
+  "ref_words": 93,
+  "phone_errors": 16,
+  "ref_first": [
+   "hmm",
+   "well",
+   "i"
+  ],
+  "phone_first": [
+   "well",
+   "i",
+   "think"
+  ],
+  "errors_0.0": 16,
+  "first_0.0": [
+   "well",
+   "i",
+   "think"
+  ],
+  "errors_0.5": 23,
+  "first_0.5": [
+   "well",
+   "a",
+   "thing"
+  ],
+  "errors_1.0": 20,
+  "first_1.0": [
+   "well",
+   "a",
+   "thing"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-264",
+  "group": "control",
+  "ref_words": 83,
+  "phone_errors": 16,
+  "ref_first": [
+   "i",
+   "liked",
+   "the"
+  ],
+  "phone_first": [
+   "like",
+   "that",
+   "it"
+  ],
+  "errors_0.0": 17,
+  "first_0.0": [
+   "like",
+   "that",
+   "it"
+  ],
+  "errors_0.5": 11,
+  "first_0.5": [
+   "i",
+   "like",
+   "the"
+  ],
+  "errors_1.0": 13,
+  "first_1.0": [
+   "i",
+   "like",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-9",
+  "group": "control",
+  "ref_words": 13,
+  "phone_errors": 8,
+  "ref_first": [
+   "uh",
+   "that",
+   "is"
+  ],
+  "phone_first": [
+   "that",
+   "is",
+   "american"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "that",
+   "is",
+   "american"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "that",
+   "is",
+   "american"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "that",
+   "is",
+   "american"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-505",
+  "group": "control",
+  "ref_words": 36,
+  "phone_errors": 10,
+  "ref_first": [
+   "it",
+   "is",
+   "a"
+  ],
+  "phone_first": [
+   "a",
+   "lot",
+   "of"
+  ],
+  "errors_0.0": 10,
+  "first_0.0": [
+   "a",
+   "lot",
+   "of"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "it",
+   "is",
+   "a"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "it",
+   "is",
+   "a"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-93",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 0,
+  "ref_first": [
+   "supermarkets",
+   "are",
+   "nice"
+  ],
+  "phone_first": [
+   "supermarkets",
+   "are",
+   "nice"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "supermarkets",
+   "are",
+   "nice"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "supermarkets",
+   "are",
+   "nice"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "supermarket",
+   "surners"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-653",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 5,
+  "ref_first": [
+   "did",
+   "you",
+   "call"
+  ],
+  "phone_first": [
+   "in",
+   "french"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "in",
+   "french"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "as",
+   "in",
+   "french"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "to",
+   "french"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-37",
+  "group": "control",
+  "ref_words": 19,
+  "phone_errors": 6,
+  "ref_first": [
+   "and",
+   "stuff",
+   "and"
+  ],
+  "phone_first": [
+   "and",
+   "death",
+   "and"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "and",
+   "stuff",
+   "and"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "and",
+   "stuff",
+   "and"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "and",
+   "stuff",
+   "and"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-502",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "ok"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-42",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "holy",
+   "crap"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "polygrap"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "polygrap"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-1",
+  "group": "control",
+  "ref_words": 7,
+  "phone_errors": 4,
+  "ref_first": [
+   "the",
+   "the",
+   "the"
+  ],
+  "phone_first": [
+   "that",
+   "i",
+   "have"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "that",
+   "i",
+   "have"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "that",
+   "is",
+   "out"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "that",
+   "i",
+   "forbid"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-437",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 0,
+  "ref_first": [
+   "and",
+   "a",
+   "rabbit"
+  ],
+  "phone_first": [
+   "and",
+   "a",
+   "rabbit"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "and",
+   "a",
+   "rabbit"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "and",
+   "a",
+   "rabbit"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "and",
+   "a",
+   "rabbit"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-341",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-504",
+  "group": "control",
+  "ref_words": 38,
+  "phone_errors": 6,
+  "ref_first": [
+   "yeah",
+   "yeah",
+   "yeah"
+  ],
+  "phone_first": [
+   "a",
+   "kind",
+   "of"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "a",
+   "kind",
+   "of"
+  ],
+  "errors_0.5": 6,
+  "first_0.5": [
+   "a",
+   "kind",
+   "of"
+  ],
+  "errors_1.0": 7,
+  "first_1.0": [
+   "a",
+   "kind",
+   "of"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-353",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 4,
+  "ref_first": [
+   "i",
+   "know",
+   "that"
+  ],
+  "phone_first": [],
+  "errors_0.0": 4,
+  "first_0.0": [],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "and",
+   "i",
+   "like"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-239",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 0,
+  "ref_first": [
+   "yeah",
+   "i",
+   "can"
+  ],
+  "phone_first": [
+   "yeah",
+   "i",
+   "can"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "yeah",
+   "i",
+   "can"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "can"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "yeah",
+   "i",
+   "can"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-420",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 1,
+  "ref_first": [
+   "lucky",
+   "you"
+  ],
+  "phone_first": [
+   "thank",
+   "you"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "thank",
+   "you"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "thank",
+   "you"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "thank",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-6",
+  "group": "control",
+  "ref_words": 80,
+  "phone_errors": 12,
+  "ref_first": [
+   "well",
+   "i",
+   "just"
+  ],
+  "phone_first": [
+   "i",
+   "just",
+   "i"
+  ],
+  "errors_0.0": 12,
+  "first_0.0": [
+   "i",
+   "just",
+   "i"
+  ],
+  "errors_0.5": 12,
+  "first_0.5": [
+   "wait",
+   "against",
+   "i"
+  ],
+  "errors_1.0": 15,
+  "first_1.0": [
+   "why",
+   "did",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-24",
+  "group": "control",
+  "ref_words": 17,
+  "phone_errors": 7,
+  "ref_first": [
+   "i",
+   "am",
+   "going"
+  ],
+  "phone_first": [
+   "i",
+   "am",
+   "going"
+  ],
+  "errors_0.0": 7,
+  "first_0.0": [
+   "i",
+   "am",
+   "going"
+  ],
+  "errors_0.5": 9,
+  "first_0.5": [
+   "ok",
+   "i",
+   "am"
+  ],
+  "errors_1.0": 9,
+  "first_1.0": [
+   "ok",
+   "i",
+   "want"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-411",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [
+   "it"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "it"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "it"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-398",
+  "group": "control",
+  "ref_words": 43,
+  "phone_errors": 6,
+  "ref_first": [
+   "the",
+   "strength",
+   "the"
+  ],
+  "phone_first": [
+   "strength",
+   "the",
+   "stranger"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "strength",
+   "the",
+   "stranger"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "the",
+   "strange",
+   "the"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "the",
+   "strength",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-556",
+  "group": "control",
+  "ref_words": 8,
+  "phone_errors": 4,
+  "ref_first": [
+   "they",
+   "have",
+   "to"
+  ],
+  "phone_first": [
+   "yet",
+   "close",
+   "to"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "yet",
+   "close",
+   "to"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "yet",
+   "close",
+   "to"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "yet",
+   "close",
+   "to"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-56",
+  "group": "control",
+  "ref_words": 0,
+  "phone_errors": 0,
+  "ref_first": [],
+  "phone_first": [],
+  "errors_0.0": 0,
+  "first_0.0": [],
+  "errors_0.5": 0,
+  "first_0.5": [],
+  "errors_1.0": 0,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00008-of-00010-d1aa19b51ad423da-37",
+  "group": "control",
+  "ref_words": 12,
+  "phone_errors": 6,
+  "ref_first": [
+   "well",
+   "and",
+   "all"
+  ],
+  "phone_first": [
+   "well",
+   "and",
+   "while"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "well",
+   "and",
+   "while"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "well",
+   "and",
+   "while"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "well",
+   "and",
+   "while"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-74",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [
+   "as"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "as"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "i",
+   "think"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "yeah",
+   "i",
+   "think"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-45",
+  "group": "control",
+  "ref_words": 24,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah",
+   "but",
+   "you"
+  ],
+  "phone_first": [
+   "yeah",
+   "but",
+   "you"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "yeah",
+   "but",
+   "you"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "yeah",
+   "but",
+   "you"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "yeah",
+   "but",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-576",
+  "group": "control",
+  "ref_words": 16,
+  "phone_errors": 1,
+  "ref_first": [
+   "i",
+   "think",
+   "we"
+  ],
+  "phone_first": [
+   "i",
+   "think",
+   "we"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "i",
+   "think",
+   "we"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "i",
+   "think",
+   "we"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "i",
+   "think",
+   "we"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-291",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-445",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "wow"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-519",
+  "group": "control",
+  "ref_words": 27,
+  "phone_errors": 2,
+  "ref_first": [
+   "plastic",
+   "sticks",
+   "they"
+  ],
+  "phone_first": [
+   "plastic",
+   "sticks",
+   "they"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "plastic",
+   "sticks",
+   "they"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "plastic",
+   "sticks",
+   "they"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "plastic",
+   "sticks",
+   "their"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-398",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "i",
+   "i"
+  ],
+  "phone_first": [
+   "let",
+   "us"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "let",
+   "us"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "the",
+   "one",
+   "that"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "one",
+   "that",
+   "is"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-276",
+  "group": "control",
+  "ref_words": 9,
+  "phone_errors": 5,
+  "ref_first": [
+   "mm",
+   "hmm",
+   "we"
+  ],
+  "phone_first": [
+   "we",
+   "have",
+   "someone"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "we",
+   "have",
+   "someone"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "we",
+   "have",
+   "someone"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "we",
+   "have",
+   "someone"
+  ]
+ },
+ {
+  "clip": "edacc.test-00005-of-00010-9c97c4c4c8d01f82-133",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "really"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "however"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-466",
+  "group": "control",
+  "ref_words": 16,
+  "phone_errors": 9,
+  "ref_first": [
+   "ok",
+   "because",
+   "the"
+  ],
+  "phone_first": [
+   "ok",
+   "because",
+   "you"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "ok",
+   "because",
+   "you"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "ok",
+   "because",
+   "you"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "ok",
+   "because",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-885",
+  "group": "control",
+  "ref_words": 15,
+  "phone_errors": 4,
+  "ref_first": [
+   "the",
+   "previous",
+   "one"
+  ],
+  "phone_first": [
+   "previous",
+   "one",
+   "and"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "previous",
+   "one",
+   "and"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "the",
+   "previous",
+   "one"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "the",
+   "previous",
+   "one"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-828",
+  "group": "control",
+  "ref_words": 22,
+  "phone_errors": 15,
+  "ref_first": [
+   "yeah",
+   "i",
+   "no"
+  ],
+  "phone_first": [
+   "and",
+   "i",
+   "said"
+  ],
+  "errors_0.0": 15,
+  "first_0.0": [
+   "and",
+   "i",
+   "said"
+  ],
+  "errors_0.5": 15,
+  "first_0.5": [
+   "and",
+   "i",
+   "said"
+  ],
+  "errors_1.0": 17,
+  "first_1.0": [
+   "then",
+   "law",
+   "says"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-575",
+  "group": "control",
+  "ref_words": 83,
+  "phone_errors": 29,
+  "ref_first": [
+   "and",
+   "glasgow",
+   "was"
+  ],
+  "phone_first": [
+   "was",
+   "really",
+   "really"
+  ],
+  "errors_0.0": 29,
+  "first_0.0": [
+   "was",
+   "really",
+   "really"
+  ],
+  "errors_0.5": 33,
+  "first_0.5": [
+   "was",
+   "really",
+   "really"
+  ],
+  "errors_1.0": 28,
+  "first_1.0": [
+   "what",
+   "really",
+   "really"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-689",
+  "group": "control",
+  "ref_words": 10,
+  "phone_errors": 6,
+  "ref_first": [
+   "yeah",
+   "so",
+   "that"
+  ],
+  "phone_first": [
+   "that",
+   "those",
+   "like"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "that",
+   "those",
+   "like"
+  ],
+  "errors_0.5": 7,
+  "first_0.5": [
+   "and",
+   "those",
+   "like"
+  ],
+  "errors_1.0": 7,
+  "first_1.0": [
+   "those",
+   "like",
+   "oh"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-271",
+  "group": "control",
+  "ref_words": 36,
+  "phone_errors": 9,
+  "ref_first": [
+   "uh",
+   "it",
+   "is"
+  ],
+  "phone_first": [
+   "very",
+   "familiar",
+   "it"
+  ],
+  "errors_0.0": 9,
+  "first_0.0": [
+   "very",
+   "familiar",
+   "it"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "it",
+   "is",
+   "very"
+  ],
+  "errors_1.0": 6,
+  "first_1.0": [
+   "it",
+   "is",
+   "very"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-213",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 1,
+  "ref_first": [
+   "recording",
+   "captures",
+   "it"
+  ],
+  "phone_first": [
+   "and",
+   "captures",
+   "it"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "and",
+   "catches",
+   "it"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "bording",
+   "catches",
+   "it"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "catches",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-281",
+  "group": "control",
+  "ref_words": 9,
+  "phone_errors": 3,
+  "ref_first": [
+   "myna",
+   "oh",
+   "no"
+  ],
+  "phone_first": [
+   "no",
+   "a",
+   "yellow"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "no",
+   "a",
+   "yellow"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "minor",
+   "r",
+   "no"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "mina",
+   "ah",
+   "no"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-0",
+  "group": "control",
+  "ref_words": 0,
+  "phone_errors": 2,
+  "ref_first": [],
+  "phone_first": [
+   "tv",
+   "show"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "tv",
+   "show"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "tv",
+   "show"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "tv",
+   "show"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-733",
+  "group": "control",
+  "ref_words": 29,
+  "phone_errors": 8,
+  "ref_first": [
+   "and",
+   "i",
+   "do"
+  ],
+  "phone_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.5": 9,
+  "first_0.5": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "i",
+   "do",
+   "not"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-634",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "ok"
+  ],
+  "phone_first": [
+   "and"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "and"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "i"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "i",
+   "am"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-234",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 4,
+  "ref_first": [
+   "yeah",
+   "yeah",
+   "it"
+  ],
+  "phone_first": [
+   "yeah",
+   "yeah",
+   "it"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "yeah",
+   "yeah",
+   "it"
+  ],
+  "errors_0.5": 3,
+  "first_0.5": [
+   "yeah",
+   "yeah",
+   "it"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "yeah",
+   "yeah",
+   "it"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-538",
+  "group": "control",
+  "ref_words": 21,
+  "phone_errors": 1,
+  "ref_first": [
+   "um",
+   "i",
+   "used"
+  ],
+  "phone_first": [
+   "um",
+   "i",
+   "used"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "um",
+   "i",
+   "used"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "um",
+   "i",
+   "used"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "um",
+   "i",
+   "used"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-344",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "yeah"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-23",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 3,
+  "ref_first": [
+   "does",
+   "not",
+   "matter"
+  ],
+  "phone_first": [],
+  "errors_0.0": 3,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "does",
+   "not",
+   "trip"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "design"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-95",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "hello"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "hello"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "hullo"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-857",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "yeah"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-182",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [
+   "yeah"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "yeah"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "yeah"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "yes"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-157",
+  "group": "control",
+  "ref_words": 22,
+  "phone_errors": 14,
+  "ref_first": [
+   "if",
+   "you",
+   "ever"
+  ],
+  "phone_first": [
+   "did",
+   "you",
+   "ever"
+  ],
+  "errors_0.0": 14,
+  "first_0.0": [
+   "did",
+   "you",
+   "ever"
+  ],
+  "errors_0.5": 15,
+  "first_0.5": [
+   "did",
+   "you",
+   "ever"
+  ],
+  "errors_1.0": 14,
+  "first_1.0": [
+   "did",
+   "you",
+   "ever"
+  ]
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-103",
+  "group": "control",
+  "ref_words": 26,
+  "phone_errors": 8,
+  "ref_first": [
+   "i",
+   "know",
+   "and"
+  ],
+  "phone_first": [
+   "i",
+   "know",
+   "that"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "i",
+   "know",
+   "that"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "i",
+   "know",
+   "that"
+  ],
+  "errors_1.0": 7,
+  "first_1.0": [
+   "i",
+   "know",
+   "that"
+  ]
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-224",
+  "group": "control",
+  "ref_words": 173,
+  "phone_errors": 40,
+  "ref_first": [
+   "and",
+   "is",
+   "you"
+  ],
+  "phone_first": [
+   "and",
+   "it",
+   "is"
+  ],
+  "errors_0.0": 40,
+  "first_0.0": [
+   "and",
+   "it",
+   "is"
+  ],
+  "errors_0.5": 44,
+  "first_0.5": [
+   "and",
+   "it",
+   "is"
+  ],
+  "errors_1.0": 43,
+  "first_1.0": [
+   "and",
+   "it",
+   "is"
+  ]
+ },
+ {
+  "clip": "edacc.test-00004-of-00010-806407c9bc68112a-871",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 0,
+  "ref_first": [
+   "young",
+   "boys"
+  ],
+  "phone_first": [
+   "young",
+   "boys"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "young",
+   "boys"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "young",
+   "boys"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "young",
+   "boys"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-150",
+  "group": "control",
+  "ref_words": 5,
+  "phone_errors": 3,
+  "ref_first": [
+   "yeah",
+   "did",
+   "you"
+  ],
+  "phone_first": [
+   "you",
+   "get",
+   "the"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "you",
+   "get",
+   "the"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "you",
+   "get",
+   "that"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "did",
+   "you",
+   "get"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-816",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "mm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-545",
+  "group": "control",
+  "ref_words": 6,
+  "phone_errors": 3,
+  "ref_first": [
+   "what",
+   "what",
+   "were"
+  ],
+  "phone_first": [
+   "are",
+   "you",
+   "writing"
+  ],
+  "errors_0.0": 3,
+  "first_0.0": [
+   "are",
+   "you",
+   "writing"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "why",
+   "are",
+   "you"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "why",
+   "are",
+   "you"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-916",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "because",
+   "i"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-351",
+  "group": "control",
+  "ref_words": 42,
+  "phone_errors": 8,
+  "ref_first": [
+   "that",
+   "is",
+   "because"
+  ],
+  "phone_first": [
+   "because",
+   "if",
+   "the"
+  ],
+  "errors_0.0": 8,
+  "first_0.0": [
+   "because",
+   "if",
+   "the"
+  ],
+  "errors_0.5": 8,
+  "first_0.5": [
+   "africa",
+   "if",
+   "the"
+  ],
+  "errors_1.0": 8,
+  "first_1.0": [
+   "africa",
+   "if",
+   "the"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-847",
+  "group": "control",
+  "ref_words": 18,
+  "phone_errors": 9,
+  "ref_first": [
+   "let",
+   "us",
+   "say"
+  ],
+  "phone_first": [
+   "but",
+   "i",
+   "am"
+  ],
+  "errors_0.0": 10,
+  "first_0.0": [
+   "but",
+   "i",
+   "am"
+  ],
+  "errors_0.5": 10,
+  "first_0.5": [
+   "preacher",
+   "but",
+   "i"
+  ],
+  "errors_1.0": 9,
+  "first_1.0": [
+   "preacher",
+   "but",
+   "i"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-759",
+  "group": "control",
+  "ref_words": 51,
+  "phone_errors": 13,
+  "ref_first": [
+   "mm",
+   "yeah",
+   "it"
+  ],
+  "phone_first": [
+   "yeah",
+   "depends",
+   "while"
+  ],
+  "errors_0.0": 12,
+  "first_0.0": [
+   "yeah",
+   "depends",
+   "while"
+  ],
+  "errors_0.5": 16,
+  "first_0.5": [
+   "yeah",
+   "depends",
+   "while"
+  ],
+  "errors_1.0": 14,
+  "first_1.0": [
+   "yeah",
+   "depends",
+   "while"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-553",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "mm",
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 2,
+  "first_0.0": [],
+  "errors_0.5": 2,
+  "first_0.5": [],
+  "errors_1.0": 2,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00001-of-00010-856b016d9d438ff3-271",
+  "group": "control",
+  "ref_words": 18,
+  "phone_errors": 5,
+  "ref_first": [
+   "so",
+   "just",
+   "like"
+  ],
+  "phone_first": [
+   "just",
+   "like",
+   "thinking"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "just",
+   "like",
+   "thinking"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "i",
+   "will",
+   "just"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "i",
+   "am",
+   "just"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-397",
+  "group": "control",
+  "ref_words": 12,
+  "phone_errors": 5,
+  "ref_first": [
+   "no",
+   "idea",
+   "where"
+  ],
+  "phone_first": [
+   "no",
+   "idea",
+   "where"
+  ],
+  "errors_0.0": 5,
+  "first_0.0": [
+   "no",
+   "idea",
+   "where"
+  ],
+  "errors_0.5": 7,
+  "first_0.5": [
+   "i",
+   "have",
+   "no"
+  ],
+  "errors_1.0": 5,
+  "first_1.0": [
+   "no",
+   "idea",
+   "where"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-919",
+  "group": "control",
+  "ref_words": 52,
+  "phone_errors": 34,
+  "ref_first": [
+   "yeah",
+   "i",
+   "used"
+  ],
+  "phone_first": [
+   "i",
+   "used",
+   "to"
+  ],
+  "errors_0.0": 34,
+  "first_0.0": [
+   "i",
+   "used",
+   "to"
+  ],
+  "errors_0.5": 28,
+  "first_0.5": [
+   "yeah",
+   "i",
+   "used"
+  ],
+  "errors_1.0": 31,
+  "first_1.0": [
+   "yeah",
+   "i",
+   "used"
+  ]
+ },
+ {
+  "clip": "edacc.test-00007-of-00010-ea5ed4464ecff3c9-750",
+  "group": "control",
+  "ref_words": 16,
+  "phone_errors": 4,
+  "ref_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "phone_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.0": 6,
+  "first_0.0": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.5": 5,
+  "first_0.5": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "i",
+   "do",
+   "not"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-764",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 2,
+  "ref_first": [
+   "your",
+   "sleep"
+  ],
+  "phone_first": [
+   "lived"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "lived"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "years",
+   "lived"
+  ],
+  "errors_1.0": 2,
+  "first_1.0": [
+   "years",
+   "lived"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-900",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 0,
+  "ref_first": [
+   "now"
+  ],
+  "phone_first": [
+   "now"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "now"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "now"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "now"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-597",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "hmm"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00003-of-00010-4de275e704375a02-900",
+  "group": "control",
+  "ref_words": 2,
+  "phone_errors": 1,
+  "ref_first": [
+   "galactik",
+   "football"
+  ],
+  "phone_first": [
+   "galactic",
+   "football"
+  ],
+  "errors_0.0": 1,
+  "first_0.0": [
+   "galactic",
+   "football"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "galactic",
+   "football"
+  ],
+  "errors_1.0": 1,
+  "first_1.0": [
+   "galactic",
+   "football"
+  ]
+ },
+ {
+  "clip": "edacc.test-00000-of-00010-f0aceb1ca4406ff1-283",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 4,
+  "ref_first": [
+   "no",
+   "i",
+   "cannot"
+  ],
+  "phone_first": [
+   "country"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "country"
+  ],
+  "errors_0.5": 4,
+  "first_0.5": [
+   "contra"
+  ],
+  "errors_1.0": 4,
+  "first_1.0": [
+   "country"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-837",
+  "group": "control",
+  "ref_words": 11,
+  "phone_errors": 2,
+  "ref_first": [
+   "yeah",
+   "like",
+   "is"
+  ],
+  "phone_first": [
+   "like",
+   "is",
+   "there"
+  ],
+  "errors_0.0": 2,
+  "first_0.0": [
+   "like",
+   "is",
+   "there"
+  ],
+  "errors_0.5": 1,
+  "first_0.5": [
+   "yeah",
+   "like",
+   "is"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "is",
+   "there",
+   "anything"
+  ]
+ },
+ {
+  "clip": "edacc.test-00009-of-00010-648ce5002d124496-915",
+  "group": "control",
+  "ref_words": 1,
+  "phone_errors": 1,
+  "ref_first": [
+   "mmh"
+  ],
+  "phone_first": [],
+  "errors_0.0": 1,
+  "first_0.0": [],
+  "errors_0.5": 1,
+  "first_0.5": [],
+  "errors_1.0": 1,
+  "first_1.0": []
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-159",
+  "group": "control",
+  "ref_words": 4,
+  "phone_errors": 0,
+  "ref_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "phone_first": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.0": 0,
+  "first_0.0": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_0.5": 0,
+  "first_0.5": [
+   "i",
+   "do",
+   "not"
+  ],
+  "errors_1.0": 0,
+  "first_1.0": [
+   "i",
+   "do",
+   "not"
+  ]
+ },
+ {
+  "clip": "edacc.test-00006-of-00010-cc4648d0f66f65a4-219",
+  "group": "control",
+  "ref_words": 3,
+  "phone_errors": 4,
+  "ref_first": [
+   "difficult",
+   "uh",
+   "uh"
+  ],
+  "phone_first": [
+   "if",
+   "the",
+   "colour"
+  ],
+  "errors_0.0": 4,
+  "first_0.0": [
+   "if",
+   "the",
+   "colour"
+  ],
+  "errors_0.5": 2,
+  "first_0.5": [
+   "difficult",
+   "of",
+   "mo"
+  ],
+  "errors_1.0": 3,
+  "first_1.0": [
+   "difficular",
+   "of"
+  ]
+ }
+]

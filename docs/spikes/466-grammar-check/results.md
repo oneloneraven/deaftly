@@ -4,6 +4,8 @@ Can rule-based grammar checking find words the app misheard that the shipped mar
 
 This write-up follows the research spike [definition of done](../README.md), which was adopted after scoring. The verdicts cover the hand-written rules and the LanguageTool configuration as tested here, not grammar checking as an approach.
 
+**Note, 2026-12-16.** Spike #487 found that the phone corpus harness fed each clip from its first sample with no silence before it, so speech that starts at once lost its opening words. The absolute error rates here were measured that way and are higher than with silence first (EdAcc validation 26.36% against 25.66%; EdAcc test development part 29.37% against 28.43%). Comparisons within this spike used the same runs throughout. See `../487-edge-words/results.md`.
+
 ## Answer
 
 - **These hand-written rules, as tested, did not reduce errors in the final transcript.** Applying each rule's fixes to held-out EdAcc validation (154,087 reference words) left the error rate at 26.36% or raised it, by at most 0.02 points. G5 made 35 segments worse and 1 better. G2 removed one error net, which is noise.

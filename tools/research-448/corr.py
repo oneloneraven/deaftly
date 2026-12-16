@@ -22,7 +22,7 @@ import numpy as np
 
 import grammar
 import kn
-from common import FILLERS, WORK, cluster_bootstrap, conversation
+from common import FILLERS, WORK, cluster_bootstrap, conversation, results_path
 from dataset import load
 from ewt import sentences as ewt
 from grammar_score import ref_tokens, tokens
@@ -44,7 +44,7 @@ TAGS = ("NOUN", "VERB", "AUX", "PRON", "DET", "ADP", "ADJ", "ADV", "CCONJ", "SCO
 def ami_rows():
     meta = {m["clip"]: m for m in map(json.loads, open(OUT / "corpus-ami/meta.jsonl"))}
     rows = []
-    for line in open(OUT / "ami-results.jsonl"):
+    for line in open(results_path("481/ami-results.jsonl")):
         r = json.loads(line)
         m = meta[r["clip"]]
         rows.append({"clip": r["clip"], "set": "ami", "cluster": m["meeting"], "ref": m["ref"], "messages": r["messages"]})
