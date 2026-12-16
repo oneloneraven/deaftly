@@ -2,6 +2,8 @@
 
 Re-measures the shipped voice typing on a phone, and tests whether a language model of 150 MB or less can correct it. Every figure here comes from a file in `raw/`; `evidence.md` maps each one to its file and the command that produced it.
 
+**Note, 2026-12-16.** Spike #487 found that the phone corpus harness fed each clip from its first sample with no silence before it, so speech that starts at once lost its opening words. The absolute error rates here were measured that way and are higher than with silence first (EdAcc validation 26.36% against 25.66%; EdAcc test development part 29.37% against 28.43%). Comparisons within this spike used the same runs throughout. See `../487-edge-words/results.md`.
+
 ## Set-up
 
 - **Device:** OnePlus 13, charging, screen on. The app's own pipeline (recogniser, British spelling, marking at each level) runs in `SpeechCorpusTest`, one fresh recogniser per clip, 100 ms chunks plus 3 s of silence.

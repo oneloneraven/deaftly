@@ -2,6 +2,8 @@
 
 Follows spike #453. Tests whether removing disagreement marks on words that fit their sentence is a better trade than marking less with the shipped rules, measured against the shipped trade-off curve rather than two levels, with an audiobook and a conversational word trigram, on EdAcc data not used before. The plan (`plan.md`) was committed before scoring and amended once, before any validation scoring, with the owner's agreement (D166). The conversational rows were rescored after a bug fix (#464), described below. Every figure comes from a file in `raw/`; the scripts are `tools/research-448/veto.py`, `kn.py`, `marker.py` and `prepare_validation.py`.
 
+**Note, 2026-12-16.** Spike #487 found that the phone corpus harness fed each clip from its first sample with no silence before it, so speech that starts at once lost its opening words. The absolute error rates here were measured that way and are higher than with silence first (EdAcc validation 26.36% against 25.66%; EdAcc test development part 29.37% against 28.43%). Comparisons within this spike used the same runs throughout. See `../487-edge-words/results.md`.
+
 ## Data and reproduction
 
 - **Validation:** the EdAcc validation split, 9,786 segments (15.3 hours) from 62 speakers in 31 conversations, none shared with EdAcc test. Run once through the shipped pipeline on the OnePlus 13; the run finished after one restart (`raw/phone-val.log`).

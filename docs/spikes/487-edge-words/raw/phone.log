@@ -1,0 +1,193 @@
+2026-12-14T22:37:26+00:00 lead-edacc-dev.jsonl: starting, 0 of 1523 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:.
+
+Time: 4,685.723
+
+OK (1 test)
+
+
+2026-12-14T23:55:33+00:00 lead-edacc-dev.jsonl: attempt ended, temperature 379
+2026-12-14T23:55:33+00:00 lead-edacc-dev.jsonl: complete, 1523 lines
+2026-12-14T23:55:33+00:00 lead-edacc-train.jsonl: starting, 0 of 4508 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T00:17:09+00:00 lead-edacc-train.jsonl: attempt ended, temperature 
+2026-12-15T00:17:39+00:00 lead-edacc-train.jsonl: starting, 298 of 4508 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T00:22:30+00:00 lead-edacc-train.jsonl: attempt ended, temperature 369
+2026-12-15T00:23:00+00:00 lead-edacc-train.jsonl: starting, 386 of 4508 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T00:24:06+00:00 lead-edacc-train.jsonl: attempt ended, temperature 
+2026-12-15T00:27:53+00:00 lead-edacc-train.jsonl: starting, 404 of 4508 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T00:42:02+00:00 lead-edacc-train.jsonl: attempt ended, temperature 391
+2026-12-15T00:42:32+00:00 lead-edacc-train.jsonl: starting, 677 of 4508 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T00:56:43+00:00 lead-edacc-train.jsonl: attempt ended, temperature 382
+2026-12-15T00:57:13+00:00 lead-edacc-train.jsonl: starting, 1012 of 4508 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T01:25:51+00:00 lead-edacc-train.jsonl: attempt ended, temperature 377
+2026-12-15T01:26:21+00:00 lead-edacc-train.jsonl: starting, 1773 of 4508 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:.
+
+Time: 9,786.208
+
+OK (1 test)
+
+
+2026-12-15T04:09:29+00:00 lead-edacc-train.jsonl: attempt ended, temperature 262
+2026-12-15T04:09:29+00:00 lead-edacc-train.jsonl: complete, 4508 lines
+2026-12-15T04:09:29+00:00 lead-ami.jsonl: starting, 0 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T04:33:12+00:00 lead-ami.jsonl: attempt ended, temperature 286
+2026-12-15T04:33:43+00:00 lead-ami.jsonl: starting, 842 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T04:57:13+00:00 lead-ami.jsonl: attempt ended, temperature 282
+2026-12-15T04:57:44+00:00 lead-ami.jsonl: starting, 1602 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T05:15:20+00:00 lead-ami.jsonl: attempt ended, temperature 280
+2026-12-15T05:15:50+00:00 lead-ami.jsonl: starting, 2166 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T05:44:51+00:00 lead-ami.jsonl: attempt ended, temperature 280
+2026-12-15T05:45:21+00:00 lead-ami.jsonl: starting, 3118 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T06:12:36+00:00 lead-ami.jsonl: attempt ended, temperature 278
+2026-12-15T06:13:07+00:00 lead-ami.jsonl: starting, 3974 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T06:34:25+00:00 lead-ami.jsonl: attempt ended, temperature 284
+2026-12-15T06:34:56+00:00 lead-ami.jsonl: starting, 4720 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T09:20:16+00:00 lead-ami.jsonl: attempt ended, temperature 
+2026-12-15T11:52:58+00:00 lead-ami.jsonl: starting, 10686 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T11:55:54+00:00 lead-ami.jsonl: attempt ended, temperature 
+2026-12-15T11:56:24+00:00 lead-ami.jsonl: starting, 10809 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T12:11:02+00:00 lead-ami.jsonl: attempt ended, temperature 301
+2026-12-15T12:11:33+00:00 lead-ami.jsonl: starting, 11313 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T12:52:45+00:00 lead-ami.jsonl: attempt ended, temperature 
+2026-12-15T13:23:51+00:00 lead-ami.jsonl: starting, 12781 of 12917 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:.
+
+Time: 399.735
+
+OK (1 test)
+
+
+2026-12-15T13:30:33+00:00 lead-ami.jsonl: attempt ended, temperature 308
+2026-12-15T13:30:33+00:00 lead-ami.jsonl: complete, 12917 lines
+2026-12-15T13:30:33+00:00 lead-edacc-val.jsonl: starting, 0 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T14:27:49+00:00 lead-edacc-val.jsonl: attempt ended, temperature 
+2026-12-15T14:28:19+00:00 lead-edacc-val.jsonl: starting, 613 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T14:41:02+00:00 lead-edacc-val.jsonl: attempt ended, temperature 317
+2026-12-15T14:41:32+00:00 lead-edacc-val.jsonl: starting, 958 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T14:49:55+00:00 lead-edacc-val.jsonl: attempt ended, temperature 
+2026-12-15T14:50:25+00:00 lead-edacc-val.jsonl: starting, 1198 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T15:01:26+00:00 lead-edacc-val.jsonl: attempt ended, temperature 321
+2026-12-15T15:01:57+00:00 lead-edacc-val.jsonl: starting, 1497 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T15:12:19+00:00 lead-edacc-val.jsonl: attempt ended, temperature 334
+2026-12-15T15:12:49+00:00 lead-edacc-val.jsonl: starting, 1761 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T15:28:29+00:00 lead-edacc-val.jsonl: attempt ended, temperature 341
+2026-12-15T15:28:59+00:00 lead-edacc-val.jsonl: starting, 2229 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T15:39:25+00:00 lead-edacc-val.jsonl: attempt ended, temperature 347
+2026-12-15T15:39:55+00:00 lead-edacc-val.jsonl: starting, 2473 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T15:50:01+00:00 lead-edacc-val.jsonl: attempt ended, temperature 336
+2026-12-15T15:50:31+00:00 lead-edacc-val.jsonl: starting, 2727 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T16:00:51+00:00 lead-edacc-val.jsonl: attempt ended, temperature 347
+2026-12-15T16:01:21+00:00 lead-edacc-val.jsonl: starting, 3024 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T16:11:46+00:00 lead-edacc-val.jsonl: attempt ended, temperature 346
+2026-12-15T16:12:16+00:00 lead-edacc-val.jsonl: starting, 3318 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T16:24:00+00:00 lead-edacc-val.jsonl: attempt ended, temperature 336
+2026-12-15T16:24:30+00:00 lead-edacc-val.jsonl: starting, 3605 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-15T16:36:29+00:00 lead-edacc-val.jsonl: attempt ended, temperature 329
+2026-12-15T16:36:59+00:00 lead-edacc-val.jsonl: starting, 3902 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T18:03:59+00:00 lead-edacc-val.jsonl: attempt ended, temperature 
+2026-12-15T23:09:52+00:00 lead-edacc-val.jsonl: starting, 5863 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:2026-12-15T23:10:17+00:00 lead-edacc-val.jsonl: attempt ended, temperature 
+2026-12-15T23:10:47+00:00 lead-edacc-val.jsonl: starting, 5882 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+2026-12-16T00:07:43+00:00 lead-edacc-val.jsonl: attempt ended, temperature 338
+2026-12-16T00:08:13+00:00 lead-edacc-val.jsonl: starting, 7027 of 9786 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:.
+
+Time: 6,557.294
+
+OK (1 test)
+
+
+2026-12-16T01:57:32+00:00 lead-edacc-val.jsonl: attempt ended, temperature 261
+2026-12-16T01:57:32+00:00 lead-edacc-val.jsonl: complete, 9786 lines
+2026-12-16T01:57:32+00:00 lead-vctk.jsonl: starting, 0 of 819 done
+
+com.oneloneraven.deaftly.speech.SpeechCorpusTest:.
+
+Time: 1,640.674
+
+OK (1 test)
+
+
+2026-12-16T02:24:53+00:00 lead-vctk.jsonl: attempt ended, temperature 256
+2026-12-16T02:24:53+00:00 lead-vctk.jsonl: complete, 819 lines
+2026-12-16T02:24:53+00:00 all jobs complete

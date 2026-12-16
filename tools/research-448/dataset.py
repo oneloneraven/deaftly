@@ -6,7 +6,7 @@ and the previous clip's shown text from the same EdAcc conversation, as context 
 import json
 import re
 
-from common import WORK, conversation, load_meta, load_phone
+from common import WORK, conversation, load_meta, load_phone, results_path
 
 
 def segment_index(clip):
@@ -19,7 +19,7 @@ def load(results=("vctk-results.jsonl", "edacc-results.jsonl")):
     split = json.load(open(WORK / "split.json"))
     rows = []
     for name in results:
-        if not (WORK / name).exists():
+        if not results_path(name).exists():
             continue
         for r in load_phone(name):
             m = meta[r["clip"]]

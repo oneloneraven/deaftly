@@ -4,12 +4,27 @@ Can a small correction model of our own, trained on the engine's output next to 
 
 The verdicts cover this model, these candidates and these features, as tested.
 
+**Correction, 2026-12-16.** Spike #487 found that the phone corpus harness fed each clip from its first sample with no silence before it, so speech that starts at once lost its opening words. The figures below were measured that way. Re-measured with 0.5 s of silence before each clip, the model still passes Adopt, but its gain is smaller and comes mostly from inside the segment, not from restoring start words. See "Re-measured with silence before each clip". The account of the cause and the first next avenue are corrected below; the original figures are kept as measured.
+
 ## Answer
 
 - **Adopt, under the plan's decision rules.** On held-out EdAcc validation (9,786 segments) the model cut errors from 26.356% to 26.130%: 348 fewer errors net (95% interval 268 to 435 fewer), 308 segments better, 48 worse (0.49% of segments). It changed nothing on VCTK's clean read speech. It adds about 1.1 MB and runs its trees in 12.5 microseconds per candidate on the phone.
 - **The gain is small.** It is 0.23 points, under 1% of errors, and about half of it is "yeah", "well" and repeated words that the verbatim references count. It is not the significant accuracy gain the research directive asks for.
-- **Most of the gain restores short words the shown text dropped at the start or end of a message.** 80% of applied edits are such insertions, taken from the engine's own alternative guesses. The likely cause is that the app shows the greedy decode, which drops edge words that the separate beam search keeps (see "Cause"). Fixing that at the source is the next avenue and may do more than this model.
+- **On this run, most of the gain restored short words the shown text dropped at the start or end of a message.** 80% of applied edits are such insertions, taken from the engine's own alternative guesses. This was attributed to the greedy decode dropping edge words. #487 found the start words were lost because the harness fed speech from the first sample; with silence first, start insertions no longer carry the gain (see "Re-measured with silence before each clip").
 - **A trigram language model carries the gain beyond the guesses.** Grammar-rule candidates and grammar features from #466 added nothing measurable.
+
+## Re-measured with silence before each clip
+
+Added after #487, with the owner's decisions D210 and D211. The phone run was repeated with 0.5 s of silence before each clip, and the model was retrained with its frozen settings unchanged (`raw/frozen.json`) on that run's EdAcc training part plus AMI. The threshold, chosen from the EdAcc folds as before, is 0.625. Held-out data was scored once more, with these settings. The evidence is in `../487-edge-words/raw/`.
+
+| Held-out set | Error rate before | After | Net errors (95% interval) | Better | Worse | Edits applied |
+|---|---|---|---|---|---|---|
+| EdAcc validation | 25.661% | 25.477% | -284 (-356 to -218) | 282 | 59 (0.60%) | 460 |
+| VCTK | 4.543% | 4.512% | -2 (-6 to +0) | 1 | 0 | 1 |
+
+- **Still Adopt.** Every limit on errors and harm passes.
+- **Where the gain comes from now.** Applied edits by kind and position, each scored alone (helpful / harmful / neutral, net): insertion inside 131 / 25 / 27, -135; substitution at start 70 / 9 / 7, -61; substitution inside 36 / 12 / 16, -39; insertion at start 35 / 6 / 10, -29; deletion at end 29 / 11 / 23, -20; others -3. On the earlier run, start insertions were 323 of 445 edits and -276 of -348.
+- **Starting error rates are lower.** Silence first alone took EdAcc validation from 26.36% to 25.66%. The model's gain is measured from the new starting point.
 
 ## Data
 
@@ -88,7 +103,7 @@ Made worse:
 ## Cause
 
 - **Where the gain comes from.** Applied edits by kind (helpful / harmful / neutral): insertion at a message edge 258 / 40 / 58; insertion inside 35 / 6 / 7; substitution at edge 13 / 0 / 4; deletion at edge 5 / 4 / 11; substitution inside 2 / 0 / 2. The most common insertions are "yeah" (77), "i" (46), "it is" (20), "but", "so" and "it" (13 each).
-- **Why edge words.** The app shows the greedy decode, while the four alternative guesses come from a separate beam search (`speech_jni.cpp`). On the EdAcc training part the shown text differs from the top guess in 3,614 of 5,748 messages. Where greedy drops a short word at a message edge and beam search keeps it, the model learns to restore it. Showing the top guess outright is not the fix: it would help 1,047 segments and hurt 1,006, and #285 and #382 found beam search often fails to end an utterance.
+- **Why edge words (corrected by #487).** The explanation that follows was the working account at the time. #487 found the start words were lost because each clip began at its first sample with no silence before it, not because greedy drops them; see "Re-measured with silence before each clip". The app shows the greedy decode, while the four alternative guesses come from a separate beam search (`speech_jni.cpp`). On the EdAcc training part the shown text differs from the top guess in 3,614 of 5,748 messages. Where greedy drops a short word at a message edge and beam search keeps it, the model learns to restore it. Showing the top guess outright is not the fix: it would help 1,047 segments and hurt 1,006, and #285 and #382 found beam search often fails to end an utterance.
 - **Why so little of the ceiling.** Inside a message, a guess that differs from the shown text is wrong about as often as it is right (out of fold: 200 helpful against 111 harmful substitutions at probability 0.45 or above), and the features cannot tell them apart well enough to pass the harm limit. Cross-validation reached -568 at threshold 0.35 on the training part, but with 6.4% of segments worse. The harm limit, not the model's reach, sets the gain.
 - **Verbatim scoring.** Scored with discourse words ("yeah", "well", "so", "and", "but", "like", "oh") removed and repeats collapsed, the held-out gain is -176 (171 better, 41 worse), about half. The verbatim references reward restoring words a reader may not need.
 
@@ -124,7 +139,7 @@ Made worse:
 
 ## Next avenues
 
-1. **Stop greedy dropping edge words at the source.** Most of this model's gain is restoring them. Comparing the greedy and beam outputs at message edges in the decoder, or decoding the last frames with the beam, would target the cause directly and may gain more than the model with no added size. Cost: a spike on the engine's decoding, reusing #382's phone harness and these AMI and EdAcc runs.
+1. **Stop greedy dropping edge words at the source.** Tested by #487: the start words were lost to the harness, not the decoder, and words the beam adds at the end are almost always wrong, so there was no decoder change to make. Words missing at the end of messages in real use are #525.
 2. **Product decision: verbatim or clean transcript.** Whether "yeah", fillers and repeats should count changes what any correction is worth: this model's gain halves under clean scoring. It is the owner's decision.
 3. **Product decision: harm against gain.** At threshold 0.6 the held-out gain is -571 with 0.98% of segments worse. The threshold is the owner's decision; the frozen 0.675 stays the tested result.
 4. **If adopted as is:** port feature extraction to Kotlin, then time and measure memory on the phone before it ships.

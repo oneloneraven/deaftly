@@ -1,0 +1,5 @@
+threshold 0.5: 28.433% -> 28.028%, net -106 (-177 to -49), better 108, worse 44 (2.89%), applied 261
+threshold 0.6: 28.433% -> 28.254%, net -47 (-74 to -22), better 46, worse 13 (0.85%), applied 97
+chosen threshold 0.625: 28.433% -> 28.273%, net -42 (-67 to -20), better 42, worse 11 (0.72%), applied 83
+threshold 0.675: 28.433% -> 28.311%, net -32 (-52 to -14), better 30, worse 6 (0.39%), applied 53
+threshold 0.7: 28.433% -> 28.357%, net -20 (-37 to -6), better 23, worse 5 (0.33%), applied 39

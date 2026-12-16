@@ -1,0 +1,9 @@
+insert at inside: helpful 131, harmful 25, neutral 27, net -135
+substitute at start: helpful 70, harmful 9, neutral 7, net -61
+substitute at inside: helpful 36, harmful 12, neutral 16, net -39
+insert at start: helpful 35, harmful 6, neutral 10, net -29
+delete at end: helpful 29, harmful 11, neutral 23, net -20
+insert at end: helpful 1, harmful 0, neutral 0, net -2
+delete at inside: helpful 2, harmful 1, neutral 1, net -1
+substitute at end: helpful 2, harmful 2, neutral 4, net +0
+most common insertions: i 31, the 17, yeah 14, it is 9, no 9, it 7, you 6, that 5, what 5, i do not 4
