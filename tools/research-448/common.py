@@ -3,6 +3,7 @@
 The rules are the test strategy's (vault: deaftly/plans/2026-12-10-transcription-test-strategy.md).
 """
 import json
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -199,8 +200,21 @@ def load_meta():
     return {m["clip"]: m for m in map(json.loads, open(WORK / "corpus/meta.jsonl"))}
 
 
+# CORR_RUN=lead reads spike #487's phone run, which put 0.5 s of silence before each clip, in place of the earlier run.
+LEAD_RESULTS = {
+    "edacc-results.jsonl": "487/results/lead-edacc.jsonl",
+    "edaccval-results.jsonl": "487/results/lead-edacc-val.jsonl",
+    "vctk-results.jsonl": "487/results/lead-vctk.jsonl",
+    "481/ami-results.jsonl": "487/results/lead-ami.jsonl",
+}
+
+
+def results_path(name):
+    return WORK / (LEAD_RESULTS[name] if os.environ.get("CORR_RUN") == "lead" else name)
+
+
 def load_phone(name):
-    return [json.loads(line) for line in open(WORK / name) if line.strip()]
+    return [json.loads(line) for line in open(results_path(name)) if line.strip()]
 
 
 def conversation(meta):
