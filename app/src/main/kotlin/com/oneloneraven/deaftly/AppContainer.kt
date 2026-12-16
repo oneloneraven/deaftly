@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
+import com.oneloneraven.deaftly.core.speech.CorrectingSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.FillerSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.PrimedSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
@@ -21,6 +22,7 @@ import com.oneloneraven.deaftly.feedback.FeedbackViewModel
 import com.oneloneraven.deaftly.feedback.HttpFeedbackSender
 import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.ocr.paddle.PaddleOcrNcnnRecogniser
+import com.oneloneraven.deaftly.speech.Correction
 import com.oneloneraven.deaftly.speech.Markers
 import com.oneloneraven.deaftly.speech.MicrophoneAudioSource
 import com.oneloneraven.deaftly.speech.SherpaConfig
@@ -214,13 +216,15 @@ class AppContainer(
         val spelling = loadSpelling(context.applicationContext)
         val tuning = speechTuning(context.applicationContext)
         val engine = SherpaSpeechRecogniser(context.applicationContext, SherpaConfig(trailingSilenceSeconds = tuning.pauseSeconds))
+        appScope.launch(Dispatchers.Default) { correction.prepare() }
+        // Corrected before fillers are hidden, as the correction model was trained on text that kept them.
+        val spelled = SpellingSpeechRecogniser(speechTrace.raw(PrimedSpeechRecogniser(engine, tuning.primingSeconds)), spelling)
         return speechTrace.cleaned(
-            SpellingSpeechRecogniser(
-                FillerSpeechRecogniser(speechTrace.raw(PrimedSpeechRecogniser(engine, tuning.primingSeconds))) { hideFillerWords.value },
-                spelling,
-            ),
+            FillerSpeechRecogniser(CorrectingSpeechRecogniser(spelled, correction::correct)) { hideFillerWords.value },
         )
     }
+
+    private val correction by lazy { Correction(context.applicationContext, markers) }
 
     private fun microphone(screen: String) = speechTrace.audio(MicrophoneAudioSource(Dispatchers.IO), screen, recordings)
 

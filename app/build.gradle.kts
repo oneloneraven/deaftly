@@ -317,6 +317,10 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(copyHelp, CopyHelpTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(fetchSpeechModel, FetchArchiveTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(buildWordLists, BuildWordListsTask::outputDir)
+        variant.androidTest
+            ?.sources
+            ?.assets
+            ?.addStaticSourceDirectory(rootProject.file("core/src/test/resources").path)
         if (speechBenchmark) {
             variant.androidTest
                 ?.sources
