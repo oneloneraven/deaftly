@@ -302,4 +302,44 @@ class VoiceTypingTest {
             assertEquals("", voice.state.value.live)
             assertTrue(utterances.isEmpty())
         }
+
+    @Test
+    fun theMicrophoneOpensBeforeTheEngineHasLoaded() =
+        runTest {
+            val audio = HangingAudio(2)
+            var openWhenLoading: Boolean? = null
+            val voice =
+                voiceTyping(
+                    script = listOf(SpeechEvent.Partial("hello"), SpeechEvent.Utterance("Hello")),
+                    audio = audio,
+                    create = {
+                        openWhenLoading = audio.isOpen
+                        FakeSpeechRecogniser(listOf(SpeechEvent.Partial("hello"), SpeechEvent.Utterance("Hello")))
+                    },
+                )
+
+            voice.turnOn()
+            voice.update(true)
+            runCurrent()
+
+            assertEquals(true, openWhenLoading)
+            assertEquals(listOf("Hello"), utterances)
+        }
+
+    @Test
+    fun hearingStartsWithTheFirstAudioAndEndsWhenListeningStops() =
+        runTest {
+            val voice = voiceTyping(audio = HangingAudio(1))
+
+            voice.turnOn()
+            voice.update(true)
+            assertTrue(voice.state.value.listening)
+            assertFalse(voice.state.value.hearing)
+
+            runCurrent()
+            assertTrue(voice.state.value.hearing)
+
+            voice.update(false)
+            assertFalse(voice.state.value.hearing)
+        }
 }

@@ -128,7 +128,8 @@ fun Composer(
         EntryLine(name, colours, layout) {
             DraftContext(draft, layout.textSize, layout.onRight, actions)
             if (voiceOn) {
-                LiveText(stringResource(R.string.chat_message_from, name, voice.live), voice.live, textStyle)
+                val live = voice.live.ifBlank { if (voice.listening && !voice.hearing) stringResource(R.string.listen_starting) else "" }
+                LiveText(stringResource(R.string.chat_message_from, name, live), live, textStyle)
             } else {
                 MessageField(state, name, colours.fill, textStyle, send, hint = hint)
             }

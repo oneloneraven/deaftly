@@ -61,7 +61,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.Route
@@ -103,9 +103,9 @@ fun TranscribeScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val granted = microphone.access == PermissionAccess.Granted
-    LifecycleResumeEffect(granted) {
+    LifecycleStartEffect(granted) {
         viewModel.setListeningAllowed(granted)
-        onPauseOrDispose { viewModel.setListeningAllowed(false) }
+        onStopOrDispose { viewModel.setListeningAllowed(false) }
     }
     LaunchedEffect(Unit) {
         if (microphone.access == PermissionAccess.NotAsked) microphone.request()
@@ -408,6 +408,7 @@ private fun Status(state: TranscribeUiState) {
     val text =
         when {
             state.voice.unavailable -> R.string.listen_unavailable
+            state.voice.listening && !state.voice.hearing -> R.string.listen_starting
             state.voice.on -> R.string.listen_waiting
             else -> R.string.listen_paused
         }

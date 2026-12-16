@@ -185,6 +185,7 @@
     <string name="listen_close">End listening</string>
     <string name="listen_flip_to_them">Turn the message to face the other person</string>
     <string name="listen_flip_to_you">Turn the message to face you</string>
+    <string name="listen_starting">Starting the microphone\u2026</string>
     <string name="listen_waiting">Waiting for them to speak</string>
     <string name="listen_paused">Paused. Tap the microphone to listen again.</string>
     <string name="listen_unavailable">Voice typing isn\u2019t available right now. Tap Continue side by side to type instead.</string>
