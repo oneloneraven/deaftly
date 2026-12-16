@@ -4,10 +4,12 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.speech.SpeechTuning
 import com.oneloneraven.deaftly.speech.speechTuning
+import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -53,5 +55,29 @@ class DeveloperSettingsTest {
         composeRule.onNodeWithText("Reset to the shipped defaults").performClick()
 
         assertEquals(true, reset)
+    }
+
+    @Test
+    fun theSettingsHubOpensDeveloperSettings() {
+        var opened = false
+        composeRule.setContent {
+            AppTheme(highContrast = false) {
+                SettingsScreen(onClose = {}, onOpen = {}, developer = developerSettingsPage, onOpenDeveloper = { opened = true })
+            }
+        }
+
+        composeRule.onNodeWithText("Developer settings").performScrollTo().performClick()
+
+        assertEquals(true, opened)
+    }
+
+    @Test
+    fun theDeveloperPageShowsTheStoredSettings() {
+        settings.save(SpeechTuning(pauseSeconds = 2f, primingSeconds = 1f))
+        composeRule.setContent { AppTheme(highContrast = false) { developerSettingsPage?.Screen(onBack = {}) } }
+
+        composeRule.onNodeWithText("Developer settings").assertIsDisplayed()
+        composeRule.onNodeWithText("Pause that ends a message: 2.00 s").assertIsDisplayed()
+        composeRule.onNodeWithText("Silence before listening: 1.00 s").assertIsDisplayed()
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Deaftly debug</string>
-    <string name="developer_settings_name">Deaftly developer settings</string>
+    <string name="developer_settings_name">Developer settings</string>
     <string name="developer_settings_intro">Speech settings for real-world testing. Changes apply the next time listening starts.</string>
     <string name="developer_pause">Pause that ends a message: %1$s s</string>
     <string name="developer_priming">Silence before listening: %1$s s</string>

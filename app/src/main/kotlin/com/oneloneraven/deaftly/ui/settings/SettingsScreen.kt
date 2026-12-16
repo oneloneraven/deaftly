@@ -59,6 +59,8 @@ import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 fun SettingsScreen(
     onClose: () -> Unit,
     onOpen: (SettingsSection) -> Unit,
+    developer: DeveloperSettingsPage? = null,
+    onOpenDeveloper: () -> Unit = {},
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
@@ -78,6 +80,7 @@ fun SettingsScreen(
                 SettingsSection.entries.forEach { section ->
                     NavigationCard(title = stringResource(section.title), icon = section.icon, onClick = { onOpen(section) })
                 }
+                developer?.let { NavigationCard(title = stringResource(it.title), icon = DeaftlyIcons.Settings, onClick = onOpenDeveloper) }
             }
         }
     }
