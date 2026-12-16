@@ -8,9 +8,15 @@ import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ReceiveChannel
+import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -26,6 +32,7 @@ data class Heard(
 data class VoiceTypingState(
     val on: Boolean = false,
     val listening: Boolean = false,
+    val hearing: Boolean = false,
     val live: String = "",
     val unavailable: Boolean = false,
 )
@@ -96,26 +103,28 @@ class VoiceTyping(
     private fun startListening() {
         val id = ++generation
         trace("listening started")
-        mutableState.update { it.copy(listening = true, live = "") }
+        mutableState.update { it.copy(listening = true, hearing = false, live = "") }
         job =
             scope.launch {
                 try {
-                    val engine = withContext(work) { obtain(id) }
+                    // The microphone opens before the engine loads, so speech that starts at once is held, not lost.
                     val chunks =
-                        try {
-                            audio.chunks()
-                        } catch (e: SecurityException) {
-                            throw AudioUnavailableException("Microphone permission missing", e)
+                        capture(audio) {
+                            if (id == generation) {
+                                trace("microphone started")
+                                mutableState.update { it.copy(hearing = true) }
+                            }
                         }
-                    chunks.collect { samples ->
+                    val engine = withContext(work) { obtain(id) }
+                    chunks.consumeEach { samples ->
                         val event = withContext(work) { engine.accept(samples) }
-                        if (id != generation) return@collect
+                        if (id != generation) return@consumeEach
                         if (event is SpeechEvent.Partial) {
                             mutableState.update { it.copy(live = event.text) }
                         } else if (event is SpeechEvent.Utterance && event.text.isNotBlank()) {
                             mutableState.update { it.copy(live = event.text) }
                             val marks = withContext(work) { runCatching { mark(event) }.getOrDefault(emptyList()) }
-                            if (id != generation) return@collect
+                            if (id != generation) return@consumeEach
                             mutableState.update { it.copy(live = "") }
                             onUtterance(Heard(event.text, marks))
                         } else if (event is SpeechEvent.Utterance) {
@@ -156,7 +165,7 @@ class VoiceTyping(
         job?.cancel()
         job = null
         val live = mutableState.value.live
-        mutableState.update { it.copy(listening = false, live = "") }
+        mutableState.update { it.copy(listening = false, hearing = false, live = "") }
         if (live.isNotBlank()) {
             closeRecogniser()
             onUtterance(Heard(live))
@@ -172,3 +181,32 @@ class VoiceTyping(
 }
 
 fun VoiceTyping.toggle() = if (state.value.on) turnOff(tapped = true) else turnOn(tapped = true)
+
+private fun CoroutineScope.capture(
+    audio: AudioSource,
+    onFirstAudio: () -> Unit,
+): ReceiveChannel<FloatArray> {
+    val chunks = Channel<FloatArray>(Channel.UNLIMITED)
+    var first = true
+    launch(start = CoroutineStart.UNDISPATCHED) {
+        audio
+            .chunks()
+            .onCompletion { cause -> chunks.close(cause?.asAudioFailure()) }
+            .catch { }
+            .collect { samples ->
+                if (first) {
+                    first = false
+                    onFirstAudio()
+                }
+                chunks.send(samples)
+            }
+    }
+    return chunks
+}
+
+private fun Throwable.asAudioFailure(): Throwable? =
+    when (this) {
+        is CancellationException -> null
+        is SecurityException -> AudioUnavailableException("Microphone permission missing", this)
+        else -> this
+    }
