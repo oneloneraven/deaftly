@@ -37,6 +37,24 @@ class SherpaSpeechRecogniserTest {
     }
 
     @Test
+    fun aLongMessageSplitsBetweenWordsWithoutChangingThem() {
+        val audio = SpeechFixtures.samples(testContext) + FloatArray(TRAILING_SILENCE_SAMPLES)
+        val whole = utterances(SherpaConfig(), audio)
+        val split = utterances(SherpaConfig(longMessageSeconds = SPLIT_SECONDS), audio)
+        assertEquals(1, whole.size)
+        assertTrue(split.size > 1, "split into ${split.size}")
+        assertEquals(whole.single().text.lowercase(), split.joinToString(" ") { it.text.lowercase() })
+        assertTrue(split.all { it.hypotheses.isNotEmpty() })
+        assertTrue(split.drop(1).all { it.text.first().isLowerCase() || it.text.startsWith("I") }, "continuations stay lower case")
+    }
+
+    private fun utterances(
+        config: SherpaConfig,
+        audio: FloatArray,
+    ): List<SpeechEvent.Utterance> =
+        SherpaSpeechRecogniser(context, config).use { SpeechFixtures.feed(it, audio).filterIsInstance<SpeechEvent.Utterance>() }
+
+    @Test
     fun oneActivePathGivesNoHypotheses() {
         SherpaSpeechRecogniser(context, SherpaConfig(activePaths = 1)).use { recogniser ->
             val events = SpeechFixtures.feed(recogniser, SpeechFixtures.samples(testContext) + FloatArray(TRAILING_SILENCE_SAMPLES))
@@ -73,5 +91,6 @@ class SherpaSpeechRecogniserTest {
         const val TRAILING_SILENCE_SAMPLES = 40_000
         const val MAX_WORD_ERROR_RATE = 0.15
         const val NANOS_PER_SECOND = 1e9
+        const val SPLIT_SECONDS = 2f
     }
 }

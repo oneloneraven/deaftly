@@ -6,26 +6,34 @@ import com.oneloneraven.deaftly.core.speech.SPEECH_SAMPLE_RATE
 import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
 class SpeechNativeInputValidationTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val native = NativeSherpa()
 
-    private fun create(): Long =
-        native
-            .create(
-                context.assets,
-                MODEL_DIR,
-                threads = 1,
-                trailingSilence = PAUSE_SECONDS,
-                paths = ACTIVE_PATHS,
-            ).also { check(it != 0L) }
+    private fun create(): Long = attempt().also { check(it != 0L) }
+
+    private fun attempt(paths: Int = ACTIVE_PATHS): Long =
+        native.create(context.assets, MODEL_DIR, threads = 1, trailingSilence = PAUSE_SECONDS, paths = paths)
 
     @Test
     fun pathCountOutsideOneToEightIsRefused() {
-        assertEquals(0L, native.create(context.assets, MODEL_DIR, threads = 1, trailingSilence = PAUSE_SECONDS, paths = 0))
-        assertEquals(0L, native.create(context.assets, MODEL_DIR, threads = 1, trailingSilence = PAUSE_SECONDS, paths = 9))
+        assertEquals(0L, attempt(paths = 0))
+        assertEquals(0L, attempt(paths = 9))
+    }
+
+    @Test
+    fun longMessageLengthMustBePositive() {
+        val handle = create()
+        try {
+            assertFalse(native.splitAfter(handle, 0f))
+            assertTrue(native.splitAfter(handle, LONG_MESSAGE_SECONDS))
+        } finally {
+            native.release(handle)
+        }
     }
 
     @Test

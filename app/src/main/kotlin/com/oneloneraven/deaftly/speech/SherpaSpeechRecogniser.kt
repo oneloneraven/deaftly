@@ -9,11 +9,13 @@ import java.io.IOException
 
 internal const val PAUSE_SECONDS = 2.0f
 internal const val ACTIVE_PATHS = 4
+internal const val LONG_MESSAGE_SECONDS = 20.0f
 
 internal data class SherpaConfig(
     val threads: Int = 2,
     val trailingSilenceSeconds: Float = PAUSE_SECONDS,
     val activePaths: Int = ACTIVE_PATHS,
+    val longMessageSeconds: Float = LONG_MESSAGE_SECONDS,
     val modelDir: String = MODEL_DIR,
 )
 
@@ -44,12 +46,21 @@ internal class SherpaSpeechRecogniser(
 ) : SpeechRecogniser {
     private val native = NativeSherpa()
     private var handle: Long
+    private var continuing = false
 
     init {
         val assets = context.applicationContext.assets
         checkModel(context, config.modelDir)
-        handle = native.create(assets, config.modelDir, config.threads, config.trailingSilenceSeconds, config.activePaths)
+        handle =
+            native.create(
+                assets,
+                config.modelDir,
+                config.threads,
+                config.trailingSilenceSeconds,
+                config.activePaths,
+            )
         check(handle != 0L) { "The speech engine could not be created" }
+        check(native.splitAfter(handle, config.longMessageSeconds)) { "The long message length must be positive" }
     }
 
     @Synchronized
@@ -57,10 +68,12 @@ internal class SherpaSpeechRecogniser(
         check(handle != 0L) { "The speech engine is closed" }
         val outcome = native.accept(handle, samples)
         if (outcome == NativeSherpa.NO_CHANGE) return null
-        val text = toSentenceCase(native.text(handle)).takeUnless(::isRunaway).orEmpty()
-        return when {
-            outcome == NativeSherpa.ENDPOINT -> text.takeIf(String::isNotEmpty)?.let { SpeechEvent.Utterance(it, hypotheses()) }
-            else -> SpeechEvent.Partial(text)
+        val text = toSentenceCase(native.text(handle), capitalise = !continuing).takeUnless(::isRunaway).orEmpty()
+        return if (outcome == NativeSherpa.PARTIAL) {
+            SpeechEvent.Partial(text)
+        } else {
+            continuing = outcome == NativeSherpa.SPLIT
+            text.takeIf(String::isNotEmpty)?.let { SpeechEvent.Utterance(it, hypotheses()) }
         }
     }
 
@@ -92,11 +105,15 @@ internal class SherpaSpeechRecogniser(
     }
 }
 
-internal fun toSentenceCase(raw: String): String {
+internal fun toSentenceCase(
+    raw: String,
+    capitalise: Boolean = true,
+): String {
     val lower = raw.trim().lowercase()
     if (lower.isEmpty()) return lower
     val words = lower.split(' ').map { if (it == "i" || it.startsWith("i'")) it.replaceFirstChar(Char::uppercaseChar) else it }
-    return words.joinToString(" ").replaceFirstChar { it.uppercaseChar() }
+    val text = words.joinToString(" ")
+    return if (capitalise) text.replaceFirstChar(Char::uppercaseChar) else text
 }
 
 private val REPEATED_UNIT = Regex("(.{1,4})\\1{7,}")

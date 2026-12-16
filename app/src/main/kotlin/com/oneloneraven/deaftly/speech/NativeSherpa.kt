@@ -16,6 +16,11 @@ internal class NativeSherpa {
         samples: FloatArray,
     ): Int
 
+    external fun splitAfter(
+        handle: Long,
+        seconds: Float,
+    ): Boolean
+
     external fun text(handle: Long): String
 
     external fun hypothesisTexts(handle: Long): Array<String>
@@ -28,6 +33,7 @@ internal class NativeSherpa {
         const val NO_CHANGE = 0
         const val PARTIAL = 1
         const val ENDPOINT = 2
+        const val SPLIT = 3
 
         init {
             System.loadLibrary("deaftly_native")
