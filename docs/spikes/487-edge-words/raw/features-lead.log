@@ -1,0 +1,5 @@
+ami: 12917 segments, 27978 candidates, helpful 3020, harmful 19330
+edacc_train: 4508 segments, 14114 candidates, helpful 2046, harmful 7732
+edacc_dev: 1523 segments, 4915 candidates, helpful 708, harmful 2719
+edacc_val: 9786 segments, 29377 candidates, helpful 3821, harmful 17076
+vctk: 819 segments, 2182 candidates, helpful 80, harmful 2044

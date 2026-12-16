@@ -1,0 +1,3 @@
+edacc_train: 4508 segments, 85095 reference words; errors 23071 (27.11%) -> 22347 (26.26%), segments better 1236, worse 952; first word right 1586 -> 2052; last word right 2019 -> 2071
+edacc_dev: 1523 segments, 26170 reference words; errors 7687 (29.37%) -> 7441 (28.43%), segments better 383, worse 318; first word right 540 -> 669; last word right 723 -> 741
+ami: 12917 segments, 106033 reference words; errors 49772 (46.94%) -> 33465 (31.56%), segments better 6083, worse 1264; first word right 2507 -> 6552; last word right 4784 -> 6688

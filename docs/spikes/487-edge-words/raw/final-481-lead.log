@@ -1,0 +1,2 @@
+edacc_val: 25.661% -> 25.477%, net -284 (-356 to -218), better 282, worse 59 (0.60%), applied 460, net without fillers -266, threshold 0.625
+vctk: 4.543% -> 4.512%, net -2 (-6 to +0), better 1, worse 0 (0.00%), applied 1, net without fillers -2, threshold 0.625
