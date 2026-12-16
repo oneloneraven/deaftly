@@ -68,6 +68,9 @@ sealed interface Route : NavKey {
     data object VoiceTyping : Route
 
     @Serializable
+    data object DeveloperSettings : Route
+
+    @Serializable
     data object SavedChats : Route
 
     @Serializable

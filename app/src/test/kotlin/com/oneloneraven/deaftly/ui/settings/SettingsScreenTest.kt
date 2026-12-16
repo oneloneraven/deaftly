@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -74,6 +76,13 @@ class SettingsScreenTest {
         val viewModel = SettingsViewModel(settings, templates)
         composeRule.setContent { AppTheme { SettingsPageScreen(section, viewModel, onBack = { backs++ }) } }
         composeRule.waitForIdle()
+    }
+
+    @Test
+    fun theHubHasNoDeveloperSettingsUnlessABuildSuppliesThem() {
+        hub()
+
+        composeRule.onAllNodesWithText("Developer settings").assertCountEquals(0)
     }
 
     @Test

@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.oneloneraven.deaftly.AppContainer
+import com.oneloneraven.deaftly.developer.developerSettingsPage
 import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsSection
@@ -17,7 +18,12 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(
     backStack: NavBackStack<NavKey>,
 ) {
     entry<Route.Settings> {
-        SettingsScreen(onClose = backStack::closeModule, onOpen = { backStack.add(it.route()) })
+        SettingsScreen(
+            onClose = backStack::closeModule,
+            onOpen = { backStack.add(it.route()) },
+            developer = developerSettingsPage,
+            onOpenDeveloper = { backStack.add(Route.DeveloperSettings) },
+        )
     }
     entry<Route.SettingsPage> { page ->
         val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
@@ -26,6 +32,9 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(
     entry<Route.VoiceTyping> {
         val viewModel = viewModel<VoiceTypingSettingsViewModel>(factory = container.voiceTypingSettingsViewModelFactory)
         VoiceTypingSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
+    }
+    entry<Route.DeveloperSettings> {
+        developerSettingsPage?.Screen(onBack = { backStack.removeLastOrNull() })
     }
 }
 
