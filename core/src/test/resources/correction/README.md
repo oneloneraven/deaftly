@@ -1,0 +1,1 @@
+`parity-edacc-dev.tsv.gz` holds the speech engine's output on the EdAcc development messages and the Python spike's candidates, features and probabilities for each, written by `tools/research-448/export_489.py`. It is derived from the Edinburgh International Accents of English Corpus (EdAcc), licensed under CC BY-SA 4.0.
