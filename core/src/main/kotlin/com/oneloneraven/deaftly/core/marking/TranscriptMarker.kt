@@ -19,7 +19,31 @@ public class TranscriptMarker(
         hypotheses: List<SpeechHypothesis>,
         level: MarkingLevel,
     ): List<WordMark> {
-        if (level == MarkingLevel.Off) return emptyList()
+        val reading = read(text, hypotheses, level) ?: return emptyList()
+        val heard = reading.heard
+        return reading.spans.map { span ->
+            val alternatives =
+                reading.found.filter { it.heard.first >= span.first && it.heard.last <= span.last }.map { phrase(heard, span, it) }
+            WordMark(reading.start(span), reading.end(span), suggester.suggest(phrase(heard, span), alternatives))
+        }
+    }
+
+    /** The characters [mark] would mark, without working out suggestions. */
+    public fun spans(
+        text: String,
+        hypotheses: List<SpeechHypothesis>,
+        level: MarkingLevel,
+    ): List<IntRange> {
+        val reading = read(text, hypotheses, level) ?: return emptyList()
+        return reading.spans.map { reading.start(it) until reading.end(it) }
+    }
+
+    private fun read(
+        text: String,
+        hypotheses: List<SpeechHypothesis>,
+        level: MarkingLevel,
+    ): Reading? {
+        if (level == MarkingLevel.Off) return null
         val tokens = WORD.findAll(text).toList()
         val heard = tokens.map { it.value.lowercase() }
         val top = hypotheses.maxOfOrNull { it.logProbability }
@@ -36,13 +60,21 @@ public class TranscriptMarker(
             if (disagrees) unsure += differing.map { it.heard }
             found += differing
         }
-        return merged(unsure).map { span ->
-            val alternatives = found.filter { it.heard.first >= span.first && it.heard.last <= span.last }.map { phrase(heard, span, it) }
-            WordMark(tokens[span.first].range.first, tokens[span.last].range.last + 1, suggester.suggest(phrase(heard, span), alternatives))
-        }
+        return Reading(tokens, heard, merged(unsure), found)
     }
 
     private fun isWord(word: String): Boolean = word.any(Char::isDigit) || words.isWord(word, REAL_WORD_LEVEL)
+}
+
+private class Reading(
+    val tokens: List<MatchResult>,
+    val heard: List<String>,
+    val spans: List<IntRange>,
+    val found: List<Difference>,
+) {
+    fun start(span: IntRange) = tokens[span.first].range.first
+
+    fun end(span: IntRange) = tokens[span.last].range.last + 1
 }
 
 private fun phrase(

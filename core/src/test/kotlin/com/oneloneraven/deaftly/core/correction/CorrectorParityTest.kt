@@ -3,7 +3,6 @@ package com.oneloneraven.deaftly.core.correction
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
 import java.io.File
-import java.util.zip.GZIPInputStream
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -30,7 +29,7 @@ class CorrectorParityTest {
     private val corrector by lazy { assetCorrector { spelling[it] ?: it } }
 
     private val cases: List<Case> by lazy {
-        val lines = GZIPInputStream(javaClass.getResourceAsStream("/correction/parity-edacc-dev.tsv.gz")!!).bufferedReader().readLines()
+        val lines = javaClass.getResourceAsStream("/correction/parity-edacc-dev.tsv")!!.bufferedReader().readLines()
         val out = ArrayList<Case>()
         var i = 0
         while (lines[i].startsWith("S\t")) {
@@ -113,8 +112,8 @@ class CorrectorParityTest {
 internal fun assetCorrector(spelling: (String) -> String = { it }): Corrector {
     val dir = File("../app/src/main/assets/correction")
     return Corrector.read(
-        GZIPInputStream(File(dir, "trees.tsv.gz").inputStream()),
-        GZIPInputStream(File(dir, "trigram.tsv.gz").inputStream()),
+        File(dir, "trees.tsv").inputStream(),
+        File(dir, "trigram.tsv").inputStream(),
         spelling,
     )
 }
