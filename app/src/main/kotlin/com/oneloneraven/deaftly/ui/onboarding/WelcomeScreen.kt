@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -125,30 +124,33 @@ fun WelcomeScreen(
     val progress: (Beat) -> Float = { beat ->
         Ease.transform(((clock.value - beat.startMillis) / beat.durationMillis).coerceIn(0f, 1f))
     }
-    OnPurple {
-        Column(
-            modifier = Modifier.fillMaxSize().safeDrawingPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Column(modifier = Modifier.weight(1f).widthIn(max = ContentMaxWidth).fillMaxWidth()) {
-                Box(modifier = Modifier.fillMaxWidth().padding(end = Deaftly.spacing.space8), contentAlignment = Alignment.CenterEnd) {
-                    QuietTextButton(
-                        text = stringResource(R.string.welcome_skip),
-                        onClick = onSkip,
-                        colour = BrandMist,
-                        modifier = Modifier.graphicsLayer { alpha = progress(Skip) }.ignoreTouchesUntil(skipReady),
+    // The welcome acts like an image, so it never mirrors.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        OnPurple {
+            Column(
+                modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Column(modifier = Modifier.weight(1f).widthIn(max = ContentMaxWidth).fillMaxWidth()) {
+                    Box(modifier = Modifier.fillMaxWidth().padding(end = Deaftly.spacing.space8), contentAlignment = Alignment.CenterEnd) {
+                        QuietTextButton(
+                            text = stringResource(R.string.welcome_skip),
+                            onClick = onSkip,
+                            colour = BrandMist,
+                            modifier = Modifier.graphicsLayer { alpha = progress(Skip) }.ignoreTouchesUntil(skipReady),
+                        )
+                    }
+                    SplashScale(Modifier.weight(1f)) { Middle(progress, Modifier.fillMaxSize()) }
+                    YellowPillButton(
+                        text = stringResource(R.string.welcome_get_started),
+                        onClick = onGetStarted,
+                        modifier =
+                            Modifier
+                                .padding(Deaftly.spacing.space20)
+                                .graphicsLayer { translationY = (1 - progress(Button)) * ButtonTravel.toPx() }
+                                .ignoreTouchesUntil(buttonReady),
                     )
                 }
-                SplashScale(Modifier.weight(1f)) { Middle(progress, Modifier.fillMaxSize()) }
-                YellowPillButton(
-                    text = stringResource(R.string.welcome_get_started),
-                    onClick = onGetStarted,
-                    modifier =
-                        Modifier
-                            .padding(Deaftly.spacing.space20)
-                            .graphicsLayer { translationY = (1 - progress(Button)) * ButtonTravel.toPx() }
-                            .ignoreTouchesUntil(buttonReady),
-                )
             }
         }
     }
@@ -159,14 +161,13 @@ private fun Middle(
     progress: (Beat) -> Float,
     modifier: Modifier,
 ) {
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     BoxWithConstraints(modifier = modifier) {
         val travel = with(LocalDensity.current) { maxWidth.toPx() }
         val fromStart: (Beat) -> Modifier = { beat ->
-            Modifier.graphicsLayer { translationX = (if (rtl) 1 else -1) * (1 - progress(beat)) * travel }
+            Modifier.graphicsLayer { translationX = -(1 - progress(beat)) * travel }
         }
         val fromEnd: (Beat) -> Modifier = { beat ->
-            Modifier.graphicsLayer { translationX = (if (rtl) -1 else 1) * (1 - progress(beat)) * travel }
+            Modifier.graphicsLayer { translationX = (1 - progress(beat)) * travel }
         }
         val rise: (Beat) -> Modifier = { beat ->
             Modifier.graphicsLayer {
@@ -260,7 +261,7 @@ private fun WordmarkText(modifier: Modifier) {
                         val y = result.firstBaseline - em * DOT_LIFT_EM - radius
                         drawCircle(BrandLavender, radius, Offset(x, y))
                     }
-                }.absolutePadding(right = with(LocalDensity.current) { (em * (DOT_GAP_EM + DOT_DIAMETER_EM)).toDp() }),
+                }.padding(end = with(LocalDensity.current) { (em * (DOT_GAP_EM + DOT_DIAMETER_EM)).toDp() }),
     )
 }
 
