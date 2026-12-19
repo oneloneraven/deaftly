@@ -6,7 +6,7 @@ Covers requirements N1 (the app starts in under 1 second on a mid-range device) 
 
 The `:baselineprofile` module generates a Baseline Profile and holds the startup benchmark. The profile is committed at `app/src/release/generated/baselineProfiles/baseline-prof.txt` (with `startup-prof.txt` for dex layout) and is compiled into release builds by the Android Gradle Plugin. `androidx.profileinstaller` installs it on first launch, which matters because releases are sideloaded APKs rather than Play installs.
 
-The generator walks: cold start (with app data cleared, so the first-run screen is included), Home, a template through Fill to Show, and opening Chat. The OCR camera path is excluded because it needs a camera.
+The generator walks: cold start (with app data cleared, so the first-run setup is included), Home, a template through Fill to Show, and opening Chat. The OCR camera path is excluded because it needs a camera.
 
 Regenerate after a change to a startup or navigation path:
 

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -28,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -52,6 +54,8 @@ private val SwatchSize = 52.dp
 private val SwatchRing = 3.dp
 private val SwatchOutline = 1.5.dp
 private val CheckSize = 24.dp
+private val HaloWidth = 2.dp
+private val HaloGap = 2.dp
 
 @Composable
 fun ParticipantsSheet(
@@ -229,6 +233,7 @@ internal fun LabelledTextField(
 internal fun ColourChoices(
     selected: ColourRole,
     onChoose: (ColourRole) -> Unit,
+    halo: Color? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
         Row(
@@ -240,6 +245,7 @@ internal fun ColourChoices(
                     role = role,
                     selected = role == selected,
                     onClick = { onChoose(role) },
+                    halo = halo,
                 )
             }
         }
@@ -256,6 +262,7 @@ private fun Swatch(
     role: ColourRole,
     selected: Boolean,
     onClick: () -> Unit,
+    halo: Color?,
 ) {
     val colours = role.colours()
     val c = Deaftly.colors
@@ -265,10 +272,11 @@ private fun Swatch(
             Modifier
                 .size(SwatchSize)
                 .clip(CircleShape)
-                .background(colours.fill, CircleShape)
-                .border(if (selected) SwatchRing else SwatchOutline, if (selected) c.ink else c.outline, CircleShape)
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-                .semantics { contentDescription = name },
+                .semantics { contentDescription = name }
+                .then(halo?.let { Modifier.border(HaloWidth, it, CircleShape).padding(HaloWidth + HaloGap) } ?: Modifier)
+                .background(colours.fill, CircleShape)
+                .border(if (selected) SwatchRing else SwatchOutline, if (selected) c.ink else c.outline, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {

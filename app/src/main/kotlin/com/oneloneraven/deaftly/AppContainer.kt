@@ -44,11 +44,11 @@ import com.oneloneraven.deaftly.ui.editor.EditorStrings
 import com.oneloneraven.deaftly.ui.editor.EditorViewModel
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceViewModel
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
-import com.oneloneraven.deaftly.ui.firstrun.FirstRunViewModel
 import com.oneloneraven.deaftly.ui.home.HomeViewModel
 import com.oneloneraven.deaftly.ui.ocr.FrameImage
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcomes
 import com.oneloneraven.deaftly.ui.ocr.OcrViewModel
+import com.oneloneraven.deaftly.ui.onboarding.SetupViewModel
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsViewModel
@@ -175,9 +175,9 @@ class AppContainer(
             initializer { SavedChatsViewModel(savedChatStore, appScope) }
         }
 
-    val firstRunViewModelFactory =
+    val setupViewModelFactory =
         viewModelFactory {
-            initializer { FirstRunViewModel(settingsRepository) }
+            initializer { SetupViewModel(settingsRepository) }
         }
 
     fun chatViewModelFactory(opening: ChatOpening) =
