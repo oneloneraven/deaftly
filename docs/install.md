@@ -31,8 +31,14 @@ Doing so doesn't affect Deaftly.
 Only install Deaftly from the Releases page above. Copies from anywhere else
 may be fakes.
 
-Every official Deaftly release is signed with the same key. Its fingerprint
-(a SHA-256 certificate fingerprint) is:
+Every official Deaftly release from 1.19.2 onwards is signed with the same
+certificate. Its fingerprint (a SHA-256 certificate fingerprint) is:
+
+```text
+DD:3A:6E:F5:50:C6:C4:04:AC:B2:C4:4C:4D:D3:42:06:BE:76:6E:0C:F4:69:E2:B8:AA:DD:99:46:EB:D1:A9:D4
+```
+
+Releases up to 1.19.1 were signed with an older certificate for the same key:
 
 ```text
 CD:70:A2:F4:8E:E6:1F:8D:90:31:91:CE:BF:D8:D0:D7:2B:D2:57:C9:11:D8:DC:10:0F:A6:FE:AD:F7:6A:53:EB
@@ -58,6 +64,13 @@ existing package, or that the signatures don't match, stop. It means the file
 was signed with a different key from the app you already have, so it did not
 come from the Deaftly project. Don't uninstall your copy to get around it.
 Download the file again from the Releases page.
+
+There is one exception. Version 1.19.2 is the first release signed with the
+new certificate, so it can't install over 1.19.1 or earlier. To move to it,
+check that the file's fingerprint matches the new one above, then uninstall
+your copy and install 1.19.2. Uninstalling removes your templates and
+settings, so note down anything you want to keep first. Later versions
+update over 1.19.2 as usual.
 
 ## What Deaftly does not do
 
