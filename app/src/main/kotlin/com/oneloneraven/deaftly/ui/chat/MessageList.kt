@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,7 +28,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
@@ -41,7 +39,6 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -265,29 +262,6 @@ private fun ScriptLine(
 }
 
 @Composable
-internal fun ScriptLayout(
-    tag: Participant?,
-    onRight: Boolean,
-    modifier: Modifier = Modifier,
-    body: @Composable ColumnScope.() -> Unit,
-) {
-    val alignment = if (onRight) Alignment.End else Alignment.Start
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        horizontalAlignment = alignment,
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
-    ) {
-        tag?.let { NameTag(it.displayName.orEmpty(), it.colour.colours(), onRight) }
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = Deaftly.spacing.space16),
-            horizontalAlignment = alignment,
-            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
-            content = body,
-        )
-    }
-}
-
-@Composable
 internal fun NameTag(
     name: String,
     colours: ParticipantColours,
@@ -365,14 +339,4 @@ private fun MessageText(
     } else {
         MarkedText(text, chatTextStyle(textSize.sp), color, align, marking)
     }
-}
-
-@Composable
-internal fun ScriptText(
-    text: AnnotatedString,
-    textSize: ChatTextSize,
-    align: TextAlign,
-    color: Color = Deaftly.colors.ink,
-) {
-    Text(text = text, color = color, style = chatTextStyle(textSize.sp), textAlign = align, modifier = Modifier.fillMaxWidth())
 }
