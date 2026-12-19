@@ -11,6 +11,7 @@ val TARGET_PACKAGE: String
 private const val WAIT_MILLIS = 5_000L
 private const val TEMPLATE_TITLE = "Explain I'm deaf"
 private const val POLL_MILLIS = 100L
+private const val SKIP_TOUR_LABEL = "Skip"
 private const val SKIP_SETUP_LABEL = "Skip for now"
 private const val CONFIRMATION_WAIT_MILLIS = 1_500L
 private const val IMMERSIVE_CONFIRMATION = "Got it"
@@ -32,6 +33,7 @@ private fun MacrobenchmarkScope.waitForText(text: String) {
 fun MacrobenchmarkScope.waitForHome() {
     val deadline = System.currentTimeMillis() + WAIT_MILLIS
     while (System.currentTimeMillis() < deadline && !device.hasObject(By.text(SIDE_BY_SIDE_LABEL))) {
+        device.findObject(By.text(SKIP_TOUR_LABEL))?.click()
         device.findObject(By.text(SKIP_SETUP_LABEL))?.click()
         Thread.sleep(POLL_MILLIS)
     }

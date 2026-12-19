@@ -37,6 +37,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 private val titlesInOrder =
     listOf(
@@ -61,6 +62,7 @@ class HelpScreenTest {
     private val repository = HelpRepository(ApplicationProvider.getApplicationContext<Context>().assets)
     private val opened = mutableListOf<String>()
     private val feedback = mutableListOf<FeedbackKind>()
+    private var tours = 0
     private val externalLinks = mutableListOf<String>()
     private val external =
         object : UriHandler {
@@ -78,7 +80,15 @@ class HelpScreenTest {
 
     private fun showTopics() {
         composeRule.setContent {
-            AppTheme { HelpTopicsScreen(repository, onOpen = { opened += it }, onClose = {}, onFeedback = { feedback += it }) }
+            AppTheme {
+                HelpTopicsScreen(
+                    repository,
+                    onOpen = { opened += it },
+                    onClose = {},
+                    onFeedback = { feedback += it },
+                    onTour = { tours++ },
+                )
+            }
         }
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) { composeRule.onAllNodesWithText("Quick start").fetchSemanticsNodes().isNotEmpty() }
     }
@@ -133,6 +143,23 @@ class HelpScreenTest {
         composeRule.onNodeWithText("Tell us what you think").performScrollTo().performClick()
 
         assertEquals(listOf(FeedbackKind.Issue, FeedbackKind.Feedback), feedback)
+    }
+
+    @Test
+    fun theTourComesFirstAndOpensTheTour() {
+        showTopics()
+
+        val tour = composeRule.onNodeWithText("Take the tour").assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        assertTrue(
+            tour.fetchSemanticsNode().boundsInRoot.top <
+                composeRule
+                    .onNodeWithText("Quick start")
+                    .fetchSemanticsNode()
+                    .boundsInRoot.top,
+        )
+        tour.performClick()
+
+        assertEquals(1, tours)
     }
 
     @Test

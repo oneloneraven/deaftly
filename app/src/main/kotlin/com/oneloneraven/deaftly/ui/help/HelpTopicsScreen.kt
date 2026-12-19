@@ -53,6 +53,7 @@ fun HelpTopicsScreen(
     onOpen: (slug: String) -> Unit,
     onClose: () -> Unit,
     onFeedback: (FeedbackKind) -> Unit = {},
+    onTour: () -> Unit = {},
 ) {
     val topics = rememberHelpTopics(repository)
     Surface(modifier = Modifier.fillMaxSize()) {
@@ -70,6 +71,7 @@ fun HelpTopicsScreen(
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
             ) {
+                TopicRow(stringResource(R.string.help_take_tour), onTour)
                 topics?.forEach { topic ->
                     TopicRow(topic.title) { onOpen(topic.slug) }
                 }
