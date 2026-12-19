@@ -36,8 +36,6 @@ import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceScreen
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceViewModel
 import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
-import com.oneloneraven.deaftly.ui.firstrun.FirstRunScreen
-import com.oneloneraven.deaftly.ui.firstrun.FirstRunViewModel
 import com.oneloneraven.deaftly.ui.help.HelpPageScreen
 import com.oneloneraven.deaftly.ui.help.HelpTopicsScreen
 import com.oneloneraven.deaftly.ui.home.HomeViewModel
@@ -45,6 +43,8 @@ import com.oneloneraven.deaftly.ui.home.TemplatesScreen
 import com.oneloneraven.deaftly.ui.hub.HubScreen
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.ocr.OcrScreen
+import com.oneloneraven.deaftly.ui.onboarding.SetupScreen
+import com.oneloneraven.deaftly.ui.onboarding.SetupViewModel
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
@@ -68,7 +68,7 @@ fun AppNavigation(
     val firstRunDone by produceState<Boolean?>(null) { value = container.settingsRepository.firstRunDone.first() }
     when (val done = firstRunDone) {
         null -> Box(Modifier.fillMaxSize().background(Deaftly.colors.ground))
-        else -> AppNavigationHost(container, if (done) Route.Home else Route.FirstRun, shortcut, onShortcutHandled)
+        else -> AppNavigationHost(container, if (done) Route.Home else Route.Setup, shortcut, onShortcutHandled)
     }
 }
 
@@ -113,9 +113,12 @@ private fun AppNavigationHost(
             ),
         entryProvider =
             entryProvider {
-                entry<Route.FirstRun> {
-                    val viewModel = viewModel<FirstRunViewModel>(factory = container.firstRunViewModelFactory)
-                    FirstRunScreen(viewModel, onDone = { backStack[backStack.lastIndex] = Route.Home })
+                entry<Route.Setup> {
+                    val viewModel = viewModel<SetupViewModel>(factory = container.setupViewModelFactory)
+                    SetupScreen(viewModel, onLeave = {
+                        backStack.add(Route.Home)
+                        while (backStack.size > 1) backStack.removeAt(0)
+                    })
                 }
                 homeEntry(container, backStack)
                 entry<Route.Templates> {
@@ -157,6 +160,7 @@ private fun EntryProviderScope<NavKey>.homeEntry(
     backStack: NavBackStack<NavKey>,
 ) {
     entry<Route.Home> {
+        LaunchedEffect(Unit) { container.settingsRepository.setFirstRunDone() }
         val savedChats by container.savedChatStore.summaries.collectAsStateWithLifecycle()
         val savedChatsLoaded by container.savedChatStore.loaded.collectAsStateWithLifecycle()
         val welcomeHiddenFlow = remember(container) { container.settingsRepository.appearance.map { it.hubWelcomeHidden } }

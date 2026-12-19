@@ -33,31 +33,31 @@ class BackStackRestorationTest {
         vararg args: Any,
     ) = composeRule.activity.getString(id, *args)
 
-    private fun getStarted() {
+    private fun skipSetup() {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
-            composeRule.onAllNodesWithText(text(R.string.first_run_start)).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText(text(R.string.setup_skip)).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText(text(R.string.first_run_start)).performClick()
+        composeRule.onNodeWithText(text(R.string.setup_skip)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.hub_side_by_side)).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
     @Test
-    fun theWelcomeSurvivesRecreationUntilGetStartedIsPressed() {
+    fun setupSurvivesRecreationUntilItIsLeft() {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
-            composeRule.onAllNodesWithText(text(R.string.first_run_start)).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText(text(R.string.setup_skip)).fetchSemanticsNodes().isNotEmpty()
         }
 
         composeRule.activityRule.scenario.recreate()
 
-        composeRule.onNodeWithText(text(R.string.first_run_title)).assertExists()
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertExists()
         composeRule.onNodeWithText(text(R.string.hub_side_by_side)).assertDoesNotExist()
     }
 
     @Test
     fun theBackStackSurvivesRecreation() {
-        getStarted()
+        skipSetup()
         composeRule.onNodeWithContentDescription(text(R.string.route_settings)).performClick()
         composeRule.onNodeWithText(text(R.string.settings_appearance_heading)).performClick()
         composeRule.onNodeWithText(text(R.string.settings_high_contrast)).assertExists()
@@ -72,7 +72,7 @@ class BackStackRestorationTest {
 
     @Test
     fun theChatParticipantsSurviveRecreation() {
-        getStarted()
+        skipSetup()
         composeRule.onNodeWithText(text(R.string.hub_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_empty)).fetchSemanticsNodes().isNotEmpty()

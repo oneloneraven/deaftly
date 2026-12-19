@@ -71,7 +71,7 @@ class AppNavigationTest {
     ) {
         if (!firstLaunch) runBlocking { container.settingsRepository.setFirstRunDone() }
         composeRule.setContent { AppTheme { AppNavigation(container) } }
-        val landing = if (firstLaunch) R.string.first_run_start else R.string.hub_start_typing
+        val landing = if (firstLaunch) R.string.setup_skip else R.string.hub_start_typing
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(landing)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -94,40 +94,47 @@ class AppNavigationTest {
         composeRule.waitForIdle()
     }
 
-    @Test
-    fun theFirstLaunchShowsTheWelcomeAndGetStartedGoesHomeWithoutReturning() {
-        composeRule.enableAccessibilityChecks()
-        showApp(firstLaunch = true)
-
-        composeRule.onNodeWithText(text(R.string.first_run_title)).assertExists()
-        composeRule.onNodeWithText(text(R.string.first_run_privacy)).assertExists()
-        composeRule.onNodeWithText(text(R.string.hub_start_typing)).assertDoesNotExist()
-        composeRule.onRoot().tryPerformAccessibilityChecks()
-
-        composeRule.onNodeWithText(text(R.string.first_run_start)).performClick()
+    private fun waitForHub() {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.hub_start_typing)).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText(text(R.string.first_run_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun theFirstLaunchShowsSetupAndSkippingGoesHomeWithoutReturning() {
+        composeRule.enableAccessibilityChecks()
+        val container = appContainer()
+        showApp(container, firstLaunch = true)
+
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertExists()
+        composeRule.onNodeWithText(text(R.string.hub_start_typing)).assertDoesNotExist()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+
+        composeRule.onNodeWithText(text(R.string.setup_skip)).performClick()
+        waitForHub()
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
+        assertTrue(runBlocking { container.settingsRepository.firstRunDone.first() })
 
         composeRule.activity.onBackPressedDispatcher.onBackPressed()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText(text(R.string.first_run_title)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
         assertTrue(composeRule.activity.isFinishing)
     }
 
     @Test
-    fun theWelcomeSavesTheChoicesAndIsNotShownAgain() {
+    fun setupSavesBothStepsAndIsNotShownAgain() {
         val container = appContainer()
         showApp(container, firstLaunch = true)
 
-        composeRule.onNode(hasSetTextAction()).performTextInput("Sam")
-        composeRule.onNodeWithText(text(R.string.first_run_start)).performClick()
-        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
-            composeRule.onAllNodesWithText(text(R.string.hub_start_typing)).fetchSemanticsNodes().isNotEmpty()
-        }
+        composeRule.onNode(hasSetTextAction() and hasText(text(R.string.settings_first_name_label))).performTextInput("Amara")
+        composeRule.onNodeWithText(text(R.string.setup_next)).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNode(hasSetTextAction()).performTextInput("Kez")
+        composeRule.onNodeWithText(text(R.string.setup_finish)).performClick()
+        waitForHub()
 
-        assertEquals("Sam", runBlocking { container.settingsRepository.chatProfile.first() }.name)
+        assertEquals("Amara", runBlocking { container.settingsRepository.personalNames.first() }.firstName)
+        assertEquals("Kez", runBlocking { container.settingsRepository.chatProfile.first() }.name)
         assertTrue(runBlocking { container.settingsRepository.firstRunDone.first() })
     }
 
@@ -135,8 +142,8 @@ class AppNavigationTest {
     fun laterLaunchesGoStraightToHome() {
         showApp()
 
-        composeRule.onNodeWithText(text(R.string.first_run_title)).assertDoesNotExist()
-        composeRule.onNodeWithText(text(R.string.first_run_start)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.setup_skip)).assertDoesNotExist()
     }
 
     @Test
@@ -679,7 +686,7 @@ class AppNavigationTest {
                 Route.Help,
                 Route.HelpPage("templates"),
                 Route.Share,
-                Route.FirstRun,
+                Route.Setup,
             )
 
         routes.forEach { route ->

@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ThemeMode
 import com.oneloneraven.deaftly.core.settings.withChatName
@@ -120,7 +121,7 @@ private fun SectionContent(
 ) {
     when (section) {
         SettingsSection.Templates -> {
-            NamesSection(state, viewModel)
+            NameFields(state.names, viewModel::changeNames)
             if (state.hiddenBuiltIns > 0 || state.editedBuiltIns > 0) RestoreBuiltIns(state, viewModel)
         }
 
@@ -228,9 +229,9 @@ private fun RestoreBuiltIns(
 }
 
 @Composable
-private fun NamesSection(
-    state: SettingsUiState.Ready,
-    viewModel: SettingsViewModel,
+internal fun NameFields(
+    names: PersonalNames,
+    onChange: ((PersonalNames) -> PersonalNames) -> Unit,
 ) {
     PageGroup {
         Text(
@@ -238,20 +239,20 @@ private fun NamesSection(
             style = MaterialTheme.typography.bodySmall,
             color = Deaftly.colors.inkSecondary,
         )
-        NameInput(state.names.firstName, stringResource(R.string.settings_first_name_label)) { value ->
-            viewModel.changeNames { it.copy(firstName = value) }
+        NameInput(names.firstName, stringResource(R.string.settings_first_name_label)) { value ->
+            onChange { it.copy(firstName = value) }
         }
-        NameInput(state.names.lastName, stringResource(R.string.settings_last_name_label)) { value ->
-            viewModel.changeNames { it.copy(lastName = value) }
+        NameInput(names.lastName, stringResource(R.string.settings_last_name_label)) { value ->
+            onChange { it.copy(lastName = value) }
         }
         CheckRow(
-            checked = state.names.legalNameDiffers,
+            checked = names.legalNameDiffers,
             label = stringResource(R.string.settings_legal_name_differs),
-            onChange = { value -> viewModel.changeNames { it.copy(legalNameDiffers = value) } },
+            onChange = { value -> onChange { it.copy(legalNameDiffers = value) } },
         )
-        if (state.names.legalNameDiffers) {
-            NameInput(state.names.legalName, stringResource(R.string.settings_legal_name_label)) { value ->
-                viewModel.changeNames { it.copy(legalName = value) }
+        if (names.legalNameDiffers) {
+            NameInput(names.legalName, stringResource(R.string.settings_legal_name_label)) { value ->
+                onChange { it.copy(legalName = value) }
             }
         }
     }

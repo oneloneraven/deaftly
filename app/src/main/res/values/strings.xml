@@ -11,11 +11,6 @@
     <string name="route_settings">Settings</string>
     <string name="route_help">Help</string>
     <string name="route_share">Share Deaftly</string>
-    <string name="first_run_title">Welcome to Deaftly</string>
-    <string name="first_run_intro">Talk with people who can hear, by text. Fill in a template or type a message, then show it.</string>
-    <string name="first_run_me_heading">Your name and colour (optional)</string>
-    <string name="first_run_privacy">Deaftly keeps your templates and settings on this device.</string>
-    <string name="first_run_start">Get started</string>
     <string name="settings_names_heading">Templates</string>
     <string name="settings_chat_heading">Chat</string>
     <string name="settings_other_colour_hint">New chats start with this colour for the other person. You can still change it in each chat.</string>
@@ -28,6 +23,14 @@
     <string name="settings_legal_name_label">Full legal name</string>
     <string name="settings_use_first_name">Use my first name in chats</string>
     <string name="settings_preview_heading">Preview</string>
+    <string name="setup_step">Step %1$d of %2$d</string>
+    <string name="setup_skip">Skip for now</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_finish">Finish</string>
+    <string name="setup_about_you_title">About you</string>
+    <string name="setup_chats_title">Chats</string>
+    <string name="setup_your_colour">Your colour</string>
+    <string name="setup_their_colour">The other person\'s colour</string>
     <string name="chat_preview_yours">Hi! I\'m deaf, so I\'ll type.</string>
     <string name="chat_preview_theirs">No problem. How can I help?</string>
     <string name="chat_preview_summary">Preview: your messages in %1$s, theirs in %2$s</string>
