@@ -28,13 +28,13 @@ class MainActivityTest {
     @Test
     fun showsTheHubOpensAChatAndEndsItBackToTheHub() {
         val sideBySide = text(R.string.hub_side_by_side)
-        val getStarted = text(R.string.first_run_start)
+        val skipSetup = text(R.string.setup_skip)
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(sideBySide).fetchSemanticsNodes().isNotEmpty() ||
-                composeRule.onAllNodesWithText(getStarted).fetchSemanticsNodes().isNotEmpty()
+                composeRule.onAllNodesWithText(skipSetup).fetchSemanticsNodes().isNotEmpty()
         }
-        if (composeRule.onAllNodesWithText(getStarted).fetchSemanticsNodes().isNotEmpty()) {
-            composeRule.onNodeWithText(getStarted).performClick()
+        if (composeRule.onAllNodesWithText(skipSetup).fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithText(skipSetup).performClick()
             waitForText(sideBySide)
         }
 
