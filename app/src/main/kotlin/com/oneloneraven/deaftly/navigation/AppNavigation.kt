@@ -43,10 +43,6 @@ import com.oneloneraven.deaftly.ui.home.TemplatesScreen
 import com.oneloneraven.deaftly.ui.hub.HubScreen
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.ocr.OcrScreen
-import com.oneloneraven.deaftly.ui.onboarding.SetupScreen
-import com.oneloneraven.deaftly.ui.onboarding.SetupViewModel
-import com.oneloneraven.deaftly.ui.onboarding.TourScreen
-import com.oneloneraven.deaftly.ui.onboarding.WelcomeScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
@@ -115,16 +111,7 @@ private fun AppNavigationHost(
             ),
         entryProvider =
             entryProvider {
-                entry<Route.Welcome> {
-                    WelcomeScreen(onGetStarted = { backStack.add(Route.Tour()) }, onSkip = { backStack.add(Route.Setup) })
-                }
-                entry<Route.Setup> {
-                    val viewModel = viewModel<SetupViewModel>(factory = container.setupViewModelFactory)
-                    SetupScreen(viewModel, onLeave = {
-                        backStack.add(Route.Home)
-                        while (backStack.size > 1) backStack.removeAt(0)
-                    })
-                }
+                onboardingEntries(container, backStack)
                 homeEntry(container, backStack)
                 entry<Route.Templates> {
                     val viewModel = viewModel<HomeViewModel>(factory = container.homeViewModelFactory)
@@ -203,12 +190,6 @@ private fun EntryProviderScope<NavKey>.helpEntries(
             onClose = backStack::closeModule,
             onFeedback = { backStack.add(Route.Feedback(it)) },
             onTour = { backStack.add(Route.Tour(fromHelp = true)) },
-        )
-    }
-    entry<Route.Tour> { route ->
-        TourScreen(
-            fromHelp = route.fromHelp,
-            onLeave = { if (route.fromHelp) backStack.removeLastOrNull() else backStack.add(Route.Setup) },
         )
     }
     entry<Route.Feedback> { route ->

@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,7 +40,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -47,12 +47,14 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.chat.reducedMotion
 import com.oneloneraven.deaftly.ui.components.spoken
+import com.oneloneraven.deaftly.ui.icons.RavenLogo
 import com.oneloneraven.deaftly.ui.theme.BrandInk
 import com.oneloneraven.deaftly.ui.theme.BrandLavender
 import com.oneloneraven.deaftly.ui.theme.BrandMist
@@ -72,6 +74,7 @@ private val LogoSize = 28.dp
 private val Rise = 24.dp
 private val ButtonTravel = 120.dp
 private const val BUBBLE_WIDTH = 0.65f
+private const val WIDE_BUBBLE_WIDTH = 0.78f
 private const val DOT_DIAMETER_EM = 0.136f
 private const val DOT_GAP_EM = 0.02f
 private const val DOT_LIFT_EM = 0.02f
@@ -87,7 +90,7 @@ private val FirstBubble = Beat(startMillis = 200, durationMillis = 700)
 private val ReplyBubble = Beat(startMillis = 550, durationMillis = 700)
 private val Wordmark = Beat(startMillis = 1100, durationMillis = 600)
 private val Tagline = Beat(startMillis = 1350, durationMillis = 600)
-private val Byline = Beat(startMillis = 1550, durationMillis = 600)
+private val BylineBeat = Beat(startMillis = 1550, durationMillis = 600)
 private val Button = Beat(startMillis = 1700, durationMillis = 600)
 private val Skip = Beat(startMillis = 2200, durationMillis = 400)
 
@@ -120,7 +123,7 @@ fun WelcomeScreen(
                         modifier = Modifier.graphicsLayer { alpha = progress(Skip) },
                     )
                 }
-                Middle(progress, Modifier.weight(1f))
+                FixedTextSize { Middle(progress, Modifier.weight(1f)) }
                 YellowPillButton(
                     text = stringResource(R.string.welcome_get_started),
                     onClick = onGetStarted,
@@ -167,6 +170,7 @@ private fun Middle(
                 Bubble(
                     text = stringResource(R.string.welcome_bubble_deaf),
                     colour = BrandWhite,
+                    width = WIDE_BUBBLE_WIDTH,
                     shape = RoundedCornerShape(BubbleRadius, BubbleRadius, BubbleRadius, TailRadius),
                     modifier = fromStart(FirstBubble).align(Alignment.Start),
                 )
@@ -185,19 +189,7 @@ private fun Middle(
                     modifier = Modifier.padding(top = Deaftly.spacing.space8).then(rise(Tagline)),
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = Deaftly.spacing.space20, bottom = BylineGap).then(rise(Byline)),
-                horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_raven),
-                    contentDescription = null,
-                    tint = BrandLavender,
-                    modifier = Modifier.size(LogoSize),
-                )
-                Text(text = stringResource(R.string.welcome_byline), style = MaterialTheme.typography.labelLarge, color = BrandLavender)
-            }
+            Byline(rise(BylineBeat))
         }
     }
 }
@@ -208,6 +200,7 @@ private fun Bubble(
     colour: Color,
     shape: RoundedCornerShape,
     modifier: Modifier,
+    width: Float = BUBBLE_WIDTH,
 ) {
     Text(
         text = text,
@@ -215,7 +208,7 @@ private fun Bubble(
         color = BrandInk,
         modifier =
             modifier
-                .fillMaxWidth(BUBBLE_WIDTH)
+                .fillMaxWidth(width)
                 .background(colour, shape)
                 .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space12),
     )
@@ -252,4 +245,23 @@ private fun WordmarkText(modifier: Modifier) {
                     }
                 }.padding(end = with(LocalDensity.current) { (em * (DOT_GAP_EM + DOT_DIAMETER_EM)).toDp() }),
     )
+}
+
+// A splash: only Skip and Get started follow the system text size.
+@Composable
+private fun FixedTextSize(content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f), content = content)
+}
+
+@Composable
+private fun Byline(modifier: Modifier) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = Deaftly.spacing.space20, bottom = BylineGap).then(modifier),
+        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(RavenLogo, contentDescription = null, tint = BrandLavender, modifier = Modifier.size(LogoSize))
+        Text(text = stringResource(R.string.welcome_byline), style = MaterialTheme.typography.labelLarge, color = BrandLavender)
+    }
 }
