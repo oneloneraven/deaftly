@@ -130,5 +130,5 @@ jobs:
           packageName: com.oneloneraven.deaftly
           releaseFiles: ${{ steps.bundle.outputs.file }}
           releaseName: ${{ env.TAG }}
-          track: internal
+          tracks: internal
           status: completed
