@@ -45,6 +45,7 @@ import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.ocr.OcrScreen
 import com.oneloneraven.deaftly.ui.onboarding.SetupScreen
 import com.oneloneraven.deaftly.ui.onboarding.SetupViewModel
+import com.oneloneraven.deaftly.ui.onboarding.TourScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
@@ -68,7 +69,7 @@ fun AppNavigation(
     val firstRunDone by produceState<Boolean?>(null) { value = container.settingsRepository.firstRunDone.first() }
     when (val done = firstRunDone) {
         null -> Box(Modifier.fillMaxSize().background(Deaftly.colors.ground))
-        else -> AppNavigationHost(container, if (done) Route.Home else Route.Setup, shortcut, onShortcutHandled)
+        else -> AppNavigationHost(container, if (done) Route.Home else Route.Tour(), shortcut, onShortcutHandled)
     }
 }
 
@@ -197,6 +198,13 @@ private fun EntryProviderScope<NavKey>.helpEntries(
             onOpen = { backStack.add(Route.HelpPage(it)) },
             onClose = backStack::closeModule,
             onFeedback = { backStack.add(Route.Feedback(it)) },
+            onTour = { backStack.add(Route.Tour(fromHelp = true)) },
+        )
+    }
+    entry<Route.Tour> { route ->
+        TourScreen(
+            fromHelp = route.fromHelp,
+            onLeave = { if (route.fromHelp) backStack.removeLastOrNull() else backStack.add(Route.Setup) },
         )
     }
     entry<Route.Feedback> { route ->

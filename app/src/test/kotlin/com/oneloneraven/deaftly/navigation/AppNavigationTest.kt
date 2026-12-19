@@ -32,6 +32,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.ui.chat.isMessageField
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
+import com.oneloneraven.deaftly.ui.onboarding.TourCard
 import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.flow.first
@@ -71,9 +72,16 @@ class AppNavigationTest {
     ) {
         if (!firstLaunch) runBlocking { container.settingsRepository.setFirstRunDone() }
         composeRule.setContent { AppTheme { AppNavigation(container) } }
-        val landing = if (firstLaunch) R.string.setup_skip else R.string.hub_start_typing
+        val landing = if (firstLaunch) R.string.tour_skip else R.string.hub_start_typing
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(landing)).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun skipTour() {
+        composeRule.onNodeWithText(text(R.string.tour_skip)).performClick()
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithText(text(R.string.setup_skip)).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
@@ -101,13 +109,17 @@ class AppNavigationTest {
     }
 
     @Test
-    fun theFirstLaunchShowsSetupAndSkippingGoesHomeWithoutReturning() {
+    fun theFirstLaunchShowsTheTourThenSetupAndSkippingGoesHomeWithoutReturning() {
         composeRule.enableAccessibilityChecks()
         val container = appContainer()
         showApp(container, firstLaunch = true)
 
+        composeRule.onNodeWithText(text(R.string.tour_start_typing_title)).assertExists()
+        composeRule.onNodeWithText(text(R.string.hub_chat_heading)).assertDoesNotExist()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+
+        skipTour()
         composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertExists()
-        composeRule.onNodeWithText(text(R.string.hub_start_typing)).assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
         composeRule.onNodeWithText(text(R.string.setup_skip)).performClick()
@@ -125,6 +137,7 @@ class AppNavigationTest {
     fun setupSavesBothStepsAndIsNotShownAgain() {
         val container = appContainer()
         showApp(container, firstLaunch = true)
+        skipTour()
 
         composeRule.onNode(hasSetTextAction() and hasText(text(R.string.settings_first_name_label))).performTextInput("Amara")
         composeRule.onNodeWithText(text(R.string.setup_next)).performClick()
@@ -144,6 +157,25 @@ class AppNavigationTest {
 
         composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
         composeRule.onNodeWithText(text(R.string.setup_skip)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.tour_skip)).assertDoesNotExist()
+    }
+
+    @Test
+    fun finishingTheTourOpensSetupAndBackReturnsToTheTour() {
+        showApp(firstLaunch = true)
+
+        repeat(TourCard.entries.size - 1) {
+            composeRule.onNodeWithText(text(R.string.tour_next)).performClick()
+            composeRule.waitForIdle()
+        }
+        composeRule.onNodeWithText(text(R.string.tour_transcribe_title)).assertExists()
+        composeRule.onNodeWithText(text(R.string.tour_set_up)).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertExists()
+
+        pressSystemBack()
+        composeRule.onNodeWithText(text(R.string.tour_transcribe_title)).assertExists()
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
     }
 
     @Test
@@ -687,6 +719,8 @@ class AppNavigationTest {
                 Route.HelpPage("templates"),
                 Route.Share,
                 Route.Setup,
+                Route.Tour(),
+                Route.Tour(fromHelp = true),
             )
 
         routes.forEach { route ->

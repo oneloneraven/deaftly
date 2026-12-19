@@ -91,6 +91,11 @@ sealed interface Route : NavKey {
 
     @Serializable
     data object Setup : Route
+
+    @Serializable
+    data class Tour(
+        val fromHelp: Boolean = false,
+    ) : Route
 }
 
 @Serializable

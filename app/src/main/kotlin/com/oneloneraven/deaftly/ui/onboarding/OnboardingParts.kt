@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.ui.theme.BrandInk
 import com.oneloneraven.deaftly.ui.theme.BrandLavender
@@ -86,9 +87,10 @@ internal fun ProgressDots(
     count: Int,
     current: Int,
     modifier: Modifier = Modifier,
+    description: String? = null,
 ) {
     Row(
-        modifier = modifier.clearAndSetSemantics {},
+        modifier = modifier.clearAndSetSemantics { description?.let { contentDescription = it } },
         horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8, Alignment.CenterHorizontally),
     ) {
         repeat(count) { index ->
