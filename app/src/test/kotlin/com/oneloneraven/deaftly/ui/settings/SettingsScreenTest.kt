@@ -114,6 +114,21 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun theChatPreviewIsOneSummaryThatFollowsTheColours() {
+        page(SettingsSection.Chat)
+
+        composeRule.onNodeWithText("PREVIEW").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        composeRule.onNodeWithContentDescription("Preview: your messages in Green, theirs in Orange").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Hi! I'm deaf, so I'll type.").assertCountEquals(0)
+
+        composeRule.onAllNodesWithContentDescription("Orange")[0].performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithContentDescription("Preview: your messages in Orange, theirs in Red").assertExists()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
     fun theChatPageSetsTheOtherPersonsStartingColour() {
         page(SettingsSection.Chat)
 

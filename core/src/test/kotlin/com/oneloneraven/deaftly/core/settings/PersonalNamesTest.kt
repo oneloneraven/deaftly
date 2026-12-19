@@ -1,5 +1,7 @@
 package com.oneloneraven.deaftly.core.settings
 
+import com.oneloneraven.deaftly.core.chat.ChatProfile
+import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.template.PersonalField
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -66,5 +68,13 @@ class PersonalNamesTest {
         assertEquals("Amira", PersonalNames(firstName = " Amira ", useFirstNameInChats = true).chatName)
         assertNull(PersonalNames(firstName = "Amira").chatName)
         assertNull(PersonalNames(firstName = " ", useFirstNameInChats = true).chatName)
+    }
+
+    @Test
+    fun theFirstNameReplacesTheSavedChatNameOnlyWhenChosen() {
+        val profile = ChatProfile(name = "Kez", colour = ColourRole.Green)
+        assertEquals(profile.copy(name = "Amira"), profile.withChatName(PersonalNames(firstName = "Amira", useFirstNameInChats = true)))
+        assertEquals(profile, profile.withChatName(PersonalNames(firstName = "Amira")))
+        assertEquals(profile, profile.withChatName(PersonalNames(firstName = " ", useFirstNameInChats = true)))
     }
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -28,6 +29,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
@@ -39,6 +41,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -240,7 +243,6 @@ private fun ScriptLine(
 ) {
     val (textSize, onRight, run) = side
     val beingEdited = state.beingEdited
-    val colours = author.colour.colours()
     val align = if (onRight) TextAlign.End else TextAlign.Start
     val gap =
         when (run) {
@@ -248,24 +250,40 @@ private fun ScriptLine(
             Run.Start -> RunStartGap
             Run.Continues -> RunContinueGap
         }
+    ScriptLayout(
+        tag = author.takeIf { run != Run.Continues },
+        onRight = onRight,
+        modifier = Modifier.padding(top = gap).then(modifier),
+    ) {
+        message.quote?.let { QuoteLine(it.text, textSize, align, onRight) }
+        MessageText(message, textSize, align, beingEdited, state.marking)
+        when {
+            beingEdited -> MessageLabel(R.string.chat_message_editing, align)
+            message.edited -> MessageLabel(R.string.chat_message_edited, align)
+        }
+    }
+}
+
+@Composable
+internal fun ScriptLayout(
+    tag: Participant?,
+    onRight: Boolean,
+    modifier: Modifier = Modifier,
+    body: @Composable ColumnScope.() -> Unit,
+) {
+    val alignment = if (onRight) Alignment.End else Alignment.Start
     Column(
-        modifier = Modifier.padding(top = gap).then(modifier).fillMaxWidth(),
-        horizontalAlignment = if (onRight) Alignment.End else Alignment.Start,
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = alignment,
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
     ) {
-        if (run != Run.Continues) NameTag(author.displayName.orEmpty(), colours, onRight)
+        tag?.let { NameTag(it.displayName.orEmpty(), it.colour.colours(), onRight) }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = Deaftly.spacing.space16),
-            horizontalAlignment = if (onRight) Alignment.End else Alignment.Start,
+            horizontalAlignment = alignment,
             verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
-        ) {
-            message.quote?.let { QuoteLine(it.text, textSize, align, onRight) }
-            MessageText(message, textSize, align, beingEdited, state.marking)
-            when {
-                beingEdited -> MessageLabel(R.string.chat_message_editing, align)
-                message.edited -> MessageLabel(R.string.chat_message_edited, align)
-            }
-        }
+            content = body,
+        )
     }
 }
 
@@ -343,8 +361,18 @@ private fun MessageText(
     val text = formatting.annotate(message.spans)
     val color = if (muted) Deaftly.colors.inkMuted else Deaftly.colors.ink
     if (message.marks.isEmpty() || muted) {
-        Text(text = text, color = color, style = chatTextStyle(textSize.sp), textAlign = align, modifier = Modifier.fillMaxWidth())
+        ScriptText(text, textSize, align, color)
     } else {
         MarkedText(text, chatTextStyle(textSize.sp), color, align, marking)
     }
+}
+
+@Composable
+internal fun ScriptText(
+    text: AnnotatedString,
+    textSize: ChatTextSize,
+    align: TextAlign,
+    color: Color = Deaftly.colors.ink,
+) {
+    Text(text = text, color = color, style = chatTextStyle(textSize.sp), textAlign = align, modifier = Modifier.fillMaxWidth())
 }

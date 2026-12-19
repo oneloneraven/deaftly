@@ -41,6 +41,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ThemeMode
+import com.oneloneraven.deaftly.core.settings.withChatName
+import com.oneloneraven.deaftly.ui.chat.ChatPreview
 import com.oneloneraven.deaftly.ui.chat.ColourChoices
 import com.oneloneraven.deaftly.ui.chat.LabelledTextField
 import com.oneloneraven.deaftly.ui.chat.NameField
@@ -261,6 +263,9 @@ private fun ChatSection(
     viewModel: SettingsViewModel,
 ) {
     var name by rememberSaveable { mutableStateOf(state.profile.name.orEmpty()) }
+    Section(stringResource(R.string.settings_preview_heading)) {
+        ChatPreview(state.profile.withChatName(state.names), state.sidesSwapped)
+    }
     Section(stringResource(R.string.participants_you)) {
         CheckRow(
             checked = state.names.useFirstNameInChats,

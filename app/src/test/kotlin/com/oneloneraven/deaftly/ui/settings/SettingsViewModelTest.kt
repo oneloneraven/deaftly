@@ -63,6 +63,7 @@ class SettingsViewModelTest {
                     names = PersonalNames(),
                     welcomeHidden = false,
                     highContrast = false,
+                    sidesSwapped = false,
                 ),
                 viewModel.ready(),
             )
@@ -212,5 +213,11 @@ class SettingsViewModelTest {
 
             assertTrue(settings.appearance.first().highContrast)
             assertTrue(viewModel.ready().highContrast)
+        }
+
+    @Test
+    fun reportsWhetherTheChatSidesAreSwapped() =
+        runTest {
+            assertTrue(viewModel(FakeSettingsRepository(sidesSwapped = true)).ready().sidesSwapped)
         }
 }
