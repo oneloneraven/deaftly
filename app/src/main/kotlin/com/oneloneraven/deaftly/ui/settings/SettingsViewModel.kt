@@ -30,6 +30,7 @@ sealed interface SettingsUiState {
         val names: PersonalNames,
         val welcomeHidden: Boolean,
         val highContrast: Boolean,
+        val sidesSwapped: Boolean,
     ) : SettingsUiState
 }
 
@@ -43,8 +44,9 @@ class SettingsViewModel(
             templates.hiddenBuiltInCount,
             templates.editedBuiltInCount,
             settings.personalNames,
-        ) { (profile, scheme, look), hidden, edited, names ->
-            SettingsUiState.Ready(profile, scheme, look.themeMode, hidden, edited, names, look.hubWelcomeHidden, look.highContrast)
+            settings.chatSidesSwapped,
+        ) { (profile, scheme, look), hidden, edited, names, swapped ->
+            SettingsUiState.Ready(profile, scheme, look.themeMode, hidden, edited, names, look.hubWelcomeHidden, look.highContrast, swapped)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState.Loading)
 
     fun changeProfile(change: (ChatProfile) -> ChatProfile) {

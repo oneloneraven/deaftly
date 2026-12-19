@@ -56,7 +56,14 @@ class SettingsScreenshotTest {
     fun templatesPageLightTheme() = capturePage(SettingsSection.Templates)
 
     @Test
+    fun chatPageLightTheme() = capturePage(SettingsSection.Chat)
+
+    @Test
     fun chatPageDarkTheme() = capturePage(SettingsSection.Chat, dark = true)
+
+    @Test
+    @Config(fontScale = 2f)
+    fun chatPageLargeFontScale() = capturePage(SettingsSection.Chat)
 
     @Test
     fun showPageLightTheme() = capturePage(SettingsSection.Show)

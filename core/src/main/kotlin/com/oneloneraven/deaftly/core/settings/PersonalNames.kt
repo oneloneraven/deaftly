@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.core.settings
 
+import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.template.PersonalField
 
 public data class PersonalNames(
@@ -25,3 +26,5 @@ public data class PersonalNames(
     val chatName: String?
         get() = firstName.trim().takeIf { useFirstNameInChats && it.isNotEmpty() }
 }
+
+public fun ChatProfile.withChatName(names: PersonalNames): ChatProfile = names.chatName?.let { copy(name = it) } ?: this

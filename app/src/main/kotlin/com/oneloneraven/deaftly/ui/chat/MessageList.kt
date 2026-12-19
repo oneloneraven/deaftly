@@ -240,7 +240,6 @@ private fun ScriptLine(
 ) {
     val (textSize, onRight, run) = side
     val beingEdited = state.beingEdited
-    val colours = author.colour.colours()
     val align = if (onRight) TextAlign.End else TextAlign.Start
     val gap =
         when (run) {
@@ -248,23 +247,16 @@ private fun ScriptLine(
             Run.Start -> RunStartGap
             Run.Continues -> RunContinueGap
         }
-    Column(
-        modifier = Modifier.padding(top = gap).then(modifier).fillMaxWidth(),
-        horizontalAlignment = if (onRight) Alignment.End else Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
+    ScriptLayout(
+        tag = author.takeIf { run != Run.Continues },
+        onRight = onRight,
+        modifier = Modifier.padding(top = gap).then(modifier),
     ) {
-        if (run != Run.Continues) NameTag(author.displayName.orEmpty(), colours, onRight)
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = Deaftly.spacing.space16),
-            horizontalAlignment = if (onRight) Alignment.End else Alignment.Start,
-            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
-        ) {
-            message.quote?.let { QuoteLine(it.text, textSize, align, onRight) }
-            MessageText(message, textSize, align, beingEdited, state.marking)
-            when {
-                beingEdited -> MessageLabel(R.string.chat_message_editing, align)
-                message.edited -> MessageLabel(R.string.chat_message_edited, align)
-            }
+        message.quote?.let { QuoteLine(it.text, textSize, align, onRight) }
+        MessageText(message, textSize, align, beingEdited, state.marking)
+        when {
+            beingEdited -> MessageLabel(R.string.chat_message_editing, align)
+            message.edited -> MessageLabel(R.string.chat_message_edited, align)
         }
     }
 }
@@ -343,7 +335,7 @@ private fun MessageText(
     val text = formatting.annotate(message.spans)
     val color = if (muted) Deaftly.colors.inkMuted else Deaftly.colors.ink
     if (message.marks.isEmpty() || muted) {
-        Text(text = text, color = color, style = chatTextStyle(textSize.sp), textAlign = align, modifier = Modifier.fillMaxWidth())
+        ScriptText(text, textSize, align, color)
     } else {
         MarkedText(text, chatTextStyle(textSize.sp), color, align, marking)
     }

@@ -11,6 +11,7 @@ import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
+import com.oneloneraven.deaftly.core.settings.withChatName
 import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
@@ -224,11 +225,7 @@ class ChatViewModel(
     }
 }
 
-private suspend fun SettingsRepository.startingProfile(): ChatProfile {
-    val profile = chatProfile.first()
-    val name = personalNames.first().chatName
-    return if (name == null) profile else profile.copy(name = name)
-}
+private suspend fun SettingsRepository.startingProfile(): ChatProfile = chatProfile.first().withChatName(personalNames.first())
 
 private fun opened(
     opening: ChatOpening,
