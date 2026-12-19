@@ -45,4 +45,12 @@ class WelcomeScreenshotTest {
     @Test
     @Config(qualifiers = "en-rGB-w780dp-h360dp-land")
     fun landscapePhone() = capture()
+
+    @Test
+    @Config(qualifiers = "en-rGB-w1280dp-h800dp-land")
+    fun landscapeTablet() = capture()
+
+    @Test
+    @Config(qualifiers = "en-rGB-w780dp-h360dp-land", fontScale = 2f)
+    fun landscapePhoneLargeFontScale() = capture()
 }
