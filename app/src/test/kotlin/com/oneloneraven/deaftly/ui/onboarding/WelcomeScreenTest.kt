@@ -57,6 +57,21 @@ class WelcomeScreenTest {
     }
 
     @Test
+    fun theButtonsCannotBeTappedBeforeTheyAppear() {
+        composeRule.mainClock.autoAdvance = false
+        show()
+        composeRule.mainClock.advanceTimeByFrame()
+
+        composeRule.onNodeWithText("Skip").performClick()
+        composeRule.onNodeWithText("Get started").performClick()
+        assertEquals(0 to 0, started to skipped)
+
+        composeRule.mainClock.advanceTimeBy(3_000)
+        composeRule.onNodeWithText("Get started").performClick()
+        assertEquals(1 to 0, started to skipped)
+    }
+
+    @Test
     fun getStartedStartsTheTour() {
         show()
 

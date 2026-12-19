@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -27,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,7 +42,10 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -63,9 +70,11 @@ import com.oneloneraven.deaftly.ui.theme.BrandWhite
 import com.oneloneraven.deaftly.ui.theme.BrandYellow
 import com.oneloneraven.deaftly.ui.theme.BricolageGrotesque
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import kotlin.math.min
 
 private val ContentMaxWidth = 480.dp
 private val SplashWidth = 390.dp
+private val SplashHeight = 440.dp
 private val BubbleOverlap = 10.dp
 private val BubbleRadius = 24.dp
 private val TailRadius = 6.dp
@@ -87,7 +96,9 @@ private val Ease = CubicBezierEasing(a = 0.2f, b = 0.8f, c = 0.2f, d = 1f)
 private class Beat(
     val startMillis: Int,
     val durationMillis: Int,
-)
+) {
+    val endMillis: Int get() = startMillis + durationMillis
+}
 
 private val FirstBubble = Beat(startMillis = 200, durationMillis = 700)
 private val ReplyBubble = Beat(startMillis = 550, durationMillis = 700)
@@ -103,12 +114,14 @@ fun WelcomeScreen(
     onSkip: () -> Unit,
 ) {
     var played by rememberSaveable { mutableStateOf(false) }
-    val still = reducedMotion()
+    val still = reducedMotion() || touchExploration()
     val clock = remember { Animatable(if (played || still) TIMELINE_MILLIS.toFloat() else 0f) }
     LaunchedEffect(Unit) {
         clock.animateTo(TIMELINE_MILLIS.toFloat(), tween(TIMELINE_MILLIS - clock.value.toInt(), easing = LinearEasing))
         played = true
     }
+    val skipReady by remember { derivedStateOf { clock.value >= Skip.endMillis } }
+    val buttonReady by remember { derivedStateOf { clock.value >= Button.endMillis } }
     val progress: (Beat) -> Float = { beat ->
         Ease.transform(((clock.value - beat.startMillis) / beat.durationMillis).coerceIn(0f, 1f))
     }
@@ -123,7 +136,7 @@ fun WelcomeScreen(
                         text = stringResource(R.string.welcome_skip),
                         onClick = onSkip,
                         colour = BrandMist,
-                        modifier = Modifier.graphicsLayer { alpha = progress(Skip) },
+                        modifier = Modifier.graphicsLayer { alpha = progress(Skip) }.ignoreTouchesUntil(skipReady),
                     )
                 }
                 SplashScale(Modifier.weight(1f)) { Middle(progress, Modifier.fillMaxSize()) }
@@ -133,7 +146,8 @@ fun WelcomeScreen(
                     modifier =
                         Modifier
                             .padding(Deaftly.spacing.space20)
-                            .graphicsLayer { translationY = (1 - progress(Button)) * ButtonTravel.toPx() },
+                            .graphicsLayer { translationY = (1 - progress(Button)) * ButtonTravel.toPx() }
+                            .ignoreTouchesUntil(buttonReady),
                 )
             }
         }
@@ -246,7 +260,7 @@ private fun WordmarkText(modifier: Modifier) {
                         val y = result.firstBaseline - em * DOT_LIFT_EM - radius
                         drawCircle(BrandLavender, radius, Offset(x, y))
                     }
-                }.padding(end = with(LocalDensity.current) { (em * (DOT_GAP_EM + DOT_DIAMETER_EM)).toDp() }),
+                }.absolutePadding(right = with(LocalDensity.current) { (em * (DOT_GAP_EM + DOT_DIAMETER_EM)).toDp() }),
     )
 }
 
@@ -256,10 +270,12 @@ private fun SplashScale(
     modifier: Modifier,
     content: @Composable () -> Unit,
 ) {
-    BoxWithConstraints(modifier = modifier) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val density = LocalDensity.current
-        val scaled = Density(density.density * (maxWidth / SplashWidth), fontScale = 1f)
-        CompositionLocalProvider(LocalDensity provides scaled, content = content)
+        val scaled = Density(density.density * min(maxWidth / SplashWidth, maxHeight / SplashHeight), fontScale = 1f)
+        CompositionLocalProvider(LocalDensity provides scaled) {
+            Box(modifier = Modifier.width(SplashWidth).fillMaxHeight()) { content() }
+        }
     }
 }
 
@@ -274,3 +290,20 @@ private fun Byline(modifier: Modifier) {
         Text(text = stringResource(R.string.welcome_byline), style = MaterialTheme.typography.labelLarge, color = BrandLavender)
     }
 }
+
+@Composable
+private fun touchExploration(): Boolean {
+    val context = LocalContext.current
+    return remember { context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true }
+}
+
+private fun Modifier.ignoreTouchesUntil(ready: Boolean): Modifier =
+    if (ready) {
+        this
+    } else {
+        pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+            }
+        }
+    }

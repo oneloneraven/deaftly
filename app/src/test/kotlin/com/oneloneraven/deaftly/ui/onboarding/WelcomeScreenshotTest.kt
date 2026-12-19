@@ -41,4 +41,8 @@ class WelcomeScreenshotTest {
     @Test
     @Config(qualifiers = "en-rGB-w800dp-h1280dp")
     fun tablet() = capture()
+
+    @Test
+    @Config(qualifiers = "en-rGB-w780dp-h360dp-land")
+    fun landscapePhone() = capture()
 }
