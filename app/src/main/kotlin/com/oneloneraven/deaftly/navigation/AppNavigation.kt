@@ -46,6 +46,7 @@ import com.oneloneraven.deaftly.ui.ocr.OcrScreen
 import com.oneloneraven.deaftly.ui.onboarding.SetupScreen
 import com.oneloneraven.deaftly.ui.onboarding.SetupViewModel
 import com.oneloneraven.deaftly.ui.onboarding.TourScreen
+import com.oneloneraven.deaftly.ui.onboarding.WelcomeScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsScreen
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
 import com.oneloneraven.deaftly.ui.share.ShareScreen
@@ -69,7 +70,7 @@ fun AppNavigation(
     val firstRunDone by produceState<Boolean?>(null) { value = container.settingsRepository.firstRunDone.first() }
     when (val done = firstRunDone) {
         null -> Box(Modifier.fillMaxSize().background(Deaftly.colors.ground))
-        else -> AppNavigationHost(container, if (done) Route.Home else Route.Tour(), shortcut, onShortcutHandled)
+        else -> AppNavigationHost(container, if (done) Route.Home else Route.Welcome, shortcut, onShortcutHandled)
     }
 }
 
@@ -114,6 +115,9 @@ private fun AppNavigationHost(
             ),
         entryProvider =
             entryProvider {
+                entry<Route.Welcome> {
+                    WelcomeScreen(onGetStarted = { backStack.add(Route.Tour()) }, onSkip = { backStack.add(Route.Setup) })
+                }
                 entry<Route.Setup> {
                     val viewModel = viewModel<SetupViewModel>(factory = container.setupViewModelFactory)
                     SetupScreen(viewModel, onLeave = {

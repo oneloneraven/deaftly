@@ -72,9 +72,23 @@ class AppNavigationTest {
     ) {
         if (!firstLaunch) runBlocking { container.settingsRepository.setFirstRunDone() }
         composeRule.setContent { AppTheme { AppNavigation(container) } }
-        val landing = if (firstLaunch) R.string.tour_skip else R.string.hub_start_typing
+        val landing = if (firstLaunch) R.string.welcome_get_started else R.string.hub_start_typing
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(landing)).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun startTour() {
+        composeRule.onNodeWithText(text(R.string.welcome_get_started)).performClick()
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithText(text(R.string.tour_next)).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun skipWelcome() {
+        composeRule.onNodeWithText(text(R.string.welcome_skip)).performClick()
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithText(text(R.string.setup_skip)).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
@@ -109,13 +123,17 @@ class AppNavigationTest {
     }
 
     @Test
-    fun theFirstLaunchShowsTheTourThenSetupAndSkippingGoesHomeWithoutReturning() {
+    fun theFirstLaunchShowsTheWelcomeThenTheTourThenSetupAndSkippingGoesHomeWithoutReturning() {
         composeRule.enableAccessibilityChecks()
         val container = appContainer()
         showApp(container, firstLaunch = true)
 
-        composeRule.onNodeWithText(text(R.string.tour_start_typing_title)).assertExists()
+        composeRule.onNodeWithText(text(R.string.welcome_tagline)).assertExists()
         composeRule.onNodeWithText(text(R.string.hub_chat_heading)).assertDoesNotExist()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+
+        startTour()
+        composeRule.onNodeWithText(text(R.string.tour_start_typing_title)).assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
         skipTour()
@@ -137,7 +155,7 @@ class AppNavigationTest {
     fun setupSavesBothStepsAndIsNotShownAgain() {
         val container = appContainer()
         showApp(container, firstLaunch = true)
-        skipTour()
+        skipWelcome()
 
         composeRule.onNode(hasSetTextAction() and hasText(text(R.string.settings_first_name_label))).performTextInput("Amara")
         composeRule.onNodeWithText(text(R.string.setup_next)).performClick()
@@ -158,11 +176,26 @@ class AppNavigationTest {
         composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
         composeRule.onNodeWithText(text(R.string.setup_skip)).assertDoesNotExist()
         composeRule.onNodeWithText(text(R.string.tour_skip)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.welcome_get_started)).assertDoesNotExist()
+    }
+
+    @Test
+    fun skippingTheWelcomeOpensSetupAndBackFromTheTourReturnsToTheWelcome() {
+        showApp(firstLaunch = true)
+
+        startTour()
+        pressSystemBack()
+        composeRule.onNodeWithText(text(R.string.welcome_tagline)).assertExists()
+
+        skipWelcome()
+        composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertExists()
+        composeRule.onNodeWithText(text(R.string.tour_start_typing_title)).assertDoesNotExist()
     }
 
     @Test
     fun finishingTheTourOpensSetupAndBackReturnsToTheTour() {
         showApp(firstLaunch = true)
+        startTour()
 
         repeat(TourCard.entries.size - 1) {
             composeRule.onNodeWithText(text(R.string.tour_next)).performClick()
@@ -718,6 +751,7 @@ class AppNavigationTest {
                 Route.Help,
                 Route.HelpPage("templates"),
                 Route.Share,
+                Route.Welcome,
                 Route.Setup,
                 Route.Tour(),
                 Route.Tour(fromHelp = true),

@@ -33,18 +33,18 @@ class BackStackRestorationTest {
         vararg args: Any,
     ) = composeRule.activity.getString(id, *args)
 
-    private fun skipTour() {
+    private fun skipWelcome() {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
-            composeRule.onAllNodesWithText(text(R.string.tour_skip)).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText(text(R.string.welcome_get_started)).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText(text(R.string.tour_skip)).performClick()
+        composeRule.onNodeWithText(text(R.string.welcome_skip)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.setup_skip)).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
     private fun skipSetup() {
-        skipTour()
+        skipWelcome()
         composeRule.onNodeWithText(text(R.string.setup_skip)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.hub_side_by_side)).fetchSemanticsNodes().isNotEmpty()
@@ -53,7 +53,7 @@ class BackStackRestorationTest {
 
     @Test
     fun setupSurvivesRecreationUntilItIsLeft() {
-        skipTour()
+        skipWelcome()
 
         composeRule.activityRule.scenario.recreate()
 
