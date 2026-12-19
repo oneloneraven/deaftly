@@ -68,4 +68,20 @@ class TourScreenshotTest {
     @Test
     @Config(qualifiers = "en-rGB-w360dp-h640dp")
     fun sideBySideOnAShortPhone() = capture(TourCard.SideBySide)
+
+    @Test
+    @Config(qualifiers = "en-rGB-w780dp-h360dp-land")
+    fun startTypingOnALandscapePhone() = capture(TourCard.StartTyping)
+
+    @Test
+    @Config(qualifiers = "en-rGB-w780dp-h360dp-land")
+    fun sideBySideOnALandscapePhone() = capture(TourCard.SideBySide)
+
+    @Test
+    @Config(qualifiers = "en-rGB-w780dp-h360dp-land", fontScale = 2f)
+    fun sideBySideOnALandscapePhoneLargeFontScale() = capture(TourCard.SideBySide)
+
+    @Test
+    @Config(qualifiers = "en-rGB-w1280dp-h800dp-land")
+    fun templatesOnALandscapeTablet() = capture(TourCard.Templates, dark = true)
 }

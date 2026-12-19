@@ -4,7 +4,10 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -32,6 +36,7 @@ import com.oneloneraven.deaftly.ui.theme.Deaftly
 import kotlinx.coroutines.launch
 
 private val ContentMaxWidth = 560.dp
+private val LandscapeMaxWidth = 960.dp
 private val IllustrationMinHeight = 240.dp
 
 enum class TourCard(
@@ -58,41 +63,102 @@ fun TourScreen(
     val last = current == cards.lastIndex
     val themeColours = Deaftly.colors
     BackHandler(enabled = current > 0) { scope.launch { pager.animateScrollToPage(current - 1) } }
+    val parts =
+        TourParts(
+            skip = { QuietTextButton(stringResource(if (fromHelp) R.string.close else R.string.tour_skip), onLeave) },
+            dots = { modifier ->
+                ProgressDots(
+                    count = cards.size,
+                    current = current,
+                    modifier = modifier,
+                    description = stringResource(R.string.tour_progress, current + 1, cards.size),
+                )
+            },
+            next = { modifier ->
+                YellowPillButton(
+                    text =
+                        stringResource(
+                            when {
+                                !last -> R.string.tour_next
+                                fromHelp -> R.string.tour_done
+                                else -> R.string.tour_set_up
+                            },
+                        ),
+                    onClick = { if (last) onLeave() else scope.launch { pager.animateScrollToPage(current + 1) } },
+                    modifier = modifier,
+                )
+            },
+            illustration = { card -> ThemeColours(themeColours) { TourIllustration(card) } },
+        )
     OnPurple {
-        Column(
+        BoxWithConstraints(
             modifier = Modifier.fillMaxSize().safeDrawingPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            contentAlignment = Alignment.TopCenter,
         ) {
-            Column(modifier = Modifier.weight(1f).widthIn(max = ContentMaxWidth)) {
-                Box(modifier = Modifier.fillMaxWidth().padding(end = Deaftly.spacing.space8), contentAlignment = Alignment.CenterEnd) {
-                    QuietTextButton(stringResource(if (fromHelp) R.string.close else R.string.tour_skip), onLeave)
-                }
-                HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
-                    CardPage(cards[page]) { ThemeColours(themeColours) { TourIllustration(cards[page]) } }
-                }
+            if (maxWidth > maxHeight) LandscapeTour(pager, parts) else PortraitTour(pager, parts)
+        }
+    }
+}
+
+private class TourParts(
+    val skip: @Composable () -> Unit,
+    val dots: @Composable (Modifier) -> Unit,
+    val next: @Composable (Modifier) -> Unit,
+    val illustration: @Composable (TourCard) -> Unit,
+)
+
+@Composable
+private fun PortraitTour(
+    pager: PagerState,
+    parts: TourParts,
+) {
+    Column(modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxSize()) {
+        Box(modifier = Modifier.fillMaxWidth().padding(end = Deaftly.spacing.space8), contentAlignment = Alignment.CenterEnd) {
+            parts.skip()
+        }
+        HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
+            val card = TourCard.entries[page]
+            CardPage(card) { parts.illustration(card) }
+        }
+        Column(
+            modifier = Modifier.padding(Deaftly.spacing.space20),
+            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
+        ) {
+            parts.dots(Modifier.fillMaxWidth())
+            parts.next(Modifier)
+        }
+    }
+}
+
+@Composable
+private fun LandscapeTour(
+    pager: PagerState,
+    parts: TourParts,
+) {
+    Column(modifier = Modifier.widthIn(max = LandscapeMaxWidth).fillMaxSize()) {
+        Box(modifier = Modifier.fillMaxWidth().padding(end = Deaftly.spacing.space8), contentAlignment = Alignment.CenterEnd) {
+            parts.skip()
+        }
+        HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
+            val card = TourCard.entries[page]
+            Row(
+                modifier = Modifier.fillMaxSize().padding(horizontal = Deaftly.spacing.space20),
+                horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
+            ) {
+                ShrinkToFit(Modifier.weight(1f).fillMaxHeight()) { parts.illustration(card) }
                 Column(
-                    modifier = Modifier.padding(Deaftly.spacing.space20),
-                    verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
-                ) {
-                    ProgressDots(
-                        count = cards.size,
-                        current = current,
-                        modifier = Modifier.fillMaxWidth(),
-                        description = stringResource(R.string.tour_progress, current + 1, cards.size),
-                    )
-                    YellowPillButton(
-                        text =
-                            stringResource(
-                                when {
-                                    !last -> R.string.tour_next
-                                    fromHelp -> R.string.tour_done
-                                    else -> R.string.tour_set_up
-                                },
-                            ),
-                        onClick = { if (last) onLeave() else scope.launch { pager.animateScrollToPage(current + 1) } },
-                    )
-                }
+                    modifier = Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16, Alignment.CenterVertically),
+                ) { CardText(card) }
             }
+        }
+        Row(
+            modifier = Modifier.padding(Deaftly.spacing.space20),
+            horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            parts.dots(Modifier.weight(1f))
+            parts.next(Modifier.weight(1f))
         }
     }
 }
@@ -114,12 +180,17 @@ private fun CardPage(
             modifier = Modifier.fillMaxWidth().heightIn(min = IllustrationMinHeight),
             contentAlignment = Alignment.Center,
         ) { illustration() }
-        Text(
-            text = stringResource(card.title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = BrandWhite,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(text = stringResource(card.body), style = MaterialTheme.typography.bodyLarge, color = BrandMist)
+        CardText(card)
     }
+}
+
+@Composable
+private fun CardText(card: TourCard) {
+    Text(
+        text = stringResource(card.title),
+        style = MaterialTheme.typography.headlineMedium,
+        color = BrandWhite,
+        modifier = Modifier.semantics { heading() },
+    )
+    Text(text = stringResource(card.body), style = MaterialTheme.typography.bodyLarge, color = BrandMist)
 }
