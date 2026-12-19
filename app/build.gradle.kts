@@ -381,14 +381,8 @@ registerCapture(
 
 registerCapture(
     "capturePlayScreens",
-    "Renders the Google Play screenshots into the fastlane listing, or into -PoutDir/play; not part of check.",
-    requestedOutDir
-        .map { File(it, "play") }
-        .orElse(
-            rootProject.layout.projectDirectory
-                .dir("fastlane/metadata/android/en-GB/images/phoneScreenshots")
-                .asFile,
-        ).map { it.absolutePath },
+    "Renders the Google Play screenshots to -PoutDir/play for the brand kit; not part of check.",
+    requestedOutDir.map { File(it, "play").absolutePath },
     "$websitePackage.PlayScreenshotTest",
 )
 
