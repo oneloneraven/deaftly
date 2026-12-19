@@ -99,7 +99,7 @@ class AppShortcutTest {
     fun shortcutWaitsForFirstRunToFinish() {
         composeRule.setContent { AppTheme { AppNavigation(container(), AppShortcut.FaceToFace.route) } }
 
-        waitForText(R.string.tour_skip)
+        waitForText(R.string.welcome_get_started)
         assertEquals(0, composeRule.onAllNodesWithContentDescription(text(R.string.f2f_close)).fetchSemanticsNodes().size)
     }
 }

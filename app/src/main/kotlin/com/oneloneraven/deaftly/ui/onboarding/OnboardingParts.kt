@@ -20,8 +20,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.ui.theme.BrandInk
 import com.oneloneraven.deaftly.ui.theme.BrandLavender
@@ -99,6 +101,31 @@ internal fun ProgressDots(
                     .size(DotSize)
                     .background(if (index == current) BrandYellow else BrandLavender, CircleShape),
             )
+        }
+    }
+}
+
+@Composable
+internal fun ShrinkToFit(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        val placeable = measurables.single().measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity))
+        val scale =
+            minOf(
+                1f,
+                constraints.maxWidth / placeable.width.coerceAtLeast(1).toFloat(),
+                constraints.maxHeight / placeable.height.coerceAtLeast(1).toFloat(),
+            )
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            placeable.placeWithLayer(
+                x = (constraints.maxWidth - placeable.width) / 2,
+                y = (constraints.maxHeight - placeable.height) / 2,
+            ) {
+                scaleX = scale
+                scaleY = scale
+            }
         }
     }
 }

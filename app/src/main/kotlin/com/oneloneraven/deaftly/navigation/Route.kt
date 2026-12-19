@@ -90,6 +90,9 @@ sealed interface Route : NavKey {
     ) : Route
 
     @Serializable
+    data object Welcome : Route
+
+    @Serializable
     data object Setup : Route
 
     @Serializable

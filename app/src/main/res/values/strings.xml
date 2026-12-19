@@ -31,6 +31,12 @@
     <string name="setup_chats_title">Chats</string>
     <string name="setup_your_colour">Your colour</string>
     <string name="setup_their_colour">The other person\'s colour</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_bubble_deaf">Hi! I\'m deaf. I\'m going to use this app to talk to you.</string>
+    <string name="welcome_bubble_reply">Amazing! It looks really useful, what\'s it called?</string>
+    <string name="welcome_tagline">Communicate with hearing people quickly and easily.</string>
+    <string name="welcome_byline">by One Lone Raven</string>
+    <string name="welcome_get_started">Get started</string>
     <string name="tour_skip">Skip</string>
     <string name="tour_next">Next</string>
     <string name="tour_set_up">Set up</string>
