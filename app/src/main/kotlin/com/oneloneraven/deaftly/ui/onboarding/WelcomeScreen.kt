@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -64,7 +65,8 @@ import com.oneloneraven.deaftly.ui.theme.BricolageGrotesque
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val ContentMaxWidth = 480.dp
-private val BubbleOverlap = 16.dp
+private val SplashWidth = 390.dp
+private val BubbleOverlap = 10.dp
 private val BubbleRadius = 24.dp
 private val TailRadius = 6.dp
 private val WordmarkGap = 40.dp
@@ -73,8 +75,9 @@ private val BylineGap = 33.dp
 private val LogoSize = 28.dp
 private val Rise = 24.dp
 private val ButtonTravel = 120.dp
-private const val BUBBLE_WIDTH = 0.65f
-private const val WIDE_BUBBLE_WIDTH = 0.78f
+private val BubbleWidth = 228.dp
+private val WideBubbleWidth = 288.dp
+private val TaglineWidth = 300.dp
 private const val DOT_DIAMETER_EM = 0.136f
 private const val DOT_GAP_EM = 0.02f
 private const val DOT_LIFT_EM = 0.02f
@@ -123,7 +126,7 @@ fun WelcomeScreen(
                         modifier = Modifier.graphicsLayer { alpha = progress(Skip) },
                     )
                 }
-                FixedTextSize { Middle(progress, Modifier.weight(1f)) }
+                SplashScale(Modifier.weight(1f)) { Middle(progress, Modifier.fillMaxSize()) }
                 YellowPillButton(
                     text = stringResource(R.string.welcome_get_started),
                     onClick = onGetStarted,
@@ -166,11 +169,11 @@ private fun Middle(
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Box(Modifier)
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Bubble(
                     text = stringResource(R.string.welcome_bubble_deaf),
                     colour = BrandWhite,
-                    width = WIDE_BUBBLE_WIDTH,
+                    width = WideBubbleWidth,
                     shape = RoundedCornerShape(BubbleRadius, BubbleRadius, BubbleRadius, TailRadius),
                     modifier = fromStart(FirstBubble).align(Alignment.Start),
                 )
@@ -186,7 +189,7 @@ private fun Middle(
                     style = MaterialTheme.typography.titleMedium,
                     color = BrandMist,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = Deaftly.spacing.space8).then(rise(Tagline)),
+                    modifier = Modifier.padding(top = Deaftly.spacing.space8).widthIn(max = TaglineWidth).then(rise(Tagline)),
                 )
             }
             Byline(rise(BylineBeat))
@@ -200,7 +203,7 @@ private fun Bubble(
     colour: Color,
     shape: RoundedCornerShape,
     modifier: Modifier,
-    width: Float = BUBBLE_WIDTH,
+    width: Dp = BubbleWidth,
 ) {
     Text(
         text = text,
@@ -208,7 +211,7 @@ private fun Bubble(
         color = BrandInk,
         modifier =
             modifier
-                .fillMaxWidth(width)
+                .width(width)
                 .background(colour, shape)
                 .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space12),
     )
@@ -247,11 +250,17 @@ private fun WordmarkText(modifier: Modifier) {
     )
 }
 
-// A splash: only Skip and Get started follow the system text size.
+// A splash scales as a whole so its line breaks match on every screen; only Skip and Get started follow text size.
 @Composable
-private fun FixedTextSize(content: @Composable () -> Unit) {
-    val density = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f), content = content)
+private fun SplashScale(
+    modifier: Modifier,
+    content: @Composable () -> Unit,
+) {
+    BoxWithConstraints(modifier = modifier) {
+        val density = LocalDensity.current
+        val scaled = Density(density.density * (maxWidth / SplashWidth), fontScale = 1f)
+        CompositionLocalProvider(LocalDensity provides scaled, content = content)
+    }
 }
 
 @Composable
