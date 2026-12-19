@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.ui.onboarding
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -25,6 +26,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -37,6 +44,7 @@ import kotlinx.coroutines.launch
 
 private val ContentMaxWidth = 560.dp
 private val LandscapeMaxWidth = 960.dp
+private val ScrollFadeHeight = 32.dp
 private val IllustrationMinHeight = 240.dp
 
 enum class TourCard(
@@ -146,8 +154,14 @@ private fun LandscapeTour(
                 horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
             ) {
                 ShrinkToFit(Modifier.weight(1f).fillMaxHeight()) { parts.illustration(card) }
+                val scroll = rememberScrollState()
                 Column(
-                    modifier = Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .fadeWhileMoreBelow(scroll)
+                            .verticalScroll(scroll),
                     verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16, Alignment.CenterVertically),
                 ) { CardText(card) }
             }
@@ -194,3 +208,15 @@ private fun CardText(card: TourCard) {
     )
     Text(text = stringResource(card.body), style = MaterialTheme.typography.bodyLarge, color = BrandMist)
 }
+
+private fun Modifier.fadeWhileMoreBelow(scroll: ScrollState): Modifier =
+    graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithContent {
+        drawContent()
+        if (scroll.canScrollForward) {
+            val fade = ScrollFadeHeight.toPx()
+            drawRect(
+                brush = Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = size.height - fade, endY = size.height),
+                blendMode = BlendMode.DstOut,
+            )
+        }
+    }
