@@ -21,10 +21,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
@@ -32,10 +38,28 @@ private val RowMinHeight = 56.dp
 internal val RowBorder = 1.5.dp
 
 @Composable
-internal fun PageGroup(content: @Composable () -> Unit) {
-    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
-        content()
-    }
+internal fun PageTitle(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.headlineMedium,
+        color = Deaftly.colors.accent,
+        modifier = Modifier.semantics { heading() },
+    )
+}
+
+@Composable
+internal fun Hint(text: String) {
+    val prefix = stringResource(R.string.settings_hint_prefix)
+    Text(
+        text =
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(prefix) }
+                append(" ")
+                append(text)
+            },
+        style = MaterialTheme.typography.bodySmall,
+        color = Deaftly.colors.inkSecondary,
+    )
 }
 
 @Composable

@@ -68,7 +68,7 @@ fun SettingsScreen(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(
-                title = stringResource(R.string.route_settings),
+                title = null,
                 onNavigate = onClose,
                 navigationIcon = DeaftlyIcons.Close,
                 navigationLabel = stringResource(R.string.close),
@@ -80,6 +80,7 @@ fun SettingsScreen(
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
             ) {
+                Box(modifier = Modifier.padding(bottom = Deaftly.spacing.space12)) { PageTitle(stringResource(R.string.route_settings)) }
                 SettingsSection.entries.forEach { section ->
                     NavigationCard(title = stringResource(section.title), icon = section.icon, onClick = { onOpen(section) })
                 }
@@ -98,7 +99,7 @@ fun SettingsPageScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
-            DeaftlyTopBar(title = stringResource(section.title), onNavigate = onBack)
+            DeaftlyTopBar(title = null, onNavigate = onBack)
             val ready = state as? SettingsUiState.Ready ?: return@Column
             Column(
                 modifier =
@@ -107,6 +108,7 @@ fun SettingsPageScreen(
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
             ) {
+                PageTitle(stringResource(section.title))
                 SectionContent(section, ready, viewModel)
             }
         }
@@ -147,23 +149,19 @@ private fun ShowSection(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
 ) {
-    PageGroup {
+    Section(stringResource(R.string.settings_show_colours_heading)) {
         Text(
             text = stringResource(R.string.settings_show_colours_hint),
             style = MaterialTheme.typography.bodySmall,
             color = Deaftly.colors.inkSecondary,
         )
-        ShowSchemePicker(
-            selected = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current),
-            onSelect = viewModel::setShowScheme,
-        )
-    }
-    PageGroup {
-        Text(
-            text = stringResource(R.string.settings_show_size_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = Deaftly.colors.inkSecondary,
-        )
+        Box(modifier = Modifier.padding(vertical = Deaftly.spacing.space12)) {
+            ShowSchemePicker(
+                selected = state.showScheme ?: defaultShowScheme(LocalDarkTheme.current),
+                onSelect = viewModel::setShowScheme,
+            )
+        }
+        Hint(stringResource(R.string.settings_show_size_hint))
     }
 }
 
@@ -172,8 +170,10 @@ private fun AppearanceSection(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
 ) {
-    PageGroup {
+    Section(stringResource(R.string.settings_theme_heading)) {
         ThemePicker(selected = state.themeMode, highContrast = state.highContrast, onSelect = viewModel::setThemeMode)
+    }
+    Section(stringResource(R.string.settings_display_heading)) {
         CheckRow(
             checked = state.highContrast,
             label = stringResource(R.string.settings_high_contrast),
@@ -233,7 +233,7 @@ internal fun NameFields(
     names: PersonalNames,
     onChange: ((PersonalNames) -> PersonalNames) -> Unit,
 ) {
-    PageGroup {
+    Section(stringResource(R.string.settings_your_name_heading)) {
         Text(
             text = stringResource(R.string.settings_names_hint),
             style = MaterialTheme.typography.bodySmall,
