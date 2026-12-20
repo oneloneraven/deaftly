@@ -183,7 +183,7 @@ class HubScreenTest {
             composeRule.onNode(isDialog()).assertExists()
             composeRule.onNodeWithText(help.getValue(option)).assertIsDisplayed()
             composeRule.onNode(hasText(option).and(isHeading())).assertExists()
-            composeRule.onNodeWithText("Close").performClick()
+            composeRule.onNodeWithContentDescription("Close").performClick()
             composeRule.onNode(isDialog()).assertDoesNotExist()
         }
         assertEquals(emptyList(), navigated)
@@ -195,24 +195,26 @@ class HubScreenTest {
 
         composeRule.onNode(isDialog()).assertExists()
         composeRule.onAllNodes(isRoot()).onLast().tryPerformAccessibilityChecks()
-        composeRule.onNodeWithText("Start").assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-        composeRule.onNodeWithText("Close").assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Open").assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithContentDescription("Close").assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
     }
 
     @Test
-    fun closeAndStartShareAVerticalCentre() {
+    fun closeIsAtTheTopAndOpenAtTheBottom() {
         info("Face to face").performClick()
 
-        val start = composeRule.onNodeWithText("Start").fetchSemanticsNode().boundsInRoot
-        val close = composeRule.onNodeWithText("Close").fetchSemanticsNode().boundsInRoot
-        assertEquals(start.center.y, close.center.y, 0.5f)
+        val open = composeRule.onNodeWithText("Open").fetchSemanticsNode().boundsInRoot
+        val close = composeRule.onNodeWithContentDescription("Close").fetchSemanticsNode().boundsInRoot
+        val title = composeRule.onNode(isDialog()).fetchSemanticsNode().boundsInRoot
+        assertTrue(close.bottom < open.top)
+        assertTrue(close.right > title.center.x)
     }
 
     @Test
-    fun startClosesTheDialogAndOpensTheOptionsRoute() {
+    fun openClosesTheDialogAndOpensTheOptionsRoute() {
         info("Face to face").performClick()
 
-        composeRule.onNodeWithText("Start").performClick()
+        composeRule.onNodeWithText("Open").performClick()
 
         composeRule.onNode(isDialog()).assertDoesNotExist()
         assertEquals(listOf<Route>(Route.FaceToFace), navigated)
