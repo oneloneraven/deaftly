@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -46,8 +46,8 @@ internal fun HubHelpDialog(
         Surface(shape = MaterialTheme.shapes.extraLarge, color = c.surface) {
             Column {
                 Column(modifier = Modifier.padding(start = s.space24, end = s.space24, top = s.space24, bottom = s.space24)) {
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(s.space12)) {
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(s.space12)) {
                             HubIconDisc(icon)
                             Text(
                                 title,
@@ -60,7 +60,7 @@ internal fun HubHelpDialog(
                             DeaftlyIcons.Close,
                             stringResource(R.string.hub_help_close),
                             onDismiss,
-                            modifier = Modifier.align(Alignment.TopEnd).offset(x = s.space12, y = -s.space12),
+                            modifier = Modifier.offset(x = s.space12, y = -s.space12),
                         )
                     }
                     Text(
@@ -69,10 +69,7 @@ internal fun HubHelpDialog(
                         color = c.inkSecondary,
                         modifier = Modifier.padding(top = s.space16).weight(1f, fill = false).verticalScroll(rememberScrollState()),
                     )
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(top = s.space24),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
+                    Box(modifier = Modifier.fillMaxWidth().padding(top = s.space24), contentAlignment = Alignment.CenterEnd) {
                         PrimaryButton(stringResource(R.string.hub_help_start), onClick = onStart)
                     }
                 }
