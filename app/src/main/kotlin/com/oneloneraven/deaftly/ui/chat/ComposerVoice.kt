@@ -73,7 +73,7 @@ internal fun MicButton(
 
 @Composable
 internal fun VoicePermissionCard(prompt: VoicePermissionPrompt) {
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
         Text(
             text = stringResource(R.string.chat_voice_permission),
             style = MaterialTheme.typography.bodyMedium,
