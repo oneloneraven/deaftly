@@ -278,5 +278,5 @@ Don't use an arrow on an action link, or a text chevron (">") on either.
 
 ## Known differences
 
-- Page layout (#441) is being applied one area at a time. Until it's done, the top bars of Saved chats and Help's topic list still hold their titles, and the permission prompts and the camera tray still use the old spacing.
+- Page layout (#441) is being applied one area at a time. Until it's done, the permission prompts and the camera tray still use the old spacing.
 - `deaftly-logo.svg`: the `standard` guide layer uses `#6A4696` where the accent is `#6A4596`. It's a guide layer, so no exported icon is affected. Correct it the next time the master is edited.

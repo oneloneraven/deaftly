@@ -393,6 +393,7 @@
     <string name="editor_restore_text">This replaces your changes with the version that came with Deaftly.</string>
     <string name="editor_restore_confirm">Restore</string>
     <string name="editor_dialog_cancel">Cancel</string>
+    <string name="help_using_deaftly">Using Deaftly</string>
     <string name="help_get_in_touch">Get in touch</string>
     <string name="feedback_issue_title">Report an issue</string>
     <string name="feedback_feedback_title">Tell us what you think</string>

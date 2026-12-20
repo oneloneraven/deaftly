@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.ui.savedchats
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +38,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.storage.SavedChatSummary
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.PageTitle
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -63,7 +65,7 @@ fun SavedChatsScreen(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(
-                title = stringResource(R.string.hub_saved_chats),
+                title = null,
                 onNavigate = onClose,
                 navigationIcon = DeaftlyIcons.Close,
                 navigationLabel = stringResource(R.string.close),
@@ -75,6 +77,7 @@ fun SavedChatsScreen(
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
             ) {
+                Box(modifier = Modifier.padding(bottom = Deaftly.spacing.space12)) { PageTitle(stringResource(R.string.hub_saved_chats)) }
                 if (couldNotOpen) {
                     Text(
                         text = stringResource(R.string.saved_chats_could_not_open),
