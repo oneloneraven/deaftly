@@ -101,3 +101,13 @@ fun BottomDock(
         content = content,
     )
 }
+
+@Composable
+fun PageTitle(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.headlineMedium,
+        color = Deaftly.colors.accent,
+        modifier = Modifier.semantics { heading() },
+    )
+}

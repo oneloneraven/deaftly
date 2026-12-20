@@ -224,7 +224,7 @@ They don't apply to the modules, the screens used to communicate: Start typing a
 | 12 dp | A heading and the first thing under it; one item and the next in a group |
 | 24 dp | Groups and sections; the page title and the first section; above and below a graphical picker, such as Show's colours or the theme picker |
 
-On Settings pages, `Section` (`SettingsRows.kt`) applies the 12 dp gaps, and the page applies 24 dp between sections. `PageTitle` and `Hint` in the same file give the page title and a bold "Hint:" tip.
+On Settings pages, `Section` (`SettingsRows.kt`) applies the 12 dp gaps, and the page applies 24 dp between sections. `Hint` in the same file gives a bold "Hint:" tip, and `PageTitle` (`Bars.kt`) gives any page its title.
 
 ### Headings and hints
 
@@ -278,5 +278,5 @@ Don't use an arrow on an action link, or a text chevron (">") on either.
 
 ## Known differences
 
-- Page layout (#441) is being applied one area at a time. Until it's done, the top bars of the template editor, Saved chats and Help's topic list still hold their titles, and Templates' list headings, the editor, the permission prompts and the camera tray still use the old spacing and uppercase section labels.
+- Page layout (#441) is being applied one area at a time. Until it's done, the top bars of Saved chats and Help's topic list still hold their titles, and the permission prompts and the camera tray still use the old spacing.
 - `deaftly-logo.svg`: the `standard` guide layer uses `#6A4696` where the accent is `#6A4596`. It's a guide layer, so no exported icon is affected. Correct it the next time the master is edited.

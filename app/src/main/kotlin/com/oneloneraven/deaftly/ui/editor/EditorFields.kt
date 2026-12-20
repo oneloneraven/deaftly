@@ -58,8 +58,8 @@ fun FieldLabel(
 ) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-        color = Deaftly.colors.inkMuted,
+        style = MaterialTheme.typography.titleSmall,
+        color = Deaftly.colors.ink,
         modifier = modifier,
     )
 }
@@ -120,7 +120,7 @@ fun LabelledTextField(
         cursorBrush = SolidColor(c.accent),
         keyboardOptions = KeyboardOptions(imeAction = imeAction),
         decorationBox = { inner ->
-            Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
                 FieldLabel(label)
                 FieldFrame(focused = focused, invalid = error != null) {
                     if (value.isEmpty() && hint != null) {

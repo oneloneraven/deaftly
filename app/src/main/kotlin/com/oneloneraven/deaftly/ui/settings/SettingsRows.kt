@@ -38,16 +38,6 @@ private val RowMinHeight = 56.dp
 internal val RowBorder = 1.5.dp
 
 @Composable
-internal fun PageTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.headlineMedium,
-        color = Deaftly.colors.accent,
-        modifier = Modifier.semantics { heading() },
-    )
-}
-
-@Composable
 internal fun Hint(text: String) {
     val prefix = stringResource(R.string.settings_hint_prefix)
     Text(

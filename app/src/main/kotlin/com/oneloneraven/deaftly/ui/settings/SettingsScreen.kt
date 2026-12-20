@@ -50,6 +50,7 @@ import com.oneloneraven.deaftly.ui.chat.NameField
 import com.oneloneraven.deaftly.ui.chat.PARTICIPANT_NAME_MAX_LENGTH
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.NavigationCard
+import com.oneloneraven.deaftly.ui.components.PageTitle
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec

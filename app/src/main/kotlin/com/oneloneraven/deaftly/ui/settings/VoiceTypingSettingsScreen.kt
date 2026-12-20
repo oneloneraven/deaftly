@@ -32,6 +32,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.PageTitle
 import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import kotlin.math.roundToInt

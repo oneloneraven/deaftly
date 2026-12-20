@@ -51,7 +51,7 @@ fun PlaceholderCard(
     val c = Deaftly.colors
     Column(
         modifier = modifier.fillMaxWidth().background(c.surface, Deaftly.shapes.card).padding(Deaftly.spacing.space16),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
     ) {
         CardHeader(placeholder, onDelete = { onEdit { it.deleteSelected() } })
         LabelledTextField(
