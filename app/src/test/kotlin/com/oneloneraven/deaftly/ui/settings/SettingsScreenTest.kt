@@ -117,7 +117,7 @@ class SettingsScreenTest {
     fun theChatPreviewIsOneSummaryThatFollowsTheColours() {
         page(SettingsSection.Chat)
 
-        composeRule.onNodeWithText("PREVIEW").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        composeRule.onNodeWithText("Preview").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         composeRule.onNodeWithContentDescription("Preview: your messages in Green, theirs in Orange").assertIsDisplayed()
         composeRule.onAllNodesWithText("Hi! I'm deaf, so I'll type.").assertCountEquals(0)
 
@@ -132,7 +132,7 @@ class SettingsScreenTest {
     fun theChatPageSetsTheOtherPersonsStartingColour() {
         page(SettingsSection.Chat)
 
-        composeRule.onNodeWithText("THE OTHER PERSON").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        composeRule.onNodeWithText("The other person").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         composeRule
             .onNodeWithText(
                 "New chats start with this colour for the other person. You can still change it in each chat.",
@@ -195,7 +195,7 @@ class SettingsScreenTest {
 
         assertEquals(listOf(other, builtIn), templates.snapshot)
         composeRule.onNodeWithText("Restore built-in templates").assertDoesNotExist()
-        composeRule.onNodeWithText("BUILT-IN TEMPLATES").assertDoesNotExist()
+        composeRule.onNodeWithText("Built-in templates").assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -328,7 +328,7 @@ class SettingsScreenTest {
         page(SettingsSection.Templates)
 
         composeRule
-            .onNodeWithText("BUILT-IN TEMPLATES")
+            .onNodeWithText("Built-in templates")
             .performScrollTo()
             .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
     }

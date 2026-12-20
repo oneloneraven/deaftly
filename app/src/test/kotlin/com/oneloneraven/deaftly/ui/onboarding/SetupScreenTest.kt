@@ -93,8 +93,8 @@ class SetupScreenTest {
 
         composeRule.onNodeWithText("Chats").assertExists()
         composeRule.onNodeWithContentDescription("Preview: your messages in Indigo, theirs in Orange").assertExists()
-        composeRule.onNodeWithText("YOUR COLOUR").assertExists()
-        composeRule.onNodeWithText("THE OTHER PERSON'S COLOUR").assertExists()
+        composeRule.onNodeWithText("Your colour").assertExists()
+        composeRule.onNodeWithText("The other person's colour").assertExists()
         composeRule.onAllNodesWithContentDescription("Indigo")[0].assertIsSelected()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 

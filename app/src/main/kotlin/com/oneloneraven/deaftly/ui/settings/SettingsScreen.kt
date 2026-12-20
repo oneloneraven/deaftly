@@ -105,7 +105,7 @@ fun SettingsPageScreen(
                     Modifier
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
-                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space32),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
             ) {
                 SectionContent(section, ready, viewModel)
             }
