@@ -116,10 +116,13 @@ internal fun CheckRow(
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(text = label, style = MaterialTheme.typography.titleSmall, color = c.ink)
-            if (hint !=
-                null
-            ) {
-                Text(text = hint, style = MaterialTheme.typography.bodySmall, color = c.inkSecondary, modifier = Modifier.spoken(hint))
+            hint?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.inkSecondary,
+                    modifier = Modifier.spoken(it),
+                )
             }
         }
     }
