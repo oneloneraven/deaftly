@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.ui.editor
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,6 +33,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.CategoryChip
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.PageTitle
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
@@ -114,7 +116,7 @@ fun EditorContent(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(
-                title = stringResource(if (state.isNew) R.string.editor_title_new else R.string.editor_title_edit),
+                title = null,
                 onNavigate = requestCancel,
                 navigationIcon = DeaftlyIcons.Close,
                 navigationLabel = stringResource(R.string.editor_cancel),
@@ -134,8 +136,11 @@ fun EditorContent(
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
-                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space20),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
             ) {
+                Box(modifier = Modifier.padding(bottom = Deaftly.spacing.space12)) {
+                    PageTitle(stringResource(if (state.isNew) R.string.editor_title_new else R.string.editor_title_edit))
+                }
                 EditorFields(state, actions)
                 EditorLinks(state, actions, onAsk = { dialog = it })
             }

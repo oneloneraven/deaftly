@@ -69,8 +69,8 @@ class TemplatesScreenTest {
 
     @Test
     fun showsCategoriesPinnedAndTheOtherTemplatesOnce() {
-        composeRule.onNodeWithText("PINNED").assertExists()
-        composeRule.onNodeWithText("TEMPLATES").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        composeRule.onNodeWithText("Pinned").assertExists()
+        composeRule.onNodeWithText("Templates").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         listOf("All", "Everyday", "Food & drink", "Health").forEach { composeRule.onNodeWithText(it).assertExists() }
         assertEquals(1, count("Check in"))
         assertEquals(1, count("Explain I'm deaf"))
@@ -130,7 +130,7 @@ class TemplatesScreenTest {
 
     @Test
     fun theOrderIsCategoriesPinnedTemplatesThenAddNew() {
-        val tops = listOf("All", "PINNED", "Check in", "TEMPLATES", "Explain I'm deaf", "Add new template").map(::top)
+        val tops = listOf("All", "Pinned", "Check in", "Templates", "Explain I'm deaf", "Add new template").map(::top)
 
         assertEquals(tops.sorted(), tops)
     }
@@ -141,7 +141,7 @@ class TemplatesScreenTest {
 
         composeRule.onNodeWithText("Check in").assertExists()
         assertEquals(0, count("No templates match \u201ccheck in\u201d"))
-        composeRule.onNodeWithText("TEMPLATES").assertDoesNotExist()
+        composeRule.onNodeWithText("Templates").assertDoesNotExist()
     }
 
     @Test
@@ -190,7 +190,7 @@ class TemplatesScreenTest {
     @Test
     fun closeReturnsToTheHubAndThereIsNoHomeButtonOrHeading() {
         composeRule.onNodeWithText("Home").assertDoesNotExist()
-        composeRule.onNodeWithText("Templates").assertDoesNotExist()
+        assertEquals(1, count("Templates"))
         composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Templates")).assertExists()
 
         composeRule.onNodeWithContentDescription("Close").performClick()
@@ -244,7 +244,7 @@ class TemplatesScreenTest {
 
         assertTrue(templateInRepository("explain-deaf").pinned)
         assertEquals(1, count("Explain I'm deaf"))
-        assertTrue(top("Explain I'm deaf") < top("TEMPLATES"))
+        assertTrue(top("Explain I'm deaf") < top("Templates"))
         composeRule.onNodeWithText("Pin").assertDoesNotExist()
     }
 
@@ -256,7 +256,7 @@ class TemplatesScreenTest {
 
         assertFalse(templateInRepository("check-in").pinned)
         assertEquals(1, count("Check in"))
-        assertTrue(top("Check in") > top("TEMPLATES"))
+        assertTrue(top("Check in") > top("Templates"))
     }
 
     @Test

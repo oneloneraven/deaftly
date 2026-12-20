@@ -61,7 +61,7 @@ internal fun TemplateList(
                 end = Deaftly.spacing.space20,
                 bottom = Deaftly.spacing.space12,
             ),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10),
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
     ) {
         if (state.categories.isNotEmpty()) {
             item(key = "categories") {
@@ -97,9 +97,9 @@ private fun SectionHeading(
     modifier: Modifier = Modifier,
 ) {
     Text(
-        text = stringResource(text).uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        color = Deaftly.colors.inkMuted,
+        text = stringResource(text),
+        style = MaterialTheme.typography.titleLarge,
+        color = Deaftly.colors.ink,
         modifier = modifier.semantics { heading() },
     )
 }
