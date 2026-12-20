@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.ui.help
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +33,7 @@ import com.oneloneraven.deaftly.feedback.FeedbackKind
 import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.help.HelpTopic
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.PageTitle
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import kotlinx.coroutines.Dispatchers
@@ -59,7 +61,7 @@ fun HelpTopicsScreen(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(
-                title = stringResource(R.string.route_help),
+                title = null,
                 onNavigate = onClose,
                 navigationIcon = DeaftlyIcons.Close,
                 navigationLabel = stringResource(R.string.close),
@@ -71,6 +73,13 @@ fun HelpTopicsScreen(
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
             ) {
+                Box(modifier = Modifier.padding(bottom = Deaftly.spacing.space12)) { PageTitle(stringResource(R.string.route_help)) }
+                Text(
+                    text = stringResource(R.string.help_using_deaftly),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Deaftly.colors.ink,
+                    modifier = Modifier.semantics { heading() },
+                )
                 TopicRow(stringResource(R.string.help_take_tour), onTour)
                 topics?.forEach { topic ->
                     TopicRow(topic.title) { onOpen(topic.slug) }
