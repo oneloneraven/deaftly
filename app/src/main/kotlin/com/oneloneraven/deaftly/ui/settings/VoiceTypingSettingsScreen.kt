@@ -64,7 +64,7 @@ fun VoiceTypingSettingsContent(
             Modifier
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space32),
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
     ) {
         Section(stringResource(R.string.marking_heading)) {
             val intro = stringResource(R.string.marking_intro)
@@ -96,15 +96,7 @@ private fun CheckSetting(
     explanation: String,
     onChange: (Boolean) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
-        CheckRow(checked, label, onChange)
-        Text(
-            explanation,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Deaftly.colors.inkSecondary,
-            modifier = Modifier.spoken(explanation),
-        )
-    }
+    CheckRow(checked, label, hint = explanation, onChange = onChange)
 }
 
 @Composable

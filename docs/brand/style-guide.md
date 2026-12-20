@@ -4,6 +4,8 @@ How Deaftly looks and sounds, in the app, on deaftly.com and in anything else we
 
 Sources: the app's `ui/theme/` (`DeaftlyColors.kt`, `Type.kt`, `DeaftlyShapes.kt`, `DeaftlySpacing.kt`, `ShowColours.kt`, `ParticipantColours.kt`) and the website's `static/styles/site.css`.
 
+Everything here applies across the app, except **Page layout**, which applies only to the screens it lists.
+
 ## Logo
 
 The logo is a white lower-case **d** followed by a lavender dot, on Deaftly purple. The master artwork is [`deaftly-logo.svg`](deaftly-logo.svg), 2048 px square.
@@ -57,7 +59,7 @@ Light and dark themes follow the system setting unless the user picks one in Set
 | `surfaceSunken` | `#ECEAE4` | `#2A2A34` | Wells and pressed areas |
 | `ink` | `#15151A` | `#F1F0EC` | Main text |
 | `inkSecondary` | `#45454F` | `#CFCFD6` | Supporting text |
-| `inkMuted` | `#5C5C66` | `#A9A9B3` | Hints, captions and section labels |
+| `inkMuted` | `#5C5C66` | `#A9A9B3` | Hints and captions |
 | `line` | `#E4E2DC` | `#2E2E38` | Hairline dividers |
 | `lineStrong` | `#D6D3CB` | `#40404C` | Stronger dividers |
 | `outline` | `#85837C` | `#7E7E8C` | Field and control borders |
@@ -164,9 +166,17 @@ Sizes are in sp, so they follow the system font size.
 | `labelMedium` | Atkinson | 14 / 18 | 700 | 0.84 |
 | `labelSmall` | Atkinson | 13 / 16 | 700 | 0.52 |
 
-Section labels and control labels must look different:
-- **Section labels** group a set of controls or items, such as Settings' sections and Home's lists: `labelMedium`, uppercase, in `inkMuted`, marked as a heading.
-- **Control labels** name a single control, such as a slider or a group of choices: `titleSmall` in `ink`.
+### Title roles
+
+Each kind of title has one style, so people can tell what level they're reading:
+
+| Role | Style | Example |
+|---|---|---|
+| Page title | `headlineMedium` in `accent` | "Voice typing" at the top of its page |
+| Sheet or dialog title | `headlineSmall` in `ink` | "Who is chatting?" on Side by side's sheet |
+| Section heading | `titleLarge` in `ink`, marked as a heading | "Show" and "Chat" on the hub |
+| Card title | `titleMedium` in `ink` | "Start typing" on its hub card |
+| Control label | `titleSmall` in `ink` | "Fuzzy marking" above its slider |
 
 Two sizes sit outside the scale, because they're shown to someone else:
 - **Show text:** Atkinson 500, Small 36, Medium 46 or Large 56 sp, chosen with the volume keys. Each size is capped at 1.5 times itself at large system font sizes, and long words hyphenate.
@@ -198,16 +208,30 @@ The website uses 28 px (`--radius`) for large panels and 18 px (`--radius-small`
 
 The app spaces things in steps of 4, 8, 10, 12, 14, 16, 20, 22, 24 and 32 dp (`DeaftlySpacing.kt`). Screen edges use 16 or 20 dp. Touch targets are at least 48 dp.
 
-Vertical space shows what belongs together: the closer two things are, the more they belong together. Use these four gaps between the parts of a page:
+Vertical space shows what belongs together: the closer two things are, the more they belong together. **Page layout** sets the gaps for pages; elsewhere, follow the same rhythm where you can.
+
+## Page layout
+
+These rules apply to Settings (every page, including Voice typing), Templates, the template editor, Saved chats, Help's topic list, the voice typing and Transcribe permission prompts, the camera tray, and setup where it reuses Settings' parts. The home hub is the reference they follow.
+
+They don't apply to the modules, the screens used to communicate: Start typing and Show, filling in a template, Face to face, Side by side and Transcribe. Modules keep their own layouts and have no page title. Nor do they apply to the hub itself, the welcome screen and tour, Share, or Help's articles.
+
+### Spacing
 
 | Gap | Between |
 |---|---|
-| 4 dp | Parts of one control: a picture and its caption, a label and its slider, a field or checkbox and its helper text |
-| 8 dp | A heading and the first thing under it |
-| 16 dp | Items in one group: a hint and the control it explains, one control and the next |
-| 32 dp | Groups and sections |
+| 4 dp | Parts of one control: a label and its slider, a field and its helper text |
+| 12 dp | A heading and the first thing under it; one item and the next in a group |
+| 24 dp | Groups and sections; the page title and the first section; above and below a graphical picker, such as Show's colours or the theme picker |
 
-A hint sits in the group of the control it explains, above it. A hint about something else starts its own group, 32 dp away, even when it has no heading. On Settings pages, `Section` and `PageGroup` (`SettingsRows.kt`) apply the 8 and 16 dp gaps, and the page applies 32 dp between them.
+On Settings pages, `Section` and `PageGroup` (`SettingsRows.kt`) apply the 12 dp gaps, and the page applies 24 dp between them.
+
+### Headings and hints
+
+- **Every group has a section heading,** flush with the content. Only the hub indents its headings, by 4 dp, to balance its cards' corners.
+- **A page's title is its first item,** not in the top bar, which keeps only its buttons. Templates has no page title: it's the first step of choosing, filling in and showing a template, and its search box already says what the screen is.
+- **A hint about a group** sits under the group's heading. **A tip that isn't about one control** sits at the end of the group it relates to and starts with a bold "Hint:".
+- **A checkbox's helper text** sits inside its row, under the label, in `bodySmall`. The checkbox lines up with the label's first line, and the whole row is one touch target, read by TalkBack as one item (`CheckRow` in `SettingsRows.kt`).
 
 ## Icons
 
@@ -254,4 +278,5 @@ Don't use an arrow on an action link, or a text chevron (">") on either.
 
 ## Known differences
 
+- Page layout (#441) is being applied one area at a time. Until it's done, the top bars of Settings, the template editor, Saved chats and Help's topic list still hold their titles, Show, Appearance and Templates in Settings still have groups without headings, and Templates' list headings, the editor, the permission prompts and the camera tray still use the old spacing and uppercase section labels.
 - `deaftly-logo.svg`: the `standard` guide layer uses `#6A4696` where the accent is `#6A4596`. It's a guide layer, so no exported icon is affected. Correct it the next time the master is edited.

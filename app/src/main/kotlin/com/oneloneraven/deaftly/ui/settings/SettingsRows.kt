@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val RowMinHeight = 56.dp
@@ -32,7 +33,7 @@ internal val RowBorder = 1.5.dp
 
 @Composable
 internal fun PageGroup(content: @Composable () -> Unit) {
-    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16)) {
+    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
         content()
     }
 }
@@ -42,14 +43,14 @@ internal fun Section(
     title: String,
     content: @Composable () -> Unit,
 ) {
-    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
+    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
         Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            color = Deaftly.colors.inkMuted,
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            color = Deaftly.colors.ink,
             modifier = Modifier.semantics { heading() },
         )
-        Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16)) { content() }
+        Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) { content() }
     }
 }
 
@@ -95,6 +96,7 @@ internal fun ChoiceRow(
 internal fun CheckRow(
     checked: Boolean,
     label: String,
+    hint: String? = null,
     onChange: (Boolean) -> Unit,
 ) {
     val c = Deaftly.colors
@@ -104,7 +106,7 @@ internal fun CheckRow(
                 .fillMaxWidth()
                 .heightIn(min = RowMinHeight)
                 .toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = if (hint == null) Alignment.CenterVertically else Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
     ) {
         Checkbox(
@@ -112,6 +114,13 @@ internal fun CheckRow(
             onCheckedChange = null,
             colors = CheckboxDefaults.colors(checkedColor = c.accentStrong, uncheckedColor = c.outline, checkmarkColor = c.onAccent),
         )
-        Text(text = label, style = MaterialTheme.typography.titleSmall, color = c.ink, modifier = Modifier.weight(1f))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = label, style = MaterialTheme.typography.titleSmall, color = c.ink)
+            if (hint !=
+                null
+            ) {
+                Text(text = hint, style = MaterialTheme.typography.bodySmall, color = c.inkSecondary, modifier = Modifier.spoken(hint))
+            }
+        }
     }
 }
