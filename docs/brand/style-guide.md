@@ -212,7 +212,9 @@ Vertical space shows what belongs together: the closer two things are, the more 
 
 ## Page layout
 
-These rules apply to Settings (every page, including Voice typing), Templates, the template editor, Saved chats, Help's topic list, the voice typing and Transcribe permission prompts, the camera tray, and setup where it reuses Settings' parts. The home hub is the reference they follow.
+These rules apply to Settings (every page, including Voice typing), Templates, the template editor, Saved chats, Help's topic list, the voice typing and Transcribe permission prompts, the camera notice and tray, and setup where it reuses Settings' parts. The home hub is the reference they follow.
+
+The camera notice, shown before the camera opens, is the one centred page: its icon, title and text sit together in the middle of the screen, so everything on it shares one alignment. Its title uses the page title style, and the top bar keeps only its back button.
 
 They don't apply to the modules, the screens used to communicate: Start typing and Show, filling in a template, Face to face, Side by side and Transcribe. Modules keep their own layouts and have no page title. Nor do they apply to the hub itself, the welcome screen and tour, Share, or Help's articles.
 
@@ -278,5 +280,4 @@ Don't use an arrow on an action link, or a text chevron (">") on either.
 
 ## Known differences
 
-- Page layout (#441) is being applied one area at a time. Until it's done, the permission prompts and the camera tray still use the old spacing.
 - `deaftly-logo.svg`: the `standard` guide layer uses `#6A4696` where the accent is `#6A4596`. It's a guide layer, so no exported icon is affected. Correct it the next time the master is edited.

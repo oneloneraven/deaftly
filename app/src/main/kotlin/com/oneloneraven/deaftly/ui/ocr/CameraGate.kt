@@ -112,7 +112,7 @@ private fun CameraNotice(
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(
-                title = stringResource(R.string.route_ocr),
+                title = null,
                 onNavigate = onClose,
             )
             Column(
@@ -122,7 +122,7 @@ private fun CameraNotice(
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = Deaftly.spacing.space24, vertical = Deaftly.spacing.space20),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16, Alignment.CenterVertically),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12, Alignment.CenterVertically),
             ) {
                 Box(
                     modifier = Modifier.size(BadgeSize).background(Deaftly.colors.accentSoft, Deaftly.shapes.pill),
@@ -137,8 +137,8 @@ private fun CameraNotice(
                 }
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = Deaftly.colors.ink,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = Deaftly.colors.accent,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.semantics { heading() },
                 )
