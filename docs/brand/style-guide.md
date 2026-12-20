@@ -255,6 +255,15 @@ The text keeps the card's standard 16 dp padding, so previews line up with unpin
 
 Where pinned templates can be reordered, each card has a drag handle at its trailing edge: six `inkMuted` dots in a 2 by 3 grid, in a 48 dp touch target that runs into the card's 16 dp end padding to the trailing edge. Pressing and dragging the handle moves the card, which lifts with an 8 dp shadow while it's held. TalkBack users reorder with the card's **Move up** and **Move down** actions instead, so the handle has no label of its own.
 
+## Info popups
+
+A hub card's help tab opens an info popup (`HubHelpDialog.kt`), laid out like the card it explains:
+
+- The icon disc and title sit at the top left, stacked 12 dp apart. The title uses the sheet or dialog title style.
+- An X button at the top right closes the popup, with a 48 dp touch target, read by TalkBack as "Close".
+- The explanation follows, then **Open**, the popup's one button, at the bottom right.
+- Where the popup offers **Add to home screen**, the link sits in a full-width `accentSoft` band along the popup's bottom edge, 24 dp in from the left, with 12 dp above and below. Popups without the link have no band.
+
 ## Text links
 
 Text links are for secondary actions that shouldn't compete with the main buttons on a screen. They're accent-coloured `labelLarge` text with no background or border, and a touch target of at least 48 dp. There are two kinds, and the icon says which (`TextLinks.kt`):

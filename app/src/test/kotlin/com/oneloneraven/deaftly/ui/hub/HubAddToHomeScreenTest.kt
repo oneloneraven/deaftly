@@ -61,19 +61,18 @@ class HubAddToHomeScreenTest {
         listOf("Templates", "Help", "Share").forEach { option ->
             openInfo(option)
             composeRule.onNodeWithText(ADD).assertDoesNotExist()
-            composeRule.onNodeWithText("Close").performClick()
+            composeRule.onNodeWithContentDescription("Close").performClick()
         }
     }
 
     @Test
-    fun addToHomeScreenIsALinkBelowCloseAndStart() {
+    fun addToHomeScreenIsALinkBelowOpen() {
         show()
         openInfo("Face to face")
 
         val add = composeRule.onNodeWithText(ADD).assertHasClickAction()
-        val start = composeRule.onNodeWithText("Start").fetchSemanticsNode().boundsInRoot
-        val close = composeRule.onNodeWithText("Close").fetchSemanticsNode().boundsInRoot
-        assertTrue(add.fetchSemanticsNode().boundsInRoot.top >= maxOf(start.bottom, close.bottom))
+        val open = composeRule.onNodeWithText("Open").fetchSemanticsNode().boundsInRoot
+        assertTrue(add.fetchSemanticsNode().boundsInRoot.top >= open.bottom)
         add.assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
     }
 
