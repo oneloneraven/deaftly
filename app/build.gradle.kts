@@ -353,7 +353,7 @@ fun registerCapture(
     name: String,
     description: String,
     outDir: Provider<String>,
-    test: String,
+    vararg tests: String,
 ) = tasks.register<Test>(name) {
     val unitTest = tasks.named<Test>("testDebugUnitTest").get()
     this.description = description
@@ -362,7 +362,7 @@ fun registerCapture(
     classpath = unitTest.classpath
     jvmArgumentProviders.addAll(unitTest.jvmArgumentProviders)
     jvmArgs(unitTest.jvmArgs.orEmpty())
-    filter.includeTestsMatching(test)
+    tests.forEach(filter::includeTestsMatching)
     inputs.property("outDir", outDir)
     outDir.orNull?.let { systemProperty("deaftly.captureDir", it) }
     systemProperty("roborazzi.test.record", "true")
@@ -374,9 +374,10 @@ val requestedOutDir = providers.gradleProperty("outDir")
 
 registerCapture(
     "captureMarketingScreens",
-    "Renders the marketing screens to -PoutDir; not part of check.",
+    "Renders the marketing screens, and the website's as website-*.png, to -PoutDir; not part of check.",
     requestedOutDir.map { File(it).absolutePath },
     "$websitePackage.MarketingScreenshotTest",
+    "$websitePackage.WebsiteScreenshotTest",
 )
 
 registerCapture(

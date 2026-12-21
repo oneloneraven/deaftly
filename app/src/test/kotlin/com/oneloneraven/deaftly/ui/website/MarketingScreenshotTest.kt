@@ -22,6 +22,8 @@ import org.robolectric.annotation.Config
 
 @Config(qualifiers = "en-rGB-w390dp-h844dp-xhdpi")
 class MarketingScreenshotTest : WebsiteScreenshotTest() {
+    override fun captureName(method: String) = screenName(method)
+
     @Test
     fun fillWithName() {
         val viewModel =
