@@ -47,6 +47,10 @@ class BackStackRestorationTest {
         skipWelcome()
         composeRule.onNodeWithText(text(R.string.setup_skip)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithText(text(R.string.all_set_start)).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText(text(R.string.all_set_start)).performClick()
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.hub_side_by_side)).fetchSemanticsNodes().isNotEmpty()
         }
     }

@@ -116,11 +116,16 @@ class AppNavigationTest {
         composeRule.waitForIdle()
     }
 
-    private fun waitForHub() {
-        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
-            composeRule.onAllNodesWithText(text(R.string.hub_start_typing)).fetchSemanticsNodes().isNotEmpty()
-        }
+    private fun startFromAllSet() {
+        waitFor(R.string.all_set_start)
+        composeRule.onNodeWithText(text(R.string.all_set_start)).performClick()
+        waitForHub()
     }
+
+    private fun waitForHub() = waitFor(R.string.hub_start_typing)
+
+    private fun waitFor(id: Int) =
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) { composeRule.onAllNodesWithText(text(id)).fetchSemanticsNodes().isNotEmpty() }
 
     @Test
     fun theFirstLaunchShowsTheWelcomeThenTheTourThenSetupAndSkippingGoesHomeWithoutReturning() {
@@ -141,7 +146,7 @@ class AppNavigationTest {
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
         composeRule.onNodeWithText(text(R.string.setup_skip)).performClick()
-        waitForHub()
+        startFromAllSet()
         composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
         assertTrue(runBlocking { container.settingsRepository.firstRunDone.first() })
 
@@ -162,7 +167,7 @@ class AppNavigationTest {
         composeRule.waitForIdle()
         composeRule.onNode(hasSetTextAction()).performTextInput("Kez")
         composeRule.onNodeWithText(text(R.string.setup_finish)).performClick()
-        waitForHub()
+        startFromAllSet()
 
         assertEquals("Amara", runBlocking { container.settingsRepository.personalNames.first() }.firstName)
         assertEquals("Kez", runBlocking { container.settingsRepository.chatProfile.first() }.name)
