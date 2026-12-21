@@ -54,7 +54,8 @@ every release a beta: testers get it, and the website doesn't.
 ## Releasing to everyone
 
 Running `promote.yml` with a beta's tag sends that build to everyone, after
-the owner approves it:
+the owner approves it. Engage starts it with a `promote` repository dispatch
+carrying the tag in `client_payload.tag`; it can also be run by hand:
 
 1. it gathers the notes of every approved beta since the last release to
    everyone, keeping each change once, and refuses a tag that isn't newer
