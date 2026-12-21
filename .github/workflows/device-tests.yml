@@ -122,6 +122,15 @@ jobs:
           path: baselineprofile/build/outputs/managed_device_android_test_additional_output/
           if-no-files-found: warn
           retention-days: 14
+      - name: Upload the reports and device logs when the benchmark fails
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: startup-benchmark-reports
+          path: |
+            baselineprofile/build/outputs/androidTest-results/
+            baselineprofile/build/reports/androidTests/
+          retention-days: 7
 
   # The one required check: passes when every device job passed or was skipped as out of scope.
   device-tests:

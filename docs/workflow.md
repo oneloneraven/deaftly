@@ -33,7 +33,8 @@ Name a branch by what the change does for users, with the issue number:
 - One focused PR per coherent piece of work. Group only small, related changes.
 - Open as a draft with the release label set at creation
   (`gh pr create --draft --label "release: patch"`), then mark it ready. The
-  label check skips drafts, so it first runs with the label in place.
+  label check runs on drafts too, and never skips: GitHub counts a skipped
+  check as passing.
 - The PR body says what changed, the judgement calls made and why, and how
   it was verified. It is not a restatement of the diff.
 - Merges are squash only. The branch is deleted on merge.
@@ -41,9 +42,13 @@ Name a branch by what the change does for users, with the issue number:
   tests run on an emulator for any PR that changes the app, `core`, the
   baseline profile or the build, and take longer than `check`; other PRs skip
   them and pass.
-- Claude merges a PR once it meets the definition of done and every required
-  check passes, including PRs that cut a release. This is standing approval:
+- Claude merges a PR once it meets the definition of done and every check on
+  it has passed, including PRs that cut a release. This is standing approval:
   it asks first only when it needs the maintainer's input.
+- Never merge while any check is failing, cancelled or pending, required or
+  not. Read each check run's result on the PR's head commit before merging;
+  GitHub allowing the merge is not proof, because a skipped run counts as
+  passing.
 
 ## Git
 
