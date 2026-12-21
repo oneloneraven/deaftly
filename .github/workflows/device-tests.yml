@@ -1,6 +1,7 @@
 name: Device tests
 
 on:
+  pull_request:
   push:
     branches: [main]
   schedule:
@@ -14,7 +15,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.scope.outputs.run || 'true' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+      - name: Decide whether this pull request needs the device tests
+        id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --name-only \
+            | node .github/scripts/device-scope.mjs | tee scope.txt
+          grep '^run=' scope.txt >> "$GITHUB_OUTPUT"
+
   instrumented:
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
@@ -58,6 +84,8 @@ jobs:
           retention-days: 7
 
   startup-benchmark:
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
@@ -103,3 +131,19 @@ jobs:
             baselineprofile/build/outputs/androidTest-results/
             baselineprofile/build/reports/androidTests/
           retention-days: 7
+
+  # The one required check: passes when every device job passed or was skipped as out of scope.
+  device-tests:
+    needs: [scope, instrumented, startup-benchmark]
+    if: always()
+    runs-on: ubuntu-26.04
+    permissions: {}
+    steps:
+      - name: Check the device jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in success|skipped) ;; *) echo "::error::A device job ended as $result"; exit 1 ;; esac
+          done
