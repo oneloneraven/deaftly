@@ -33,8 +33,6 @@
     <string name="setup_finish">Finish</string>
     <string name="setup_about_you_title">About you</string>
     <string name="setup_chats_title">Chats</string>
-    <string name="setup_your_colour">Your colour</string>
-    <string name="setup_their_colour">The other person\'s colour</string>
     <string name="welcome_skip">Skip</string>
     <string name="welcome_bubble_deaf">Hi! I\'m deaf. I\'m going to use this app to talk to you.</string>
     <string name="welcome_bubble_reply">Amazing! It looks really useful, what\'s it called?</string>
@@ -261,12 +259,13 @@
     <string name="participants_you">You</string>
     <string name="participants_other">The other person</string>
     <string name="participants_other_colour_hint">Changing the colour here only affects this chat. New chats start with the colour set in Settings.</string>
-    <string name="participants_name_label">Name (optional)</string>
-    <string name="participants_name_default">Shown as \u201c%1$s\u201d if left blank</string>
+    <string name="participants_name_label">Chat name</string>
+    <string name="participants_you_name_hint">Make it yours with a nickname, sign name/emoji, or initials. Shown as \u201cMe\u201d if left blank.</string>
+    <string name="participants_other_name_hint">A name for the other person in the chat and the saved chats list. Shown as \u201cThem\u201d if left blank.</string>
     <string name="participants_colour_selected">Colour: %1$s</string>
     <string name="participants_done">Done</string>
     <string name="participants_first_name_in_use">Your first name, from Settings</string>
-    <string name="participants_use_different_name">Use a different name</string>
+    <string name="participants_use_different_name">Change</string>
     <string name="colour_red">Red</string>
     <string name="colour_orange">Orange</string>
     <string name="colour_gold">Gold</string>

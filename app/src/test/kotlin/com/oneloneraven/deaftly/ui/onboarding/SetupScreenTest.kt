@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.ui.onboarding
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
@@ -93,8 +94,8 @@ class SetupScreenTest {
 
         composeRule.onNodeWithText("Chats").assertExists()
         composeRule.onNodeWithContentDescription("Preview: your messages in Indigo, theirs in Orange").assertExists()
-        composeRule.onNodeWithText("Your colour").assertExists()
-        composeRule.onNodeWithText("The other person's colour").assertExists()
+        composeRule.onNodeWithText("You").assertExists()
+        composeRule.onNodeWithText("The other person").assertExists()
         composeRule.onAllNodesWithContentDescription("Indigo")[0].assertIsSelected()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
@@ -107,12 +108,12 @@ class SetupScreenTest {
     @Test
     fun usingTheFirstNameHidesTheChatName() {
         toChats()
-        composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertExists()
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Chat name")).assertExists()
 
         composeRule.onNodeWithText("Use my first name in chats").performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertDoesNotExist()
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Chat name")).assertDoesNotExist()
     }
 
     @Test
@@ -129,7 +130,7 @@ class SetupScreenTest {
     @Test
     fun finishSavesTheChatChoicesAndLeaves() {
         toChats()
-        composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).performTextInput("Kez")
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Chat name")).performTextInput("Kez")
         composeRule.onAllNodesWithContentDescription("Gold")[1].performScrollTo().performClick()
 
         composeRule.onNodeWithText("Finish").performClick()

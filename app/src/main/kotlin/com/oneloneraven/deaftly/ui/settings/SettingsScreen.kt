@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -39,15 +40,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ThemeMode
 import com.oneloneraven.deaftly.core.settings.withChatName
+import com.oneloneraven.deaftly.ui.chat.ChatNameLabel
 import com.oneloneraven.deaftly.ui.chat.ChatPreview
 import com.oneloneraven.deaftly.ui.chat.ColourChoices
 import com.oneloneraven.deaftly.ui.chat.LabelledTextField
 import com.oneloneraven.deaftly.ui.chat.NameField
-import com.oneloneraven.deaftly.ui.chat.PARTICIPANT_NAME_MAX_LENGTH
+import com.oneloneraven.deaftly.ui.chat.limitChatName
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.NavigationCard
 import com.oneloneraven.deaftly.ui.components.PageTitle
@@ -264,27 +267,44 @@ private fun ChatSection(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
 ) {
-    var name by rememberSaveable { mutableStateOf(state.profile.name.orEmpty()) }
+    ChatSettings(state.profile, state.names, state.sidesSwapped, viewModel::changeProfile, viewModel::changeNames)
+}
+
+@Composable
+internal fun ChatSettings(
+    profile: ChatProfile,
+    names: PersonalNames,
+    sidesSwapped: Boolean,
+    onProfile: ((ChatProfile) -> ChatProfile) -> Unit,
+    onNames: ((PersonalNames) -> PersonalNames) -> Unit,
+    halo: Color? = null,
+    preview: @Composable (@Composable () -> Unit) -> Unit = { it() },
+) {
+    var name by rememberSaveable { mutableStateOf(profile.name.orEmpty()) }
     Section(stringResource(R.string.settings_preview_heading)) {
-        ChatPreview(state.profile.withChatName(state.names), state.sidesSwapped)
+        preview { ChatPreview(profile.withChatName(names), sidesSwapped) }
     }
     Section(stringResource(R.string.participants_you)) {
-        CheckRow(
-            checked = state.names.useFirstNameInChats,
-            label = stringResource(R.string.settings_use_first_name),
-            onChange = { value -> viewModel.changeNames { it.copy(useFirstNameInChats = value) } },
-        )
-        if (!state.names.useFirstNameInChats) {
-            NameField(
-                value = name,
-                placeholder = stringResource(R.string.chat_name_me),
-                onValueChange = {
-                    name = it.take(PARTICIPANT_NAME_MAX_LENGTH)
-                    viewModel.changeProfile { profile -> profile.copy(name = name) }
-                },
+        Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
+            ChatNameLabel()
+            if (!names.useFirstNameInChats) {
+                NameField(
+                    value = name,
+                    placeholder = stringResource(R.string.chat_name_me),
+                    hint = stringResource(R.string.participants_you_name_hint),
+                    onValueChange = {
+                        name = limitChatName(it)
+                        onProfile { current -> current.copy(name = name) }
+                    },
+                )
+            }
+            CheckRow(
+                checked = names.useFirstNameInChats,
+                label = stringResource(R.string.settings_use_first_name),
+                onChange = { value -> onNames { it.copy(useFirstNameInChats = value) } },
             )
         }
-        ColourChoices(selected = state.profile.colour, onChoose = { colour -> viewModel.changeProfile { it.copy(colour = colour) } })
+        ColourChoices(selected = profile.colour, onChoose = { colour -> onProfile { it.copy(colour = colour) } }, halo = halo)
     }
     Section(stringResource(R.string.participants_other)) {
         Text(
@@ -292,9 +312,7 @@ private fun ChatSection(
             style = MaterialTheme.typography.bodySmall,
             color = Deaftly.colors.inkSecondary,
         )
-        ColourChoices(selected = state.profile.otherColour, onChoose = { colour ->
-            viewModel.changeProfile { it.copy(otherColour = colour) }
-        })
+        ColourChoices(selected = profile.otherColour, onChoose = { colour -> onProfile { it.copy(otherColour = colour) } }, halo = halo)
     }
 }
 
