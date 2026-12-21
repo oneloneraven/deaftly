@@ -158,7 +158,9 @@ open class WebsiteScreenshotTest {
 
     protected open val darkTheme = false
 
-    protected open fun captureName(method: String): String? = method.replace(CAMEL_BOUNDARY, "-").lowercase()
+    protected open fun captureName(method: String): String? = "website-${screenName(method)}"
+
+    protected fun screenName(method: String) = method.replace(CAMEL_BOUNDARY, "-").lowercase()
 
     protected fun capture() {
         val method = testName.methodName
