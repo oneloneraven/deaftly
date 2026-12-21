@@ -10,9 +10,9 @@ permissions:
 
 # No concurrency group: a cancelled run would be the check's newest result and block the merge,
 # even with a passing run beside it. Every run reads the live labels, so the newest one is right.
+# No draft skip either: a skipped run counts as passing, so it could stand in for a failing one.
 jobs:
   check-label:
-    if: github.event.pull_request.draft == false
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
