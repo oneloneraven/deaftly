@@ -37,6 +37,10 @@ Name a branch by what the change does for users, with the issue number:
 - The PR body says what changed, the judgement calls made and why, and how
   it was verified. It is not a restatement of the diff.
 - Merges are squash only. The branch is deleted on merge.
+- The required checks are `check`, `check-label` and `device-tests`. Device
+  tests run on an emulator for any PR that changes the app, `core`, the
+  baseline profile or the build, and take longer than `check`; other PRs skip
+  them and pass.
 - Claude merges a PR once it meets the definition of done and every required
   check passes, including PRs that cut a release. This is standing approval:
   it asks first only when it needs the maintainer's input.
