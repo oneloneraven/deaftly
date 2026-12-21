@@ -19,6 +19,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(
 ) {
     entry<Route.Settings> {
         SettingsScreen(
+            version = container.appVersion,
             onClose = backStack::closeModule,
             onOpen = { backStack.add(it.route()) },
             developer = developerSettingsPage,

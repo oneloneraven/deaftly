@@ -62,7 +62,13 @@ class DeveloperSettingsTest {
         var opened = false
         composeRule.setContent {
             AppTheme(highContrast = false) {
-                SettingsScreen(onClose = {}, onOpen = {}, developer = developerSettingsPage, onOpenDeveloper = { opened = true })
+                SettingsScreen(
+                    version = "1.23.12",
+                    onClose = {},
+                    onOpen = {},
+                    developer = developerSettingsPage,
+                    onOpenDeveloper = { opened = true },
+                )
             }
         }
 

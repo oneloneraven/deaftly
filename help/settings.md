@@ -7,6 +7,8 @@ order: 9
 
 Settings opens on a list of sections. Tap a section to open it, and tap back to return to the list. Tap close on the list to leave Settings.
 
+The version of Deaftly you have installed is shown at the bottom of Settings. It helps when checking for updates or reporting a problem.
+
 ## Templates
 
 **First name** and **Last name** are used to fill in your name on templates such as Check in, so you don't have to type it each time. You can still change it on any message, and that only affects that message. Tick **My legal name is different** if the name on your documents isn't your first name and last name, then type your **Full legal name**. Leave them all blank and the name gaps start empty.

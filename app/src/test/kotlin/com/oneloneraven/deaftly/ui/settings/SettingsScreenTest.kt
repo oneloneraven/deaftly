@@ -69,7 +69,7 @@ class SettingsScreenTest {
     }
 
     private fun hub() {
-        composeRule.setContent { AppTheme { SettingsScreen(onClose = { closes++ }, onOpen = { opened += it }) } }
+        composeRule.setContent { AppTheme { SettingsScreen(version = "1.23.12", onClose = { closes++ }, onOpen = { opened += it }) } }
         composeRule.waitForIdle()
     }
 
@@ -84,6 +84,13 @@ class SettingsScreenTest {
         hub()
 
         composeRule.onAllNodesWithText("Developer settings").assertCountEquals(0)
+    }
+
+    @Test
+    fun theHubShowsTheInstalledVersion() {
+        hub()
+
+        composeRule.onNodeWithText("Version 1.23.12").assertIsDisplayed()
     }
 
     @Test

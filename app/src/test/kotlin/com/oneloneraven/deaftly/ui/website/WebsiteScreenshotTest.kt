@@ -297,7 +297,7 @@ open class WebsiteScreenshotTest {
         }
 
     @Test
-    fun settings() = shot { SettingsScreen(onClose = {}, onOpen = {}) }
+    fun settings() = shot { SettingsScreen(version = null, onClose = {}, onOpen = {}) }
 
     @Test
     fun cameraPharmacy() =

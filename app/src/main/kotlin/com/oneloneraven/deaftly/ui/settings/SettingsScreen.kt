@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
@@ -64,6 +65,7 @@ import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 
 @Composable
 fun SettingsScreen(
+    version: String?,
     onClose: () -> Unit,
     onOpen: (SettingsSection) -> Unit,
     developer: DeveloperSettingsPage? = null,
@@ -80,6 +82,7 @@ fun SettingsScreen(
             Column(
                 modifier =
                     Modifier
+                        .weight(1f)
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
@@ -89,6 +92,15 @@ fun SettingsScreen(
                     NavigationCard(title = stringResource(section.title), icon = section.icon, onClick = { onOpen(section) })
                 }
                 developer?.let { NavigationCard(title = stringResource(it.title), icon = DeaftlyIcons.Settings, onClick = onOpenDeveloper) }
+            }
+            version?.let {
+                Text(
+                    text = stringResource(R.string.settings_version, it),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Deaftly.colors.inkSecondary,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(Deaftly.spacing.space12),
+                )
             }
         }
     }

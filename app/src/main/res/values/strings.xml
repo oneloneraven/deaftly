@@ -91,6 +91,7 @@
     <string name="settings_restore_keep_changes">Keep my changes</string>
     <string name="settings_restore_builtins">Restore built-in templates</string>
     <string name="settings_voice_heading">Voice typing</string>
+    <string name="settings_version">Version %1$s</string>
     <string name="voice_typing_title">Voice typing</string>
     <string name="voice_typing_settings">Voice typing settings</string>
     <string name="marking_heading">Transcription marking</string>

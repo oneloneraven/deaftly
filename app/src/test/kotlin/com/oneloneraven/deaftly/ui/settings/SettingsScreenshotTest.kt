@@ -35,7 +35,11 @@ class SettingsScreenshotTest {
         dark: Boolean,
         highContrast: Boolean = false,
     ) {
-        composeRule.setContent { AppTheme(darkTheme = dark, highContrast = highContrast) { SettingsScreen(onClose = {}, onOpen = {}) } }
+        composeRule.setContent {
+            AppTheme(darkTheme = dark, highContrast = highContrast) {
+                SettingsScreen(version = "1.23.12", onClose = {}, onOpen = {})
+            }
+        }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }
