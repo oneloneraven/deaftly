@@ -12,7 +12,7 @@ Read a doc when the work touches it, not up front.
 - Open every PR as a draft with its `release:` label set at creation, then mark it ready: [versioning](docs/versioning.md).
 - Work through the definition of done before marking a PR ready: [definition of done](docs/definition-of-done.md).
 - Research and development spikes follow their own directive and definition of done, not just the general one: [research spikes](docs/spikes/README.md).
-- Merge a PR yourself once it meets the definition of done and every required check passes, release PRs included; this is standing approval: [workflow](docs/workflow.md#pull-requests).
+- Merge a PR yourself once it meets the definition of done and every check on it has passed, release PRs included; this is standing approval. Never merge with any check failing, cancelled or pending, required or not: [workflow](docs/workflow.md#pull-requests).
 - Never force-push without asking first, every time. Update a pushed branch by merging `main`, not rebasing: [workflow](docs/workflow.md#git).
 - Pace GitHub API mutations and never retry into a rate limit: [workflow](docs/workflow.md#github-api).
 - Propose before building when there's an open design question; concrete fixes with clear direction go straight ahead: [workflow](docs/workflow.md#ways-of-working).

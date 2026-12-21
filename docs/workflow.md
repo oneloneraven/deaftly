@@ -38,9 +38,13 @@ Name a branch by what the change does for users, with the issue number:
 - The PR body says what changed, the judgement calls made and why, and how
   it was verified. It is not a restatement of the diff.
 - Merges are squash only. The branch is deleted on merge.
-- Claude merges a PR once it meets the definition of done and every required
-  check passes, including PRs that cut a release. This is standing approval:
+- Claude merges a PR once it meets the definition of done and every check on
+  it has passed, including PRs that cut a release. This is standing approval:
   it asks first only when it needs the maintainer's input.
+- Never merge while any check is failing, cancelled or pending, required or
+  not. Read each check run's result on the PR's head commit before merging;
+  GitHub allowing the merge is not proof, because a skipped run counts as
+  passing.
 
 ## Git
 
