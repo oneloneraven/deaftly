@@ -1,9 +1,9 @@
 name: Promote
+run-name: Promote ${{ inputs.tag }}
 
-# Releases go to beta testers first; this sends one to everyone, started by hand or by Engage (docs/versioning.md).
+# Releases go to beta testers first; this sends one to everyone. It runs on the tag it promotes, because
+# the release environment only admits v* tags; Engage starts it the same way (docs/versioning.md).
 on:
-  repository_dispatch:
-    types: [promote]
   workflow_dispatch:
     inputs:
       tag:
@@ -25,9 +25,13 @@ jobs:
     permissions:
       contents: write
     env:
-      TAG: ${{ inputs.tag || github.event.client_payload.tag }}
+      TAG: ${{ inputs.tag }}
       NOTES_FILE: release-notes.md
     steps:
+      - name: Check the run is on the tag it promotes
+        env:
+          REF: ${{ github.ref }}
+        run: '[ "$REF" = "refs/tags/$TAG" ] || { echo "::error::Run Promote on the tag itself: gh workflow run promote.yml --ref $TAG -f tag=$TAG"; exit 1; }'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

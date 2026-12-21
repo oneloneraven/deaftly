@@ -54,8 +54,10 @@ every release a beta: testers get it, and the website doesn't.
 ## Releasing to everyone
 
 Running `promote.yml` with a beta's tag sends that build to everyone, after
-the owner approves it. Engage starts it with a `promote` repository dispatch
-carrying the tag in `client_payload.tag`; it can also be run by hand:
+the owner approves it. It runs on the tag itself, because the `release`
+environment only admits `v*` tags: `gh workflow run promote.yml --ref vX.Y.Z
+-f tag=vX.Y.Z`. Engage starts it the same way, and recognises the run by its
+name, `Promote vX.Y.Z`. Each run uses Promote as it was at that tag:
 
 1. it gathers the notes of every approved beta since the last release to
    everyone, keeping each change once, and refuses a tag that isn't newer
