@@ -28,10 +28,15 @@ class StartupBenchmark {
             compilationMode = mode,
             startupMode = StartupMode.COLD,
             iterations = ITERATIONS,
-            setupBlock = { pressHome() },
+            // Onboarding happens here, untimed; a cold start then kills the app before measuring.
+            setupBlock = {
+                pressHome()
+                startActivityAndWait()
+                waitForHome()
+            },
         ) {
             startActivityAndWait()
-            waitForHome()
+            waitForHub()
         }
 
     private companion object {
