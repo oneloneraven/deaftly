@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -270,7 +271,7 @@ private fun OwnHalf(
 ) {
     val c = Deaftly.colors
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    if (!LocalInspectionMode.current) LaunchedEffect(Unit) { focus.requestFocus() }
     val canSend = field.text.isNotBlank()
     val send = { if (canSend) onSend(field.text.toString()) }
     val shape = Deaftly.shapes.card

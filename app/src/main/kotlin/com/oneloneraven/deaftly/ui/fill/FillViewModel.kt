@@ -197,47 +197,16 @@ class FillViewModel(
             }
 
             else -> {
-                val rendered = TemplateRenderer.render(template, fill)
-                FillUiState.Ready(
-                    title = template.title,
-                    parts = rendered.parts.map { toPart(template, fill, it) },
-                    active =
-                        activeKey?.takeIf { it in placeholderKeys(template) }?.let {
-                            ActivePlaceholder(template.placeholder(it), fill.values(it), typeInstead = it == typingKey)
-                        },
-                    text = rendered.text,
-                    highlights = rendered.valueSpans,
-                    canShow = rendered.isComplete,
+                fillState(
+                    template,
+                    fill,
+                    activeKey?.takeIf { it in placeholderKeys(template) }?.let {
+                        ActivePlaceholder(template.placeholder(it), fill.values(it), typeInstead = it == typingKey)
+                    },
                 )
             }
         }
     }
-
-    private fun toPart(
-        template: Template,
-        fill: TemplateFill,
-        part: RenderedPart,
-    ): FillPart =
-        when (part) {
-            is RenderedPart.Text -> {
-                FillPart.Text(part.text)
-            }
-
-            is RenderedPart.Unfilled -> {
-                FillPart.Empty(template.placeholder(part.key))
-            }
-
-            is RenderedPart.Value -> {
-                val placeholder = template.placeholder(part.key)
-                val values =
-                    if (placeholder.repeatable) {
-                        fill.values(part.key).map { it.trim() }.filter { it.isNotEmpty() }
-                    } else {
-                        listOf(part.text)
-                    }
-                FillPart.Filled(placeholder, values)
-            }
-        }
 
     private class Loaded(
         val template: Template?,
@@ -260,3 +229,45 @@ private fun TemplateFill.preFilled(
                 ?.let(names::valueOf)
                 ?.let { fill.set(key, it) } ?: fill
         }
+
+internal fun fillState(
+    template: Template,
+    fill: TemplateFill,
+    active: ActivePlaceholder? = null,
+): FillUiState.Ready {
+    val rendered = TemplateRenderer.render(template, fill)
+    return FillUiState.Ready(
+        title = template.title,
+        parts = rendered.parts.map { toPart(template, fill, it) },
+        active = active,
+        text = rendered.text,
+        highlights = rendered.valueSpans,
+        canShow = rendered.isComplete,
+    )
+}
+
+private fun toPart(
+    template: Template,
+    fill: TemplateFill,
+    part: RenderedPart,
+): FillPart =
+    when (part) {
+        is RenderedPart.Text -> {
+            FillPart.Text(part.text)
+        }
+
+        is RenderedPart.Unfilled -> {
+            FillPart.Empty(template.placeholder(part.key))
+        }
+
+        is RenderedPart.Value -> {
+            val placeholder = template.placeholder(part.key)
+            val values =
+                if (placeholder.repeatable) {
+                    fill.values(part.key).map { it.trim() }.filter { it.isNotEmpty() }
+                } else {
+                    listOf(part.text)
+                }
+            FillPart.Filled(placeholder, values)
+        }
+    }

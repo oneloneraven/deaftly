@@ -158,25 +158,40 @@ private fun SidesChat(
     dedede?.let { DededeRunner(it, LocalHapticFeedback.current) }
     Box {
         Surface(modifier = Modifier.fillMaxSize().then(if (dedede != null) Modifier.recordInto(snapshot) else Modifier)) {
-            SidesChatContent(current, viewModel, SidesComposer(composerActions, voicePermission, notice), headerActions, dedede)
+            SidesChatContent(
+                current,
+                SidesComposer(composerActions, voicePermission, notice),
+                headerActions,
+                MessageActions(
+                    onQuote = { viewModel.quote(it) },
+                    onDelete = viewModel::deleteMessage,
+                    onEdit = viewModel::startEdit,
+                    onNotYours = { notice.show(R.string.chat_edit_not_yours) },
+                    onCorrectWord = viewModel.words::correct,
+                    onKeepWord = viewModel.words::keep,
+                ),
+                viewModel::selectTurn,
+                dedede,
+            )
         }
         dedede?.let { DededeOverlay(it, snapshot, onClear = viewModel.dedede::end) }
     }
 }
 
-private class SidesComposer(
+internal class SidesComposer(
     val actions: ComposerActions,
     val voicePermission: VoicePermissionPrompt?,
     val notice: ChatNotice,
 )
 
 @Composable
-private fun SidesChatContent(
+internal fun SidesChatContent(
     current: ChatUiState.Ready,
-    viewModel: ChatViewModel,
     composer: SidesComposer,
     headerActions: ChatHeaderActions,
-    dedede: DededeShow?,
+    messageActions: MessageActions,
+    onSelectTurn: (ParticipantId) -> Unit,
+    dedede: DededeShow? = null,
 ) {
     val conversation = current.conversation
     val hearingPersonsTurn = conversation.turn == ParticipantId.B
@@ -186,14 +201,7 @@ private fun SidesChatContent(
             conversation,
             current.textSize,
             current.sidesSwapped,
-            MessageActions(
-                onQuote = { viewModel.quote(it) },
-                onDelete = viewModel::deleteMessage,
-                onEdit = viewModel::startEdit,
-                onNotYours = { composer.notice.show(R.string.chat_edit_not_yours) },
-                onCorrectWord = viewModel.words::correct,
-                onKeepWord = viewModel.words::keep,
-            ),
+            messageActions,
             Modifier.weight(1f).fillMaxSize().onSizeChanged { dedede?.measure(it.height) },
             editable = { it.author == conversation.turn },
             editingId = current.draft.editing?.messageId,
@@ -222,7 +230,7 @@ private fun SidesChatContent(
         TurnControl(
             conversation = conversation,
             sidesSwapped = current.sidesSwapped,
-            onSelect = viewModel::selectTurn,
+            onSelect = onSelectTurn,
             modifier = Modifier.padding(Deaftly.spacing.space12),
         )
     }

@@ -104,28 +104,3 @@ internal fun ProgressDots(
         }
     }
 }
-
-@Composable
-internal fun ShrinkToFit(
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    Layout(content = content, modifier = modifier) { measurables, constraints ->
-        val placeable = measurables.single().measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity))
-        val scale =
-            minOf(
-                1f,
-                constraints.maxWidth / placeable.width.coerceAtLeast(1).toFloat(),
-                constraints.maxHeight / placeable.height.coerceAtLeast(1).toFloat(),
-            )
-        layout(constraints.maxWidth, constraints.maxHeight) {
-            placeable.placeWithLayer(
-                x = (constraints.maxWidth - placeable.width) / 2,
-                y = (constraints.maxHeight - placeable.height) / 2,
-            ) {
-                scaleX = scale
-                scaleY = scale
-            }
-        }
-    }
-}
