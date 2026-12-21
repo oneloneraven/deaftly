@@ -112,9 +112,9 @@ export async function releaseToProduction({ account, code, text, fetchImpl = fet
   await call(fetchImpl, `${edits}/${id}:commit`, { method: "POST", headers });
 }
 
-async function main([command, tag]) {
+async function main([command, tag, releasesFile]) {
   if (command === "plan") {
-    const releases = JSON.parse(readFileSync(0, "utf8"));
+    const releases = JSON.parse(readFileSync(releasesFile, "utf8"));
     const plan = planPromotion(releases, tag);
     playNotes(plan.notes);
     writeFileSync(process.env.NOTES_FILE, `${plan.notes}\n`);
@@ -128,7 +128,7 @@ async function main([command, tag]) {
     console.log(`${tag} (version code ${versionCode(tag)}) is released to production on Google Play`);
     return;
   }
-  throw new Error("Usage: promote.mjs plan|play vX.Y.Z");
+  throw new Error("Usage: promote.mjs plan vX.Y.Z <releases.json> | play vX.Y.Z");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
