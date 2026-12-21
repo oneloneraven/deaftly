@@ -16,6 +16,10 @@ Google Play is an independent controller for the accounts, installs and payments
 
 The APK on GitHub Releases involves no third party beyond GitHub's own download logs.
 
+### Beta testers
+
+Beta testers join a Google Group, then opt in to Deaftly's closed test on Google Play. Google holds the group and the opt-ins, under its own terms with each tester. As the group's owner, the project can see its members' email addresses, and Play Console shows how many testers have opted in. The project uses these only to run the closed test, which Google requires before an app can be released to everyone. The project keeps no copy of the list. A tester leaves by leaving the group. The app itself behaves the same for testers: it sends nothing extra.
+
 ## Processing activities
 
 All processing happens on the user's device, except a feedback or issue report the user chooses to send. The project receives nothing else.
