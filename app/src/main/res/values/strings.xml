@@ -39,6 +39,10 @@
     <string name="welcome_tagline">Communicate with hearing people quickly and easily.</string>
     <string name="welcome_byline">by One Lone Raven</string>
     <string name="welcome_get_started">Get started</string>
+    <string name="all_set_bubble_deaf">It\'s called Deaftly, and it\'s all set up.</string>
+    <string name="all_set_bubble_reply">Great, let\'s talk!</string>
+    <string name="all_set_tagline">You\'re all set.</string>
+    <string name="all_set_start">Start</string>
     <string name="tour_skip">Skip</string>
     <string name="tour_next">Next</string>
     <string name="tour_set_up">Set up</string>

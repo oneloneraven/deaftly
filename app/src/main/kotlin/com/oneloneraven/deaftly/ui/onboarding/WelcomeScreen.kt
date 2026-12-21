@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
 import android.view.accessibility.AccessibilityManager
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -27,12 +28,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -43,6 +46,7 @@ import com.oneloneraven.deaftly.ui.theme.BrandMist
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import kotlin.math.min
 
+private const val EXIT_MILLIS = TIMELINE_MILLIS / 2
 private val PortraitMaxWidth = 480.dp
 private val LandscapeMaxWidth = 960.dp
 private val SplashWidth = 390.dp
@@ -53,9 +57,22 @@ private val WordmarkGap = 40.dp
 private val BylineGap = 33.dp
 private val LandscapeBylineGap = 24.dp
 
-private class WelcomeActions(
-    val onGetStarted: () -> Unit,
-    val onSkip: () -> Unit,
+internal class SplashCopy(
+    @param:StringRes val deaf: Int,
+    @param:StringRes val reply: Int,
+    @param:StringRes val tagline: Int,
+    @param:StringRes val button: Int,
+)
+
+private val WelcomeCopy =
+    SplashCopy(R.string.welcome_bubble_deaf, R.string.welcome_bubble_reply, R.string.welcome_tagline, R.string.welcome_get_started)
+
+private val AllSetCopy =
+    SplashCopy(R.string.all_set_bubble_deaf, R.string.all_set_bubble_reply, R.string.all_set_tagline, R.string.all_set_start)
+
+private class SplashActions(
+    val onButton: () -> Unit,
+    val onSkip: (() -> Unit)?,
     val skipReady: Boolean,
     val buttonReady: Boolean,
 )
@@ -74,22 +91,45 @@ fun WelcomeScreen(
     }
     val skipReady by remember { derivedStateOf { clock.value >= SkipBeat.endMillis } }
     val buttonReady by remember { derivedStateOf { clock.value >= ButtonBeat.endMillis } }
-    val actions = WelcomeActions(onGetStarted, onSkip, skipReady, buttonReady)
-    // The welcome acts like an image, so it never mirrors.
+    Splash(clock.value, WelcomeCopy, SplashActions(onGetStarted, onSkip, skipReady, buttonReady))
+}
+
+@Composable
+fun AllSetScreen(onStart: () -> Unit) {
+    val still = reducedMotion() || touchExploration()
+    val clock = remember { Animatable(TIMELINE_MILLIS.toFloat()) }
+    var leaving by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(leaving) {
+        if (leaving) {
+            if (!still) clock.animateTo(0f, tween(EXIT_MILLIS, easing = LinearEasing))
+            onStart()
+        }
+    }
+    Splash(clock.value, AllSetCopy, SplashActions({ leaving = true }, onSkip = null, skipReady = false, buttonReady = !leaving))
+}
+
+@Composable
+private fun Splash(
+    time: Float,
+    copy: SplashCopy,
+    actions: SplashActions,
+) {
+    // The splash acts like an image, so it never mirrors.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         OnPurple {
             BoxWithConstraints(modifier = Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-                val motion = WelcomeMotion(clock = { clock.value }, travel = constraints.maxWidth.toFloat())
-                if (maxWidth > maxHeight) LandscapeWelcome(motion, actions) else PortraitWelcome(motion, actions)
+                val motion = WelcomeMotion(clock = { time }, travel = constraints.maxWidth.toFloat())
+                if (maxWidth > maxHeight) LandscapeSplash(motion, copy, actions) else PortraitSplash(motion, copy, actions)
             }
         }
     }
 }
 
 @Composable
-private fun PortraitWelcome(
+private fun PortraitSplash(
     motion: WelcomeMotion,
-    actions: WelcomeActions,
+    copy: SplashCopy,
+    actions: SplashActions,
 ) {
     Column(modifier = Modifier.fillMaxHeight().widthIn(max = PortraitMaxWidth).fillMaxWidth()) {
         SkipButton(motion, actions)
@@ -100,27 +140,28 @@ private fun PortraitWelcome(
             ) {
                 Box(Modifier)
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    Bubbles(motion)
-                    Brand(motion, Modifier.padding(top = WordmarkGap))
+                    Bubbles(motion, copy)
+                    Brand(motion, copy, Modifier.padding(top = WordmarkGap))
                 }
                 Byline(Modifier.padding(top = Deaftly.spacing.space20, bottom = BylineGap).rise(motion, BylineBeat))
             }
         }
-        GetStartedButton(motion, actions)
+        MainButton(motion, copy, actions)
     }
 }
 
 @Composable
-private fun LandscapeWelcome(
+private fun LandscapeSplash(
     motion: WelcomeMotion,
-    actions: WelcomeActions,
+    copy: SplashCopy,
+    actions: SplashActions,
 ) {
     Row(modifier = Modifier.fillMaxHeight().widthIn(max = LandscapeMaxWidth).fillMaxWidth()) {
         SplashScale(Modifier.weight(1f).fillMaxHeight(), SplashWidth, BubblesHeight) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(horizontal = Deaftly.spacing.space20),
                 verticalArrangement = Arrangement.Center,
-            ) { Bubbles(motion) }
+            ) { Bubbles(motion, copy) }
         }
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
             SkipButton(motion, actions)
@@ -129,11 +170,11 @@ private fun LandscapeWelcome(
                     modifier = Modifier.fillMaxSize().padding(horizontal = Deaftly.spacing.space20),
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Brand(motion)
+                    Brand(motion, copy)
                     Byline(Modifier.padding(top = LandscapeBylineGap).rise(motion, BylineBeat))
                 }
             }
-            GetStartedButton(motion, actions)
+            MainButton(motion, copy, actions)
         }
     }
 }
@@ -141,26 +182,33 @@ private fun LandscapeWelcome(
 @Composable
 private fun SkipButton(
     motion: WelcomeMotion,
-    actions: WelcomeActions,
+    actions: SplashActions,
 ) {
     Box(modifier = Modifier.fillMaxWidth().padding(end = Deaftly.spacing.space8), contentAlignment = Alignment.CenterEnd) {
-        QuietTextButton(
-            text = stringResource(R.string.welcome_skip),
-            onClick = actions.onSkip,
-            colour = BrandMist,
-            modifier = Modifier.fadeIn(motion, SkipBeat).ignoreTouchesUntil(actions.skipReady),
-        )
+        val onSkip = actions.onSkip
+        if (onSkip != null) {
+            QuietTextButton(
+                text = stringResource(R.string.welcome_skip),
+                onClick = onSkip,
+                colour = BrandMist,
+                modifier = Modifier.fadeIn(motion, SkipBeat).ignoreTouchesUntil(actions.skipReady),
+            )
+        } else {
+            QuietTextButton(text = stringResource(R.string.welcome_skip), onClick = {
+            }, colour = BrandMist, modifier = Modifier.alpha(0f).clearAndSetSemantics {})
+        }
     }
 }
 
 @Composable
-private fun GetStartedButton(
+private fun MainButton(
     motion: WelcomeMotion,
-    actions: WelcomeActions,
+    copy: SplashCopy,
+    actions: SplashActions,
 ) {
     YellowPillButton(
-        text = stringResource(R.string.welcome_get_started),
-        onClick = actions.onGetStarted,
+        text = stringResource(copy.button),
+        onClick = actions.onButton,
         modifier =
             Modifier
                 .padding(Deaftly.spacing.space20)
