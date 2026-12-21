@@ -42,11 +42,33 @@ When a labelled PR merges, `release.yml`:
 1. reads the label (`none` stops here);
 2. finds the latest `vX.Y.Z` tag and computes the next version;
 3. tags the PR's own merge commit and pushes only the tag;
-4. creates a GitHub Release whose body is the PR's "What's new" lines as `- `
-   bullets, nothing else, and attaches any build
-   artefact. When the PR has no What's new lines (Dependabot PRs, or changes
-   nobody will notice), the body is "- Behind-the-scenes improvements and
-   security updates."
+4. creates a GitHub Release, marked as a pre-release, whose body is the PR's
+   "What's new" lines as `- ` bullets, nothing else. When the PR has no What's
+   new lines (Dependabot PRs, or changes nobody will notice), the body is
+   "- Behind-the-scenes improvements and security updates."
+
+Once the owner approves the release, `release-artefacts.yml` attaches the
+signed APK and sends the build to Google Play's testing tracks. That makes
+every release a beta: testers get it, and the website doesn't.
+
+## Releasing to everyone
+
+Running `promote.yml` with a beta's tag sends that build to everyone, after
+the owner approves it:
+
+1. it gathers the notes of every approved beta since the last release to
+   everyone, keeping each change once, and refuses a tag that isn't newer
+   than that release;
+2. it releases the same build to production on Google Play, with those notes,
+   when `PLAY_PRODUCTION_ENABLED` is `true`;
+3. it gives the tag's GitHub Release those notes and marks it as the latest
+   release. Earlier betas stay pre-releases;
+4. it asks deaftly.com to rebuild, so the download and What's new show the
+   release to everyone.
+
+Play allows 500 characters of notes. If the merged notes are longer, the run
+stops before changing anything; shorten the notes on the tag's GitHub Release
+and run it again.
 
 The tag is pushed with a short-lived token from the release GitHub App,
 because a push made with the default `GITHUB_TOKEN` doesn't trigger other

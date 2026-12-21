@@ -71,6 +71,6 @@ jobs:
             git tag -a "$version" -m "$version" "$(jq -r .sha <<< "$release")"
             git push "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$version"
             notes=$(jq -r .notes <<< "$release")
-            gh release create "$version" --repo "$GITHUB_REPOSITORY" --title "$version" --notes "$notes" \
+            gh release create "$version" --repo "$GITHUB_REPOSITORY" --title "$version" --notes "$notes" --prerelease \
               || echo "::warning::Tag $version pushed, but its GitHub Release wasn't created."
           done
