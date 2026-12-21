@@ -53,9 +53,6 @@
     <string name="tour_templates_reception_body">Hello, my name is %1$s. I have an appointment at %2$s.</string>
     <string name="tour_templates_name">Amara Okafor</string>
     <string name="tour_templates_time">10:30</string>
-    <string name="tour_templates_coffee">Coffee</string>
-    <string name="tour_templates_coffee_body">Can I have a %1$s, please?</string>
-    <string name="tour_templates_coffee_order">flat white</string>
     <string name="tour_face_to_face_title">Face to face</string>
     <string name="tour_face_to_face_body">The keyboard faces you and your words face the other person, so they can read along as you type.</string>
     <string name="tour_face_to_face_example">Which platform does the next train leave from?</string>

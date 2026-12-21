@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -104,8 +105,10 @@ fun ShowContent(
     textSize: ShowTextSize = ShowTextSize.Default,
 ) {
     val colours = scheme.colours
-    KeepScreenOn()
-    ImmersiveMode()
+    if (!LocalInspectionMode.current) {
+        KeepScreenOn()
+        ImmersiveMode()
+    }
     Column(
         modifier =
             Modifier

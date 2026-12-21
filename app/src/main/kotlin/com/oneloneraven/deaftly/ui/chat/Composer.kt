@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -350,7 +351,7 @@ internal fun MessageField(
     val c = Deaftly.colors
     val label = stringResource(R.string.chat_composer_label, owner)
     val focus = remember { FocusRequester() }
-    LaunchedEffect(focus) { focus.requestFocus() }
+    if (!LocalInspectionMode.current) LaunchedEffect(focus) { focus.requestFocus() }
     BasicTextField(
         state = state.field,
         modifier =

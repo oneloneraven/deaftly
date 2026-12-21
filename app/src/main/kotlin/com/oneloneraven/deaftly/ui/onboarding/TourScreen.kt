@@ -46,6 +46,7 @@ private val ContentMaxWidth = 560.dp
 private val LandscapeMaxWidth = 960.dp
 private val ScrollFadeHeight = 32.dp
 private val IllustrationMinHeight = 240.dp
+private const val TEXT_SHARE = 0.45f
 
 enum class TourCard(
     @param:StringRes val title: Int,
@@ -153,7 +154,7 @@ private fun LandscapeTour(
                 modifier = Modifier.fillMaxSize().padding(horizontal = Deaftly.spacing.space20),
                 horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
             ) {
-                ShrinkToFit(Modifier.weight(1f).fillMaxHeight()) { parts.illustration(card) }
+                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) { parts.illustration(card) }
                 val scroll = rememberScrollState()
                 Column(
                     modifier =
@@ -182,19 +183,26 @@ private fun CardPage(
     card: TourCard,
     illustration: @Composable () -> Unit,
 ) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = Deaftly.spacing.space20),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().heightIn(min = IllustrationMinHeight),
-            contentAlignment = Alignment.Center,
-        ) { illustration() }
-        CardText(card)
+    BoxWithConstraints(modifier = Modifier.fillMaxSize().padding(horizontal = Deaftly.spacing.space20)) {
+        val textMaxHeight = maxHeight * TEXT_SHARE
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
+        ) {
+            Box(
+                modifier = Modifier.fillMaxWidth().weight(1f).heightIn(min = IllustrationMinHeight),
+                contentAlignment = Alignment.Center,
+            ) { illustration() }
+            val scroll = rememberScrollState()
+            Column(
+                modifier =
+                    Modifier
+                        .heightIn(max = textMaxHeight)
+                        .fadeWhileMoreBelow(scroll)
+                        .verticalScroll(scroll),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
+            ) { CardText(card) }
+        }
     }
 }
 
