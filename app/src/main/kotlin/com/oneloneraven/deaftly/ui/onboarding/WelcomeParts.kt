@@ -60,18 +60,19 @@ private const val DOT_LIFT_EM = 0.02f
 @Composable
 internal fun Bubbles(
     motion: WelcomeMotion,
+    copy: SplashCopy,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Bubble(
-            text = stringResource(R.string.welcome_bubble_deaf),
+            text = stringResource(copy.deaf),
             colour = BrandWhite,
             width = WideBubbleWidth,
             shape = RoundedCornerShape(BubbleRadius, BubbleRadius, BubbleRadius, TailRadius),
             modifier = Modifier.fromStart(motion, FirstBubbleBeat).align(Alignment.Start),
         )
         Bubble(
-            text = stringResource(R.string.welcome_bubble_reply),
+            text = stringResource(copy.reply),
             colour = BrandYellow,
             shape = RoundedCornerShape(BubbleRadius, BubbleRadius, TailRadius, BubbleRadius),
             modifier = Modifier.fromEnd(motion, ReplyBubbleBeat).align(Alignment.End).overlapAbove(BubbleOverlap),
@@ -109,12 +110,13 @@ private fun Modifier.overlapAbove(overlap: Dp): Modifier =
 @Composable
 internal fun Brand(
     motion: WelcomeMotion,
+    copy: SplashCopy,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         WordmarkText(Modifier.rise(motion, WordmarkBeat))
         Text(
-            text = stringResource(R.string.welcome_tagline),
+            text = stringResource(copy.tagline),
             style = MaterialTheme.typography.titleMedium,
             color = BrandMist,
             textAlign = TextAlign.Center,

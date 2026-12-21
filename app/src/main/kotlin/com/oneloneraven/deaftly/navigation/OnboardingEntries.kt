@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.oneloneraven.deaftly.AppContainer
+import com.oneloneraven.deaftly.ui.onboarding.AllSetScreen
 import com.oneloneraven.deaftly.ui.onboarding.SetupScreen
 import com.oneloneraven.deaftly.ui.onboarding.SetupViewModel
 import com.oneloneraven.deaftly.ui.onboarding.TourScreen
@@ -25,7 +26,10 @@ internal fun EntryProviderScope<NavKey>.onboardingEntries(
     }
     entry<Route.Setup> {
         val viewModel = viewModel<SetupViewModel>(factory = container.setupViewModelFactory)
-        SetupScreen(viewModel, onLeave = {
+        SetupScreen(viewModel, onLeave = { backStack.add(Route.AllSet) })
+    }
+    entry<Route.AllSet> {
+        AllSetScreen(onStart = {
             backStack.add(Route.Home)
             while (backStack.size > 1) backStack.removeAt(0)
         })
