@@ -9,8 +9,6 @@
     <string name="chat_setup">Names and colors</string>
     <string name="participants_colour_selected">Color: %1$s</string>
     <string name="participants_other_colour_hint">Changing the color here only affects this chat. New chats start with the color set in Settings.</string>
-    <string name="setup_your_colour">Your color</string>
-    <string name="setup_their_colour">The other person\'s color</string>
     <string name="tour_side_by_side_body">For a back-and-forth chat. Pass one device between you and take turns to type, each in your own color.</string>
     <string name="settings_other_colour_hint">New chats start with this color for the other person. You can still change it in each chat.</string>
     <string name="settings_show_colours_hint">Show starts with these colors. You can switch them while a message is showing, with the Change colors button. White or yellow on black is often easier to read in dim light, and black on white in bright light.</string>

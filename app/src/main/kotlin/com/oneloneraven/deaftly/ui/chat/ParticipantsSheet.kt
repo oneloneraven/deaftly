@@ -41,14 +41,27 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
+import com.oneloneraven.deaftly.ui.components.ActionLink
 import com.oneloneraven.deaftly.ui.components.DeaftlyBottomSheet
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.colours
+import java.text.BreakIterator
 
-const val PARTICIPANT_NAME_MAX_LENGTH = 24
+const val PARTICIPANT_NAME_MAX_LENGTH = 12
+
+fun limitChatName(name: String): String {
+    val characters = BreakIterator.getCharacterInstance().apply { setText(name) }
+    var end = 0
+    repeat(PARTICIPANT_NAME_MAX_LENGTH) {
+        val next = characters.next()
+        if (next == BreakIterator.DONE) return name
+        end = next
+    }
+    return name.substring(0, end)
+}
 
 private val SwatchSize = 52.dp
 private val SwatchRing = 3.dp
@@ -82,12 +95,13 @@ fun ColumnScope.ParticipantsSheetContent(
 ) {
     Column(
         modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space20),
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
     ) {
         ParticipantSection(
             participant = conversation.participantA,
             heading = stringResource(R.string.participants_you),
             onChange = onChange,
+            nameHint = stringResource(R.string.participants_you_name_hint),
             firstNameInChats = firstNameInChats,
             onUseDifferentName = onUseDifferentName,
         )
@@ -95,6 +109,7 @@ fun ColumnScope.ParticipantsSheetContent(
             participant = conversation.participantB,
             heading = stringResource(R.string.participants_other),
             onChange = onChange,
+            nameHint = stringResource(R.string.participants_other_name_hint),
             colourHint = stringResource(R.string.participants_other_colour_hint),
         )
         if (onOpenVoiceTyping != null) {
@@ -113,6 +128,7 @@ private fun ParticipantSection(
     participant: Participant,
     heading: String,
     onChange: (Participant) -> Unit,
+    nameHint: String,
     firstNameInChats: String? = null,
     onUseDifferentName: () -> Unit = {},
     colourHint: String? = null,
@@ -124,24 +140,28 @@ private fun ParticipantSection(
             .labelled()
             .displayName
             .orEmpty()
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
         Text(
             text = heading,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleLarge,
             color = Deaftly.colors.ink,
             modifier = Modifier.semantics { heading() },
         )
-        if (firstNameInChats != null) {
-            FirstNameInUse(firstNameInChats, onUseDifferentName)
-        } else {
-            NameField(
-                value = text,
-                placeholder = fallback,
-                onValueChange = {
-                    text = it.take(PARTICIPANT_NAME_MAX_LENGTH)
-                    onChange(participant.copy(name = text.ifBlank { null }))
-                },
-            )
+        Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
+            ChatNameLabel()
+            if (firstNameInChats != null) {
+                FirstNameInUse(firstNameInChats, onUseDifferentName)
+            } else {
+                NameField(
+                    value = text,
+                    placeholder = fallback,
+                    hint = nameHint,
+                    onValueChange = {
+                        text = limitChatName(it)
+                        onChange(participant.copy(name = text.ifBlank { null }))
+                    },
+                )
+            }
         }
         ColourChoices(
             selected = participant.colour,
@@ -156,57 +176,71 @@ private fun FirstNameInUse(
     firstName: String,
     onUseDifferentName: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
-        Column(
-            modifier = Modifier.semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8),
-        ) {
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = firstName,
                 style = MaterialTheme.typography.bodyLarge,
                 color = Deaftly.colors.ink,
+                modifier = Modifier.weight(1f),
             )
-            Text(
-                text = stringResource(R.string.participants_first_name_in_use),
-                style = MaterialTheme.typography.bodySmall,
-                color = Deaftly.colors.inkSecondary,
+            ActionLink(
+                text = stringResource(R.string.participants_use_different_name),
+                icon = DeaftlyIcons.Edit,
+                onClick = onUseDifferentName,
             )
         }
-        SecondaryButton(
-            text = stringResource(R.string.participants_use_different_name),
-            onClick = onUseDifferentName,
-            modifier = Modifier.fillMaxWidth(),
+        Text(
+            text = stringResource(R.string.participants_first_name_in_use),
+            style = MaterialTheme.typography.bodySmall,
+            color = Deaftly.colors.inkSecondary,
         )
     }
+}
+
+@Composable
+internal fun ChatNameLabel() {
+    Text(
+        text = stringResource(R.string.participants_name_label),
+        style = MaterialTheme.typography.titleSmall,
+        color = Deaftly.colors.ink,
+    )
 }
 
 @Composable
 internal fun NameField(
     value: String,
     placeholder: String,
+    hint: String,
     onValueChange: (String) -> Unit,
 ) {
+    val label = stringResource(R.string.participants_name_label)
     LabelledTextField(
         value = value,
-        label = stringResource(R.string.participants_name_label),
-        supporting = stringResource(R.string.participants_name_default, placeholder),
+        label = null,
+        supporting = hint,
+        placeholder = placeholder,
         onValueChange = onValueChange,
+        modifier = Modifier.semantics { contentDescription = label },
     )
 }
 
 @Composable
 internal fun LabelledTextField(
     value: String,
-    label: String,
+    label: String?,
     supporting: String?,
     onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String? = null,
 ) {
     val c = Deaftly.colors
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        modifier = Modifier.fillMaxWidth(),
-        label = { Text(label) },
+        modifier = modifier.fillMaxWidth(),
+        label = label?.let { { Text(it) } },
+        placeholder = placeholder?.let { { Text(it) } },
         supportingText = supporting?.let { { Text(it) } },
         singleLine = true,
         textStyle = MaterialTheme.typography.bodyMedium,

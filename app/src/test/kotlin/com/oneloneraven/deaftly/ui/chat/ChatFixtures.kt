@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.ui.chat
 
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Composition
@@ -91,8 +92,9 @@ fun formattingDraft(): Draft =
         Quote(2, "no nuts, I'm allergic."),
     )
 
-val isParticipantNameField = hasSetTextAction() and SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription)
+val isParticipantNameField = hasSetTextAction() and hasContentDescription("Chat name")
 
-val isMessageField = hasSetTextAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription)
+val isMessageField =
+    hasSetTextAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription) and !hasContentDescription("Chat name")
 
 internal fun ChatViewModel.setDraft(composition: Composition) = drafts.setComposition(checkNotNull(latestConversation).turn, composition)

@@ -89,9 +89,13 @@ class ParticipantsSheetTest {
     fun offersAnOptionalNameAndEveryColourToBothPeopleAndSaysWhatBlankMeans() {
         show()
 
-        composeRule.onAllNodesWithText("Name (optional)").assertCountEquals(2)
-        composeRule.onNodeWithText("Shown as \u201cMe\u201d if left blank").assertExists()
-        composeRule.onNodeWithText("Shown as \u201cThem\u201d if left blank").assertExists()
+        composeRule.onAllNodesWithText("Chat name").assertCountEquals(2)
+        composeRule
+            .onNodeWithText("Make it yours with a nickname, sign name/emoji, or initials. Shown as \u201cMe\u201d if left blank.")
+            .assertExists()
+        composeRule
+            .onNodeWithText("A name for the other person in the chat and the saved chats list. Shown as \u201cThem\u201d if left blank.")
+            .assertExists()
         listOf("Indigo", "Orange", "Green", "Red", "Blue").forEach { swatches(it).assertCountEquals(2) }
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
@@ -113,10 +117,10 @@ class ParticipantsSheetTest {
 
         composeRule.onNodeWithText("Amira").assertExists()
         composeRule.onNodeWithText("Your first name, from Settings").assertExists()
-        composeRule.onAllNodesWithText("Name (optional)").assertCountEquals(1)
+        composeRule.onAllNodes(hasSetTextAction()).assertCountEquals(1)
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
-        composeRule.onNodeWithText("Use a different name").performClick()
+        composeRule.onNodeWithText("Change").performClick()
 
         assertEquals(1, differentNames)
         composeRule.onAllNodes(hasSetTextAction())[0].assert(hasText("Mira"))

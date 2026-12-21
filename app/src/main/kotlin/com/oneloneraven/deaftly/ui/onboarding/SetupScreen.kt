@@ -29,10 +29,12 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.withChatName
+import com.oneloneraven.deaftly.ui.chat.ChatNameLabel
 import com.oneloneraven.deaftly.ui.chat.ChatPreview
 import com.oneloneraven.deaftly.ui.chat.ColourChoices
 import com.oneloneraven.deaftly.ui.chat.NameField
 import com.oneloneraven.deaftly.ui.chat.PARTICIPANT_NAME_MAX_LENGTH
+import com.oneloneraven.deaftly.ui.settings.ChatSettings
 import com.oneloneraven.deaftly.ui.settings.CheckRow
 import com.oneloneraven.deaftly.ui.settings.NameFields
 import com.oneloneraven.deaftly.ui.settings.Section
@@ -140,42 +142,13 @@ private fun ChatChoices(
     actions: SetupActions,
     themeColours: DeaftlyColors,
 ) {
-    var name by rememberSaveable { mutableStateOf(state.profile.name.orEmpty()) }
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16)) {
-        CheckRow(
-            checked = state.names.useFirstNameInChats,
-            label = stringResource(R.string.settings_use_first_name),
-            onChange = { value -> actions.onNames { it.copy(useFirstNameInChats = value) } },
-        )
-        if (!state.names.useFirstNameInChats) {
-            NameField(
-                value = name,
-                placeholder = stringResource(R.string.chat_name_me),
-                onValueChange = {
-                    name = it.take(PARTICIPANT_NAME_MAX_LENGTH)
-                    actions.onProfile { profile -> profile.copy(name = name) }
-                },
-            )
-        }
-    }
-    ThemeColours(themeColours) { ChatPreview(state.profile.withChatName(state.names), state.sidesSwapped) }
-    Section(stringResource(R.string.setup_your_colour)) {
-        ColourChoices(
-            selected = state.profile.colour,
-            onChoose = { colour -> actions.onProfile { it.copy(colour = colour) } },
-            halo = BrandWhite,
-        )
-    }
-    Section(stringResource(R.string.setup_their_colour)) {
-        Text(
-            text = stringResource(R.string.settings_other_colour_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = Deaftly.colors.inkSecondary,
-        )
-        ColourChoices(
-            selected = state.profile.otherColour,
-            onChoose = { colour -> actions.onProfile { it.copy(otherColour = colour) } },
-            halo = BrandWhite,
-        )
-    }
+    ChatSettings(
+        profile = state.profile,
+        names = state.names,
+        sidesSwapped = state.sidesSwapped,
+        onProfile = actions.onProfile,
+        onNames = actions.onNames,
+        halo = BrandWhite,
+        preview = { ThemeColours(themeColours, it) },
+    )
 }

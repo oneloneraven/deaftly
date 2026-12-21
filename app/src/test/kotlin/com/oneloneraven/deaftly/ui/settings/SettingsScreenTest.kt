@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
@@ -90,7 +91,7 @@ class SettingsScreenTest {
         page(SettingsSection.Chat)
         composeRule.onNodeWithText("Split screen").assertDoesNotExist()
         composeRule
-            .onNode(hasSetTextAction() and hasText("Name (optional)", substring = true))
+            .onNode(hasSetTextAction() and hasContentDescription("Chat name"))
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Alex")))
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
@@ -98,7 +99,7 @@ class SettingsScreenTest {
     @Test
     fun editingTheNameKeepsTheColour() {
         page(SettingsSection.Chat)
-        composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).performTextReplacement("Sam")
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Chat name")).performTextReplacement("Sam")
         composeRule.waitForIdle()
 
         assertEquals(ChatProfile("Sam", ColourRole.Green), settings.saved)
@@ -268,13 +269,13 @@ class SettingsScreenTest {
         composeRule.waitForIdle()
 
         assertEquals(PersonalNames(useFirstNameInChats = true), settings.savedNames)
-        composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertDoesNotExist()
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Chat name")).assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
         composeRule.onNodeWithText("Use my first name in chats").performScrollTo().performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNode(hasSetTextAction() and hasText("Name (optional)", substring = true)).assertExists()
+        composeRule.onNode(hasSetTextAction() and hasContentDescription("Chat name")).assertExists()
     }
 
     @Test
