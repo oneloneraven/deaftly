@@ -3,15 +3,13 @@ package com.oneloneraven.deaftly.baselineprofile
 import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.Until
 
 val TARGET_PACKAGE: String
     get() = requireNotNull(InstrumentationRegistry.getArguments().getString("targetAppId")) { "targetAppId was not passed to the runner" }
 
 private const val WAIT_MILLIS = 5_000L
-
-// First launch walks through the welcome, Setup and the all set screen's exit.
-private const val ONBOARDING_WAIT_MILLIS = 20_000L
 private const val TEMPLATE_TITLE = "Explain I'm deaf"
 private const val POLL_MILLIS = 100L
 private const val SKIP_WELCOME_LABEL = "Skip"
@@ -34,12 +32,20 @@ private fun MacrobenchmarkScope.waitForText(text: String) {
     check(device.wait(Until.hasObject(By.text(text)), WAIT_MILLIS)) { "Never saw \"$text\"" }
 }
 
+// A button can leave the screen between finding and tapping it; it's gone because an earlier tap worked.
+private fun MacrobenchmarkScope.tapIfShown(text: String) {
+    try {
+        device.findObject(By.text(text))?.click()
+    } catch (_: StaleObjectException) {
+    }
+}
+
 fun MacrobenchmarkScope.waitForHome() {
-    val deadline = System.currentTimeMillis() + ONBOARDING_WAIT_MILLIS
+    val deadline = System.currentTimeMillis() + WAIT_MILLIS
     while (System.currentTimeMillis() < deadline && !device.hasObject(By.text(SIDE_BY_SIDE_LABEL))) {
-        device.findObject(By.text(SKIP_WELCOME_LABEL))?.click()
-        device.findObject(By.text(SKIP_SETUP_LABEL))?.click()
-        device.findObject(By.text(ALL_SET_START_LABEL))?.click()
+        tapIfShown(SKIP_WELCOME_LABEL)
+        tapIfShown(SKIP_SETUP_LABEL)
+        tapIfShown(ALL_SET_START_LABEL)
         Thread.sleep(POLL_MILLIS)
     }
     waitForText(SIDE_BY_SIDE_LABEL)
