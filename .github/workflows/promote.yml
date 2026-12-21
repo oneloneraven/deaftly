@@ -1,7 +1,9 @@
 name: Promote
 
-# Releases go to beta testers first; this sends one to everyone (docs/versioning.md).
+# Releases go to beta testers first; this sends one to everyone, started by hand or by Engage (docs/versioning.md).
 on:
+  repository_dispatch:
+    types: [promote]
   workflow_dispatch:
     inputs:
       tag:
@@ -23,7 +25,7 @@ jobs:
     permissions:
       contents: write
     env:
-      TAG: ${{ inputs.tag }}
+      TAG: ${{ inputs.tag || github.event.client_payload.tag }}
       NOTES_FILE: release-notes.md
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
