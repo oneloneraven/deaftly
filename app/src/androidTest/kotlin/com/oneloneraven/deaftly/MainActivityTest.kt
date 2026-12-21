@@ -30,6 +30,7 @@ class MainActivityTest {
         val sideBySide = text(R.string.hub_side_by_side)
         val skipWelcome = text(R.string.welcome_skip)
         val skipSetup = text(R.string.setup_skip)
+        val start = text(R.string.all_set_start)
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(sideBySide).fetchSemanticsNodes().isNotEmpty() ||
                 composeRule.onAllNodesWithText(skipWelcome).fetchSemanticsNodes().isNotEmpty()
@@ -38,6 +39,8 @@ class MainActivityTest {
             composeRule.onNodeWithText(skipWelcome).performClick()
             waitForText(skipSetup)
             composeRule.onNodeWithText(skipSetup).performClick()
+            waitForText(start)
+            composeRule.onNodeWithText(start).performClick()
             waitForText(sideBySide)
         }
 
