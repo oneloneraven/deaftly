@@ -11,6 +11,7 @@ import com.oneloneraven.deaftly.core.settings.ChatTextSize
 private const val SMALL_GLYPH_SP = 15
 private const val MEDIUM_GLYPH_SP = 20
 private const val LARGE_GLYPH_SP = 26
+private const val EXTRA_LARGE_GLYPH_SP = 32
 private const val LINE_HEIGHT_RATIO = 1.4f
 
 @get:StringRes
@@ -20,6 +21,7 @@ val ChatTextSize.label: Int
             ChatTextSize.Small -> R.string.chat_text_size_small
             ChatTextSize.Medium -> R.string.chat_text_size_medium
             ChatTextSize.Large -> R.string.chat_text_size_large
+            ChatTextSize.ExtraLarge -> R.string.chat_text_size_extra_large
         }
 
 val ChatTextSize.glyphSp: Int
@@ -28,6 +30,7 @@ val ChatTextSize.glyphSp: Int
             ChatTextSize.Small -> SMALL_GLYPH_SP
             ChatTextSize.Medium -> MEDIUM_GLYPH_SP
             ChatTextSize.Large -> LARGE_GLYPH_SP
+            ChatTextSize.ExtraLarge -> EXTRA_LARGE_GLYPH_SP
         }
 
 @Composable

@@ -369,7 +369,7 @@ class ChatViewModelTest {
         }
 
     @Test
-    fun theTextSizeStartsMediumAndCyclesThroughThreeSizesAndBack() =
+    fun theTextSizeStartsMediumAndCyclesThroughFourSizesAndBack() =
         runTest {
             val viewModel = viewModel()
             collect(viewModel)
@@ -379,6 +379,8 @@ class ChatViewModelTest {
             assertEquals(ChatTextSize.Medium, size())
             viewModel.display.cycleTextSize()
             assertEquals(ChatTextSize.Large, size())
+            viewModel.display.cycleTextSize()
+            assertEquals(ChatTextSize.ExtraLarge, size())
             viewModel.display.cycleTextSize()
             assertEquals(ChatTextSize.Small, size())
             viewModel.display.cycleTextSize()

@@ -195,44 +195,51 @@ internal fun SidesChatContent(
 ) {
     val conversation = current.conversation
     val hearingPersonsTurn = conversation.turn == ParticipantId.B
-    Column(modifier = Modifier.safeDrawingPadding()) {
-        ChatHeader(current.textSize, headerActions)
-        MessageList(
-            conversation,
-            current.textSize,
-            current.sidesSwapped,
-            messageActions,
-            Modifier.weight(1f).fillMaxSize().onSizeChanged { dedede?.measure(it.height) },
-            editable = { it.author == conversation.turn },
-            editingId = current.draft.editing?.messageId,
-        )
-        if (dedede != null) {
-            val them = conversation.participant(ParticipantId.B)
-            DededeEntry(
-                them,
-                EntryLayout(current.textSize, ParticipantId.B.isOnRight(current.sidesSwapped), conversation.entryGap()),
-                dedede.text,
-            )
-        } else {
-            Box(contentAlignment = Alignment.Center) {
-                Composer(
-                    participant = conversation.activeParticipant,
-                    hasSent = conversation.messages.any { it.author == conversation.turn },
-                    draft = current.draft,
-                    actions = composer.actions,
-                    layout = EntryLayout(current.textSize, conversation.turn.isOnRight(current.sidesSwapped), conversation.entryGap()),
-                    voice = current.voice.takeIf { hearingPersonsTurn },
-                    voicePermission = composer.voicePermission.takeIf { hearingPersonsTurn },
-                )
-                TransientNotice(composer.notice, Modifier.padding(horizontal = Deaftly.spacing.space24))
-            }
-        }
+    val turnControl = @Composable {
         TurnControl(
             conversation = conversation,
             sidesSwapped = current.sidesSwapped,
             onSelect = onSelectTurn,
             modifier = Modifier.padding(Deaftly.spacing.space12),
         )
+    }
+    Column(modifier = Modifier.safeDrawingPadding()) {
+        ChatHeader(current.textSize, headerActions)
+        Column(modifier = Modifier.weight(1f)) {
+            MessageList(
+                conversation,
+                current.textSize,
+                current.sidesSwapped,
+                messageActions,
+                Modifier.weight(1f).fillMaxSize().onSizeChanged { dedede?.measure(it.height) },
+                editable = { it.author == conversation.turn },
+                editingId = current.draft.editing?.messageId,
+            )
+            if (dedede != null) {
+                val them = conversation.participant(ParticipantId.B)
+                DededeEntry(
+                    them,
+                    EntryLayout(current.textSize, ParticipantId.B.isOnRight(current.sidesSwapped), conversation.entryGap()),
+                    dedede.text,
+                )
+                // The easter egg is meant to push the controls off the screen.
+                turnControl()
+            } else {
+                Box(contentAlignment = Alignment.Center) {
+                    Composer(
+                        participant = conversation.activeParticipant,
+                        hasSent = conversation.messages.any { it.author == conversation.turn },
+                        draft = current.draft,
+                        actions = composer.actions,
+                        layout = EntryLayout(current.textSize, conversation.turn.isOnRight(current.sidesSwapped), conversation.entryGap()),
+                        voice = current.voice.takeIf { hearingPersonsTurn },
+                        voicePermission = composer.voicePermission.takeIf { hearingPersonsTurn },
+                    )
+                    TransientNotice(composer.notice, Modifier.padding(horizontal = Deaftly.spacing.space24))
+                }
+            }
+        }
+        if (dedede == null) turnControl()
     }
 }
 

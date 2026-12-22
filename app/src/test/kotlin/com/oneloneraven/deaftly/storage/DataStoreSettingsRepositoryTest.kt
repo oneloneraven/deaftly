@@ -241,12 +241,12 @@ class DataStoreSettingsRepositoryTest {
         runTest {
             val firstRun = Job()
             val before = repository(CoroutineScope(firstRun))
-            before.setChatTextSize(ChatTextSize.Large)
+            before.setChatTextSize(ChatTextSize.ExtraLarge)
             before.setChatSidesSwapped(true)
             firstRun.cancelAndJoin()
 
             val after = repository(backgroundScope)
-            assertEquals(ChatTextSize.Large, after.chatTextSize.first())
+            assertEquals(ChatTextSize.ExtraLarge, after.chatTextSize.first())
             assertEquals(true, after.chatSidesSwapped.first())
         }
 

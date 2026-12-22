@@ -43,6 +43,7 @@ internal fun ChatTextSizeDto.toDomain(): ChatTextSize =
         ChatTextSizeDto.Small -> ChatTextSize.Small
         ChatTextSizeDto.Medium -> ChatTextSize.Medium
         ChatTextSizeDto.Large -> ChatTextSize.Large
+        ChatTextSizeDto.ExtraLarge -> ChatTextSize.ExtraLarge
     }
 
 internal fun ChatTextSize.toDto(): ChatTextSizeDto =
@@ -50,6 +51,7 @@ internal fun ChatTextSize.toDto(): ChatTextSizeDto =
         ChatTextSize.Small -> ChatTextSizeDto.Small
         ChatTextSize.Medium -> ChatTextSizeDto.Medium
         ChatTextSize.Large -> ChatTextSizeDto.Large
+        ChatTextSize.ExtraLarge -> ChatTextSizeDto.ExtraLarge
     }
 
 internal fun ShowSchemeDto.toDomain(): ShowScheme =

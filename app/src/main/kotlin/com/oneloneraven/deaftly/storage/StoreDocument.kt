@@ -74,6 +74,9 @@ enum class ChatTextSizeDto {
 
     @SerialName("large")
     Large,
+
+    @SerialName("extra_large")
+    ExtraLarge,
 }
 
 @Serializable
