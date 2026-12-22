@@ -37,6 +37,7 @@ class TranscribeScreenTest {
 
     private class Calls {
         var ended = 0
+        var saved = 0
         var flipped = 0
         var bannerToggled = 0
         var toggled = 0
@@ -46,7 +47,10 @@ class TranscribeScreenTest {
         val kept = mutableListOf<Pair<Int, Int>>()
     }
 
-    private fun show(state: TranscribeUiState): Calls {
+    private fun show(
+        state: TranscribeUiState,
+        saves: Boolean = true,
+    ): Calls {
         val calls = Calls()
         composeRule.setContent {
             AppTheme {
@@ -63,6 +67,10 @@ class TranscribeScreenTest {
                         onKeepWord = { id, start -> calls.kept += id to start },
                         onOpenVoiceTyping = { calls.markingOpened++ },
                         onToggleBanner = { calls.bannerToggled++ },
+                        onSave = {
+                            calls.saved++
+                            saves
+                        },
                     ),
                 )
             }
@@ -141,6 +149,30 @@ class TranscribeScreenTest {
     }
 
     @Test
+    fun savingEndsOnceItIsSaved() {
+        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
+
+        composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
+        composeRule.onNodeWithText(text(R.string.chat_keep_confirm)).performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(1, calls.saved)
+        assertEquals(1, calls.ended)
+    }
+
+    @Test
+    fun aFailedSaveSaysSoAndStays() {
+        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)), saves = false)
+
+        composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
+        composeRule.onNodeWithText(text(R.string.chat_keep_confirm)).performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText(text(R.string.chat_keep_failed)).assertIsDisplayed()
+        assertEquals(0, calls.ended)
+    }
+
+    @Test
     fun endingAfterTheySpokeAsksFirst() {
         val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
 
@@ -149,8 +181,9 @@ class TranscribeScreenTest {
         assertEquals(0, calls.ended)
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
-        composeRule.onNodeWithText(text(R.string.listen_end_confirm)).performClick()
+        composeRule.onNodeWithText(text(R.string.chat_keep_delete)).performClick()
         assertEquals(1, calls.ended)
+        assertEquals(0, calls.saved)
     }
 
     @Test

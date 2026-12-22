@@ -227,7 +227,7 @@ class ChatViewModel(
 
 internal suspend fun SettingsRepository.startingProfile(): ChatProfile = chatProfile.first().withChatName(personalNames.first())
 
-private fun opened(
+internal fun opened(
     opening: ChatOpening,
     conversation: Conversation,
 ): Conversation {

@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
+import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.chat.correctWord
 import com.oneloneraven.deaftly.core.chat.keepWord
@@ -15,13 +16,19 @@ import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.navigation.toLine
+import com.oneloneraven.deaftly.storage.SavedChatStore
 import com.oneloneraven.deaftly.ui.chat.ChatCodec
+import com.oneloneraven.deaftly.ui.chat.ChatKeeper
+import com.oneloneraven.deaftly.ui.chat.ChatOpening
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoiceTyping
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
 import com.oneloneraven.deaftly.ui.chat.correction
+import com.oneloneraven.deaftly.ui.chat.opened
+import com.oneloneraven.deaftly.ui.chat.startingProfile
 import com.oneloneraven.deaftly.ui.chat.toggle
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -51,6 +58,8 @@ class TranscribeViewModel(
     private val savedState: SavedStateHandle,
     createSpeechRecogniser: () -> SpeechRecogniser,
     audio: AudioSource,
+    store: SavedChatStore,
+    writeScope: CoroutineScope,
     speechWork: CoroutineDispatcher = Dispatchers.Default,
     markTranscript: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
     private val trace: (String, Map<String, Any>) -> Unit = { _, _ -> },
@@ -60,6 +69,7 @@ class TranscribeViewModel(
         MutableStateFlow(
             ChatCodec.decode(savedState[TRANSCRIPT_KEY]) ?: Conversation(Participant.defaultA(), Participant.defaultB()),
         )
+    private val keeper = ChatKeeper(store, savedState, writeScope)
     private val heard = transcript.map { chat -> chat.messages.map { Heard(it.plainText, it.marks) } }
 
     val voice =
@@ -142,13 +152,23 @@ class TranscribeViewModel(
     }
 
     fun continueAsChat(): Route.Chat {
+        val route = Route.Chat(heard = allTheySaid().map { it.toLine() })
+        voice.close()
+        return route
+    }
+
+    suspend fun save(): Boolean {
+        val chat = opened(ChatOpening(heard = allTheySaid()), settings.startingProfile().startConversation())
+        // Saved chats are mostly opened to read or reply, so this one opens on the user's turn.
+        return keeper.keep(chat.withTurn(ParticipantId.A))
+    }
+
+    private fun allTheySaid(): List<Heard> {
         val live =
             voice.state.value.live
                 .trim()
         val said = transcript.value.messages.map { Heard(it.plainText, it.marks) }
-        val route = Route.Chat(heard = (if (live.isEmpty()) said else said + Heard(live)).map { it.toLine() })
-        voice.close()
-        return route
+        return if (live.isEmpty()) said else said + Heard(live)
     }
 
     private fun change(transform: (Conversation) -> Conversation) {

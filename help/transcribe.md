@@ -30,6 +30,10 @@ Tap **Continue side by side** and pass it to them. Everything they said comes wi
 
 ## Ending
 
-Tap **End listening**. If they've said anything, you're asked whether to end. Ending deletes what they said.
+Tap **End listening**. If they've said anything, you're asked whether to save it:
+
+- **Save chat** saves what they said so you can read it or reply later. It appears in **Saved chats** on the home screen and opens in [Side by side](side-by-side.md), with their words as their messages.
+- **Delete** ends listening and deletes what they said.
+- **Keep listening** goes back to Transcribe.
 
 The text size follows the chat text size you chose in Side by side.

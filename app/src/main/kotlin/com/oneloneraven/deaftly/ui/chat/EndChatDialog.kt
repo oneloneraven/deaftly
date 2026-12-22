@@ -21,7 +21,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import kotlinx.coroutines.launch
@@ -34,6 +33,7 @@ fun EndChatDialog(
     onKeep: () -> Unit,
     onDelete: () -> Unit,
     onKeepChatting: () -> Unit,
+    keepChattingLabel: String = stringResource(R.string.chat_end_keep),
 ) {
     val c = Deaftly.colors
     AlertDialog(
@@ -57,7 +57,7 @@ fun EndChatDialog(
                     Text(stringResource(R.string.chat_keep_delete), color = c.error, fontWeight = FontWeight.Bold)
                 }
                 TextButton(onClick = onKeepChatting, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize)) {
-                    Text(stringResource(R.string.chat_end_keep), color = c.ink)
+                    Text(keepChattingLabel, color = c.ink)
                 }
             }
         },
@@ -67,17 +67,18 @@ fun EndChatDialog(
 
 @Composable
 fun KeepChatDialog(
-    conversation: Conversation,
-    keeper: ChatKeeper,
+    onSave: suspend () -> Boolean,
     onEnd: () -> Unit,
     onKeepChatting: () -> Unit,
+    keepChattingLabel: String = stringResource(R.string.chat_end_keep),
 ) {
     var saveFailed by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     EndChatDialog(
         saveFailed = saveFailed,
-        onKeep = { scope.launch { if (keeper.keep(conversation)) onEnd() else saveFailed = true } },
+        onKeep = { scope.launch { if (onSave()) onEnd() else saveFailed = true } },
         onDelete = onEnd,
         onKeepChatting = onKeepChatting,
+        keepChattingLabel = keepChattingLabel,
     )
 }

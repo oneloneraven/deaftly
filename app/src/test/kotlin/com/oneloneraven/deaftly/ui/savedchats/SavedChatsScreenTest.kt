@@ -156,7 +156,7 @@ class SavedChatsScreenTest {
         composeRule.onNodeWithContentDescription("Delete chat with Kwame").performClick()
         composeRule.onNodeWithText("Delete").performClick()
 
-        composeRule.onNodeWithText("No saved chats. When you end a chat, choose Save chat and it appears here.").assertIsDisplayed()
+        composeRule.onNodeWithText("No saved chats. When you end Side by side or Transcribe, choose Save chat and it appears here.").assertIsDisplayed()
     }
 
     @Test
@@ -177,6 +177,6 @@ class SavedChatsScreenTest {
         store = FakeSavedChatStore(loaded = false)
         show()
 
-        composeRule.onNodeWithText("No saved chats. When you end a chat, choose Save chat and it appears here.").assertDoesNotExist()
+        composeRule.onNodeWithText("No saved chats. When you end Side by side or Transcribe, choose Save chat and it appears here.").assertDoesNotExist()
     }
 }

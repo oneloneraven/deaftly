@@ -1,15 +1,19 @@
 package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.lifecycle.SavedStateHandle
+import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.navigation.HeardLine
 import com.oneloneraven.deaftly.navigation.HeardMark
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.storage.SavedChatStore
+import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.HangingAudio
 import com.oneloneraven.deaftly.ui.chat.Heard
+import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -26,6 +30,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -47,9 +52,19 @@ class TranscribeViewModelTest {
         audio: HangingAudio = HangingAudio(speech.size),
         savedState: SavedStateHandle = SavedStateHandle(),
         mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
+        store: SavedChatStore = FakeSavedChatStore(),
     ): TranscribeViewModel {
         val viewModel =
-            TranscribeViewModel(settings, savedState, { FakeSpeechRecogniser(speech) }, audio, StandardTestDispatcher(testScheduler), mark)
+            TranscribeViewModel(
+                settings,
+                savedState,
+                { FakeSpeechRecogniser(speech) },
+                audio,
+                store,
+                testWriteScope,
+                StandardTestDispatcher(testScheduler),
+                mark,
+            )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
         viewModel.setListeningAllowed(true)
         runCurrent()
@@ -170,6 +185,31 @@ class TranscribeViewModelTest {
                 Route.Chat(heard = listOf(HeardLine("I can bouque a table", listOf(HeardMark(6, 12, listOf("book", "back")))))),
                 viewModel.continueAsChat(),
             )
+        }
+
+    @Test
+    fun savingKeepsEverythingTheySaidAsTheirMessagesInAChatOnYourTurn() =
+        runTest {
+            val store = FakeSavedChatStore()
+            settings.updateChatProfile { it.copy(name = "Amira") }
+            val speech = listOf(SpeechEvent.Utterance("I can bouque a table"), SpeechEvent.Partial("We also have"))
+            val viewModel = listening(speech, mark = bouque, store = store)
+
+            assertTrue(viewModel.save())
+
+            val chat =
+                assertNotNull(
+                    store.load(
+                        store.summaries.value
+                            .single()
+                            .id,
+                    ),
+                ).conversation
+            assertEquals(listOf("I can bouque a table", "We also have"), chat.messages.map { it.plainText })
+            assertEquals(setOf(ParticipantId.B), chat.messages.map { it.author }.toSet())
+            assertEquals(listOf(WordMark(6, 12, listOf("book", "back"))), chat.messages.first().marks)
+            assertEquals("Amira", chat.participantA.name)
+            assertEquals(ParticipantId.A, chat.turn)
         }
 
     @Test

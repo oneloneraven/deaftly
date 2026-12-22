@@ -151,6 +151,8 @@ class AppContainer(
                     createSavedStateHandle(),
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = microphone("transcribe"),
+                    store = savedChatStore,
+                    writeScope = appScope,
                     markTranscript = ::mark,
                     trace = { event, details -> speechTrace.note("transcribe", event, recordings, details) },
                 )
