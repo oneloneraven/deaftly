@@ -1,3 +1,5 @@
+import com.oneloneraven.deaftly.devicetests.registerDeviceTestLibraries
+
 plugins {
     alias(libs.plugins.android.test)
     alias(libs.plugins.androidx.baselineprofile)
@@ -58,4 +60,10 @@ dependencies {
     implementation(libs.androidx.test.uiautomator)
     implementation(libs.androidx.benchmark.macro.junit4)
     implementation(libs.junit)
+}
+
+val downloadDeviceTestLibraries = registerDeviceTestLibraries("benchmarkRelease")
+
+tasks.named("check") {
+    dependsOn(downloadDeviceTestLibraries)
 }
