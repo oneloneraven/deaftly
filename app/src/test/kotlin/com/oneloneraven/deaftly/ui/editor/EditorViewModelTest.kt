@@ -3,12 +3,14 @@ package com.oneloneraven.deaftly.ui.editor
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.SavedStateHandle
+import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.template.Join
 import com.oneloneraven.deaftly.core.template.PersonalField
 import com.oneloneraven.deaftly.core.template.Placeholder
 import com.oneloneraven.deaftly.core.template.PlaceholderType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -38,12 +40,18 @@ class EditorViewModelTest {
     private fun viewModel(
         id: String? = "my-note",
         savedState: SavedStateHandle = SavedStateHandle(),
-    ) = EditorViewModel(id, repository, savedState, editorStrings, newId = { "new-id" })
+    ) = EditorViewModel(id, repository, savedState, flowOf(PersonalNames()), editorStrings, newId = { "new-id" })
 
     private fun EditorViewModel.type(
         text: String,
         cursor: Int = text.length,
     ) = edit { it.withBody(TextFieldValue(text, TextRange(cursor))) }
+
+    private fun EditorViewModel.addPlaceholder(name: String) {
+        edit(EditorDraft::startPlaceholder)
+        edit { it.renameSelected(name) }
+        edit(EditorDraft::closePlaceholder)
+    }
 
     private fun stored(id: String) = repository.snapshot.first { it.id == id }
 
@@ -123,52 +131,117 @@ class EditorViewModelTest {
         }
 
     @Test
-    fun insertingAPlaceholderPutsATokenAtTheCursorAndOpensItsSettings() =
+    fun finishingANewPlaceholderPutsItAtTheCursor() =
         runTest {
             val viewModel = viewModel(null)
             viewModel.type("Could I have  please?", cursor = 13)
 
-            viewModel.edit { it.insertPlaceholder(editorStrings.newPlaceholderName) }
+            viewModel.edit(EditorDraft::startPlaceholder)
+            viewModel.edit { it.renameSelected("drink") }
+            viewModel.edit { it.updateSelected { p -> p.copy(repeatable = true) } }
+            assertEquals("Could I have  please?", viewModel.draft.body)
 
-            assertEquals("Could I have {new placeholder} please?", viewModel.draft.body)
-            assertEquals("new placeholder", viewModel.draft.selectedKey)
-            assertEquals(DraftPlaceholder("new placeholder"), viewModel.draft.selected)
-            assertEquals(30, viewModel.draft.selectionStart)
+            viewModel.edit(EditorDraft::closePlaceholder)
+
+            assertEquals("Could I have {drink} please?", viewModel.draft.body)
+            assertEquals(listOf(DraftPlaceholder("drink", repeatable = true)), viewModel.draft.placeholders)
+            assertEquals(20, viewModel.draft.selectionStart)
+            assertNull(viewModel.draft.selected)
         }
 
     @Test
-    fun aSecondInsertGetsAFreshName() =
+    fun closingANewPlaceholderWithoutAUsableNameAddsNothing() =
         runTest {
-            val viewModel = viewModel(null)
+            listOf("", "  ", "name", "a{b").forEach { name ->
+                val viewModel = viewModel()
 
-            viewModel.edit { it.insertPlaceholder(editorStrings.newPlaceholderName) }
-            viewModel.edit { it.insertPlaceholder(editorStrings.newPlaceholderName) }
+                viewModel.addPlaceholder(name)
 
-            assertEquals("{new placeholder}{new placeholder 2}", viewModel.draft.body)
-            assertEquals("new placeholder 2", viewModel.draft.selectedKey)
+                assertEquals("Hello {name}, I need {thing}.", viewModel.draft.body, name)
+                assertNull(viewModel.draft.selected, name)
+                assertFalse(viewModel.isDirty, name)
+            }
         }
 
     @Test
-    fun movingTheCursorIntoATokenSelectsIt() =
+    fun aNewPlaceholderNeverSplitsAnother() =
+        runTest {
+            val viewModel = viewModel()
+            viewModel.type(viewModel.draft.body, cursor = 8)
+
+            viewModel.addPlaceholder("who")
+
+            assertEquals("Hello {name}{who}, I need {thing}.", viewModel.draft.body)
+        }
+
+    @Test
+    fun aNewPlaceholderReplacesTheSelectedText() =
+        runTest {
+            val viewModel = viewModel()
+            viewModel.edit { it.withBody(TextFieldValue(it.body, TextRange(6, 12))) }
+
+            viewModel.addPlaceholder("who")
+
+            assertEquals("Hello {who}, I need {thing}.", viewModel.draft.body)
+            assertEquals(
+                setOf("who", "thing"),
+                viewModel.draft.placeholders
+                    .map { it.key }
+                    .toSet(),
+            )
+        }
+
+    @Test
+    fun movingTheCursorIntoATokenDoesNotOpenIt() =
         runTest {
             val viewModel = viewModel()
 
             viewModel.type(viewModel.draft.body, cursor = 8)
 
-            assertEquals("name", viewModel.draft.selectedKey)
-            assertEquals("name", viewModel.draft.keyInput)
+            assertNull(viewModel.draft.selected)
         }
 
     @Test
-    fun typingATokenByHandCreatesATypingDefinition() =
+    fun typingATokenByHandAddsATypedPlaceholderWithoutOpeningIt() =
         runTest {
             val viewModel = viewModel(null)
 
             viewModel.type("Hi {who}")
 
-            assertEquals("who", viewModel.draft.selectedKey)
-            assertEquals(DraftPlaceholder("who"), viewModel.draft.selected)
+            assertEquals(listOf(DraftPlaceholder("who")), viewModel.draft.placeholders)
+            assertNull(viewModel.draft.selected)
         }
+
+    @Test
+    fun aCategoryThatOnlyDiffersInCaseOrSpacesUsesTheExistingOne() =
+        runTest {
+            val viewModel = viewModel()
+            viewModel.edit { it.copy(category = " food & DRINK ") }
+
+            viewModel.save()
+
+            assertEquals("Food & drink", stored("my-note").category)
+        }
+
+    @Test
+    fun choosingAnotherWayToFillClearsTheSavedName() {
+        val placeholder = DraftPlaceholder("who").filledBy(FillMethod.MyName)
+        assertEquals(PersonalField.FullName, placeholder.fillsWith)
+        assertEquals(FillMethod.MyName, placeholder.fillMethod)
+
+        FillMethod.entries.minus(FillMethod.MyName).forEach { method ->
+            val changed = placeholder.filledBy(method)
+            assertNull(changed.fillsWith)
+            assertEquals(method, changed.fillMethod)
+        }
+    }
+
+    @Test
+    fun choosingMyNameAgainKeepsWhichName() {
+        val placeholder = DraftPlaceholder("who", fillsWith = PersonalField.LastName)
+
+        assertEquals(PersonalField.LastName, placeholder.filledBy(FillMethod.MyName).fillsWith)
+    }
 
     @Test
     fun renamingUpdatesTheTokenAndTheDefinition() =
@@ -370,11 +443,11 @@ class EditorViewModelTest {
         runTest {
             val viewModel = viewModel(null)
             viewModel.edit { it.copy(name = "N", category = "C") }
-            viewModel.edit { it.insertPlaceholder(editorStrings.newPlaceholderName) }
+            viewModel.addPlaceholder("who")
 
             viewModel.save()
 
-            assertEquals("new placeholder", stored("new-id").placeholder("new placeholder").label)
+            assertEquals("who", stored("new-id").placeholder("who").label)
         }
 
     @Test

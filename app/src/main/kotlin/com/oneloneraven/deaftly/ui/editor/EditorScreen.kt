@@ -4,14 +4,12 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -30,7 +28,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.ui.components.CategoryChip
+import com.oneloneraven.deaftly.core.settings.PersonalNames
+import com.oneloneraven.deaftly.ui.components.CategoryField
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.PageTitle
@@ -44,6 +43,7 @@ private enum class EditorDialog { Discard, Delete, Restore }
 data class EditorUiState(
     val draft: EditorDraft,
     val categories: List<String>,
+    val names: PersonalNames,
     val isNew: Boolean,
     val builtIn: Boolean,
     val showErrors: Boolean,
@@ -53,7 +53,6 @@ data class EditorUiState(
 data class EditorActions(
     val onEdit: ((EditorDraft) -> EditorDraft) -> Unit,
     val onBodyChange: (TextFieldValue) -> Unit,
-    val onInsertPlaceholder: () -> Unit,
     val onSave: () -> Unit,
     val onDiscard: () -> Unit,
     val onMakeCopy: () -> Unit,
@@ -84,6 +83,7 @@ fun EditorScreen(
                     EditorUiState(
                         draft = viewModel.draft,
                         categories = viewModel.categories,
+                        names = viewModel.names,
                         isNew = viewModel.isNew,
                         builtIn = viewModel.builtIn,
                         showErrors = viewModel.showErrors,
@@ -93,7 +93,6 @@ fun EditorScreen(
                     EditorActions(
                         onEdit = viewModel::edit,
                         onBodyChange = { value -> viewModel.edit { it.withBody(value) } },
-                        onInsertPlaceholder = { viewModel.edit { it.insertPlaceholder(viewModel.newPlaceholderName) } },
                         onSave = viewModel::save,
                         onDiscard = viewModel::discard,
                         onMakeCopy = viewModel::makeCopy,
@@ -146,6 +145,7 @@ fun EditorContent(
             }
         }
     }
+    if (state.draft.selected != null) PlaceholderSheet(state.draft, state.names, actions.onEdit)
     dialog?.let { EditorDialogs(it, state, actions, onClose = { dialog = null }) }
 }
 
@@ -162,60 +162,28 @@ private fun EditorFields(
         onValueChange = { value -> actions.onEdit { it.copy(name = value) } },
         error = stringResource(R.string.editor_error_name).takeIf { EditorError.NameBlank in errors },
     )
-    CategoryField(state, actions, error = stringResource(R.string.editor_error_category).takeIf { EditorError.CategoryBlank in errors })
+    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
+        FieldLabel(stringResource(R.string.editor_category))
+        CategoryField(
+            value = draft.category,
+            categories = state.categories,
+            onChange = { value -> actions.onEdit { it.copy(category = value) } },
+        )
+        if (EditorError.CategoryBlank in errors) FieldError(stringResource(R.string.editor_error_category))
+    }
     MessageField(
         draft = draft,
         onChange = actions.onBodyChange,
+        onAddPlaceholder = { actions.onEdit(EditorDraft::startPlaceholder) },
+        onOpenPlaceholder = { key -> actions.onEdit { it.select(key) } },
         error = stringResource(R.string.editor_error_message).takeIf { EditorError.MessageBlank in errors },
     )
-    ToolButton(stringResource(R.string.editor_add_placeholder), DeaftlyIcons.Plus, actions.onInsertPlaceholder)
-    if (draft.placeholders.size > 1) {
-        PlaceholderPicker(draft, actions)
-    }
-    draft.selected?.let { PlaceholderCard(draft, it, actions.onEdit) }
-}
-
-@Composable
-private fun CategoryField(
-    state: EditorUiState,
-    actions: EditorActions,
-    error: String?,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
-        LabelledTextField(
-            label = stringResource(R.string.editor_category),
-            value = state.draft.category,
-            onValueChange = { value -> actions.onEdit { it.copy(category = value) } },
-            error = error,
+    if (draft.placeholders.isNotEmpty()) {
+        PlaceholderRows(
+            placeholders = draft.placeholders,
+            onOpen = { key -> actions.onEdit { it.select(key) } },
+            modifier = Modifier.padding(top = Deaftly.spacing.space12),
         )
-        FlowRow(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
-            state.categories.forEach { category ->
-                CategoryChip(
-                    label = category,
-                    selected = category == state.draft.category.trim(),
-                    onClick = { actions.onEdit { it.copy(category = category) } },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun PlaceholderPicker(
-    draft: EditorDraft,
-    actions: EditorActions,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
-        FieldLabel(stringResource(R.string.editor_placeholders))
-        FlowRow(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
-            draft.placeholders.forEach { placeholder ->
-                CategoryChip(
-                    label = placeholder.key,
-                    selected = placeholder.key == draft.selectedKey,
-                    onClick = { actions.onEdit { it.select(placeholder.key) } },
-                )
-            }
-        }
     }
 }
 

@@ -18,7 +18,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -33,7 +32,6 @@ fun OptionsEditor(
 ) {
     var focusIndex by remember { mutableIntStateOf(NO_FOCUS) }
     Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
-        FieldLabel(stringResource(R.string.editor_options))
         options.forEachIndexed { index, option ->
             OptionField(
                 number = index + 1,
@@ -78,7 +76,7 @@ private fun OptionField(
         label = { Text(stringResource(R.string.editor_option_label, number)) },
         trailingIcon = { DeaftlyIconButton(DeaftlyIcons.Close, stringResource(R.string.editor_remove_option, number), onRemove) },
         singleLine = true,
-        textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp),
+        textStyle = MaterialTheme.typography.bodyMedium,
         shape = Deaftly.shapes.control,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         colors = editorFieldColors(),

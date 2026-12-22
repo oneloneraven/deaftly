@@ -273,7 +273,17 @@ The thing the actions apply to is shown above them as a summary of its card (`Ca
 
 ## Drop-downs
 
-Choosing one of a list that can grow, such as a category, is a read-only field that opens a menu (`CategoryPicker.kt`). The current choice has a tick. **Create new…** comes last, with a plus, and shows a field for the new name under the drop-down.
+Choosing one of a few short options, or of a list that can grow, is a read-only field that opens a menu (`DropDown.kt`). The current choice has a tick. Drop-downs are full width, one above the other, at every text size.
+
+A category (`CategoryPicker.kt`) ends with **Create new…**, which has a plus and shows a field for the new name under the drop-down.
+
+## Radio lists
+
+Choosing one of a few options that each need explaining is a radio list (`RadioList.kt`). A placeholder's **How it's filled in** is the reference.
+
+- The options share one `outline` border with `control` corners, with a `line` divider between them.
+- Each has a radio button, a `titleSmall` label and a `bodySmall` line saying what it does. The radio button lines up with the label, and the whole row is one touch target.
+- The chosen option has an `accentSoft` background. Any settings of its own open inside it, in line with its label.
 
 ## Info popups
 

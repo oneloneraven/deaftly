@@ -1,14 +1,20 @@
 package com.oneloneraven.deaftly.ui.editor
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -19,6 +25,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
@@ -27,6 +34,7 @@ import com.oneloneraven.deaftly.core.template.Join
 import com.oneloneraven.deaftly.core.template.PersonalField
 import com.oneloneraven.deaftly.core.template.PlaceholderType
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import kotlinx.coroutines.flow.flowOf
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -54,7 +62,15 @@ class EditorScreenTest {
     }
 
     private fun show(id: String?) {
-        viewModel = EditorViewModel(id, repository, SavedStateHandle(), editorStrings, newId = { "new-id" })
+        viewModel =
+            EditorViewModel(
+                id,
+                repository,
+                SavedStateHandle(),
+                flowOf(editorNames),
+                editorStrings,
+                newId = { "new-id" },
+            )
         composeRule.setContent { AppTheme { EditorScreen(viewModel) { exits += it } } }
         composeRule.waitForIdle()
     }
@@ -68,6 +84,22 @@ class EditorScreenTest {
         performTextInput(text)
     }
 
+    private fun open(key: String) {
+        composeRule.onNode(hasText(key) and hasClickAction() and !hasSetTextAction()).performScrollTo().performClick()
+        composeRule.waitForIdle()
+    }
+
+    private fun dropDown(name: String) = composeRule.onNodeWithContentDescription(name)
+
+    private fun choose(
+        dropDown: String,
+        item: String,
+    ) {
+        dropDown(dropDown).performScrollTo().performClick()
+        composeRule.onNode(hasText(item) and hasAnyAncestor(isPopup())).performClick()
+        composeRule.waitForIdle()
+    }
+
     private fun tap(text: String) = composeRule.onNodeWithText(text).performScrollTo().performClick()
 
     @Test
@@ -75,10 +107,9 @@ class EditorScreenTest {
         show("my-note")
 
         composeRule.onNodeWithText("Edit template").assertExists()
-        field("Name").assertExists()
+        field("Template name").assertExists()
         composeRule.onNodeWithText("My note").assertExists()
-        option("Everyday").assertExists()
-        option("Food & drink").assertExists()
+        dropDown("Category").assert(hasText("Everyday"))
         composeRule.onNodeWithText("Message").assertExists()
         composeRule.onNodeWithText("Placeholder").assertExists()
         composeRule.onNodeWithText("Save").assertExists()
@@ -94,29 +125,59 @@ class EditorScreenTest {
         composeRule.onNodeWithText("Make a copy").assertDoesNotExist()
         composeRule.onNodeWithContentDescription("Delete template").assertDoesNotExist()
         composeRule.onNodeWithText("Restore the original template").assertDoesNotExist()
-        composeRule.onNodeWithContentDescription("Delete placeholder").assertDoesNotExist()
+        composeRule.onNodeWithText("Placeholders").assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test
-    fun pickingAnExistingCategoryChipSetsTheCategory() {
+    fun pickingAnExistingCategorySetsIt() {
         show("my-note")
 
-        option("Food & drink").performClick()
+        choose("Category", "Food & drink")
 
         assertEquals("Food & drink", viewModel.draft.category)
-        option("Food & drink").assertIsSelected()
+        dropDown("Category").assert(hasText("Food & drink"))
+    }
+
+    @Test
+    fun aNewCategoryIsTypedInThePageAndSavedWithTheTemplate() {
+        show("my-note")
+
+        choose("Category", "Create new…")
+        field("Category name").performTextInput("Social")
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+        composeRule.onNodeWithText("Save").performClick()
+        composeRule.waitForIdle()
+
+        assertEquals("Social", repository.snapshot.first { it.id == "my-note" }.category)
+    }
+
+    @Test
+    fun savingWithoutNamingTheNewCategoryShowsAnError() {
+        show("my-note")
+
+        choose("Category", "Create new…")
+        composeRule.onNodeWithText("Save").performClick()
+
+        composeRule.onNodeWithText("Choose or type a category").assertExists()
+        assertTrue(exits.isEmpty())
     }
 
     @Test
     fun aNewTemplateCanBeWrittenWithAPlaceholderAndSaved() {
         show(null)
-        field("Name").performTextInput("Greeting")
+        field("Template name").performTextInput("Greeting")
         composeRule.onNode(hasSetTextAction() and hasText("Message")).performTextInput("Hello ")
         tap("Placeholder")
+        composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("Placeholder: new placeholder").assertExists()
-        field("Name in the message").replaceText("who")
+        composeRule.onNodeWithText("Done").assertIsNotEnabled()
+        composeRule.onNodeWithText("Give the placeholder a name").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Delete placeholder").assertDoesNotExist()
+        field("Name in the message").performTextInput("who")
+        composeRule.onNodeWithText("Done").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Type it").assertExists()
         composeRule.onNodeWithText("Save").performClick()
         composeRule.waitForIdle()
 
@@ -125,6 +186,28 @@ class EditorScreenTest {
         assertEquals("Greeting", saved.title)
         assertEquals("Hello {who}", saved.body)
         assertEquals(PlaceholderType.Typing, saved.placeholder("who").type)
+    }
+
+    @Test
+    fun tappingAPlaceholderInTheMessageOpensItsSettings() {
+        show("my-note")
+
+        composeRule.onNode(hasSetTextAction() and hasText("Message")).performTouchInput { click(Offset(90.dp.toPx(), 56.dp.toPx())) }
+        composeRule.waitForIdle()
+
+        assertEquals("name", viewModel.draft.selectedKey)
+        field("Name in the message").assertExists()
+    }
+
+    @Test
+    fun eachPlaceholderSaysHowItIsFilledIn() {
+        show("my-note")
+        viewModel.edit { it.select("name").updateSelected { p -> p.filledBy(FillMethod.MyName) }.closePlaceholder() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Use my name: full name").assertExists()
+        composeRule.onNodeWithText("Pick from a list, one or more").assertExists()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test
@@ -143,47 +226,47 @@ class EditorScreenTest {
     @Test
     fun renamingAPlaceholderUpdatesTheMessage() {
         show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
+        open("thing")
 
         field("Name in the message").replaceText("item")
 
         assertEquals("Hello {name}, I need {item}.", viewModel.draft.body)
-        composeRule.onNodeWithText("Placeholder: item").assertExists()
+        composeRule.onNodeWithText("Done").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNode(hasText("item") and hasClickAction()).assertExists()
     }
 
     @Test
     fun aClashingPlaceholderNameShowsAnError() {
         show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
+        open("thing")
 
         field("Name in the message").replaceText("name")
 
         composeRule.onNodeWithText("Another placeholder already has that name").assertExists()
+        composeRule.onNodeWithText("Done").assertIsNotEnabled()
         assertEquals("Hello {name}, I need {thing}.", viewModel.draft.body)
-        composeRule.onRoot().tryPerformAccessibilityChecks()
+        composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
     }
 
     @Test
-    fun theSettingsCardShowsTypeOptionsAndRepeatableForAChoicesPlaceholder() {
+    fun theSheetShowsTheChoicesValuesAndPreviewOfAList() {
         show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
+        open("thing")
 
-        option("Choices").assertIsSelected()
+        option("Pick from a list").assertIsSelected()
         composeRule.onNodeWithText("Choice 1").assertExists()
         composeRule.onNodeWithText("Choice 2").assertExists()
         composeRule.onNodeWithText("water").assertExists()
-        composeRule.onNodeWithText("Allow more than one").assertExists()
-        composeRule.onRoot().tryPerformAccessibilityChecks()
+        dropDown("How many values").assert(hasText("One or more"))
+        composeRule.onNodeWithText("Hello name, I need water and a chair.").assertExists()
+        composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
     }
 
     @Test
     fun choicesCanBeAddedEditedAndRemoved() {
         show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
+        open("thing")
 
         tap("Add a choice")
         composeRule.waitForIdle()
@@ -196,115 +279,64 @@ class EditorScreenTest {
     @Test
     fun switchingTheTypeHidesTheChoices() {
         show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
+        open("thing")
 
-        option("Camera").performScrollTo().performClick()
+        option("Scan it").performScrollTo().performClick()
 
         composeRule.onNodeWithText("Choice 1").assertDoesNotExist()
-        option("Camera").assertIsSelected()
+        option("Scan it").assertIsSelected()
         assertEquals(PlaceholderType.Camera, viewModel.draft.selected?.type)
     }
 
     @Test
-    fun allowMoreThanOneTogglesRepeatable() {
+    fun choosingOneOrMoreShowsHowToJoinValuesAndUpdatesThePreview() {
         show("my-note")
-        viewModel.edit { it.select("name") }
-        composeRule.waitForIdle()
+        open("name")
+        dropDown("Join values with").assertDoesNotExist()
+        composeRule.onNodeWithText("I’d like to book in for Tuesday, please.").assertExists()
 
-        tap("Allow more than one")
+        choose("How many values", "One or more")
+        composeRule.onNodeWithText("I’d like to book in for Tuesday and Thursday, please.").assertExists()
+        choose("Join values with", "or")
 
-        assertTrue(viewModel.draft.selected?.repeatable == true)
-        tap("Allow more than one")
-        assertTrue(viewModel.draft.selected?.repeatable == false)
-    }
-
-    @Test
-    fun theJoinChoiceAppearsOnlyForARepeatablePlaceholderAndSelectsOr() {
-        show("my-note")
-        viewModel.edit { it.select("name") }
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithText("Join values with").assertDoesNotExist()
-        tap("Allow more than one")
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithText("Join values with").assertExists()
-        option("and").assertIsSelected()
-        option("or").performScrollTo().performClick()
-
+        assertEquals(true, viewModel.draft.selected?.repeatable)
         assertEquals(Join.Or, viewModel.draft.selected?.join)
-        option("or").assertIsSelected()
-        composeRule.onRoot().tryPerformAccessibilityChecks()
+        composeRule.onNodeWithText("I’d like to book in for Tuesday or Thursday, please.").assertExists()
+        composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
+
+        choose("How many values", "Just one")
+        assertEquals(false, viewModel.draft.selected?.repeatable)
+        dropDown("Join values with").assertDoesNotExist()
     }
 
     @Test
-    fun aTypingGapCanStartWithASavedName() {
+    fun useMyNameOffersWhichNameAndPreviewsIt() {
         show("my-note")
-        viewModel.edit { it.select("name") }
+        open("name")
+        dropDown("Which name").assertDoesNotExist()
+
+        option("Use my name").performScrollTo().performClick()
         composeRule.waitForIdle()
+        composeRule.onNodeWithText("Hello Amara Okafor, I need thing.").assertExists()
+        choose("Which name", "Last name")
 
-        composeRule.onNodeWithText("Start with my name").performScrollTo().assertExists()
-        option("No").assertIsSelected()
-        option("Last name").performScrollTo().performClick()
-
-        option("Last name").assertIsSelected()
         assertEquals(PersonalField.LastName, viewModel.draft.selected?.fillsWith)
-        composeRule.onRoot().tryPerformAccessibilityChecks()
-    }
+        composeRule.onNodeWithText("Hello Okafor, I need thing.").assertExists()
+        composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
 
-    @Test
-    fun choosingNoClearsTheSavedName() {
-        show("my-note")
-        viewModel.edit { it.select("name") }
-        composeRule.waitForIdle()
-
-        option("Legal name").performScrollTo().performClick()
-        option("No").performScrollTo().performClick()
-
-        assertNull(viewModel.draft.selected?.fillsWith)
-    }
-
-    @Test
-    fun theSavedNameChoiceIsOnlyForTypingAndSwitchingAwayClearsIt() {
-        show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText("Start with my name").assertDoesNotExist()
-
-        viewModel.edit { it.select("name") }
-        composeRule.waitForIdle()
-        option("Full name").performScrollTo().performClick()
-        option("Camera").performScrollTo().performClick()
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithText("Start with my name").assertDoesNotExist()
+        option("Type it").performScrollTo().performClick()
         assertNull(viewModel.draft.selected?.fillsWith)
     }
 
     @Test
     fun deletingAPlaceholderRemovesItFromTheMessage() {
         show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
+        open("thing")
 
-        composeRule.onNodeWithContentDescription("Delete placeholder").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("Delete placeholder").performClick()
 
         assertEquals("Hello {name}, I need .", viewModel.draft.body)
         composeRule.onNodeWithContentDescription("Delete placeholder").assertDoesNotExist()
-    }
-
-    @Test
-    fun withTwoPlaceholdersAPickerSelectsWhichOneToEdit() {
-        show("my-note")
-        viewModel.edit { it.select("thing") }
-        composeRule.waitForIdle()
-
-        option("name").performScrollTo().performClick()
-
-        assertEquals("name", viewModel.draft.selectedKey)
-        composeRule.onNodeWithText("Placeholder: name").assertExists()
-        composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test
@@ -320,7 +352,7 @@ class EditorScreenTest {
     @Test
     fun cancelWithChangesAsksBeforeDiscarding() {
         show("my-note")
-        field("Name").performTextInput(" two")
+        field("Template name").performTextInput(" two")
 
         composeRule.onNodeWithContentDescription("Cancel").performClick()
         composeRule.onNodeWithText("Discard your changes?").assertExists()
@@ -380,7 +412,7 @@ class EditorScreenTest {
     @Test
     fun restoringAsksFirstThenPutsTheOriginalBack() {
         show("order-food")
-        field("Name").replaceText("Changed")
+        field("Template name").replaceText("Changed")
         assertEquals("Changed", viewModel.draft.name)
 
         tap("Restore the original template")

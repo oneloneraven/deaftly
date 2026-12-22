@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.editor
 
+import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.template.Placeholder
 import com.oneloneraven.deaftly.core.template.PlaceholderType
 import com.oneloneraven.deaftly.core.template.Template
@@ -33,7 +34,9 @@ val myNote =
 
 val editorTemplates = listOf(checkIn, builtInOrderFood, myNote)
 
-val editorStrings = EditorStrings(newPlaceholderName = "new placeholder", copyTitle = { "Copy of $it" })
+val editorStrings = EditorStrings(copyTitle = { "Copy of $it" })
+
+val editorNames = PersonalNames("Amara", "Okafor")
 
 class EditorTestRepository private constructor(
     private val inner: FakeTemplateRepository,

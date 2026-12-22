@@ -42,18 +42,25 @@ Press and hold a template to see its options:
 
 ## Writing your own
 
-Tap **New template**, the page with a plus at the top of Templates. Give it a name, a category and a message.
+Tap **New template**, the page with a plus at the top of Templates. Give it a name, choose a category, and write your message. To add your own category, choose **Create new…** at the end of the list.
 
-To add a part that changes, tap **Placeholder**. For each placeholder you choose:
+To add a part that changes each time, tap where you want it in the message, then tap **+ Placeholder**. For each placeholder you choose:
 
 - **Name in the message**: the word that shows highlighted
 - **Question when filling in**: what Deaftly asks you
-- **Filled by**: **Choices** to pick from, **Typing**, or the **Camera**
-- **Start with my name**: for a typed placeholder, whether it starts with your **First name**, **Last name**, **Full name** or **Legal name** from [Settings](settings.md). You can still change it on any message.
-- **Allow more than one**: shows "+ add more"
-- **Join values with**: when more than one is allowed, whether the values join with "and" or "or"
+- **How it's filled in**:
+  - **Type it**: you type it each time
+  - **Pick from a list**: you set the choices. You can still type something else
+  - **Scan it**: read it with the camera, or type it
+  - **Use my name**: starts with your **First name**, **Last name**, **Full name** or **Legal name** from [Settings](settings.md). You can still change it on any message
+- **How many values**: **Just one**, or **One or more**, which shows "+ add more"
+- **Join values with**: for one or more, whether the values join with "and" or "or"
 
-Tap **Save**.
+**Preview** shows an example of how it will read. Tap **Done** to go back to your template.
+
+Your placeholders are listed under the message. To change one, tap it in the list or in the message. To remove it, tap the bin.
+
+Tap **Save** when you've finished.
 
 ## Changing or removing a built-in template
 

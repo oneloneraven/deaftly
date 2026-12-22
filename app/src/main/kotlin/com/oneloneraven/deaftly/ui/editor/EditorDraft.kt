@@ -24,9 +24,6 @@ data class DraftPlaceholder(
     val join: Join = Join.And,
     val fillsWith: PersonalField? = null,
 ) {
-    fun withType(type: PlaceholderType): DraftPlaceholder =
-        copy(type = type, fillsWith = fillsWith.takeIf { type == PlaceholderType.Typing })
-
     fun toPlaceholder(): Placeholder =
         Placeholder(
             key = key,
@@ -67,19 +64,19 @@ data class EditorDraft(
     val placeholders: List<DraftPlaceholder> = emptyList(),
     val selectedKey: String? = null,
     val keyInput: String = "",
-    val selectionVersion: Int = 0,
+    val adding: DraftPlaceholder? = null,
 ) {
     val bodyValue: TextFieldValue
         get() = TextFieldValue(body, TextRange(selectionStart.coerceAtMost(body.length), selectionEnd.coerceAtMost(body.length)))
 
     val selected: DraftPlaceholder?
-        get() = placeholders.firstOrNull { it.key == selectedKey }
+        get() = adding ?: placeholders.firstOrNull { it.key == selectedKey }
 
     val keyError: KeyError?
         get() {
-            val current = selectedKey ?: return null
+            if (selected == null) return null
             val candidate = keyInput.trim()
-            val taken = (placeholders.map { it.key } + TemplateEditing.keys(body)).toSet() - current
+            val taken = (placeholders.map { it.key } + TemplateEditing.keys(body)).toSet() - selectedKey
             return when {
                 candidate.isBlank() -> KeyError.Blank
                 '{' in candidate || '}' in candidate -> KeyError.Braces

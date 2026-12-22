@@ -2,45 +2,46 @@ package com.oneloneraven.deaftly.ui.editor
 
 import androidx.compose.ui.text.input.TextFieldValue
 import com.oneloneraven.deaftly.core.template.TemplateEditing
+import com.oneloneraven.deaftly.core.template.TemplateParser
+import com.oneloneraven.deaftly.core.template.TextEdit
 
 fun EditorDraft.withBody(value: TextFieldValue): EditorDraft {
     val kept = TemplateEditing.keepTokensWhole(body, value.text)
-    val text = kept?.text ?: value.text
-    val start = kept?.cursor ?: value.selection.start
-    val end = kept?.cursor ?: value.selection.end
-    val edited = copy(body = text, selectionStart = start, selectionEnd = end).dropUnusedPlaceholders().dropMissingSelection()
-    val token = if (start == end) TemplateEditing.tokenAt(text, start) else null
-    return token?.let { edited.select(it.key) } ?: edited
+    return copy(
+        body = kept?.text ?: value.text,
+        selectionStart = kept?.cursor ?: value.selection.start,
+        selectionEnd = kept?.cursor ?: value.selection.end,
+    ).matchPlaceholdersToBody()
 }
 
-fun EditorDraft.insertPlaceholder(defaultName: String): EditorDraft {
-    val key = TemplateEditing.nextFreeKey(defaultName, placeholders.map { it.key } + TemplateEditing.keys(body))
-    val edit = TemplateEditing.insertToken(body, selectionStart, selectionEnd, key)
-    return copy(
-        body = edit.text,
-        selectionStart = edit.cursor,
-        selectionEnd = edit.cursor,
-        placeholders = placeholders + DraftPlaceholder(key),
-        selectedKey = key,
-        keyInput = key,
-        selectionVersion = selectionVersion + 1,
-    ).dropMissingSelection()
+fun EditorDraft.startPlaceholder(): EditorDraft = copy(adding = DraftPlaceholder(key = ""), selectedKey = null, keyInput = "")
+
+fun EditorDraft.closePlaceholder(): EditorDraft {
+    val pending = adding
+    val closed = copy(adding = null, selectedKey = null, keyInput = "")
+    if (pending == null || keyError != null) return closed
+    val key = keyInput.trim()
+    val edit = insertAtCursor(key)
+    return closed
+        .copy(
+            body = edit.text,
+            selectionStart = edit.cursor,
+            selectionEnd = edit.cursor,
+            placeholders = placeholders + pending.copy(key = key),
+        ).matchPlaceholdersToBody()
+}
+
+fun EditorDraft.insertAtCursor(key: String): TextEdit {
+    val tokens = TemplateParser.tokens(body)
+    val outsideTokens = { offset: Int -> tokens.firstOrNull { offset > it.start && offset < it.end }?.end ?: offset }
+    return TemplateEditing.insertToken(body, outsideTokens(selectionStart), outsideTokens(selectionEnd), key)
 }
 
 fun EditorDraft.select(key: String): EditorDraft =
-    when {
-        key == selectedKey || key !in TemplateEditing.keys(body) -> {
-            this
-        }
-
-        else -> {
-            copy(
-                placeholders = if (placeholders.any { it.key == key }) placeholders else placeholders + DraftPlaceholder(key),
-                selectedKey = key,
-                keyInput = key,
-                selectionVersion = selectionVersion + 1,
-            )
-        }
+    if (key in TemplateEditing.keys(body)) {
+        copy(adding = null, selectedKey = key, keyInput = key).matchPlaceholdersToBody()
+    } else {
+        this
     }
 
 fun EditorDraft.renameSelected(input: String): EditorDraft {
@@ -64,10 +65,12 @@ private fun EditorDraft.renamed(
     )
 }
 
-fun EditorDraft.updateSelected(transform: (DraftPlaceholder) -> DraftPlaceholder): EditorDraft {
-    val current = selectedKey ?: return this
-    return copy(placeholders = placeholders.map { if (it.key == current) transform(it) else it })
-}
+fun EditorDraft.updateSelected(transform: (DraftPlaceholder) -> DraftPlaceholder): EditorDraft =
+    if (adding != null) {
+        copy(adding = transform(adding))
+    } else {
+        copy(placeholders = placeholders.map { if (it.key == selectedKey) transform(it) else it })
+    }
 
 fun EditorDraft.deleteSelected(): EditorDraft {
     val current = selectedKey ?: return this
@@ -79,18 +82,12 @@ fun EditorDraft.deleteSelected(): EditorDraft {
         placeholders = placeholders.filterNot { it.key == current },
         selectedKey = null,
         keyInput = "",
-        selectionVersion = selectionVersion + 1,
     )
 }
 
-private fun EditorDraft.dropUnusedPlaceholders(): EditorDraft {
-    val used = TemplateEditing.keys(body).toSet()
-    return if (placeholders.all { it.key in used }) this else copy(placeholders = placeholders.filter { it.key in used })
+private fun EditorDraft.matchPlaceholdersToBody(): EditorDraft {
+    val defined = placeholders.associateBy { it.key }
+    val kept = placeholders.filter { it.key in TemplateEditing.keys(body) }
+    val typed = (TemplateEditing.keys(body) - defined.keys).map { DraftPlaceholder(it) }
+    return copy(placeholders = kept + typed)
 }
-
-private fun EditorDraft.dropMissingSelection(): EditorDraft =
-    if (selectedKey != null && selectedKey !in TemplateEditing.keys(body)) {
-        copy(selectedKey = null, keyInput = "", selectionVersion = selectionVersion + 1)
-    } else {
-        this
-    }
