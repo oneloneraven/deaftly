@@ -33,7 +33,6 @@ import androidx.compose.ui.text.style.TextAlign
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.template.RenderedPart
 import com.oneloneraven.deaftly.navigation.Route
-import com.oneloneraven.deaftly.ui.components.AddCard
 import com.oneloneraven.deaftly.ui.components.CategoryChip
 import com.oneloneraven.deaftly.ui.components.ListCard
 import com.oneloneraven.deaftly.ui.components.PreviewPart
@@ -47,7 +46,6 @@ internal fun TemplateList(
     actions: HomeActions,
     onOpenOptions: ((String) -> Unit)?,
     modifier: Modifier = Modifier,
-    onAddTemplate: (() -> Unit)? = null,
 ) {
     val listState = rememberLazyListState()
     val drag = rememberPinnedDrag(state.pinned, listState)
@@ -83,11 +81,6 @@ internal fun TemplateList(
             item(key = "empty") { EmptyState(state.query, actions.onClearSearch) }
         }
         items(state.templates, key = { it.id }) { TemplateCard(it, actions, onOpenOptions) }
-        if (onAddTemplate != null && !state.isLoading) {
-            item(key = "add") {
-                AddCard(stringResource(R.string.templates_add_new), DeaftlyIcons.Plus, onAddTemplate)
-            }
-        }
     }
 }
 

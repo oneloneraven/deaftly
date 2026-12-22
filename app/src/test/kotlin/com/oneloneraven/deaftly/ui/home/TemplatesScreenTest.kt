@@ -129,8 +129,8 @@ class TemplatesScreenTest {
     }
 
     @Test
-    fun theOrderIsCategoriesPinnedTemplatesThenAddNew() {
-        val tops = listOf("All", "Pinned", "Check in", "Templates", "Explain I'm deaf", "Add new template").map(::top)
+    fun theOrderIsCategoriesPinnedThenTemplates() {
+        val tops = listOf("All", "Pinned", "Check in", "Templates", "Explain I'm deaf").map(::top)
 
         assertEquals(tops.sorted(), tops)
     }
@@ -159,25 +159,14 @@ class TemplatesScreenTest {
     }
 
     @Test
-    fun theAddRowEndsTheListAndOpensANewTemplate() {
-        composeRule.onNodeWithText("Add new template").assertExists().assertHasClickAction()
-        composeRule.onRoot().tryPerformAccessibilityChecks()
-
-        composeRule.onNodeWithText("Add new template").performClick()
-
-        assertEquals(listOf<Route>(Route.Editor()), navigated)
-    }
-
-    @Test
-    fun theHeaderButtonAndTheAddRowAreBothFocusableButtons() {
-        val button = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+    fun theNewTemplateButtonIsTheOnlyAddAction() {
         composeRule
-            .onNodeWithContentDescription(
-                "New template",
-            ).assertHasClickAction()
+            .onNodeWithContentDescription("New template")
+            .assertHasClickAction()
             .assertHeightIsAtLeast(48.dp)
             .assertWidthIsAtLeast(48.dp)
-        composeRule.onNodeWithText("Add new template").assert(button)
+        composeRule.onNodeWithText("Add new template").assertDoesNotExist()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test

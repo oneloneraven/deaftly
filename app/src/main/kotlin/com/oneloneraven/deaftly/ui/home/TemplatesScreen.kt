@@ -29,7 +29,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.Route
-import com.oneloneraven.deaftly.ui.components.AccentIconButton
+import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
@@ -80,7 +80,13 @@ fun TemplatesContent(
                 onNavigate = onClose,
                 navigationIcon = DeaftlyIcons.Close,
                 navigationLabel = stringResource(R.string.close),
-                trailing = { AccentIconButton(DeaftlyIcons.Plus, stringResource(R.string.home_new_template), onClick = newTemplate) },
+                trailing = {
+                    DeaftlyIconButton(
+                        DeaftlyIcons.NewDocument,
+                        stringResource(R.string.home_new_template),
+                        onClick = newTemplate,
+                    )
+                },
             )
             SearchField(state.query, actions.onQueryChange)
             TemplateList(
@@ -88,7 +94,6 @@ fun TemplatesContent(
                 listActions,
                 onOpenOptions = { optionsFor = it },
                 modifier = Modifier.weight(1f),
-                onAddTemplate = newTemplate,
             )
         }
     }

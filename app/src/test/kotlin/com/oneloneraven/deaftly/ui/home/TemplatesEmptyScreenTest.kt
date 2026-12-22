@@ -37,17 +37,16 @@ class TemplatesEmptyScreenTest {
     }
 
     @Test
-    fun anEmptyListStillOffersTheAddRow() {
+    fun anEmptyListStillOffersTheNewTemplateButton() {
         composeRule.onNodeWithText("No templates yet").assertExists()
-        composeRule.onNodeWithText("Add new template").assertExists().assertHasClickAction()
+        composeRule.onNodeWithContentDescription("New template").assertHasClickAction()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test
-    fun theAddRowAndTheHeaderButtonBothOpenANewTemplate() {
-        composeRule.onNodeWithText("Add new template").performClick()
+    fun theNewTemplateButtonOpensANewTemplate() {
         composeRule.onNodeWithContentDescription("New template").performClick()
 
-        assertEquals(listOf<Route>(Route.Editor(), Route.Editor()), navigated)
+        assertEquals(listOf<Route>(Route.Editor()), navigated)
     }
 }
