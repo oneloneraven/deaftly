@@ -236,6 +236,7 @@ On Settings pages, `Section` (`SettingsRows.kt`) applies the 12 dp gaps, and the
 
 - **Every group has a section heading,** flush with the content. Only the hub indents its headings, by 4 dp, to balance its cards' corners.
 - **A page's title is its first item,** not in the top bar, which keeps only its buttons. Templates has no page title: it's the first step of choosing, filling in and showing a template, and its search box already says what the screen is.
+- **A page's main action** is a full-width `PrimaryButton` fixed at the bottom, which stays above the keyboard. It's disabled while there's nothing to act on: **Save template** needs a change to save.
 - **A hint about a group** sits under the group's heading. **A tip that isn't about one control** sits at the end of the group it relates to and starts with a bold "Hint:".
 - **A checkbox's helper text** sits inside its row, under the label, in `bodySmall`. The checkbox lines up with the label's first line, and the whole row is one touch target, read by TalkBack as one item (`CheckRow` in `SettingsRows.kt`).
 
@@ -273,7 +274,17 @@ The thing the actions apply to is shown above them as a summary of its card (`Ca
 
 ## Drop-downs
 
-Choosing one of a list that can grow, such as a category, is a read-only field that opens a menu (`CategoryPicker.kt`). The current choice has a tick. **Create new…** comes last, with a plus, and shows a field for the new name under the drop-down.
+Choosing one of a few short options, or of a list that can grow, is a read-only field that opens a menu (`DropDown.kt`). The current choice has a tick. Drop-downs are full width, one above the other, at every text size.
+
+A category (`CategoryPicker.kt`) ends with **Create new…**, which has a plus and shows a field for the new name under the drop-down.
+
+## Radio lists
+
+Choosing one of a few options that each need explaining is a radio list (`RadioList.kt`). A placeholder's **How it's filled in** is the reference.
+
+- The options share one `outline` border with `control` corners, with a `line` divider between them.
+- Each has a radio button, a `titleSmall` label and a `bodySmall` line saying what it does. The radio button lines up with the label, and the whole row is one touch target.
+- The chosen option has an `accentSoft` background. Any settings of its own open inside it, in line with its label.
 
 ## Info popups
 

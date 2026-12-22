@@ -1,6 +1,13 @@
 package com.oneloneraven.deaftly.ui.editor
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -8,7 +15,11 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.template.PersonalField
+import com.oneloneraven.deaftly.ui.components.SheetBody
+import com.oneloneraven.deaftly.ui.components.SheetHandle
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.theme.Deaftly
+import kotlinx.coroutines.flow.flowOf
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestName
@@ -35,7 +46,15 @@ class EditorScreenshotTest {
         interact: (EditorViewModel) -> Unit = {},
     ) {
         val repository = EditorTestRepository(editorTemplates, originals = listOf(builtInOrderFood))
-        val viewModel = EditorViewModel(id, repository, SavedStateHandle(), editorStrings, newId = { "new-id" })
+        val viewModel =
+            EditorViewModel(
+                id,
+                repository,
+                SavedStateHandle(),
+                flowOf(editorNames),
+                editorStrings,
+                newId = { "new-id" },
+            )
         composeRule.setContent { AppTheme(darkTheme = dark) { EditorScreen(viewModel) {} } }
         composeRule.waitForIdle()
         interact(viewModel)
@@ -43,12 +62,33 @@ class EditorScreenshotTest {
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
     }
 
-    private fun openMenuItem(viewModel: EditorViewModel) = viewModel.edit { it.select("menu item") }
+    private fun sheet(
+        id: String,
+        dark: Boolean,
+        change: (EditorDraft) -> EditorDraft,
+    ) {
+        val draft = change(EditorDraft.from(editorTemplates.first { it.id == id }))
+        composeRule.setContent {
+            AppTheme(darkTheme = dark) {
+                Surface(color = Deaftly.colors.surface, shape = Deaftly.shapes.sheet) {
+                    Column {
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SheetHandle() }
+                        SheetBody("Placeholder", action = deletePlaceholder(draft) {}) {
+                            PlaceholderSheetContent(draft, editorNames) {}
+                        }
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
+    }
 
-    private fun openThing(viewModel: EditorViewModel) = viewModel.edit { it.select("thing") }
+    private fun scanned(draft: EditorDraft) = draft.select("menu item").updateSelected { it.copy(repeatable = true) }
 
-    private fun openNameStartingWithFullName(viewModel: EditorViewModel) =
-        viewModel.edit { it.select("name").updateSelected { p -> p.copy(fillsWith = PersonalField.FullName) } }
+    private fun listed(draft: EditorDraft) = draft.select("thing")
+
+    private fun named(draft: EditorDraft) = draft.select("name").updateSelected { it.filledBy(FillMethod.MyName) }
 
     @Test
     fun newTemplateLightTheme() = screen(null, dark = false)
@@ -61,44 +101,56 @@ class EditorScreenshotTest {
     fun newTemplateLargeFontScale() = screen(null, dark = false)
 
     @Test
-    fun orderFoodWithSettingsLightTheme() = screen("order-food", dark = false, interact = ::openMenuItem)
+    fun orderFoodLightTheme() = screen("order-food", dark = false)
 
     @Test
-    fun orderFoodWithSettingsDarkTheme() = screen("order-food", dark = true, interact = ::openMenuItem)
+    fun orderFoodDarkTheme() = screen("order-food", dark = true)
 
     @Test
-    @Config(fontScale = 2f, qualifiers = "en-rGB-w390dp-h1900dp")
-    fun orderFoodWithSettingsLargeFontScale() = screen("order-food", dark = false, interact = ::openMenuItem)
+    @Config(fontScale = 2f, qualifiers = "en-rGB-w390dp-h1700dp")
+    fun orderFoodLargeFontScale() = screen("order-food", dark = false)
 
     @Test
-    @Config(qualifiers = "en-rGB-w390dp-h1700dp")
-    fun choicesPlaceholderWithOptionsLightTheme() = screen("my-note", dark = false, interact = ::openThing)
-
-    @Test
-    @Config(qualifiers = "en-rGB-w390dp-h1700dp")
-    fun choicesPlaceholderWithOptionsDarkTheme() = screen("my-note", dark = true, interact = ::openThing)
+    fun newCategoryLightTheme() =
+        screen("my-note", dark = false) {
+            composeRule.onNodeWithContentDescription("Category").performClick()
+            composeRule.onNodeWithText("Create new…").performClick()
+        }
 
     @Test
     fun validationErrorsLightTheme() =
-        screen(null, dark = false) {
-            composeRule.onNodeWithText("Save").performClick()
+        screen(null, dark = false) { viewModel ->
+            viewModel.edit { it.copy(category = "") }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithText("Save template").performClick()
         }
 
     @Test
-    fun keyNameClashLightTheme() =
-        screen("my-note", dark = false) {
-            it.edit { draft -> draft.select("thing").renameSelected("name") }
-        }
+    fun scannedPlaceholderLightTheme() = sheet("order-food", dark = false, change = ::scanned)
 
     @Test
-    @Config(qualifiers = "en-rGB-w390dp-h1600dp")
-    fun typingPlaceholderWithSavedNameLightTheme() = screen("my-note", dark = false, interact = ::openNameStartingWithFullName)
+    fun scannedPlaceholderDarkTheme() = sheet("order-food", dark = true, change = ::scanned)
 
     @Test
-    @Config(qualifiers = "en-rGB-w390dp-h1600dp")
-    fun typingPlaceholderWithSavedNameDarkTheme() = screen("my-note", dark = true, interact = ::openNameStartingWithFullName)
+    @Config(fontScale = 2f, qualifiers = "en-rGB-w390dp-h1900dp")
+    fun scannedPlaceholderLargeFontScale() = sheet("order-food", dark = false, change = ::scanned)
 
     @Test
-    @Config(fontScale = 2f, qualifiers = "en-rGB-w390dp-h2400dp")
-    fun typingPlaceholderWithSavedNameLargeFontScale() = screen("my-note", dark = false, interact = ::openNameStartingWithFullName)
+    fun listPlaceholderLightTheme() = sheet("my-note", dark = false, change = ::listed)
+
+    @Test
+    fun listPlaceholderDarkTheme() = sheet("my-note", dark = true, change = ::listed)
+
+    @Test
+    @Config(fontScale = 2f, qualifiers = "en-rGB-w390dp-h2200dp")
+    fun listPlaceholderLargeFontScale() = sheet("my-note", dark = false, change = ::listed)
+
+    @Test
+    fun namePlaceholderLightTheme() = sheet("my-note", dark = false, change = ::named)
+
+    @Test
+    fun newPlaceholderLightTheme() = sheet("my-note", dark = false, change = EditorDraft::startPlaceholder)
+
+    @Test
+    fun keyNameClashLightTheme() = sheet("my-note", dark = false) { it.select("thing").renameSelected("name") }
 }

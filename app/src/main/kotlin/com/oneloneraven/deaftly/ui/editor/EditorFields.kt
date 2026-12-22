@@ -40,16 +40,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val FieldMinHeight = 52.dp
 private val TargetSize = 48.dp
 private val FocusedBorder = 2.dp
-private val RestingBorder = 1.5.dp
+private val RestingBorder = 1.dp
+private val ToolBorder = 1.5.dp
 private val ToolIconSize = 18.dp
-private val FieldTextSize = 18.sp
 
 @Composable
 fun FieldLabel(
@@ -72,6 +71,7 @@ fun FieldFrame(
     minHeight: Dp = FieldMinHeight,
     shape: Shape = Deaftly.shapes.control,
     alignment: Alignment = Alignment.CenterStart,
+    footer: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val c = Deaftly.colors
@@ -81,17 +81,25 @@ fun FieldFrame(
             focused -> c.accent
             else -> c.outline
         }
-    Box(
+    Column(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = minHeight)
+                .clip(shape)
                 .background(c.surface, shape)
-                .border(if (focused || invalid) FocusedBorder else RestingBorder, borderColor, shape)
-                .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space12),
-        contentAlignment = alignment,
+                .border(if (focused || invalid) FocusedBorder else RestingBorder, borderColor, shape),
     ) {
-        content()
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = minHeight)
+                    .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space12),
+            contentAlignment = alignment,
+        ) {
+            content()
+        }
+        footer?.invoke()
     }
 }
 
@@ -115,7 +123,7 @@ fun LabelledTextField(
                 .fillMaxWidth()
                 .onFocusChanged { focused = it.isFocused }
                 .semantics { if (error != null) error(error) },
-        textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = FieldTextSize, color = c.ink),
+        textStyle = MaterialTheme.typography.bodyMedium.copy(color = c.ink),
         singleLine = true,
         cursorBrush = SolidColor(c.accent),
         keyboardOptions = KeyboardOptions(imeAction = imeAction),
@@ -124,7 +132,7 @@ fun LabelledTextField(
                 FieldLabel(label)
                 FieldFrame(focused = focused, invalid = error != null) {
                     if (value.isEmpty() && hint != null) {
-                        Text(text = hint, style = MaterialTheme.typography.bodyMedium.copy(fontSize = FieldTextSize), color = c.inkMuted)
+                        Text(text = hint, style = MaterialTheme.typography.bodyMedium, color = c.inkMuted)
                     }
                     inner()
                 }
@@ -157,7 +165,7 @@ fun ToolButton(
                 .heightIn(min = TargetSize)
                 .clip(shape)
                 .background(c.surface, shape)
-                .border(RestingBorder, c.outline, shape)
+                .border(ToolBorder, c.outline, shape)
                 .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = Deaftly.spacing.space16),
         verticalAlignment = Alignment.CenterVertically,
@@ -241,8 +249,8 @@ fun editorFieldColors() =
         OutlinedTextFieldDefaults.colors(
             focusedTextColor = c.ink,
             unfocusedTextColor = c.ink,
-            focusedContainerColor = c.surface,
-            unfocusedContainerColor = c.surface,
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = Color.Transparent,
             focusedBorderColor = c.accent,
             unfocusedBorderColor = c.outline,
             focusedLabelColor = c.accentStrong,

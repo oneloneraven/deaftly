@@ -130,11 +130,8 @@ class AppContainer(
             initializer {
                 val resources = context.resources
                 val strings =
-                    EditorStrings(
-                        newPlaceholderName = resources.getString(R.string.editor_new_placeholder_name),
-                        copyTitle = { resources.getString(R.string.editor_copy_title, it) },
-                    )
-                EditorViewModel(templateId, templateRepository, createSavedStateHandle(), strings)
+                    EditorStrings(copyTitle = { resources.getString(R.string.editor_copy_title, it) })
+                EditorViewModel(templateId, templateRepository, createSavedStateHandle(), settingsRepository.personalNames, strings)
             }
         }
 

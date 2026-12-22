@@ -23,11 +23,6 @@ public class KeyRename(
 public object TemplateEditing {
     public fun keys(body: String): List<String> = TemplateParser.tokens(body).map { it.key }.distinct()
 
-    public fun tokenAt(
-        body: String,
-        cursor: Int,
-    ): PlaceholderToken? = TemplateParser.tokens(body).firstOrNull { cursor > it.start && cursor <= it.end }
-
     public fun insertToken(
         body: String,
         selectionStart: Int,

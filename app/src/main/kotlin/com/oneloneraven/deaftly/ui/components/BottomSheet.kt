@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -13,6 +14,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
@@ -29,6 +31,7 @@ fun DeaftlyBottomSheet(
     title: String,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    action: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ModalBottomSheet(
@@ -40,7 +43,7 @@ fun DeaftlyBottomSheet(
         contentColor = Deaftly.colors.ink,
         dragHandle = { SheetHandle() },
     ) {
-        SheetBody(title, content)
+        SheetBody(title, action = action, content = content)
     }
 }
 
@@ -57,6 +60,7 @@ internal fun SheetHandle(color: Color = Deaftly.colors.lineStrong) {
 @Composable
 internal fun SheetBody(
     title: String,
+    action: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -71,11 +75,14 @@ internal fun SheetBody(
                 ),
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space14),
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.weight(1f).semantics { heading() },
+            )
+            action?.invoke()
+        }
         content()
     }
 }
