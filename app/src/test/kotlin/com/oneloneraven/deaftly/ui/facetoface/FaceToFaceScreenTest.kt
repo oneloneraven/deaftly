@@ -1,8 +1,9 @@
 package com.oneloneraven.deaftly.ui.facetoface
 
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.delete
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.semantics.SemanticsNode
@@ -24,7 +25,6 @@ import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onParent
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -33,6 +33,13 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.chat.Composition
+import com.oneloneraven.deaftly.core.chat.FormattedText
+import com.oneloneraven.deaftly.core.chat.Participant
+import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.core.chat.SpanStyle
+import com.oneloneraven.deaftly.core.chat.StyleRange
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Before
 import org.junit.Rule
@@ -50,8 +57,9 @@ class FaceToFaceScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private val messages = mutableStateListOf<String>()
-    private val field = TextFieldState()
+    private val messages = mutableStateListOf<FormattedText>()
+    private var draft by mutableStateOf(Composition())
+    private var templates = 0
     private var ends = 0
     private var continues = 0
 
@@ -61,18 +69,24 @@ class FaceToFaceScreenTest {
     }
 
     private fun show(initial: List<String> = emptyList()) {
-        messages.addAll(initial)
+        messages.addAll(initial.map { FormattedText(it) })
         composeRule.setContent {
             AppTheme {
                 FaceToFaceContent(
                     messages = messages,
-                    field = field,
-                    onSend = { text ->
-                        messages += text.trim()
-                        field.edit { delete(0, length) }
-                    },
-                    onEnd = { ends++ },
-                    onContinue = { continues++ },
+                    draft = draft,
+                    own = Participant(ParticipantId.A, ColourRole.Indigo, "Sam"),
+                    actions =
+                        FaceToFaceActions(
+                            onDraft = { draft = it },
+                            onInsertTemplate = { templates++ },
+                            onSend = {
+                                messages += draft.content.trimmed()
+                                draft = Composition()
+                            },
+                            onEnd = { ends++ },
+                            onContinue = { continues++ },
+                        ),
                 )
             }
         }
@@ -157,8 +171,8 @@ class FaceToFaceScreenTest {
         send().performClick()
         composeRule.waitForIdle()
 
-        assertEquals(listOf("Hello, I am deaf"), messages.toList())
-        assertEquals("", field.text.toString())
+        assertEquals(listOf("Hello, I am deaf"), messages.map { it.text })
+        assertEquals("", draft.text)
         input().assertIsFocused()
         composeRule.onNodeWithText("Hello, I am deaf").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Typing now: ", substring = true).assertDoesNotExist()
@@ -175,46 +189,65 @@ class FaceToFaceScreenTest {
         send().assertIsEnabled()
     }
 
-    private fun assertSendFillsTheFieldsRightEdge() {
-        val frame = send().onParent().fetchSemanticsNode().boundsInRoot
-        val sendBounds = send().fetchSemanticsNode().boundsInRoot
-        val border = with(composeRule.density) { 2.dp.toPx() }
-        assertEquals(frame.top + border, sendBounds.top, 0.5f, "top")
-        assertEquals(frame.bottom - border, sendBounds.bottom, 0.5f, "bottom")
-        assertEquals(frame.right - border, sendBounds.right, 0.5f, "right")
-        send().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-    }
-
     @Test
-    @Config(qualifiers = "en-rGB-w360dp-h780dp")
-    fun theHintFitsOnOneLineOnANarrowScreen() {
-        show()
-
-        val height =
-            composeRule
-                .onNodeWithText("Type your message…", useUnmergedTree = true)
-                .fetchSemanticsNode()
-                .boundsInRoot.height
-        assertTrue(height < with(composeRule.density) { 30.dp.toPx() }, "hint wrapped")
-    }
-
-    @Test
-    fun theSendButtonIsFlushWithTheFieldsBorderOnTopRightAndBottom() {
-        show()
-
-        assertSendFillsTheFieldsRightEdge()
-    }
-
-    @Test
-    fun theSendButtonStaysFlushAsTheFieldGrowsToItsLimit() {
-        show()
-        val before = send().fetchSemanticsNode().boundsInRoot.height
+    @Config(qualifiers = "en-rGB-w360dp-h356dp")
+    fun aLongMessageLeavesRoomForTheControlsOnASmallPhoneWithTheKeyboardUp() {
+        show(listOf("Hello"))
 
         input().performTextInput("one two three four five six seven eight nine ten ".repeat(8))
         composeRule.waitForIdle()
 
-        assertTrue(send().fetchSemanticsNode().boundsInRoot.height > before)
-        assertSendFillsTheFieldsRightEdge()
+        send().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+        composeRule.onNodeWithContentDescription("End face to face").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithText("Continue side by side").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Typing now: ", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun formattingChosenInTheBarIsKeptInTheSentMessage() {
+        show()
+
+        composeRule.onNodeWithContentDescription("Bold").performClick()
+        input().performTextInput("Hello")
+        send().performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(listOf(FormattedText("Hello", listOf(StyleRange(0, 5, SpanStyle.Bold)))), messages.toList())
+    }
+
+    @Test
+    fun formattingIsShownToThePersonOppositeAsItIsTypedAndOnceSent() {
+        draft = Composition(FormattedText("Two please", listOf(StyleRange(0, 3, SpanStyle.Bold))))
+        messages += FormattedText("No nuts", listOf(StyleRange(3, 7, SpanStyle.Bold)))
+        show()
+
+        assertEquals(listOf(0 to 3), boldRanges(composeRule.onNodeWithContentDescription("Typing now: Two please")))
+        assertEquals(listOf(3 to 7), boldRanges(composeRule.onNodeWithText("No nuts")))
+    }
+
+    private fun boldRanges(node: SemanticsNodeInteraction): List<Pair<Int, Int>> =
+        node
+            .fetchSemanticsNode()
+            .config[SemanticsProperties.Text]
+            .single()
+            .spanStyles
+            .filter { it.item.fontWeight != null }
+            .map { it.start to it.end }
+
+    @Test
+    fun insertTemplateIsReported() {
+        show()
+
+        composeRule.onNodeWithContentDescription("Insert template").performClick()
+
+        assertEquals(1, templates)
+    }
+
+    @Test
+    fun theUsersNameIsNotShown() {
+        show(listOf("Hello"))
+
+        composeRule.onNodeWithText("Sam", ignoreCase = true).assertDoesNotExist()
     }
 
     @Test
@@ -246,7 +279,7 @@ class FaceToFaceScreenTest {
 
         input().assertIsFocused()
         assertTrue(!isInView("Message 40"))
-        assertEquals("Still typing", field.text.toString())
+        assertEquals("Still typing", draft.text)
     }
 
     @Test

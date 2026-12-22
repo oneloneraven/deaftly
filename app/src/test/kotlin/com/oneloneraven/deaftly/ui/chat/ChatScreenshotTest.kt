@@ -26,6 +26,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
@@ -247,7 +248,7 @@ class ChatScreenshotTest {
             ChatViewModel(
                 FakeSettingsRepository(),
                 SavedStateHandle(),
-                ChatOpening(listOf("Hi! I'm deaf. Could I have a table for two, please?")),
+                ChatOpening(listOf(FormattedText("Hi! I'm deaf. Could I have a table for two, please?"))),
                 store = FakeSavedChatStore(),
                 writeScope = testWriteScope,
                 createSpeechRecogniser = ::silentRecogniser,

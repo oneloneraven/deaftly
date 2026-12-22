@@ -97,8 +97,9 @@ private fun AppNavigationHost(
     val backStack = rememberNavBackStack(start)
     OpenShortcut(backStack, shortcut, onShortcutHandled)
     val insertIntoChat: (String) -> Unit = { text ->
-        container.chatInsertions.offer(text)
-        while (backStack.lastOrNull() !is Route.Chat && backStack.size > 1) backStack.removeLastOrNull()
+        while (backStack.size > 1 && backStack.last() !is Route.Chat && backStack.last() !is Route.FaceToFace) backStack.removeLastOrNull()
+        val insertions = if (backStack.last() is Route.FaceToFace) container.faceToFaceInsertions else container.chatInsertions
+        insertions.offer(text)
     }
 
     NavDisplay(
@@ -134,7 +135,7 @@ private fun AppNavigationHost(
                             ShowActions(
                                 onClose = backStack::closeModule,
                                 onEdit = { backStack.removeLastOrNull() },
-                                onContinueAsChat = { backStack.add(Route.Chat(listOf(route.text))) },
+                                onContinueAsChat = { backStack.add(Route.Chat(listOf(StyledText(route.text)))) },
                             ),
                     )
                 }
@@ -224,6 +225,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
             onContinue = { backStack[backStack.lastIndex] = it },
+            onInsertTemplate = { backStack.add(Route.TemplatePicker) },
         )
     }
     entry<Route.Transcribe> {
@@ -240,7 +242,12 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
             viewModel<ChatViewModel>(
                 factory =
                     container.chatViewModelFactory(
-                        ChatOpening(route.messages, route.draft, route.savedChatId, route.heard.map { it.toHeard() }),
+                        ChatOpening(
+                            route.messages.map { it.toFormatted() },
+                            route.draft.toFormatted(),
+                            route.savedChatId,
+                            route.heard.map { it.toHeard() },
+                        ),
                     ),
             )
         val reopened = route.savedChatId != null

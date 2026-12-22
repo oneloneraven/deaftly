@@ -159,7 +159,7 @@ class TranscribeScreenTest {
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_flip_to_you)).performClick()
         composeRule.onNodeWithContentDescription(text(R.string.listen_pause)).performClick()
-        composeRule.onNodeWithText(text(R.string.f2f_continue)).performClick()
+        composeRule.onNodeWithText(text(R.string.continue_side_by_side)).performClick()
 
         assertEquals(1, calls.flipped)
         assertEquals(1, calls.toggled)

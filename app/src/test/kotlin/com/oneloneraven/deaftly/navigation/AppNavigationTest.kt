@@ -29,6 +29,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.AppContainer
 import com.oneloneraven.deaftly.DeaftlyApplication
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.ui.chat.isMessageField
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
@@ -414,7 +415,7 @@ class AppNavigationTest {
         composeRule.onNodeWithContentDescription(text(R.string.type_show_label)).performTextInput("Table for two")
         composeRule.onNodeWithText(text(R.string.fill_show)).performClick()
 
-        composeRule.onNodeWithText(text(R.string.show_continue_chat)).performClick()
+        composeRule.onNodeWithText(text(R.string.continue_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_turn_prompt_other)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -527,7 +528,7 @@ class AppNavigationTest {
 
         composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertIsDisplayed()
         composeRule.onRoot().tryPerformAccessibilityChecks()
-        composeRule.onNodeWithText(text(R.string.f2f_continue)).performClick()
+        composeRule.onNodeWithText(text(R.string.continue_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_empty)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -559,7 +560,7 @@ class AppNavigationTest {
         field.performTextInput("Could I have a coffee please")
         composeRule.onNodeWithContentDescription(text(R.string.chat_send)).performClick()
         field.performTextInput("And a")
-        composeRule.onNodeWithText(text(R.string.f2f_continue)).performClick()
+        composeRule.onNodeWithText(text(R.string.continue_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_turn_prompt_other)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -748,7 +749,10 @@ class AppNavigationTest {
                 Route.Show("Hello"),
                 Route.Show("Hello Sam", listOf(HighlightRange(6, 9))),
                 Route.Chat(),
-                Route.Chat(listOf("Hello", "Could I have a coffee"), "And a"),
+                Route.Chat(
+                    listOf(StyledText("Hello"), StyledText("Could I have a coffee", listOf(StyledRange(15, 21, SpanStyle.Bold)))),
+                    StyledText("And a"),
+                ),
                 Route.FaceToFace,
                 Route.Editor("template-1"),
                 Route.Editor(),

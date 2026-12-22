@@ -29,7 +29,7 @@ private const val USE_TEMPLATE_LABEL = "Use a template"
 private const val TEMPLATES_HOME_LABEL = "Home"
 private const val EMPTY_CHAT_LABEL = "No messages yet"
 private const val FACE_TO_FACE_LABEL = "Face to face"
-private const val FACE_TO_FACE_HINT = "Type to the person opposite\u2026"
+private const val FACE_TO_FACE_HINT = "Type here\u2026"
 
 private fun MacrobenchmarkScope.waitForText(text: String) {
     check(device.wait(Until.hasObject(By.text(text)), WAIT_MILLIS)) { "Never saw \"$text\"" }

@@ -1,11 +1,16 @@
 package com.oneloneraven.deaftly.ui.facetoface
 
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.text.TextRange
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.chat.Composition
+import com.oneloneraven.deaftly.core.chat.FormattedText
+import com.oneloneraven.deaftly.core.chat.Participant
+import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.core.chat.SpanStyle
+import com.oneloneraven.deaftly.core.chat.StyleRange
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -25,17 +30,18 @@ class FaceToFaceScreenshotTest {
             "Hello. I’m deaf, so I’m typing to you.",
             "Could I have a table for two, please?",
             "By the window if you can.",
-        )
+        ).map { FormattedText(it) }
 
     private fun capture(
         dark: Boolean,
-        messages: List<String> = sent,
+        messages: List<FormattedText> = sent,
         typing: String = "And could we see the menu",
+        styles: List<StyleRange> = emptyList(),
+        own: Participant = Participant(ParticipantId.A, ColourRole.Indigo, "Sam"),
     ) {
-        val field = TextFieldState(typing, TextRange(typing.length))
         composeRule.setContent {
             AppTheme(darkTheme = dark) {
-                FaceToFaceContent(messages, field, onSend = {}, onEnd = {}, onContinue = {})
+                FaceToFaceContent(messages, Composition(FormattedText(typing, styles)), own, FaceToFaceActions({}, {}, {}, {}, {}))
             }
         }
         composeRule.waitForIdle()
@@ -54,6 +60,30 @@ class FaceToFaceScreenshotTest {
 
     @Test
     fun emptyLightTheme() = capture(dark = false, messages = emptyList(), typing = "")
+
+    private val formatted =
+        listOf(
+            FormattedText("Hello. I’m deaf, so I’m typing to you.", listOf(StyleRange(7, 15, SpanStyle.Bold))),
+            FormattedText("Could I have a table for two, please?", listOf(StyleRange(15, 28, SpanStyle.Highlight))),
+        )
+
+    @Test
+    fun formattedLightTheme() =
+        capture(
+            dark = false,
+            messages = formatted,
+            styles = listOf(StyleRange(21, 25, SpanStyle.Italic)),
+            own = Participant(ParticipantId.A, ColourRole.Green, "Sam"),
+        )
+
+    @Test
+    fun formattedDarkTheme() =
+        capture(
+            dark = true,
+            messages = formatted,
+            styles = listOf(StyleRange(21, 25, SpanStyle.Italic)),
+            own = Participant(ParticipantId.A, ColourRole.Blue, "Sam"),
+        )
 
     private val fourLines =
         "Could we have a table for two by the window, please? We are celebrating a birthday and would love " +

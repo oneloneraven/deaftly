@@ -25,7 +25,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +42,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -74,9 +72,9 @@ import com.oneloneraven.deaftly.ui.chat.VoicePermissionPrompt
 import com.oneloneraven.deaftly.ui.chat.chatTextStyle
 import com.oneloneraven.deaftly.ui.chat.markedDescription
 import com.oneloneraven.deaftly.ui.chat.rememberMarkCommands
+import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.KeepScreenOn
-import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.components.SheetHandle
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
@@ -426,6 +424,6 @@ private fun BottomBar(onContinue: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space12),
         contentAlignment = Alignment.Center,
     ) {
-        SecondaryButton(stringResource(R.string.f2f_continue), onContinue, icon = DeaftlyIcons.SideBySide)
+        ContinueSideBySide(onContinue)
     }
 }

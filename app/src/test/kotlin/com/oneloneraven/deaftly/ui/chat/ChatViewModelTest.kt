@@ -54,7 +54,7 @@ class ChatViewModelTest {
     ) = ChatViewModel(
         settings,
         savedState,
-        ChatOpening(listOfNotNull(firstMessage), draft),
+        ChatOpening(listOfNotNull(firstMessage).map { FormattedText(it) }, FormattedText(draft)),
         insertions,
         store,
         CoroutineScope(UnconfinedTestDispatcher()),
@@ -739,7 +739,7 @@ class ChatViewModelTest {
                 ChatViewModel(
                     FakeSettingsRepository(),
                     SavedStateHandle(),
-                    ChatOpening(listOf("Hello, I am deaf", "  ", "Could I have a coffee")),
+                    ChatOpening(listOf("Hello, I am deaf", "  ", "Could I have a coffee").map { FormattedText(it) }),
                     ChatInsertions(),
                     store,
                     CoroutineScope(UnconfinedTestDispatcher()),

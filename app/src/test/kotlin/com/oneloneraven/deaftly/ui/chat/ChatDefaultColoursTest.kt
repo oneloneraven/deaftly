@@ -35,7 +35,7 @@ class ChatDefaultColoursTest {
         ChatViewModel(
             settings,
             SavedStateHandle(),
-            ChatOpening(emptyList(), ""),
+            ChatOpening(),
             ChatInsertions(),
             FakeSavedChatStore(),
             CoroutineScope(UnconfinedTestDispatcher()),

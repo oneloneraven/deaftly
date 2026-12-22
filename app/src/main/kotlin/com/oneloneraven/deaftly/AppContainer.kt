@@ -98,6 +98,8 @@ class AppContainer(
     val ocrOutcomes = OcrOutcomes()
     val chatInsertions = ChatInsertions()
 
+    val faceToFaceInsertions = ChatInsertions()
+
     fun ocrViewModelFactory(
         templateId: String,
         placeholderKey: String,
@@ -138,7 +140,7 @@ class AppContainer(
 
     val faceToFaceViewModelFactory =
         viewModelFactory {
-            initializer { FaceToFaceViewModel(createSavedStateHandle()) }
+            initializer { FaceToFaceViewModel(settingsRepository, createSavedStateHandle(), faceToFaceInsertions) }
         }
 
     val transcribeViewModelFactory =
