@@ -39,9 +39,19 @@ fun hintedFieldDecorator(
                         Alignment.TopStart
                     },
             ) {
-                if (isEmpty) Text(hint, style = textStyle, color = hintColor)
+                if (isEmpty) {
+                    Text(
+                        hint,
+                        style = textStyle,
+                        color = hintColor,
+                        modifier = Modifier.padding(end = if (textStyle.textAlign == TextAlign.End) HintCursorClearance else 0.dp),
+                    )
+                }
                 inner()
             }
         }
     }
 }
+
+// The cursor sits at the end edge of an empty end-aligned field, so the hint stops short of it.
+private val HintCursorClearance = 8.dp
