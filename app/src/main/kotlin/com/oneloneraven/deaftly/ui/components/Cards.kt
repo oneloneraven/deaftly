@@ -42,6 +42,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -81,8 +82,6 @@ fun ListCard(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val shape = Deaftly.shapes.cardSmall
-    val previewText = rememberPreview(preview)
-    val edge = Deaftly.colors.accent
     Row(
         modifier =
             modifier
@@ -90,7 +89,7 @@ fun ListCard(
                 .heightIn(min = CardMinHeight)
                 .clip(shape)
                 .background(Deaftly.colors.surface, shape)
-                .drawBehind { if (pinned != null) drawRect(edge, size = Size(PinnedEdge.toPx(), size.height)) }
+                .pinnedEdge(pinned != null)
                 .combinedClickable(
                     role = Role.Button,
                     onLongClickLabel = onLongClickLabel,
@@ -102,22 +101,69 @@ fun ListCard(
                 }.padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space14),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
-                if (pinned != null) {
-                    Icon(
-                        DeaftlyIcons.Pin,
-                        contentDescription = null,
-                        modifier = Modifier.size(PinnedIconSize),
-                        tint = Deaftly.colors.accent,
-                    )
-                }
-                Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
-            }
-            Text(text = previewText, style = MaterialTheme.typography.bodySmall, color = Deaftly.colors.inkSecondary)
-        }
+        CardText(title, preview, pinned = pinned != null, modifier = Modifier.weight(1f))
         trailing?.invoke()
     }
+}
+
+@Composable
+fun CardSummary(
+    title: String,
+    preview: List<PreviewPart>,
+    pinned: String?,
+    modifier: Modifier = Modifier,
+) {
+    val shape = Deaftly.shapes.cardSmall
+    CardText(
+        title = title,
+        preview = preview,
+        pinned = pinned != null,
+        previewLines = 1,
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(Deaftly.colors.ground, shape)
+                .pinnedEdge(pinned != null)
+                .semantics(mergeDescendants = true) { if (pinned != null) stateDescription = pinned }
+                .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space14),
+    )
+}
+
+@Composable
+private fun CardText(
+    title: String,
+    preview: List<PreviewPart>,
+    pinned: Boolean,
+    modifier: Modifier = Modifier,
+    previewLines: Int = Int.MAX_VALUE,
+) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
+            if (pinned) {
+                Icon(
+                    DeaftlyIcons.Pin,
+                    contentDescription = null,
+                    modifier = Modifier.size(PinnedIconSize),
+                    tint = Deaftly.colors.accent,
+                )
+            }
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.ink)
+        }
+        Text(
+            text = rememberPreview(preview),
+            style = MaterialTheme.typography.bodySmall,
+            color = Deaftly.colors.inkSecondary,
+            maxLines = previewLines,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun Modifier.pinnedEdge(pinned: Boolean): Modifier {
+    val edge = Deaftly.colors.accent
+    return drawBehind { if (pinned) drawRect(edge, size = Size(PinnedEdge.toPx(), size.height)) }
 }
 
 @Composable

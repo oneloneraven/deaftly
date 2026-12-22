@@ -75,6 +75,10 @@ object DeaftlyIcons {
 
     val ArrowRight: ImageVector by lazy { strokeIcon("ArrowRight", "M5 12h14M13 6l6 6-6 6") }
 
+    val ArrowUp: ImageVector by lazy { strokeIcon("ArrowUp", "M12 19V5M6 11l6-6 6 6") }
+
+    val ArrowDown: ImageVector by lazy { strokeIcon("ArrowDown", "M12 5v14M6 13l6 6 6-6") }
+
     val ChevronDown: ImageVector by lazy { strokeIcon("ChevronDown", "M6 9l6 6 6-6") }
 
     val Close: ImageVector by lazy { strokeIcon("Close", "M6 6l12 12M18 6L6 18") }

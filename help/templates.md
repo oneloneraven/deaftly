@@ -32,12 +32,13 @@ Deaftly comes with templates for everyday situations:
 
 ## Pinning and categories
 
-Open a template's menu (**Pin, edit, delete or set category**) to:
+Press and hold a template to see its options:
 
-- **Pin** it, so it stays at the top. A pinned template has a purple edge and a pin next to its title. New pins go to the bottom of **Pinned**
-- **Move up** or **Move down** to put your pinned templates in the order you want. You can also drag a pinned template by the dots on its right
-- **Set category**, or make a new one
-- edit or delete it
+- **Pin** keeps it at the top. A pinned template has a purple edge and a pin next to its title. New pins go to the bottom of **Pinned**. **Unpin** puts it back with the rest
+- **Up** and **Down** put your pinned templates in the order you want. You can also drag a pinned template by the dots on its right
+- **Edit** opens it so you can change it
+- **Delete** removes it, after asking you first
+- **Category** is a list to choose from. To add your own, choose **Create new…** at the end
 
 ## Writing your own
 
