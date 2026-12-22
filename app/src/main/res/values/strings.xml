@@ -75,6 +75,8 @@
     <string name="chat_preview_theirs">No problem. How can I help?</string>
     <string name="chat_preview_summary">Preview: your messages in %1$s, theirs in %2$s</string>
     <string name="settings_high_contrast">High contrast</string>
+    <string name="settings_rotate_with_phone">Rotate with my phone</string>
+    <string name="settings_rotate_with_phone_hint">Deaftly stays in portrait by default. Turn this on if your phone is fixed sideways, such as in a stand or mount.</string>
     <string name="settings_hide_welcome">Hide the welcome text at the top of the home hub</string>
     <string name="settings_appearance_heading">Appearance</string>
     <string name="settings_appearance_system">System</string>

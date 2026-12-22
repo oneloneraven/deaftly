@@ -96,6 +96,7 @@ class TemplateStoreSerializerTest {
                         "hideFillerWords" to JsonPrimitive(true),
                         "hubWelcomeHidden" to JsonPrimitive(false),
                         "highContrast" to JsonPrimitive(false),
+                        "rotateWithPhone" to JsonPrimitive(false),
                     ),
                 ),
                 root.getValue("settings"),

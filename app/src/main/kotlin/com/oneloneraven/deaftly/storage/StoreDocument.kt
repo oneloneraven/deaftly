@@ -49,6 +49,7 @@ data class SettingsDto(
     val hideFillerWords: Boolean = true,
     val hubWelcomeHidden: Boolean = false,
     val highContrast: Boolean = false,
+    val rotateWithPhone: Boolean = false,
 )
 
 @Serializable

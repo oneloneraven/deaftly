@@ -240,6 +240,8 @@ android {
         disable += "ChromeOsAbiSupport"
         // English variants are overrides of values/, so most keys are missing from them by design; SpellingTest checks what matters.
         disable += "MissingTranslation"
+        // D257 (#536): portrait is only the default; "Rotate with my phone" turns rotation back on, as WCAG 2.2 1.3.4 needs.
+        disable += "SourceLockedOrientationActivity"
     }
 }
 

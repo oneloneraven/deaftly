@@ -35,4 +35,6 @@ Choose **Light**, **Dark** or **System**. System matches your device's light or 
 
 Tick **High contrast** for stronger text, borders and colours. It works with Light, Dark and System.
 
+Deaftly stays in portrait by default. Tick **Rotate with my phone** if your phone is fixed sideways, such as in a stand or mount.
+
 Tick **Hide the welcome text at the top of the home hub** to start the home screen with the options instead.
