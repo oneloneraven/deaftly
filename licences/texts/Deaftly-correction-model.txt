@@ -1,0 +1,8 @@
+title: Deaftly correction model licence and credits
+
+The Deaftly correction model is licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+The model was trained on, and its word statistics built from:
+
+- The Edinburgh International Accents of English Corpus (EdAcc), University of Edinburgh, licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+- The AMI Meeting Corpus, by the AMI Consortium, licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

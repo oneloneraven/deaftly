@@ -1,0 +1,278 @@
+// Everything the app ships that someone else made. `./gradlew check` fails when a library in the release is missing from here.
+// Gradle can't see native code, models, fonts or word lists, so add those by hand.
+// After a change, run `./gradlew updateLicencesPage` to rebuild the Licences help page.
+
+# AndroidX
+licence: Apache-2.0
+source: https://developer.android.com/jetpack/androidx
+module: androidx.activity:activity
+module: androidx.activity:activity-compose
+module: androidx.activity:activity-ktx
+module: androidx.annotation:annotation-experimental
+module: androidx.annotation:annotation-jvm
+module: androidx.appcompat:appcompat
+module: androidx.appcompat:appcompat-resources
+module: androidx.arch.core:core-common
+module: androidx.arch.core:core-runtime
+module: androidx.autofill:autofill
+module: androidx.camera.featurecombinationquery:featurecombinationquery
+module: androidx.camera.viewfinder:viewfinder-compose
+module: androidx.camera.viewfinder:viewfinder-core
+module: androidx.camera:camera-camera2
+module: androidx.camera:camera-camera2-pipe
+module: androidx.camera:camera-common
+module: androidx.camera:camera-compose
+module: androidx.camera:camera-lifecycle
+module: androidx.collection:collection-jvm
+module: androidx.collection:collection-ktx
+module: androidx.compose.animation:animation-android
+module: androidx.compose.animation:animation-core-android
+module: androidx.compose.foundation:foundation-android
+module: androidx.compose.foundation:foundation-layout-android
+module: androidx.compose.material3:material3-android
+module: androidx.compose.material:material-ripple-android
+module: androidx.compose.runtime:runtime-android
+module: androidx.compose.runtime:runtime-annotation-android
+module: androidx.compose.runtime:runtime-retain-android
+module: androidx.compose.runtime:runtime-saveable-android
+module: androidx.compose.ui:ui-android
+module: androidx.compose.ui:ui-geometry-android
+module: androidx.compose.ui:ui-graphics-android
+module: androidx.compose.ui:ui-text-android
+module: androidx.compose.ui:ui-tooling-preview-android
+module: androidx.compose.ui:ui-unit-android
+module: androidx.compose.ui:ui-util-android
+module: androidx.concurrent:concurrent-futures
+module: androidx.concurrent:concurrent-futures-ktx
+module: androidx.core:core
+module: androidx.core:core-backported-fixes
+module: androidx.core:core-ktx
+module: androidx.core:core-viewtree
+module: androidx.cursoradapter:cursoradapter
+module: androidx.customview:customview
+module: androidx.customview:customview-poolingcontainer
+module: androidx.datastore:datastore-android
+module: androidx.datastore:datastore-core-android
+module: androidx.datastore:datastore-core-okio-jvm
+module: androidx.drawerlayout:drawerlayout
+module: androidx.emoji2:emoji2
+module: androidx.emoji2:emoji2-views-helper
+module: androidx.exifinterface:exifinterface
+module: androidx.fragment:fragment
+module: androidx.graphics:graphics-path
+module: androidx.interpolator:interpolator
+module: androidx.lifecycle:lifecycle-common-java8
+module: androidx.lifecycle:lifecycle-common-jvm
+module: androidx.lifecycle:lifecycle-livedata
+module: androidx.lifecycle:lifecycle-livedata-core
+module: androidx.lifecycle:lifecycle-livedata-core-ktx
+module: androidx.lifecycle:lifecycle-process
+module: androidx.lifecycle:lifecycle-runtime-android
+module: androidx.lifecycle:lifecycle-runtime-compose-android
+module: androidx.lifecycle:lifecycle-runtime-ktx-android
+module: androidx.lifecycle:lifecycle-viewmodel
+module: androidx.lifecycle:lifecycle-viewmodel-android
+module: androidx.lifecycle:lifecycle-viewmodel-compose-android
+module: androidx.lifecycle:lifecycle-viewmodel-ktx
+module: androidx.lifecycle:lifecycle-viewmodel-navigation3-android
+module: androidx.lifecycle:lifecycle-viewmodel-savedstate-android
+module: androidx.loader:loader
+module: androidx.navigation3:navigation3-runtime-android
+module: androidx.navigation3:navigation3-ui-android
+module: androidx.navigationevent:navigationevent-android
+module: androidx.navigationevent:navigationevent-compose-android
+module: androidx.profileinstaller:profileinstaller
+module: androidx.resourceinspection:resourceinspection-annotation
+module: androidx.savedstate:savedstate-android
+module: androidx.savedstate:savedstate-compose-android
+module: androidx.savedstate:savedstate-ktx
+module: androidx.startup:startup-runtime
+module: androidx.tracing:tracing-android
+module: androidx.tracing:tracing-ktx
+module: androidx.vectordrawable:vectordrawable
+module: androidx.vectordrawable:vectordrawable-animated
+module: androidx.versionedparcelable:versionedparcelable
+module: androidx.viewpager:viewpager
+module: androidx.window:window
+module: androidx.window:window-core-android
+
+# AndroidX CameraX core
+licence: Apache-2.0
+source: https://developer.android.com/jetpack/androidx/releases/camera
+notice: libyuv-BSD-3-Clause.txt
+module: androidx.camera:camera-core
+
+# Apache Commons Codec
+licence: Apache-2.0
+source: https://commons.apache.org/proper/commons-codec/
+notice: commons-codec-notice.txt
+module: commons-codec:commons-codec
+
+# Atkinson Hyperlegible Next
+licence: AtkinsonHyperlegibleNext-OFL
+source: https://github.com/googlefonts/atkinson-hyperlegible-next
+
+# AutoValue annotations
+licence: Apache-2.0
+source: https://github.com/google/auto
+module: com.google.auto.value:auto-value-annotations
+
+# Bricolage Grotesque
+licence: BricolageGrotesque-OFL
+source: https://github.com/ateliertriay/bricolage
+
+# Checker Framework qualifiers
+licence: Checker-Framework-MIT
+source: https://checkerframework.org/
+module: org.checkerframework:checker-qual
+
+# Compose Multiplatform
+licence: Apache-2.0
+source: https://github.com/JetBrains/compose-multiplatform
+module: org.jetbrains.compose.animation:animation-android
+module: org.jetbrains.compose.animation:animation-core-android
+module: org.jetbrains.compose.foundation:foundation-android
+module: org.jetbrains.compose.foundation:foundation-layout-android
+module: org.jetbrains.compose.runtime:runtime-android
+module: org.jetbrains.compose.runtime:runtime-saveable-android
+module: org.jetbrains.compose.ui:ui-android
+module: org.jetbrains.compose.ui:ui-geometry-android
+module: org.jetbrains.compose.ui:ui-graphics-android
+module: org.jetbrains.compose.ui:ui-text-android
+module: org.jetbrains.compose.ui:ui-unit-android
+module: org.jetbrains.compose.ui:ui-util-android
+
+# Dagger
+licence: Apache-2.0
+source: https://github.com/google/dagger
+module: com.google.dagger:dagger
+
+# Deaftly correction model
+licence: Deaftly-correction-model
+source: https://github.com/oneloneraven/deaftly/tree/main/app/src/main/assets/correction
+
+# Error Prone annotations
+licence: Apache-2.0
+source: https://github.com/google/error-prone
+module: com.google.errorprone:error_prone_annotations
+
+# Guava
+licence: Apache-2.0
+source: https://github.com/google/guava
+module: com.google.guava:failureaccess
+module: com.google.guava:guava
+module: com.google.guava:listenablefuture
+
+# icefall streaming speech model
+licence: Apache-2.0
+source: https://huggingface.co/marcoyang/icefall-libri-giga-pruned-transducer-stateless7-streaming-2023-04-04
+
+# Jakarta Dependency Injection
+licence: Apache-2.0
+source: https://github.com/eclipse-ee4j/injection-api
+notice: jakarta-inject-notice.txt
+module: jakarta.inject:jakarta.inject-api
+
+# Java Dependency Injection (javax.inject)
+licence: Apache-2.0
+source: https://github.com/javax-inject/javax-inject
+module: javax.inject:javax.inject
+
+# JetBrains Java annotations
+licence: Apache-2.0
+source: https://github.com/JetBrains/java-annotations
+module: org.jetbrains:annotations
+
+# JetBrains Markdown parser
+licence: Apache-2.0
+source: https://github.com/JetBrains/markdown
+module: org.jetbrains:markdown-jvm
+
+# JSpecify
+licence: Apache-2.0
+source: https://github.com/jspecify/jspecify
+module: org.jspecify:jspecify
+
+# JSR 305 annotations
+licence: Apache-2.0
+source: https://code.google.com/archive/p/jsr-305/
+module: com.google.code.findbugs:jsr305
+
+# kaldi-native-fbank
+licence: Apache-2.0
+source: https://github.com/csukuangfj/kaldi-native-fbank
+
+# KISS FFT
+licence: kissfft-BSD-3-Clause
+source: https://github.com/mborgerding/kissfft
+
+# Kotlin
+licence: Apache-2.0
+source: https://github.com/JetBrains/kotlin
+notice: kotlin-boost.txt
+notice: kotlin-threetenbp-BSD-3-Clause.txt
+module: org.jetbrains.kotlin:kotlin-stdlib
+module: org.jetbrains.kotlin:kotlin-stdlib-jdk7
+module: org.jetbrains.kotlin:kotlin-stdlib-jdk8
+
+# kotlinx.atomicfu
+licence: Apache-2.0
+source: https://github.com/Kotlin/kotlinx.atomicfu
+notice: kotlinx-atomicfu-notice.txt
+module: org.jetbrains.kotlinx:atomicfu-jvm
+
+# kotlinx.collections.immutable
+licence: Apache-2.0
+source: https://github.com/Kotlin/kotlinx.collections.immutable
+module: org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm
+
+# kotlinx.coroutines
+licence: Apache-2.0
+source: https://github.com/Kotlin/kotlinx.coroutines
+notice: kotlinx-coroutines-notice.txt
+module: org.jetbrains.kotlinx:kotlinx-coroutines-android
+module: org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm
+module: org.jetbrains.kotlinx:kotlinx-coroutines-guava
+
+# kotlinx.serialization
+licence: Apache-2.0
+source: https://github.com/Kotlin/kotlinx.serialization
+notice: kotlinx-serialization-notice.txt
+module: org.jetbrains.kotlinx:kotlinx-serialization-core-jvm
+module: org.jetbrains.kotlinx:kotlinx-serialization-json-jvm
+
+# Markdown renderer
+licence: Apache-2.0
+source: https://github.com/mikepenz/multiplatform-markdown-renderer
+module: com.mikepenz:multiplatform-markdown-renderer-android
+module: com.mikepenz:multiplatform-markdown-renderer-m3-android
+
+# ncnn
+licence: ncnn-BSD-3-Clause
+source: https://github.com/Tencent/ncnn
+
+# Okio
+licence: Apache-2.0
+source: https://github.com/square/okio
+module: com.squareup.okio:okio-jvm
+
+# PP-OCRv5 text recognition models
+licence: Apache-2.0
+source: https://github.com/PaddlePaddle/PaddleOCR
+
+# Reorderable
+licence: Apache-2.0
+source: https://github.com/Calvin-LL/Reorderable
+module: sh.calvin.reorderable:reorderable-android
+
+# SCOWL word lists
+licence: SCOWL
+source: https://wordlist.aspell.net/
+
+# sherpa-ncnn
+licence: Apache-2.0
+source: https://github.com/k2-fsa/sherpa-ncnn
+
+# VarCon spelling variants
+licence: VarCon
+source: https://wordlist.aspell.net/

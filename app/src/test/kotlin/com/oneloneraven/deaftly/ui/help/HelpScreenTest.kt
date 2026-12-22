@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -21,6 +22,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.compose.ui.text.TextLayoutResult
@@ -50,6 +52,7 @@ private val titlesInOrder =
         "Reading text with the camera",
         "Settings",
         "Troubleshooting",
+        "Licences",
     )
 
 @RunWith(AndroidJUnit4::class)
@@ -184,6 +187,16 @@ class HelpScreenTest {
 
         composeRule.onNode(hasText("Templates").and(isHeading())).assertExists()
         composeRule.onNode(hasText("Using a template").and(isHeading())).assertExists()
+    }
+
+    @Test
+    fun theLicencesPageShowsOurLicenceAndTheWordListNotices() {
+        showPage("licences", waitFor = "Deaftly's licence")
+
+        composeRule.onNode(hasText("Deaftly's licence").and(isHeading())).assertExists()
+        listOf("SCOWL licence", "VarCon licence").forEach {
+            composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(it).and(isHeading()))
+        }
     }
 
     @Test
