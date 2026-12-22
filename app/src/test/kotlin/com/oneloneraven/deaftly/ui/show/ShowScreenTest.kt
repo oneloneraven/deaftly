@@ -95,7 +95,7 @@ class ShowScreenTest {
         show(SHORT)
 
         composeRule.onNodeWithText(SHORT).assertExists()
-        composeRule.onNodeWithText("Continue as chat").assertExists()
+        composeRule.onNodeWithText("Continue side by side").assertExists()
         composeRule.onNodeWithText("Swipe down to go back").assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
@@ -155,7 +155,7 @@ class ShowScreenTest {
     fun continueAsChatIsReported() {
         show(SHORT)
 
-        composeRule.onNodeWithText("Continue as chat").performClick()
+        composeRule.onNodeWithText("Continue side by side").performClick()
 
         assertEquals(1, chats)
     }

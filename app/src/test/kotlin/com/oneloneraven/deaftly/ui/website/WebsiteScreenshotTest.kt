@@ -12,14 +12,15 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
@@ -46,6 +47,7 @@ import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
 import com.oneloneraven.deaftly.ui.chat.silentAudio
 import com.oneloneraven.deaftly.ui.chat.silentRecogniser
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
+import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceActions
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceContent
 import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
@@ -231,8 +233,8 @@ open class WebsiteScreenshotTest {
     @Test
     fun faceToFace() {
         val typing = "Hi! I'm deaf, so I'll type. My name is Ellie Thompson. Do you need me to sign"
-        val field = TextFieldState(typing, TextRange(typing.length))
-        shot { FaceToFaceContent(emptyList(), field, onSend = {}, onEnd = {}, onContinue = {}) }
+        val own = Participant(ParticipantId.A, ColourRole.Indigo, "Ellie")
+        shot { FaceToFaceContent(emptyList(), Composition(FormattedText(typing)), own, FaceToFaceActions({}, {}, {}, {}, {})) }
     }
 
     @Test

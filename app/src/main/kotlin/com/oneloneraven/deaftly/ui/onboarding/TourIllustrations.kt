@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -34,7 +33,9 @@ import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
@@ -52,6 +53,7 @@ import com.oneloneraven.deaftly.ui.chat.MessageActions
 import com.oneloneraven.deaftly.ui.chat.SidesChatContent
 import com.oneloneraven.deaftly.ui.chat.SidesComposer
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
+import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceActions
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceContent
 import com.oneloneraven.deaftly.ui.fill.FillActions
 import com.oneloneraven.deaftly.ui.fill.FillContent
@@ -185,10 +187,9 @@ private fun TemplatesScreen() {
 private fun FaceToFaceScreen() {
     FaceToFaceContent(
         messages = emptyList(),
-        field = rememberTextFieldState(stringResource(R.string.tour_face_to_face_example)),
-        onSend = {},
-        onEnd = {},
-        onContinue = {},
+        draft = Composition(FormattedText(stringResource(R.string.tour_face_to_face_example))),
+        own = Participant(ParticipantId.A, ColourRole.Indigo, stringResource(R.string.tour_name_amara)),
+        actions = FaceToFaceActions(onDraft = {}, onInsertTemplate = {}, onSend = {}, onEnd = {}, onContinue = {}),
     )
 }
 

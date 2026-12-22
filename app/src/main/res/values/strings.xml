@@ -203,7 +203,6 @@
     <string name="type_show_label">Message to show</string>
     <string name="type_show_placeholder">Type your message\u2026</string>
     <string name="show_edit">Edit message</string>
-    <string name="show_continue_chat">Continue as chat</string>
     <string name="show_change_colours">Change colours. Now %1$s, next %2$s</string>
     <string name="show_scheme_black_on_white">black on white</string>
     <string name="show_scheme_white_on_black">white on black</string>
@@ -246,9 +245,7 @@
     <string name="listen_end_text">What they said will be deleted.</string>
     <string name="listen_end_confirm">End</string>
     <string name="listen_end_keep">Keep listening</string>
-    <string name="f2f_continue">Continue side by side</string>
-    <string name="f2f_field">Your message</string>
-    <string name="f2f_hint">Type your message\u2026</string>
+    <string name="continue_side_by_side">Continue side by side</string>
     <string name="f2f_stranger_list">Your messages, upside down for the person opposite</string>
     <string name="f2f_live">Typing now: %1$s</string>
     <string name="f2f_welcome">Hello. I\u2019m deaf, so I\u2019m typing to you. Read along here.</string>

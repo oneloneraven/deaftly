@@ -2,6 +2,9 @@ package com.oneloneraven.deaftly.navigation
 
 import android.content.Intent
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -16,6 +19,7 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -29,6 +33,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.AppContainer
 import com.oneloneraven.deaftly.DeaftlyApplication
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.ui.chat.isMessageField
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
@@ -69,9 +74,10 @@ class AppNavigationTest {
     private fun showApp(
         container: AppContainer = appContainer(),
         firstLaunch: Boolean = false,
+        shortcut: () -> Route? = { null },
     ) {
         if (!firstLaunch) runBlocking { container.settingsRepository.setFirstRunDone() }
-        composeRule.setContent { AppTheme { AppNavigation(container) } }
+        composeRule.setContent { AppTheme { AppNavigation(container, shortcut()) } }
         val landing = if (firstLaunch) R.string.welcome_get_started else R.string.hub_start_typing
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(landing)).fetchSemanticsNodes().isNotEmpty()
@@ -335,6 +341,35 @@ class AppNavigationTest {
     }
 
     @Test
+    fun aTemplateInsertedFromFaceToFaceLandsThereAndNotInTheChatUnderneath() {
+        val container = appContainer()
+        runBlocking { container.templateRepository.add(Template("thanks", "Say thanks", "Everyday", "Thank you very much.")) }
+        var shortcut by mutableStateOf<Route?>(null)
+        showApp(container, shortcut = { shortcut })
+        openChatWithAMessage()
+        shortcut = Route.FaceToFace
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
+            composeRule.onAllNodesWithContentDescription(text(R.string.f2f_close)).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithContentDescription(text(R.string.chat_insert_template)).performClick()
+        composeRule
+            .onAllNodes(
+                hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange),
+            ).onLast()
+            .performScrollToNode(hasText("Say thanks"))
+        composeRule.onAllNodesWithText("Say thanks")[0].performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithContentDescription(text(R.string.f2f_close)).assertExists()
+        composeRule.onNode(isMessageField).assert(hasText("Thank you very much."))
+        composeRule.onNodeWithContentDescription(text(R.string.f2f_close)).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithContentDescription("Me: Hello there").assertExists()
+        composeRule.onNode(isMessageField).assert(!hasText("Thank you very much."))
+    }
+
+    @Test
     fun backFromThePickerReturnsToTheChatUntouched() {
         showApp()
         openChatWithAMessage()
@@ -414,7 +449,7 @@ class AppNavigationTest {
         composeRule.onNodeWithContentDescription(text(R.string.type_show_label)).performTextInput("Table for two")
         composeRule.onNodeWithText(text(R.string.fill_show)).performClick()
 
-        composeRule.onNodeWithText(text(R.string.show_continue_chat)).performClick()
+        composeRule.onNodeWithText(text(R.string.continue_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_turn_prompt_other)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -527,7 +562,7 @@ class AppNavigationTest {
 
         composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertIsDisplayed()
         composeRule.onRoot().tryPerformAccessibilityChecks()
-        composeRule.onNodeWithText(text(R.string.f2f_continue)).performClick()
+        composeRule.onNodeWithText(text(R.string.continue_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_empty)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -559,7 +594,7 @@ class AppNavigationTest {
         field.performTextInput("Could I have a coffee please")
         composeRule.onNodeWithContentDescription(text(R.string.chat_send)).performClick()
         field.performTextInput("And a")
-        composeRule.onNodeWithText(text(R.string.f2f_continue)).performClick()
+        composeRule.onNodeWithText(text(R.string.continue_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_turn_prompt_other)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -748,7 +783,10 @@ class AppNavigationTest {
                 Route.Show("Hello"),
                 Route.Show("Hello Sam", listOf(HighlightRange(6, 9))),
                 Route.Chat(),
-                Route.Chat(listOf("Hello", "Could I have a coffee"), "And a"),
+                Route.Chat(
+                    listOf(StyledText("Hello"), StyledText("Could I have a coffee", listOf(StyledRange(15, 21, SpanStyle.Bold)))),
+                    StyledText("And a"),
+                ),
                 Route.FaceToFace,
                 Route.Editor("template-1"),
                 Route.Editor(),

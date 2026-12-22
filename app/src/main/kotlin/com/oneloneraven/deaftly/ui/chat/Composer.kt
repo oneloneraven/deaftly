@@ -82,9 +82,9 @@ private const val GLYPH_SP = 18
 data class ComposerActions(
     val onInsertTemplate: () -> Unit,
     val onChange: (ParticipantId, Composition) -> Unit,
-    val onRemoveQuote: () -> Unit,
     val onSend: () -> Unit,
-    val onToggleVoice: () -> Unit,
+    val onRemoveQuote: () -> Unit = {},
+    val onToggleVoice: () -> Unit = {},
     val onCancelEdit: () -> Unit = {},
 )
 
@@ -155,6 +155,7 @@ data class EntryLayout(
     val textSize: ChatTextSize,
     val onRight: Boolean,
     val gap: Dp,
+    val named: Boolean = true,
 )
 
 @Composable
@@ -171,7 +172,7 @@ internal fun EntryLine(
         horizontalAlignment = align,
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
     ) {
-        NameTag(name, colours, layout.onRight)
+        if (layout.named) NameTag(name, colours, layout.onRight)
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = Deaftly.spacing.space16),
             horizontalAlignment = align,

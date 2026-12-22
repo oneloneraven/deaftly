@@ -54,7 +54,7 @@ class ChatViewModelTest {
     ) = ChatViewModel(
         settings,
         savedState,
-        ChatOpening(listOfNotNull(firstMessage), draft),
+        ChatOpening(listOfNotNull(firstMessage).map { FormattedText(it) }, FormattedText(draft)),
         insertions,
         store,
         CoroutineScope(UnconfinedTestDispatcher()),
@@ -739,7 +739,7 @@ class ChatViewModelTest {
                 ChatViewModel(
                     FakeSettingsRepository(),
                     SavedStateHandle(),
-                    ChatOpening(listOf("Hello, I am deaf", "  ", "Could I have a coffee")),
+                    ChatOpening(listOf("Hello, I am deaf", "  ", "Could I have a coffee").map { FormattedText(it) }),
                     ChatInsertions(),
                     store,
                     CoroutineScope(UnconfinedTestDispatcher()),
@@ -752,6 +752,36 @@ class ChatViewModelTest {
             assertEquals(listOf("Hello, I am deaf", "Could I have a coffee"), conversation.messages.map { it.plainText })
             assertEquals(listOf(ParticipantId.A, ParticipantId.A), conversation.messages.map { it.author })
             assertEquals(ParticipantId.B, conversation.turn)
+        }
+
+    @Test
+    fun anOpeningKeepsTheFormattingOfItsMessagesAndDraft() =
+        runTest {
+            val bold = FormattedText("No nuts", listOf(StyleRange(3, 7, SpanStyle.Bold)))
+            val italic = FormattedText("And a tea", listOf(StyleRange(6, 9, SpanStyle.Italic)))
+            val viewModel =
+                ChatViewModel(
+                    FakeSettingsRepository(),
+                    SavedStateHandle(),
+                    ChatOpening(listOf(bold), italic),
+                    ChatInsertions(),
+                    store,
+                    CoroutineScope(UnconfinedTestDispatcher()),
+                    ::silentRecogniser,
+                    silentAudio(),
+                )
+            collect(viewModel)
+
+            assertEquals(
+                bold.spans,
+                viewModel
+                    .conversation()
+                    .messages
+                    .single()
+                    .spans,
+            )
+            viewModel.selectTurn(ParticipantId.A)
+            assertEquals(italic, viewModel.draft().composition.content)
         }
 
     @Test

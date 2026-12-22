@@ -3,7 +3,6 @@ package com.oneloneraven.deaftly.ui.show
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.rememberScrollableState
@@ -13,16 +12,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,6 +46,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.navigation.HighlightRange
+import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
 import com.oneloneraven.deaftly.ui.theme.colours
@@ -58,8 +55,6 @@ import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 private const val GESTURE_GAP_NANOS = 300_000_000L
 private val SwipeToLeave = 96.dp
 private val BarTarget = 48.dp
-private val ChatButtonHeight = 52.dp
-private val ChatButtonBorder = 2.dp
 
 data class ShowActions(
     val onClose: () -> Unit,
@@ -130,19 +125,7 @@ fun ShowContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            OutlinedButton(
-                onClick = actions.onContinueAsChat,
-                modifier = Modifier.heightIn(min = ChatButtonHeight),
-                border = BorderStroke(ChatButtonBorder, colours.muted),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = colours.text),
-            ) {
-                Icon(DeaftlyIcons.Chat, contentDescription = null, modifier = Modifier.size(20.dp))
-                Text(
-                    text = stringResource(R.string.show_continue_chat),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(start = 10.dp),
-                )
-            }
+            ContinueSideBySide(actions.onContinueAsChat, colour = colours.text)
             Text(
                 text = stringResource(R.string.show_hint),
                 style = MaterialTheme.typography.bodySmall,
