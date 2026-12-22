@@ -332,6 +332,7 @@ androidComponents {
         val copyHelp =
             tasks.register<CopyHelpTask>("copy${variant.name.replaceFirstChar { it.uppercase() }}HelpPages") {
                 pages.from(fileTree(rootProject.layout.projectDirectory.dir("help")) { include("*.md") })
+                mustRunAfter(updateLicencesPage)
             }
         variant.sources.assets?.addGeneratedSourceDirectory(copyHelp, CopyHelpTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(fetchSpeechModel, FetchArchiveTask::outputDir)
