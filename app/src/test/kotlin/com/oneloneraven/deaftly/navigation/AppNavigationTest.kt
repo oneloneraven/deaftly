@@ -122,6 +122,9 @@ class AppNavigationTest {
         waitForHub()
     }
 
+    private fun waitForFirstRunSaved(container: AppContainer) =
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) { runBlocking { container.settingsRepository.firstRunDone.first() } }
+
     private fun waitForHub() = waitFor(R.string.hub_start_typing)
 
     private fun waitFor(id: Int) =
@@ -148,7 +151,7 @@ class AppNavigationTest {
         composeRule.onNodeWithText(text(R.string.setup_skip)).performClick()
         startFromAllSet()
         composeRule.onNodeWithText(text(R.string.setup_about_you_title)).assertDoesNotExist()
-        assertTrue(runBlocking { container.settingsRepository.firstRunDone.first() })
+        waitForFirstRunSaved(container)
 
         composeRule.activity.onBackPressedDispatcher.onBackPressed()
         composeRule.waitForIdle()
@@ -169,9 +172,9 @@ class AppNavigationTest {
         composeRule.onNodeWithText(text(R.string.setup_finish)).performClick()
         startFromAllSet()
 
+        waitForFirstRunSaved(container)
         assertEquals("Amara", runBlocking { container.settingsRepository.personalNames.first() }.firstName)
         assertEquals("Kez", runBlocking { container.settingsRepository.chatProfile.first() }.name)
-        assertTrue(runBlocking { container.settingsRepository.firstRunDone.first() })
     }
 
     @Test
