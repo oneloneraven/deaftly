@@ -79,8 +79,8 @@ class ChatEndTest {
 
         endChat()
 
-        composeRule.onNodeWithText("Keep this chat?").assertIsDisplayed()
-        listOf("Keep", "Delete", "Keep chatting").forEach { composeRule.onNodeWithText(it).assertIsDisplayed() }
+        composeRule.onNodeWithText("Save this chat?").assertIsDisplayed()
+        listOf("Save chat", "Delete", "Keep chatting").forEach { composeRule.onNodeWithText(it).assertIsDisplayed() }
         composeRule.onRoot().tryPerformAccessibilityChecks()
         assertEquals(0, ended)
     }
@@ -90,7 +90,7 @@ class ChatEndTest {
         show()
         endChat()
 
-        composeRule.onNodeWithText("Keep").performClick()
+        composeRule.onNodeWithText("Save chat").performClick()
 
         assertEquals(1, store.saves)
         assertEquals(
@@ -124,7 +124,7 @@ class ChatEndTest {
 
         composeRule.onNodeWithText("Keep chatting").performClick()
 
-        composeRule.onNodeWithText("Keep this chat?").assertDoesNotExist()
+        composeRule.onNodeWithText("Save this chat?").assertDoesNotExist()
         assertEquals(0, ended)
         assertEquals(4, conversation().messages.size)
     }
@@ -137,7 +137,7 @@ class ChatEndTest {
 
         endChat()
 
-        composeRule.onNodeWithText("Keep this chat?").assertDoesNotExist()
+        composeRule.onNodeWithText("Save this chat?").assertDoesNotExist()
         assertEquals(1, ended)
         assertEquals(1, store.saves)
     }
@@ -148,7 +148,7 @@ class ChatEndTest {
         show()
         endChat()
 
-        composeRule.onNodeWithText("Keep").performClick()
+        composeRule.onNodeWithText("Save chat").performClick()
 
         composeRule.onNodeWithText("This chat couldn\u2019t be saved. Try again, or Delete to end without saving.").assertIsDisplayed()
         assertEquals(0, ended)
@@ -185,7 +185,7 @@ class ChatEndTest {
 
         systemBack()
 
-        composeRule.onNodeWithText("Keep this chat?").assertIsDisplayed()
+        composeRule.onNodeWithText("Save this chat?").assertIsDisplayed()
         assertEquals(0, ended)
     }
 
@@ -195,7 +195,7 @@ class ChatEndTest {
 
         systemBack()
 
-        composeRule.onNodeWithText("Keep this chat?").assertDoesNotExist()
+        composeRule.onNodeWithText("Save this chat?").assertDoesNotExist()
         assertEquals(1, ended)
     }
 }
