@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         AppShortcut.publish(this)
-        if (savedInstanceState == null) shortcut = AppShortcut.from(intent)
+        shortcut = if (savedInstanceState == null) AppShortcut.from(intent) else AppShortcut.from(savedInstanceState)
         val container = (application as DeaftlyApplication).container
         container.startReadingSavedChats()
         if (savedInstanceState == null) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
@@ -51,6 +51,11 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        shortcut?.saveTo(outState)
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean = volumeKeys.handle(event) || super.dispatchKeyEvent(event)

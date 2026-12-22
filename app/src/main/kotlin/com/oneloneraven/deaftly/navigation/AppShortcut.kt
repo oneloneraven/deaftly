@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.navigation
 
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.pm.ShortcutInfoCompat
@@ -30,6 +31,8 @@ enum class AppShortcut(
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(EXTRA_SHORTCUT, id)
 
+    fun saveTo(state: Bundle) = state.putString(EXTRA_SHORTCUT, id)
+
     private fun info(context: Context): ShortcutInfoCompat =
         ShortcutInfoCompat
             .Builder(context, id)
@@ -46,7 +49,11 @@ enum class AppShortcut(
     companion object {
         fun forRoute(route: Route): AppShortcut? = entries.firstOrNull { it.route == route }
 
-        fun from(intent: Intent?): AppShortcut? = intent?.getStringExtra(EXTRA_SHORTCUT)?.let { id -> entries.firstOrNull { it.id == id } }
+        fun from(intent: Intent?): AppShortcut? = withId(intent?.getStringExtra(EXTRA_SHORTCUT))
+
+        fun from(state: Bundle): AppShortcut? = withId(state.getString(EXTRA_SHORTCUT))
+
+        private fun withId(id: String?): AppShortcut? = entries.firstOrNull { it.id == id }
 
         fun publish(context: Context) {
             ShortcutManagerCompat.setDynamicShortcuts(context, entries.map { it.info(context) })
