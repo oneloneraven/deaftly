@@ -241,6 +241,8 @@
     <string name="listen_live">Hearing now: %1$s</string>
     <string name="listen_pause">Pause listening</string>
     <string name="listen_resume">Listen again</string>
+    <string name="listen_keep_title">Save this as a chat?</string>
+    <string name="listen_keep_failed">This couldn\u2019t be saved. Try again, or Delete to end without saving.</string>
     <string name="listen_end_keep">Keep listening</string>
     <string name="continue_side_by_side">Continue side by side</string>
     <string name="f2f_stranger_list">Your messages, upside down for the person opposite</string>

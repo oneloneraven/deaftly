@@ -63,6 +63,7 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.chat.EndChatWording
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.KeepChatDialog
 import com.oneloneraven.deaftly.ui.chat.MarkChoice
@@ -171,7 +172,7 @@ fun TranscribeContent(
                 actions.onEnd()
             },
             onKeepChatting = { confirmingEnd = false },
-            keepChattingLabel = stringResource(R.string.listen_end_keep),
+            wording = EndChatWording.Transcribe,
         )
     }
 }

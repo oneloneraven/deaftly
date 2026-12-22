@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.chat
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,13 +28,22 @@ import kotlinx.coroutines.launch
 
 private val TargetSize = 48.dp
 
+enum class EndChatWording(
+    @param:StringRes val title: Int,
+    @param:StringRes val saveFailed: Int,
+    @param:StringRes val keepGoing: Int,
+) {
+    SideBySide(R.string.chat_keep_title, R.string.chat_keep_failed, R.string.chat_end_keep),
+    Transcribe(R.string.listen_keep_title, R.string.listen_keep_failed, R.string.listen_end_keep),
+}
+
 @Composable
 fun EndChatDialog(
     saveFailed: Boolean,
     onKeep: () -> Unit,
     onDelete: () -> Unit,
     onKeepChatting: () -> Unit,
-    keepChattingLabel: String = stringResource(R.string.chat_end_keep),
+    wording: EndChatWording = EndChatWording.SideBySide,
 ) {
     val c = Deaftly.colors
     AlertDialog(
@@ -41,13 +51,13 @@ fun EndChatDialog(
         containerColor = c.surface,
         titleContentColor = c.ink,
         textContentColor = c.inkSecondary,
-        title = { Text(stringResource(R.string.chat_keep_title)) },
+        title = { Text(stringResource(wording.title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
                 Text(stringResource(R.string.chat_keep_text))
                 if (saveFailed) {
                     Text(
-                        stringResource(R.string.chat_keep_failed),
+                        stringResource(wording.saveFailed),
                         color = c.error,
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
@@ -57,7 +67,7 @@ fun EndChatDialog(
                     Text(stringResource(R.string.chat_keep_delete), color = c.error, fontWeight = FontWeight.Bold)
                 }
                 TextButton(onClick = onKeepChatting, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize)) {
-                    Text(keepChattingLabel, color = c.ink)
+                    Text(stringResource(wording.keepGoing), color = c.ink)
                 }
             }
         },
@@ -70,7 +80,7 @@ fun KeepChatDialog(
     onSave: suspend () -> Boolean,
     onEnd: () -> Unit,
     onKeepChatting: () -> Unit,
-    keepChattingLabel: String = stringResource(R.string.chat_end_keep),
+    wording: EndChatWording = EndChatWording.SideBySide,
 ) {
     var saveFailed by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -79,6 +89,6 @@ fun KeepChatDialog(
         onKeep = { scope.launch { if (onSave()) onEnd() else saveFailed = true } },
         onDelete = onEnd,
         onKeepChatting = onKeepChatting,
-        keepChattingLabel = keepChattingLabel,
+        wording = wording,
     )
 }

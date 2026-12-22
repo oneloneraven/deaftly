@@ -153,6 +153,7 @@ class TranscribeScreenTest {
         val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
+        composeRule.onNodeWithText("Save this as a chat?").assertIsDisplayed()
         composeRule.onNodeWithText(text(R.string.chat_keep_confirm)).performClick()
         composeRule.waitForIdle()
 
@@ -168,7 +169,7 @@ class TranscribeScreenTest {
         composeRule.onNodeWithText(text(R.string.chat_keep_confirm)).performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText(text(R.string.chat_keep_failed)).assertIsDisplayed()
+        composeRule.onNodeWithText(text(R.string.listen_keep_failed)).assertIsDisplayed()
         assertEquals(0, calls.ended)
     }
 
