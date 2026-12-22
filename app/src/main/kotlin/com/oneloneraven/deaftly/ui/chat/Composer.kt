@@ -127,7 +127,7 @@ fun Composer(
             },
         )
     Column(modifier = modifier.fillMaxWidth()) {
-        EntryLine(name, colours, layout) {
+        EntryLine(name, colours, layout, Modifier.weight(1f, fill = false)) {
             DraftContext(draft, layout.textSize, layout.onRight, actions)
             if (voiceOn) {
                 val live = voice.live.ifBlank { if (voice.listening && !voice.hearing) stringResource(R.string.listen_starting) else "" }
@@ -162,11 +162,12 @@ internal fun EntryLine(
     name: String,
     colours: ParticipantColours,
     layout: EntryLayout,
+    modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val align = if (layout.onRight) Alignment.End else Alignment.Start
     Column(
-        modifier = Modifier.padding(top = layout.gap, bottom = Deaftly.spacing.space8).fillMaxWidth(),
+        modifier = modifier.padding(top = layout.gap, bottom = Deaftly.spacing.space8).fillMaxWidth(),
         horizontalAlignment = align,
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4),
     ) {
