@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getBoundsInRoot
@@ -349,6 +350,21 @@ class SettingsScreenTest {
 
         assertTrue(runBlocking { settings.appearance.first().hubWelcomeHidden })
         composeRule.onNodeWithText("Hide the welcome text at the top of the home hub").assertIsOn()
+        composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun rotateWithMyPhoneIsOffUntilTurnedOn() {
+        page(SettingsSection.Appearance)
+        composeRule
+            .onNodeWithText("Rotate with my phone", substring = true)
+            .performScrollTo()
+            .assertIsOff()
+            .performClick()
+        composeRule.waitForIdle()
+
+        assertTrue(runBlocking { settings.appearance.first().rotateWithPhone })
+        composeRule.onNodeWithText("Rotate with my phone", substring = true).assertIsOn()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 

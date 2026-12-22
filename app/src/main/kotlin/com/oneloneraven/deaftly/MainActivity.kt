@@ -1,12 +1,14 @@
 package com.oneloneraven.deaftly
 
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -29,9 +31,18 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) shortcut = AppShortcut.from(intent)
         val container = (application as DeaftlyApplication).container
         container.startReadingSavedChats()
+        if (savedInstanceState == null) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         val highContrastFlow = container.settingsRepository.appearance.map { it.highContrast }
+        val rotateFlow = container.settingsRepository.appearance.map { it.rotateWithPhone }
         setContent {
             val highContrast by highContrastFlow.collectAsStateWithLifecycle(initialValue = null)
+            val rotate by rotateFlow.collectAsStateWithLifecycle(initialValue = null)
+            LaunchedEffect(rotate) {
+                rotate?.let {
+                    requestedOrientation =
+                        if (it) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                }
+            }
             highContrast?.let { contrast ->
                 AppTheme(highContrast = contrast) {
                     CompositionLocalProvider(LocalVolumeKeys provides volumeKeys) {

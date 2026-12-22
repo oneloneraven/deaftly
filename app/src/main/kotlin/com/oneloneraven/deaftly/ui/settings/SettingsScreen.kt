@@ -196,6 +196,12 @@ private fun AppearanceSection(
             onChange = viewModel::setHighContrast,
         )
         CheckRow(
+            checked = state.rotateWithPhone,
+            label = stringResource(R.string.settings_rotate_with_phone),
+            hint = stringResource(R.string.settings_rotate_with_phone_hint),
+            onChange = viewModel::setRotateWithPhone,
+        )
+        CheckRow(
             checked = state.welcomeHidden,
             label = stringResource(R.string.settings_hide_welcome),
             onChange = viewModel::setWelcomeHidden,

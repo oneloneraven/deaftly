@@ -90,6 +90,22 @@ class DataStoreSettingsRepositoryTest {
         }
 
     @Test
+    fun rotateWithPhoneIsOffByDefault() =
+        runTest {
+            assertFalse(repository(backgroundScope).appearance.first().rotateWithPhone)
+        }
+
+    @Test
+    fun rotateWithPhoneSurvivesAFreshStore() =
+        runTest {
+            val firstRun = Job()
+            repository(CoroutineScope(firstRun)).updateAppearance { it.copy(rotateWithPhone = true) }
+            firstRun.cancelAndJoin()
+
+            assertTrue(repository(backgroundScope).appearance.first().rotateWithPhone)
+        }
+
+    @Test
     fun highContrastSurvivesAFreshStore() =
         runTest {
             val firstRun = Job()

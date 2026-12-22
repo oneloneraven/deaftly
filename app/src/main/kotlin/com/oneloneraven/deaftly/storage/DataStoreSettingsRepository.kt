@@ -95,6 +95,7 @@ class DataStoreSettingsRepository(
                         themeMode = changed.themeMode.toDto(),
                         hubWelcomeHidden = changed.hubWelcomeHidden,
                         highContrast = changed.highContrast,
+                        rotateWithPhone = changed.rotateWithPhone,
                     ),
             )
         }
@@ -151,6 +152,7 @@ private fun SettingsDto.chatProfile() =
 
 private fun SettingsDto.personalNames() = PersonalNames(firstName, lastName, legalNameDiffers, legalName, useFirstNameInChats)
 
-private fun SettingsDto.appearance() = AppearanceSettings(themeMode?.toDomain() ?: ThemeMode.System, hubWelcomeHidden, highContrast)
+private fun SettingsDto.appearance() =
+    AppearanceSettings(themeMode?.toDomain() ?: ThemeMode.System, hubWelcomeHidden, highContrast, rotateWithPhone)
 
 private fun SettingsDto.voiceTyping() = VoiceTypingSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn, hideFillerWords)

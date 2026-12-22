@@ -216,6 +216,19 @@ class SettingsViewModelTest {
         }
 
     @Test
+    fun turningOnRotateWithPhoneSavesItAndIsReported() =
+        runTest {
+            val settings = FakeSettingsRepository()
+            val viewModel = viewModel(settings)
+
+            viewModel.setRotateWithPhone(true)
+            advanceUntilIdle()
+
+            assertTrue(settings.appearance.first().rotateWithPhone)
+            assertTrue(viewModel.ready().rotateWithPhone)
+        }
+
+    @Test
     fun reportsWhetherTheChatSidesAreSwapped() =
         runTest {
             assertTrue(viewModel(FakeSettingsRepository(sidesSwapped = true)).ready().sidesSwapped)
