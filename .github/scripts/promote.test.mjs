@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { generateKeyPairSync, createVerify } from "node:crypto";
 import { test } from "node:test";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { mergeNotes, planPromotion, playNotes, releaseToProduction, serviceAccountAssertion, versionCode } from "./promote.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
@@ -108,4 +113,28 @@ test("a Play error stops before committing", async () => {
   });
 
   await assert.rejects(releaseToProduction({ account, code: 1, text: "• A", fetchImpl }), /tracks\/production returned 403/);
+});
+
+function runPlan(playEnabled) {
+  const dir = mkdtempSync(join(tmpdir(), "promote-"));
+  const change = "x".repeat(600);
+  const release = { tag_name: "v1.0.0", draft: false, prerelease: true, body: `- ${change}`, assets: [{ name: "deaftly.apk" }] };
+  const [releases, notes] = [join(dir, "releases.json"), join(dir, "notes.md")];
+  writeFileSync(releases, JSON.stringify([release]));
+  const script = fileURLToPath(new URL("./promote.mjs", import.meta.url));
+  const env = { ...process.env, NOTES_FILE: notes, PLAY_PRODUCTION_ENABLED: playEnabled };
+  const run = spawnSync(process.execPath, [script, "plan", "v1.0.0", releases], { env, encoding: "utf8" });
+  return { run, notes, change };
+}
+
+test("notes too long for Play are published in full when Play is skipped", () => {
+  const { run, notes, change } = runPlan("");
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(readFileSync(notes, "utf8"), `- ${change}\n`);
+});
+
+test("notes too long for Play stop the run when it releases to Play", () => {
+  const { run } = runPlan("true");
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /Play allows 500/);
 });
