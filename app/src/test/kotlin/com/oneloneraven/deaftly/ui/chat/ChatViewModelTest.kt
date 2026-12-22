@@ -369,7 +369,7 @@ class ChatViewModelTest {
         }
 
     @Test
-    fun theTextSizeStartsMediumAndCyclesThroughFourSizesAndBack() =
+    fun theTextSizeStartsMediumAndCanBeSetToAnySize() =
         runTest {
             val viewModel = viewModel()
             collect(viewModel)
@@ -377,14 +377,10 @@ class ChatViewModelTest {
             fun size() = assertIs<ChatUiState.Ready>(viewModel.state.value).textSize
 
             assertEquals(ChatTextSize.Medium, size())
-            viewModel.display.cycleTextSize()
-            assertEquals(ChatTextSize.Large, size())
-            viewModel.display.cycleTextSize()
-            assertEquals(ChatTextSize.ExtraLarge, size())
-            viewModel.display.cycleTextSize()
-            assertEquals(ChatTextSize.Small, size())
-            viewModel.display.cycleTextSize()
-            assertEquals(ChatTextSize.Medium, size())
+            ChatTextSize.entries.forEach {
+                viewModel.display.setTextSize(it)
+                assertEquals(it, size())
+            }
         }
 
     @Test
@@ -393,7 +389,7 @@ class ChatViewModelTest {
             val settings = FakeSettingsRepository()
             val first = viewModel(settings)
             collect(first)
-            first.display.cycleTextSize()
+            first.display.setTextSize(ChatTextSize.Large)
             first.display.switchSides()
 
             val next = viewModel(settings)
@@ -442,7 +438,7 @@ class ChatViewModelTest {
             first.send()
             first.selectTurn(ParticipantId.B)
             first.type("typing")
-            first.display.cycleTextSize()
+            first.display.setTextSize(ChatTextSize.Large)
 
             val restored = viewModel(settings, savedState)
             collect(restored)

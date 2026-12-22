@@ -15,8 +15,8 @@ class ChatDisplay(
 
     val sidesSwapped: Flow<Boolean> = settings.chatSidesSwapped
 
-    fun cycleTextSize() {
-        scope.launch { settings.setChatTextSize(settings.chatTextSize.first().next()) }
+    fun setTextSize(size: ChatTextSize) {
+        scope.launch { settings.setChatTextSize(size) }
     }
 
     fun switchSides() {

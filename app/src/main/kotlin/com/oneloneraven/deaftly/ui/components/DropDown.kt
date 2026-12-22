@@ -90,7 +90,7 @@ fun DropDown(
 }
 
 @Composable
-private fun MenuIcon(
+internal fun MenuIcon(
     icon: ImageVector,
     modifier: Modifier = Modifier,
 ) {

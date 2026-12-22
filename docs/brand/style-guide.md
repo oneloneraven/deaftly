@@ -276,6 +276,8 @@ The thing the actions apply to is shown above them as a summary of its card (`Ca
 
 Choosing one of a few short options, or of a list that can grow, is a read-only field that opens a menu (`DropDown.kt`). The current choice has a tick. Drop-downs are full width, one above the other, at every text size.
 
+Where there's no room for a field, as in Side by side's header, a button opens the same menu (`TextSizeMenu.kt`): `surface`, a 1 dp `line` border and `controlSmall` corners. When the choice is a size, each option is shown at that size.
+
 A category (`CategoryPicker.kt`) ends with **Create new…**, which has a plus and shows a field for the new name under the drop-down.
 
 ## Radio lists

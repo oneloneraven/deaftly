@@ -85,7 +85,7 @@ private fun ChatContent(
         ChatHeaderActions(
             onEnd = requestEnd,
             onEditParticipants = { editingParticipants = true },
-            onCycleTextSize = viewModel.display::cycleTextSize,
+            onSetTextSize = viewModel.display::setTextSize,
             onSwitchSides = viewModel.display::switchSides,
             exit = if (current.kept) routes.exit else ChatExit.End,
         ),

@@ -226,6 +226,24 @@ class ChatScreenshotTest {
         captureScreenRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
     }
 
+    @OptIn(ExperimentalRoborazziApi::class)
+    private fun textSizeMenu(dark: Boolean) {
+        val saved = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(scriptConversation(turn = ParticipantId.A))))
+        val viewModel =
+            ChatViewModel(
+                FakeSettingsRepository(),
+                saved,
+                store = FakeSavedChatStore(),
+                writeScope = testWriteScope,
+                createSpeechRecogniser = ::silentRecogniser,
+                audio = silentAudio(),
+            )
+        composeRule.setContent { AppTheme(darkTheme = dark) { ChatScreen(viewModel, onEnd = {}, onInsertTemplate = {}) } }
+        composeRule.onNodeWithContentDescription("Change text size").performClick()
+        composeRule.waitForIdle()
+        captureScreenRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
+    }
+
     private fun switchOnly(
         turn: ParticipantId,
         dark: Boolean,
@@ -333,6 +351,16 @@ class ChatScreenshotTest {
 
     @Test
     fun messageMenuSwappedSidesLightTheme() = messageMenu(dark = false, speaker = "Waiter", swapped = true)
+
+    @Test
+    fun textSizeMenuLightTheme() = textSizeMenu(dark = false)
+
+    @Test
+    fun textSizeMenuDarkTheme() = textSizeMenu(dark = true)
+
+    @Test
+    @Config(fontScale = 2f)
+    fun textSizeMenuLargeFontScale() = textSizeMenu(dark = false)
 
     @Test
     fun scriptLightTheme() = script(dark = false)

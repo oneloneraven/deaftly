@@ -22,7 +22,7 @@ Side by side is for a back-and-forth conversation on one device. You pass it bet
 
 - **Bold**, **Italic** and **Highlight** add emphasis.
 - **Insert template** adds one of your [templates](templates.md).
-- **Change text size** switches between small, medium, large and extra large.
+- **Change text size** opens a list to choose from: small, medium, large or extra large. Each is shown at its real size, and the current one has a tick.
 
 ## Voice typing
 

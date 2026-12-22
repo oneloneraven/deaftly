@@ -223,7 +223,7 @@ private fun SidesChatScreen(conversation: Conversation) {
                 voicePermission = null,
                 notice = remember { ChatNotice() },
             ),
-        headerActions = ChatHeaderActions(onEnd = {}, onEditParticipants = {}, onCycleTextSize = {}, onSwitchSides = {}),
+        headerActions = ChatHeaderActions(onEnd = {}, onEditParticipants = {}, onSetTextSize = {}, onSwitchSides = {}),
         messageActions = MessageActions(onQuote = {}, onDelete = {}, onEdit = {}),
         onSelectTurn = {},
     )
