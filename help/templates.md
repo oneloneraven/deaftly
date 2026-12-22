@@ -41,7 +41,7 @@ Open a template's menu (**Pin, edit, delete or set category**) to:
 
 ## Writing your own
 
-Tap **Add new template**. Give it a name, a category and a message.
+Tap **New template**, the page with a plus at the top of Templates. Give it a name, a category and a message.
 
 To add a part that changes, tap **Placeholder**. For each placeholder you choose:
 

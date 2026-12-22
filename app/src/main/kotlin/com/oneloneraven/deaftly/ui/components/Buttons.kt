@@ -123,29 +123,6 @@ fun DeaftlyIconButton(
 }
 
 @Composable
-fun AccentIconButton(
-    icon: ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-) {
-    FilledIconButton(
-        onClick = onClick,
-        modifier = modifier.size(IconButtonSize),
-        enabled = enabled,
-        shape = Deaftly.shapes.controlSmall,
-        colors =
-            IconButtonDefaults.filledIconButtonColors(
-                containerColor = Deaftly.colors.accent,
-                contentColor = Deaftly.colors.onAccent,
-            ),
-    ) {
-        Icon(imageVector = icon, contentDescription = contentDescription)
-    }
-}
-
-@Composable
 private fun RowScope.ButtonContent(
     text: String,
     icon: ImageVector?,
