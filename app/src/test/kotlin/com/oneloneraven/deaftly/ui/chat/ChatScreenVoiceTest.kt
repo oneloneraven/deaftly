@@ -324,7 +324,7 @@ class ChatScreenVoiceTest {
         composeRule.onNodeWithContentDescription("End chat").performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("Keep this chat?").assertIsDisplayed()
+        composeRule.onNodeWithText("Save this chat?").assertIsDisplayed()
         assertEquals(0, ended)
         assertEquals("Tuesday works", conversation().messages.last().plainText)
     }
