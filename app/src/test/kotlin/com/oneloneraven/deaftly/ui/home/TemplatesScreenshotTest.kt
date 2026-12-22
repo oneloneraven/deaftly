@@ -1,12 +1,12 @@
 package com.oneloneraven.deaftly.ui.home
 
 import android.content.Context
-import androidx.compose.ui.test.hasScrollToNodeAction
-import androidx.compose.ui.test.hasText
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -35,7 +35,10 @@ class TemplatesScreenshotTest {
         val viewModel = HomeViewModel(FakeTemplateRepository(templates))
         composeRule.setContent { AppTheme(darkTheme = dark) { TemplatesScreen(viewModel, onNavigate = {}, onClose = {}) } }
         composeRule.waitForIdle()
-        if (scrolledToEnd) composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Add new template"))
+        if (scrolledToEnd) {
+            val list = composeRule.onNode(hasScrollToIndexAction())
+            list.performScrollToIndex(list.fetchSemanticsNode().config[SemanticsProperties.CollectionInfo].rowCount - 1)
+        }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage()
     }

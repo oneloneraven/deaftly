@@ -65,7 +65,6 @@ private val CardMinHeight = 48.dp
 private val NavigationCardMinHeight = 72.dp
 private val NavigationCardIconSize = 28.dp
 private val NavigationCardChevronSize = 20.dp
-private val AddIconSize = 22.sp
 private val PinnedEdge = 8.dp
 private val PinnedIconSize = 18.dp
 
@@ -118,41 +117,6 @@ fun ListCard(
             Text(text = previewText, style = MaterialTheme.typography.bodySmall, color = Deaftly.colors.inkSecondary)
         }
         trailing?.invoke()
-    }
-}
-
-@Composable
-fun AddCard(
-    label: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val shape = Deaftly.shapes.cardSmall
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .heightIn(min = CardMinHeight)
-                .clip(shape)
-                .background(Deaftly.colors.surface, shape)
-                .clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space14),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier =
-                Modifier.size(
-                    with(LocalDensity.current) {
-                        AddIconSize.toDp()
-                    },
-                ),
-            tint = Deaftly.colors.accentStrong,
-        )
-        Text(text = label, style = MaterialTheme.typography.titleMedium, color = Deaftly.colors.accentStrong)
     }
 }
 

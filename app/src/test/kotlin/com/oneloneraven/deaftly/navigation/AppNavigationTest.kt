@@ -308,7 +308,6 @@ class AppNavigationTest {
         openTemplates()
 
         composeRule.onNodeWithText(text(R.string.home_category_all)).assertIsDisplayed()
-        composeRule.onNodeWithText(text(R.string.templates_add_new)).assertDoesNotExist()
     }
 
     @Test
