@@ -4,10 +4,13 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -26,7 +29,11 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
@@ -49,6 +56,9 @@ class ChatScreenTurnSwitchTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
+    private val lifecycle = TestLifecycle()
+    private lateinit var focusManager: FocusManager
+
     private fun show(turn: ParticipantId) {
         val viewModel =
             ChatViewModel(
@@ -59,7 +69,12 @@ class ChatScreenTurnSwitchTest {
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
-        composeRule.setContent { AppTheme { ChatScreen(viewModel, onEnd = {}, onInsertTemplate = {}) } }
+        composeRule.setContent {
+            focusManager = LocalFocusManager.current
+            CompositionLocalProvider(LocalLifecycleOwner provides lifecycle) {
+                AppTheme { ChatScreen(viewModel, onEnd = {}, onInsertTemplate = {}) }
+            }
+        }
         composeRule.waitForIdle()
     }
 
@@ -70,6 +85,19 @@ class ChatScreenTurnSwitchTest {
     private fun switchTo(name: String) {
         composeRule.onNodeWithText(name).performClick()
         composeRule.waitForIdle()
+    }
+
+    @Test
+    fun theFieldIsReadyToTypeAgainWhenTheAppComesBack() {
+        show(ParticipantId.A)
+        composeRule.runOnIdle {
+            focusManager.clearFocus()
+            lifecycle.registry.currentState = Lifecycle.State.STARTED
+        }
+
+        composeRule.runOnIdle { lifecycle.registry.currentState = Lifecycle.State.RESUMED }
+
+        field("Sam").assertIsFocused()
     }
 
     @Test
@@ -173,4 +201,9 @@ class ChatScreenTurnSwitchTest {
     private companion object {
         const val LIST = "list"
     }
+}
+
+private class TestLifecycle : LifecycleOwner {
+    val registry = LifecycleRegistry(this).apply { currentState = Lifecycle.State.RESUMED }
+    override val lifecycle: Lifecycle get() = registry
 }
