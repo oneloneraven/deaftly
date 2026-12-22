@@ -253,7 +253,7 @@ private fun optionsActions(
     )
 }
 
-private fun toPreviewPart(part: RenderedPart): PreviewPart =
+internal fun toPreviewPart(part: RenderedPart): PreviewPart =
     when (part) {
         is RenderedPart.Text -> PreviewPart.Plain(part.text)
         is RenderedPart.Value -> PreviewPart.Plain(part.text)

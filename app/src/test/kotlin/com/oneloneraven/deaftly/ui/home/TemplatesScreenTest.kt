@@ -204,19 +204,25 @@ class TemplatesScreenTest {
         composeRule.waitForIdle()
     }
 
+    private fun openCategories() {
+        composeRule.onNodeWithContentDescription("Category").performClick()
+        composeRule.waitForIdle()
+    }
+
     @Test
     fun longPressOpensTheOptionsSheetForACard() {
         longClick("Explain I'm deaf")
 
-        composeRule.onNodeWithText("Pin").assertExists()
+        composeRule.onNodeWithContentDescription("Pin").assertExists()
         composeRule.onNodeWithText("Category").assertExists()
-        composeRule.onNodeWithText("New category\u2026").assertExists()
+        composeRule.onNodeWithContentDescription("Category").assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test
     fun theSheetMarksTheCurrentCategory() {
         longClick("Explain I'm deaf")
+        openCategories()
 
         composeRule
             .onAllNodesWithText("Everyday")
@@ -228,19 +234,19 @@ class TemplatesScreenTest {
     @Test
     fun pinningFromTheSheetPersistsAndAddsATile() {
         longClick("Explain I'm deaf")
-        composeRule.onNodeWithText("Pin").performClick()
+        composeRule.onNodeWithContentDescription("Pin").performClick()
         composeRule.waitForIdle()
 
         assertTrue(templateInRepository("explain-deaf").pinned)
         assertEquals(1, count("Explain I'm deaf"))
         assertTrue(top("Explain I'm deaf") < top("Templates"))
-        composeRule.onNodeWithText("Pin").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Pin").assertDoesNotExist()
     }
 
     @Test
     fun unpinningFromAPinnedTileRemovesItFromTheTiles() {
         longClick("Check in")
-        composeRule.onNodeWithText("Unpin").performClick()
+        composeRule.onNodeWithContentDescription("Unpin").performClick()
         composeRule.waitForIdle()
 
         assertFalse(templateInRepository("check-in").pinned)
@@ -251,6 +257,7 @@ class TemplatesScreenTest {
     @Test
     fun choosingAnExistingCategoryPersists() {
         longClick("Explain I'm deaf")
+        openCategories()
         composeRule
             .onAllNodesWithText("Health")
             .filter(isSelectable())
@@ -264,7 +271,8 @@ class TemplatesScreenTest {
     @Test
     fun aNewCategoryCanBeTypedAndSaved() {
         longClick("Explain I'm deaf")
-        composeRule.onNodeWithText("New category\u2026").performClick()
+        openCategories()
+        composeRule.onNodeWithText("Create new\u2026").performClick()
         composeRule.onAllNodes(hasSetTextAction()).onLast().performTextInput("Travel")
         composeRule.onNodeWithText("Save category").performClick()
         composeRule.waitForIdle()
@@ -276,7 +284,8 @@ class TemplatesScreenTest {
     @Test
     fun saveCategoryIsDisabledUntilANameIsTyped() {
         longClick("Explain I'm deaf")
-        composeRule.onNodeWithText("New category\u2026").performClick()
+        openCategories()
+        composeRule.onNodeWithText("Create new\u2026").performClick()
 
         composeRule.onNodeWithText("Save category").assertIsNotEnabled()
     }
@@ -295,17 +304,17 @@ class TemplatesScreenTest {
     fun theSheetOffersEditWhichOpensTheEditor() {
         longClick("Explain I'm deaf")
 
-        composeRule.onNodeWithText("Edit template").performClick()
+        composeRule.onNodeWithContentDescription("Edit template").performClick()
 
         assertEquals(listOf<Route>(Route.Editor("explain-deaf")), navigated)
-        composeRule.onNodeWithText("Edit template").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Edit template").assertDoesNotExist()
     }
 
     @Test
     fun theSheetOffersDeleteWhichAsksFirstAndThenRemovesTheTemplate() {
         longClick("Explain I'm deaf")
 
-        composeRule.onNodeWithText("Delete template").performClick()
+        composeRule.onNodeWithContentDescription("Delete template").performClick()
         composeRule.onNodeWithText("Delete this template?").assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
         assertTrue(repository.snapshot.any { it.id == "explain-deaf" })
@@ -320,7 +329,7 @@ class TemplatesScreenTest {
     @Test
     fun cancellingTheDeleteConfirmationKeepsTheTemplate() {
         longClick("Explain I'm deaf")
-        composeRule.onNodeWithText("Delete template").performClick()
+        composeRule.onNodeWithContentDescription("Delete template").performClick()
 
         composeRule.onNodeWithText("Cancel").performClick()
 

@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -38,17 +39,31 @@ class TemplateOptionsScreenshotTest {
     @get:Rule
     val testName = TestName()
 
-    private val template =
+    private val unpinned =
         HomeTemplate("t", "Explain I'm deaf", "Everyday", pinned = false, preview = listOf(RenderedPart.Text("I'm deaf.")))
+    private val pinned =
+        HomeTemplate(
+            id = "o",
+            title = "Order food",
+            category = "Food & drink",
+            pinned = true,
+            preview =
+                listOf(
+                    RenderedPart.Text("Hi! I'm deaf. Could I have "),
+                    RenderedPart.Unfilled("item", "Menu item"),
+                    RenderedPart.Text(" please? If you have a question, please type it here."),
+                ),
+        )
     private val categories = listOf("Everyday", "Food & drink", "Health", "Travel")
 
     @Composable
-    private fun Sheet() {
+    private fun Sheet(template: HomeTemplate) {
         Surface(color = Deaftly.colors.surface, shape = Deaftly.shapes.sheet) {
             Column {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SheetHandle() }
-                SheetBody(template.title) {
-                    TemplateOptionsContent(template, categories, TemplateOptionActions({}, {}, {}, {}))
+                SheetBody("Template") {
+                    val moveUp = {}.takeIf { template.pinned }
+                    TemplateOptionsContent(template, categories, TemplateOptionActions({}, {}, {}, {}, onMoveUp = moveUp))
                 }
             }
         }
@@ -56,10 +71,12 @@ class TemplateOptionsScreenshotTest {
 
     private fun capture(
         dark: Boolean,
+        template: HomeTemplate = pinned,
         beforeCapture: () -> Unit = {},
     ) {
-        composeRule.setContent { AppTheme(darkTheme = dark) { Sheet() } }
+        composeRule.setContent { AppTheme(darkTheme = dark) { Sheet(template) } }
         beforeCapture()
+        composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
     }
 
@@ -74,5 +91,23 @@ class TemplateOptionsScreenshotTest {
     fun largeFontScale() = capture(dark = false)
 
     @Test
-    fun newCategoryField() = capture(dark = false) { composeRule.onNodeWithText("New category…").performClick() }
+    @Config(fontScale = 1.3f)
+    fun fontScale130() = capture(dark = false)
+
+    @Test
+    @Config(fontScale = 1.5f)
+    fun fontScale150() = capture(dark = false)
+
+    @Test
+    fun unpinnedTemplate() = capture(dark = false, template = unpinned)
+
+    @Test
+    fun categoryMenu() = capture(dark = false) { composeRule.onNodeWithContentDescription("Category").performClick() }
+
+    @Test
+    fun newCategoryField() =
+        capture(dark = false) {
+            composeRule.onNodeWithContentDescription("Category").performClick()
+            composeRule.onNodeWithText("Create new…").performClick()
+        }
 }

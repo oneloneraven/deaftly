@@ -4,10 +4,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -88,12 +90,12 @@ class TemplatesPinnedTest {
         composeRule.onAllNodesWithText("Order food")[0].performTouchInput { longClick() }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("Move down").assertDoesNotExist()
-        composeRule.onNodeWithText("Move up").performClick()
+        composeRule.onNodeWithContentDescription("Move down").assertIsNotEnabled()
+        composeRule.onNodeWithContentDescription("Move up").performClick()
         composeRule.waitForIdle()
 
         assertEquals(listOf("Order food", "Check in"), pinnedTitles())
-        composeRule.onNodeWithText("Move up").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Move up").assertDoesNotExist()
     }
 
     @Test
@@ -101,8 +103,8 @@ class TemplatesPinnedTest {
         composeRule.onAllNodesWithText("Explain I'm deaf")[0].performTouchInput { longClick() }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("Move up").assertDoesNotExist()
-        composeRule.onNodeWithText("Move down").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Move up").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Move down").assertDoesNotExist()
     }
 
     @Test

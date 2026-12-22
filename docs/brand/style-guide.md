@@ -259,6 +259,22 @@ The text keeps the card's standard 16 dp padding, so previews line up with unpin
 
 Where pinned templates can be reordered, each card has a drag handle at its trailing edge: six `inkMuted` dots in a 2 by 3 grid, in a 48 dp touch target that runs into the card's 16 dp end padding to the trailing edge. Pressing and dragging the handle moves the card, which lifts with an 8 dp shadow while it's held. TalkBack users reorder with the card's **Move up** and **Move down** actions instead, so the handle has no label of its own.
 
+## Action tiles
+
+Where a sheet offers several actions on one thing, they sit in a row of tiles rather than a stack of full-width buttons (`ActionTiles.kt`). Template options is the reference.
+
+- Each tile is a 24 dp icon above a one-word `labelSmall` label, on `accentSoft` in `ink`, with `controlSmall` corners, at least 64 dp tall and 8 dp apart. Tiles share the width equally.
+- A tile always shows its label. TalkBack reads the full action, such as "Move up" for **Up**.
+- When the longest label no longer fits, as at large text sizes, the tiles wrap to three a row.
+- An action that can't be used right now is dimmed in place, so the others don't move. One that never applies, such as **Up** on an unpinned template, is left out.
+- A destructive action comes last, in `onErrorContainer` on `errorContainer`.
+
+The thing the actions apply to is shown above them as a summary of its card (`CardSummary` in `Cards.kt`), on `ground` with one line of its preview, not as a heading.
+
+## Drop-downs
+
+Choosing one of a list that can grow, such as a category, is a read-only field that opens a menu (`CategoryPicker.kt`). The current choice has a tick. **Create new…** comes last, with a plus, and shows a field for the new name under the drop-down.
+
 ## Info popups
 
 A hub card's help tab opens an info popup (`HubHelpDialog.kt`), laid out like the card it explains:
