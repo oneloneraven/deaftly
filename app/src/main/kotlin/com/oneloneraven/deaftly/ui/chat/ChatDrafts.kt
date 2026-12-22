@@ -67,10 +67,10 @@ class ChatDrafts(
 
     fun restore(
         owner: ParticipantId,
-        text: String,
+        content: FormattedText,
     ) {
-        if (text.isBlank()) return
-        drafts.update { it + (owner to Draft(Composition(FormattedText(text)))) }
+        if (content.isBlank) return
+        drafts.update { it + (owner to Draft(Composition(content))) }
         persist(owner)
     }
 

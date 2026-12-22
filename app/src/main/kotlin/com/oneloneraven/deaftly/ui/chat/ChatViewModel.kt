@@ -5,9 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
-import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
@@ -35,8 +35,8 @@ private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val CONVERSATION_KEY = "conversation"
 
 data class ChatOpening(
-    val messages: List<String> = emptyList(),
-    val draft: String = "",
+    val messages: List<FormattedText> = emptyList(),
+    val draft: FormattedText = FormattedText(),
     val savedChatId: String? = null,
     val heard: List<Heard> = emptyList(),
 )
@@ -225,18 +225,18 @@ class ChatViewModel(
     }
 }
 
-private suspend fun SettingsRepository.startingProfile(): ChatProfile = chatProfile.first().withChatName(personalNames.first())
+internal suspend fun SettingsRepository.startingProfile(): ChatProfile = chatProfile.first().withChatName(personalNames.first())
 
 private fun opened(
     opening: ChatOpening,
     conversation: Conversation,
 ): Conversation {
-    val sent = opening.messages.map { it.trim() }.filter { it.isNotEmpty() }
+    val sent = opening.messages.map { it.trimmed() }.filterNot { it.isBlank }
     val heard = opening.heard.filter { it.text.isNotBlank() }
     return if (sent.isEmpty() && heard.isEmpty()) {
         conversation
     } else {
-        val withSent = sent.fold(conversation) { chat, text -> chat.append(RichText.spans(text)) }
+        val withSent = sent.fold(conversation) { chat, text -> chat.append(text.spans) }
         heard.fold(withSent.withTurn(ParticipantId.B)) { chat, said -> chat.appendVoiceTyped(said.text, said.marks) }
     }
 }

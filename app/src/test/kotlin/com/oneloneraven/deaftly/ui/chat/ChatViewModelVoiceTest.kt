@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.ui.chat
 import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
@@ -52,7 +53,7 @@ class ChatViewModelVoiceTest {
             ChatViewModel(
                 settings,
                 SavedStateHandle(),
-                ChatOpening(listOfNotNull(firstMessage)),
+                ChatOpening(listOfNotNull(firstMessage).map { FormattedText(it) }),
                 ChatInsertions(),
                 store,
                 CoroutineScope(UnconfinedTestDispatcher()),

@@ -33,8 +33,8 @@ sealed interface Route : NavKey {
 
     @Serializable
     data class Chat(
-        val messages: List<String> = emptyList(),
-        val draft: String = "",
+        val messages: List<StyledText> = emptyList(),
+        val draft: StyledText = StyledText(),
         val savedChatId: String? = null,
         val heard: List<HeardLine> = emptyList(),
     ) : Route

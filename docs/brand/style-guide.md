@@ -125,6 +125,10 @@ Show offers three high-contrast schemes. The user cycles them on the Show screen
 
 Each person in a side by side chat picks a colour. Their name sits on a solid label in that colour, flush with the screen edge on their side, at the start of each run of their messages, so the conversation reads like a script.
 
+Face to face uses the same message box and bar as Side by side, in the user's own chat colour. It leaves out the name label, because only one person types there. The line beside the text they're typing, on the other person's half, uses the same colour.
+
+Wherever a screen leads into Side by side, it uses the same plain button, `ContinueSideBySide`: the Side by side icon and "Continue side by side". On Show it takes the text colour of the chosen Show colours.
+
 Each colour has one fill per theme, used everywhere that colour appears, so a person's colour looks the same across the screen. Every fill meets 3:1 against the ground, surface and sunken colours in its theme, and the text on it meets 4.5:1.
 
 | Colour | Light fill | Text on it | Dark fill | Text on it |

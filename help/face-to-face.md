@@ -15,8 +15,14 @@ The keyboard faces you. The text you type faces away from you, upside down from 
 2. Hold your device so the top half faces the other person. It starts with: "Hello. I'm deaf, so I'm typing to you. Read along here."
 3. Type your message. They see it as you type.
 
+The bar under your message works as it does in [Side by side](side-by-side.md):
+
+- **Bold**, **Italic** and **Highlight** add emphasis, and the other person sees it too.
+- **Insert template** adds one of your [templates](templates.md).
+- **Send** finishes the message and starts a new one.
+
 ## When they want to reply
 
-Tap **Continue side by side** and pass it to them. See [Side by side](side-by-side.md).
+Tap **Continue side by side** and pass it to them. Your messages, and anything you haven't sent, come with you. See [Side by side](side-by-side.md).
 
 To finish, tap **End face to face**.
