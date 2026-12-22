@@ -4,18 +4,13 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,19 +19,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.ui.components.CategoryField
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.PageTitle
+import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
-
-private val SaveHeight = 48.dp
 
 private enum class EditorDialog { Discard, Delete, Restore }
 
@@ -126,7 +118,6 @@ fun EditorContent(
                                 EditorDialog.Delete
                         })
                     }
-                    SaveButton(actions.onSave)
                 },
             )
             Column(
@@ -143,6 +134,20 @@ fun EditorContent(
                 EditorFields(state, actions)
                 EditorLinks(state, actions, onAsk = { dialog = it })
             }
+            PrimaryButton(
+                text = stringResource(R.string.editor_save),
+                onClick = actions.onSave,
+                enabled = state.dirty,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = Deaftly.spacing.space20,
+                            top = Deaftly.spacing.space14,
+                            end = Deaftly.spacing.space20,
+                            bottom = Deaftly.spacing.space24,
+                        ),
+            )
         }
     }
     if (state.draft.selected != null) PlaceholderSheet(state.draft, state.names, actions.onEdit)
@@ -198,23 +203,6 @@ private fun EditorLinks(
     }
     if (!state.isNew) {
         LinkButton(stringResource(R.string.editor_copy), onClick = actions.onMakeCopy)
-    }
-}
-
-@Composable
-private fun SaveButton(onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.heightIn(min = SaveHeight),
-        shape = Deaftly.shapes.pill,
-        contentPadding =
-            PaddingValues(
-                horizontal = Deaftly.spacing.space16,
-                vertical = ButtonDefaults.ContentPadding.calculateTopPadding(),
-            ),
-        colors = ButtonDefaults.buttonColors(containerColor = Deaftly.colors.ink, contentColor = Deaftly.colors.ground),
-    ) {
-        Text(stringResource(R.string.editor_save), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold))
     }
 }
 

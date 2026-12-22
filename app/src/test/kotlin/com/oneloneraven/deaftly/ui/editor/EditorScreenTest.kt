@@ -5,6 +5,7 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
@@ -112,7 +113,7 @@ class EditorScreenTest {
         dropDown("Category").assert(hasText("Everyday"))
         composeRule.onNodeWithText("Message").assertExists()
         composeRule.onNodeWithText("Placeholder").assertExists()
-        composeRule.onNodeWithText("Save").assertExists()
+        composeRule.onNodeWithText("Save template").assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -127,6 +128,18 @@ class EditorScreenTest {
         composeRule.onNodeWithText("Restore the original template").assertDoesNotExist()
         composeRule.onNodeWithText("Placeholders").assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun savingIsOnlyPossibleWhileThereAreChanges() {
+        show("my-note")
+        val save = composeRule.onNodeWithText("Save template")
+
+        save.assertIsNotEnabled()
+        field("Template name").replaceText("My other note")
+        save.assertIsEnabled()
+        field("Template name").replaceText("My note")
+        save.assertIsNotEnabled()
     }
 
     @Test
@@ -146,7 +159,7 @@ class EditorScreenTest {
         choose("Category", "Create new…")
         field("Category name").performTextInput("Social")
         composeRule.onRoot().tryPerformAccessibilityChecks()
-        composeRule.onNodeWithText("Save").performClick()
+        composeRule.onNodeWithText("Save template").performClick()
         composeRule.waitForIdle()
 
         assertEquals("Social", repository.snapshot.first { it.id == "my-note" }.category)
@@ -157,7 +170,7 @@ class EditorScreenTest {
         show("my-note")
 
         choose("Category", "Create new…")
-        composeRule.onNodeWithText("Save").performClick()
+        composeRule.onNodeWithText("Save template").performClick()
 
         composeRule.onNodeWithText("Choose or type a category").assertExists()
         assertTrue(exits.isEmpty())
@@ -178,7 +191,7 @@ class EditorScreenTest {
         composeRule.onNodeWithText("Done").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Type it").assertExists()
-        composeRule.onNodeWithText("Save").performClick()
+        composeRule.onNodeWithText("Save template").performClick()
         composeRule.waitForIdle()
 
         assertEquals(listOf<EditorExit>(EditorExit.Saved), exits)
@@ -213,8 +226,9 @@ class EditorScreenTest {
     @Test
     fun savingWithoutANameOrMessageShowsErrorsAndStays() {
         show(null)
+        choose("Category", "Food & drink")
 
-        composeRule.onNodeWithText("Save").performClick()
+        composeRule.onNodeWithText("Save template").performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Give the template a name").assertExists()

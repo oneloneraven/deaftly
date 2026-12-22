@@ -236,6 +236,7 @@ On Settings pages, `Section` (`SettingsRows.kt`) applies the 12 dp gaps, and the
 
 - **Every group has a section heading,** flush with the content. Only the hub indents its headings, by 4 dp, to balance its cards' corners.
 - **A page's title is its first item,** not in the top bar, which keeps only its buttons. Templates has no page title: it's the first step of choosing, filling in and showing a template, and its search box already says what the screen is.
+- **A page's main action** is a full-width `PrimaryButton` fixed at the bottom, which stays above the keyboard. It's disabled while there's nothing to act on: **Save template** needs a change to save.
 - **A hint about a group** sits under the group's heading. **A tip that isn't about one control** sits at the end of the group it relates to and starts with a bold "Hint:".
 - **A checkbox's helper text** sits inside its row, under the label, in `bodySmall`. The checkbox lines up with the label's first line, and the whole row is one touch target, read by TalkBack as one item (`CheckRow` in `SettingsRows.kt`).
 

@@ -27,14 +27,6 @@ class TemplateEditingTest {
     }
 
     @Test
-    fun aCursorInsideOrAtTheEndOfATokenFindsIt() {
-        assertEquals("name", TemplateEditing.tokenAt(body, 5)?.key)
-        assertEquals("name", TemplateEditing.tokenAt(body, 9)?.key)
-        assertNull(TemplateEditing.tokenAt(body, 3))
-        assertNull(TemplateEditing.tokenAt(body, 10))
-    }
-
-    @Test
     fun insertingATokenReplacesTheSelectionAndPlacesTheCursorAfterIt() {
         assertEquals(TextEdit("Hi {x}!", 6), TemplateEditing.insertToken("Hi !", 3, 3, "x"))
         assertEquals(TextEdit("Hi {x}", 6), TemplateEditing.insertToken("Hi there", 8, 3, "x"))

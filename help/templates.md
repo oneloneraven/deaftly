@@ -60,7 +60,7 @@ To add a part that changes each time, tap where you want it in the message, then
 
 Your placeholders are listed under the message. To change one, tap it in the list or in the message. To remove it, tap the bin.
 
-Tap **Save** when you've finished.
+Tap **Save template** when you've finished.
 
 ## Changing or removing a built-in template
 

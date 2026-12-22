@@ -119,8 +119,10 @@ class EditorScreenshotTest {
 
     @Test
     fun validationErrorsLightTheme() =
-        screen(null, dark = false) {
-            composeRule.onNodeWithText("Save").performClick()
+        screen(null, dark = false) { viewModel ->
+            viewModel.edit { it.copy(category = "") }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithText("Save template").performClick()
         }
 
     @Test
