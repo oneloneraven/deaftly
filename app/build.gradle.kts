@@ -1,4 +1,5 @@
 import com.android.build.api.artifact.SingleArtifact
+import com.oneloneraven.deaftly.devicetests.registerDeviceTestLibraries
 import com.oneloneraven.deaftly.guard.VerifyReleaseManifestTask
 import com.oneloneraven.deaftly.help.CopyHelpTask
 import com.oneloneraven.deaftly.licences.UpdateLicencesPageTask
@@ -421,8 +422,10 @@ registerCapture(
     "$websitePackage.PlayScreenshotTest",
 )
 
+val downloadDeviceTestLibraries = registerDeviceTestLibraries("debugAndroidTest")
+
 tasks.named("check") {
-    dependsOn("verifyRoborazziDebug", "assembleRelease")
+    dependsOn("verifyRoborazziDebug", "assembleRelease", downloadDeviceTestLibraries)
 }
 
 tasks
