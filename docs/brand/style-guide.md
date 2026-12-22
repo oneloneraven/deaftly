@@ -180,7 +180,7 @@ Each kind of title has one style, so people can tell what level they're reading:
 
 Two sizes sit outside the scale, because they're shown to someone else:
 - **Show text:** Atkinson 500, Small 36, Medium 46 or Large 56 sp, chosen with the volume keys. Each size is capped at 1.5 times itself at large system font sizes, and long words hyphenate.
-- **Chat messages:** Atkinson, Small 18, Medium 20 or Large 22 sp, chosen in the chat.
+- **Chat messages:** Atkinson, Small 16, Medium 20, Large 26 or Extra large 32 sp, chosen in the chat.
 
 ### Website
 

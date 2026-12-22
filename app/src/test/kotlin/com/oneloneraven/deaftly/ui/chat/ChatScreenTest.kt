@@ -478,6 +478,7 @@ class ChatScreenTest {
 
         button().assert(hasState("Medium")).performClick()
         button().assert(hasState("Large")).performClick()
+        button().assert(hasState("Extra large")).performClick()
         button().assert(hasState("Small")).performClick()
         button().assert(hasState("Medium"))
     }

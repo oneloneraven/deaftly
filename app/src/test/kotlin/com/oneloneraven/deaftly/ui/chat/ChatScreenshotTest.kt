@@ -390,6 +390,16 @@ class ChatScreenshotTest {
     fun scriptLargeTextLargeFontScale() = script(dark = false, size = ChatTextSize.Large)
 
     @Test
+    fun scriptExtraLargeTextLightTheme() = script(dark = false, size = ChatTextSize.ExtraLarge)
+
+    @Test
+    fun scriptExtraLargeTextDarkTheme() = script(dark = true, size = ChatTextSize.ExtraLarge)
+
+    @Test
+    @Config(fontScale = 2f)
+    fun scriptExtraLargeTextLargeFontScale() = script(dark = false, size = ChatTextSize.ExtraLarge)
+
+    @Test
     fun switchTurnOnRightLightTheme() = switchOnly(ParticipantId.A, dark = false)
 
     @Test

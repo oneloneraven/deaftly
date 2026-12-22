@@ -287,6 +287,7 @@
     <string name="chat_text_size_small">Small</string>
     <string name="chat_text_size_medium">Medium</string>
     <string name="chat_text_size_large">Large</string>
+    <string name="chat_text_size_extra_large">Extra large</string>
     <string name="chat_message_from">%1$s: %2$s</string>
     <string name="dedede_breach">DEDEDE\nCONTAINMENT BREACH</string>
     <string name="dedede_critical_mass">APPROACHING\nCRITICAL MASS</string>

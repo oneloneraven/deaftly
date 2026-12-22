@@ -65,6 +65,9 @@ class TranscribeScreenshotTest {
     fun largeTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.Large))
 
     @Test
+    fun extraLargeTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.ExtraLarge))
+
+    @Test
     fun smallTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.Small))
 
     @Test
