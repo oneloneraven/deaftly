@@ -10,7 +10,7 @@ import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-private val RelativeLink = Regex("""\]\(([^)#]+\.md)(?:#[^)]*)?\)""")
+private val RelativeLink = Regex("""\]\(([^)#:]+\.md)(?:#[^)]*)?\)""")
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

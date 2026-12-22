@@ -18,6 +18,9 @@ which their plans and results must meet: [research spikes](spikes/README.md).
    and dark themes, at desktop and phone widths.
 5. **Screened.** Any new dependency or vendor has been checked and recorded
    (ADR-0002 (in the vault)).
+   Anything the app ships is listed with its licence in
+   `licences/components.txt`, and `./gradlew updateLicencesPage` has rebuilt
+   the Licences help page.
 6. **Documented.** Docs and ADRs are updated where behaviour or a decision
    changed, and the diff adds no narrative comments.
 7. **Website.** When a change renames a feature, changes what a feature does,

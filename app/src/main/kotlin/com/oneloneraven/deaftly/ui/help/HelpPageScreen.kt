@@ -1,12 +1,10 @@
 package com.oneloneraven.deaftly.ui.help
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -15,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import com.mikepenz.markdown.compose.LazyMarkdownSuccess
 import com.mikepenz.markdown.m3.Markdown
 import com.mikepenz.markdown.m3.markdownColor
 import com.mikepenz.markdown.m3.markdownTypography
@@ -58,11 +57,15 @@ fun HelpPageScreen(
                                 h6 = MaterialTheme.typography.titleSmall,
                             ),
                         padding = markdownPadding(block = Deaftly.spacing.space8),
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .verticalScroll(rememberScrollState())
-                                .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+                        modifier = Modifier.fillMaxWidth(),
+                        success = { state, components, modifier ->
+                            LazyMarkdownSuccess(
+                                state,
+                                components,
+                                modifier,
+                                contentPadding = PaddingValues(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+                            )
+                        },
                     )
                 }
             }

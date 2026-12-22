@@ -1,8 +1,11 @@
 import com.android.build.api.artifact.SingleArtifact
 import com.oneloneraven.deaftly.guard.VerifyReleaseManifestTask
 import com.oneloneraven.deaftly.help.CopyHelpTask
+import com.oneloneraven.deaftly.licences.UpdateLicencesPageTask
+import com.oneloneraven.deaftly.licences.VerifyLicencesTask
 import com.oneloneraven.deaftly.nativelibs.FetchArchiveTask
 import com.oneloneraven.deaftly.wordlist.BuildWordListsTask
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
 plugins {
     alias(libs.plugins.android.application)
@@ -310,11 +313,26 @@ roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }
 
+val licenceListFile = rootProject.layout.projectDirectory.file("licences/components.txt")
+val licenceTexts = fileTree(rootProject.layout.projectDirectory.dir("licences/texts"))
+val ownLicenceFile = rootProject.layout.projectDirectory.file("LICENSE.md")
+val licencesPageFile = rootProject.layout.projectDirectory.file("help/licences.md")
+
+val updateLicencesPage =
+    tasks.register<UpdateLicencesPageTask>("updateLicencesPage") {
+        description = "Rebuilds the Licences help page from the licences folder."
+        licenceList.set(licenceListFile)
+        texts.from(licenceTexts)
+        ownLicence.set(ownLicenceFile)
+        page.set(licencesPageFile)
+    }
+
 androidComponents {
     onVariants { variant ->
         val copyHelp =
             tasks.register<CopyHelpTask>("copy${variant.name.replaceFirstChar { it.uppercase() }}HelpPages") {
                 pages.from(fileTree(rootProject.layout.projectDirectory.dir("help")) { include("*.md") })
+                mustRunAfter(updateLicencesPage)
             }
         variant.sources.assets?.addGeneratedSourceDirectory(copyHelp, CopyHelpTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(fetchSpeechModel, FetchArchiveTask::outputDir)
@@ -347,7 +365,21 @@ androidComponents {
                 permissionAllowlist.set(rootProject.layout.projectDirectory.file("config/permissions-allowlist.txt"))
                 report.set(layout.buildDirectory.file("reports/verifyReleaseManifest/result.txt"))
             }
-        tasks.named("check") { dependsOn(verify) }
+        val verifyLicences =
+            tasks.register<VerifyLicencesTask>("verifyLicences") {
+                shippedModules.set(
+                    variant.runtimeConfiguration.incoming.artifacts.resolvedArtifacts.map { artifacts ->
+                        artifacts.mapNotNull { (it.id.componentIdentifier as? ModuleComponentIdentifier)?.run { "$group:$module" } }.toSet()
+                    },
+                )
+                licenceList.set(licenceListFile)
+                texts.from(licenceTexts)
+                ownLicence.set(ownLicenceFile)
+                page.set(licencesPageFile)
+                mustRunAfter(updateLicencesPage)
+                report.set(layout.buildDirectory.file("reports/verifyLicences/result.txt"))
+            }
+        tasks.named("check") { dependsOn(verify, verifyLicences) }
     }
 }
 
