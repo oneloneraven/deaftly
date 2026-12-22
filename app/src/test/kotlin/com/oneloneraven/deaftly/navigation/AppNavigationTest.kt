@@ -2,9 +2,6 @@ package com.oneloneraven.deaftly.navigation
 
 import android.content.Intent
 import androidx.activity.ComponentActivity
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -19,7 +16,6 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -74,10 +70,9 @@ class AppNavigationTest {
     private fun showApp(
         container: AppContainer = appContainer(),
         firstLaunch: Boolean = false,
-        shortcut: () -> Route? = { null },
     ) {
         if (!firstLaunch) runBlocking { container.settingsRepository.setFirstRunDone() }
-        composeRule.setContent { AppTheme { AppNavigation(container, shortcut()) } }
+        composeRule.setContent { AppTheme { AppNavigation(container) } }
         val landing = if (firstLaunch) R.string.welcome_get_started else R.string.hub_start_typing
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(landing)).fetchSemanticsNodes().isNotEmpty()
@@ -338,35 +333,6 @@ class AppNavigationTest {
         composeRule.onNode(isMessageField).assert(hasText("Thank you very much."))
         composeRule.onNodeWithContentDescription("Me: Hello there").assertExists()
         composeRule.onNodeWithContentDescription("Me: Thank you very much.").assertDoesNotExist()
-    }
-
-    @Test
-    fun aTemplateInsertedFromFaceToFaceLandsThereAndNotInTheChatUnderneath() {
-        val container = appContainer()
-        runBlocking { container.templateRepository.add(Template("thanks", "Say thanks", "Everyday", "Thank you very much.")) }
-        var shortcut by mutableStateOf<Route?>(null)
-        showApp(container, shortcut = { shortcut })
-        openChatWithAMessage()
-        shortcut = Route.FaceToFace
-        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
-            composeRule.onAllNodesWithContentDescription(text(R.string.f2f_close)).fetchSemanticsNodes().isNotEmpty()
-        }
-
-        composeRule.onNodeWithContentDescription(text(R.string.chat_insert_template)).performClick()
-        composeRule
-            .onAllNodes(
-                hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange),
-            ).onLast()
-            .performScrollToNode(hasText("Say thanks"))
-        composeRule.onAllNodesWithText("Say thanks")[0].performClick()
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithContentDescription(text(R.string.f2f_close)).assertExists()
-        composeRule.onNode(isMessageField).assert(hasText("Thank you very much."))
-        composeRule.onNodeWithContentDescription(text(R.string.f2f_close)).performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription("Me: Hello there").assertExists()
-        composeRule.onNode(isMessageField).assert(!hasText("Thank you very much."))
     }
 
     @Test

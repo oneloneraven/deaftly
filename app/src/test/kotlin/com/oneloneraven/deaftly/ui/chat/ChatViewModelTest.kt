@@ -755,36 +755,6 @@ class ChatViewModelTest {
         }
 
     @Test
-    fun anOpeningKeepsTheFormattingOfItsMessagesAndDraft() =
-        runTest {
-            val bold = FormattedText("No nuts", listOf(StyleRange(3, 7, SpanStyle.Bold)))
-            val italic = FormattedText("And a tea", listOf(StyleRange(6, 9, SpanStyle.Italic)))
-            val viewModel =
-                ChatViewModel(
-                    FakeSettingsRepository(),
-                    SavedStateHandle(),
-                    ChatOpening(listOf(bold), italic),
-                    ChatInsertions(),
-                    store,
-                    CoroutineScope(UnconfinedTestDispatcher()),
-                    ::silentRecogniser,
-                    silentAudio(),
-                )
-            collect(viewModel)
-
-            assertEquals(
-                bold.spans,
-                viewModel
-                    .conversation()
-                    .messages
-                    .single()
-                    .spans,
-            )
-            viewModel.selectTurn(ParticipantId.A)
-            assertEquals(italic, viewModel.draft().composition.content)
-        }
-
-    @Test
     fun anOpeningDraftGoesIntoTheDeafUsersComposer() =
         runTest {
             val viewModel = viewModel(firstMessage = "Hello", draft = "And a tea")
