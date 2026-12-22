@@ -17,6 +17,8 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
@@ -472,25 +474,26 @@ class ChatScreenTest {
     }
 
     @Test
-    fun theTextSizeButtonCyclesThroughThreeSizesStartingAtMedium() {
+    fun theTextSizeButtonOpensAListOfSizesWithTheCurrentOneSelected() {
         show()
-        val button = { composeRule.onNodeWithContentDescription("Change text size") }
 
-        button().assert(hasState("Medium")).performClick()
-        button().assert(hasState("Large")).performClick()
-        button().assert(hasState("Extra large")).performClick()
-        button().assert(hasState("Small")).performClick()
-        button().assert(hasState("Medium"))
+        composeRule.onNodeWithContentDescription("Change text size").assert(hasState("Medium")).performClick()
+
+        listOf("Small", "Large", "Extra large").forEach { composeRule.onNodeWithText(it).assertIsNotSelected() }
+        composeRule.onNodeWithText("Medium").assertIsSelected()
     }
 
     @Test
-    fun theTextSizeIsSavedToSettings() {
+    fun choosingATextSizeAppliesItAndSavesItToSettings() {
         show()
 
         composeRule.onNodeWithContentDescription("Change text size").performClick()
+        composeRule.onNodeWithText("Extra large").performClick()
         composeRule.waitForIdle()
 
-        assertEquals(ChatTextSize.Large, runBlocking { settings.chatTextSize.first() })
+        composeRule.onNodeWithText("Small").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Change text size").assert(hasState("Extra large"))
+        assertEquals(ChatTextSize.ExtraLarge, runBlocking { settings.chatTextSize.first() })
     }
 
     @Test

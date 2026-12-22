@@ -14,8 +14,6 @@ public enum class ChatTextSize(
     ExtraLarge(EXTRA_LARGE_SP),
     ;
 
-    public fun next(): ChatTextSize = entries[(ordinal + 1) % entries.size]
-
     public companion object {
         public val Default: ChatTextSize = Medium
     }

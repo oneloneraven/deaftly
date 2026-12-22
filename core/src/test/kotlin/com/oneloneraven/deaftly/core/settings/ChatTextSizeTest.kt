@@ -13,12 +13,4 @@ class ChatTextSizeTest {
     fun mediumIsTheDefault() {
         assertEquals(ChatTextSize.Medium, ChatTextSize.Default)
     }
-
-    @Test
-    fun cyclesThroughEverySizeAndBack() {
-        assertEquals(ChatTextSize.Medium, ChatTextSize.Small.next())
-        assertEquals(ChatTextSize.Large, ChatTextSize.Medium.next())
-        assertEquals(ChatTextSize.ExtraLarge, ChatTextSize.Large.next())
-        assertEquals(ChatTextSize.Small, ChatTextSize.ExtraLarge.next())
-    }
 }
