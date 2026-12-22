@@ -10,17 +10,20 @@ permissions:
 
 # No concurrency group: a cancelled run would be the check's newest result and block the merge,
 # even with a passing run beside it. Every run reads the live labels, so the newest one is right.
-# No draft skip either: a skipped run counts as passing, so it could stand in for a failing one.
 jobs:
   check-label:
+    # GitHub counts a skipped job as passing, so a draft skips the steps and reports under another name.
+    name: ${{ github.event.pull_request.draft && 'check-label (draft)' || 'check-label' }}
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event.pull_request.draft == false
         with:
           persist-credentials: false
 
       # Live labels, not the event payload: a label added just after creation isn't in the opened event.
       - name: Verify a release label is present
+        if: github.event.pull_request.draft == false
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -37,7 +40,7 @@ jobs:
           fi
 
       - name: Verify a released PR has a What's new section
-        if: github.event.pull_request.user.login != 'dependabot[bot]'
+        if: github.event.pull_request.draft == false && github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
