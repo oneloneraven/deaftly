@@ -1,7 +1,10 @@
 package com.oneloneraven.deaftly.ui.transcribe
 
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.chat.WordMark
@@ -12,9 +15,13 @@ import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TestName
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+
+private const val SCREENSHOT_DIR = "src/test/screenshots"
+private const val PACKAGE = "com.oneloneraven.deaftly.ui.transcribe"
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -22,6 +29,9 @@ import org.robolectric.annotation.GraphicsMode
 class TranscribeScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    @get:Rule
+    val testName = TestName()
 
     private val heard =
         listOf(
@@ -54,6 +64,27 @@ class TranscribeScreenshotTest {
     @Test
     @Config(fontScale = 2f)
     fun largeFontScale() = capture()
+
+    private fun captureEnding(dark: Boolean = false) {
+        composeRule.setContent {
+            AppTheme(darkTheme = dark) {
+                TranscribeContent(TranscribeUiState(heard, listening), null, TranscribeActions({}, {}, {}, {}, { false }))
+            }
+        }
+        composeRule.onNodeWithContentDescription("End listening").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNode(isDialog()).captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")
+    }
+
+    @Test
+    fun endingLightTheme() = captureEnding()
+
+    @Test
+    fun endingDarkTheme() = captureEnding(dark = true)
+
+    @Test
+    @Config(fontScale = 2f)
+    fun endingLargeFontScale() = captureEnding()
 
     @Test
     fun bannerFacingYouLightTheme() = capture(state = TranscribeUiState(heard, listening, bannerFacesThem = false))

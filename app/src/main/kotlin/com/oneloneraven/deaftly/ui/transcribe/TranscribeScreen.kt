@@ -63,7 +63,9 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.chat.EndChatWording
 import com.oneloneraven.deaftly.ui.chat.Heard
+import com.oneloneraven.deaftly.ui.chat.KeepChatDialog
 import com.oneloneraven.deaftly.ui.chat.MarkChoice
 import com.oneloneraven.deaftly.ui.chat.MarkedText
 import com.oneloneraven.deaftly.ui.chat.Marking
@@ -76,8 +78,6 @@ import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.KeepScreenOn
 import com.oneloneraven.deaftly.ui.components.SheetHandle
-import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
-import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
@@ -120,6 +120,7 @@ fun TranscribeScreen(
         actions =
             TranscribeActions(
                 onEnd = onEnd,
+                onSave = viewModel::save,
                 onFlip = viewModel::flipBanner,
                 onToggleBanner = viewModel::toggleBanner,
                 onToggleListening = viewModel::toggleListening,
@@ -142,6 +143,7 @@ class TranscribeActions(
     val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
     val onOpenVoiceTyping: () -> Unit = {},
     val onToggleBanner: () -> Unit = {},
+    val onSave: suspend () -> Boolean = { false },
 )
 
 @Composable
@@ -163,20 +165,14 @@ fun TranscribeContent(
         }
     }
     if (confirmingEnd) {
-        ConfirmDialog(
-            spec =
-                ConfirmSpec(
-                    title = stringResource(R.string.listen_end_title),
-                    text = stringResource(R.string.listen_end_text),
-                    confirm = stringResource(R.string.listen_end_confirm),
-                    dismiss = stringResource(R.string.listen_end_keep),
-                    destructive = true,
-                ),
-            onConfirm = {
+        KeepChatDialog(
+            onSave = actions.onSave,
+            onEnd = {
                 confirmingEnd = false
                 actions.onEnd()
             },
-            onDismiss = { confirmingEnd = false },
+            onKeepChatting = { confirmingEnd = false },
+            wording = EndChatWording.Transcribe,
         )
     }
 }
