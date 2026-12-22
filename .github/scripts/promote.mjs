@@ -116,7 +116,7 @@ async function main([command, tag, releasesFile]) {
   if (command === "plan") {
     const releases = JSON.parse(readFileSync(releasesFile, "utf8"));
     const plan = planPromotion(releases, tag);
-    playNotes(plan.notes);
+    if (process.env.PLAY_PRODUCTION_ENABLED === "true") playNotes(plan.notes);
     writeFileSync(process.env.NOTES_FILE, `${plan.notes}\n`);
     console.log(`Promoting ${plan.tag} over ${plan.production ?? "no earlier release"}, with notes from ${plan.betas.join(", ")}`);
     return;

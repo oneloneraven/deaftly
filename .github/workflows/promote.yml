@@ -38,6 +38,7 @@ jobs:
       - name: Gather the notes of every beta since the last release to everyone
         env:
           GH_TOKEN: ${{ github.token }}
+          PLAY_PRODUCTION_ENABLED: ${{ vars.PLAY_PRODUCTION_ENABLED }}
         run: |
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq 'add' > "$RUNNER_TEMP/releases.json"
           node .github/scripts/promote.mjs plan "$TAG" "$RUNNER_TEMP/releases.json"

@@ -69,9 +69,9 @@ name, `Promote vX.Y.Z`. Each run uses Promote as it was at that tag:
 4. it asks deaftly.com to rebuild, so the download and What's new show the
    release to everyone.
 
-Play allows 500 characters of notes. If the merged notes are longer, the run
-stops before changing anything; shorten the notes on the tag's GitHub Release
-and run it again.
+Play allows 500 characters of notes. When the run releases to Play and the
+merged notes are longer, it stops before changing anything; shorten the notes
+on the GitHub Releases it gathers and run it again.
 
 The tag is pushed with a short-lived token from the release GitHub App,
 because a push made with the default `GITHUB_TOKEN` doesn't trigger other
