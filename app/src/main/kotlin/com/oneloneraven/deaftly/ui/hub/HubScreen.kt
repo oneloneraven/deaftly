@@ -171,17 +171,22 @@ private fun EqualCardHeights(
 ) {
     val gap = Deaftly.spacing.space12
     val padding = Deaftly.spacing.space16
-    val words = options.flatMap { stringResource(it.label).split(' ') }
+    val titles = options.map { stringResource(it.label) }
     val labelStyle = MaterialTheme.typography.titleMedium
     val measurer = rememberTextMeasurer()
     SubcomposeLayout { constraints ->
         val halfWidth = (constraints.maxWidth - gap.roundToPx()) / 2
-        val widestWord = words.maxOf { measurer.measure(it, labelStyle).size.width }
+        val widestWord = titles.flatMap { it.split(' ') }.maxOf { measurer.measure(it, labelStyle).size.width }
         val perRow = if (widestWord <= halfWidth - 2 * padding.roundToPx()) 2 else 1
         val cardWidth = if (perRow == 2) halfWidth else constraints.maxWidth
+        val titleWidth = Constraints(maxWidth = cardWidth - 2 * padding.roundToPx())
+        // Cards differ only in how far their title wraps, so one card is enough to find the height of them all.
+        val tallestOption = options[titles.indices.maxBy { measurer.measure(titles[it], labelStyle, constraints = titleWidth).size.height }]
         val tallest =
-            subcompose(ProbeSlot) { options.forEach { HubOptionCard(it, Modifier.clearAndSetSemantics {}) } }
-                .maxOf { it.measure(Constraints.fixedWidth(cardWidth)).height }
+            subcompose(ProbeSlot) { HubOptionCard(tallestOption, Modifier.clearAndSetSemantics {}) }
+                .single()
+                .measure(Constraints.fixedWidth(cardWidth))
+                .height
         val body = subcompose(BodySlot) { content(CardGrid(tallest.toDp(), perRow)) }.map { it.measure(constraints) }
         layout(body.maxOf { it.width }, body.sumOf { it.height }) {
             var y = 0
