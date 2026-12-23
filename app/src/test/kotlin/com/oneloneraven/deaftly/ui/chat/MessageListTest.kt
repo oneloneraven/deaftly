@@ -2,6 +2,9 @@ package com.oneloneraven.deaftly.ui.chat
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -12,10 +15,12 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.ColourRole
@@ -59,6 +64,35 @@ class MessageListTest {
             }
         }
         composeRule.waitForIdle()
+    }
+
+    @Test
+    @Config(qualifiers = "en-rGB-w390dp-h500dp")
+    fun deletingAnOlderMessageKeepsTheReadersPlaceAndANewOneScrollsToTheEnd() {
+        val long = (1..40).fold(scriptConversation()) { chat, number -> chat.append(RichText.spans("Line $number")) }
+        var conversation by mutableStateOf(long)
+        composeRule.setContent {
+            AppTheme {
+                MessageList(
+                    conversation,
+                    ChatTextSize.Medium,
+                    false,
+                    MessageActions(onQuote = {}, onDelete = {}, onEdit = {}),
+                    Modifier.fillMaxSize(),
+                )
+            }
+        }
+        val line = { number: Int -> composeRule.onNodeWithContentDescription("Sam: Line $number") }
+        line(40).assertIsDisplayed()
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToIndex(10)
+        line(9).assertIsDisplayed()
+
+        conversation = conversation.deleteMessage(conversation.messages.single { it.plainText == "Line 8" }.id)
+        line(9).assertIsDisplayed()
+        line(40).assertDoesNotExist()
+
+        conversation = conversation.append(RichText.spans("Line 41"))
+        line(41).assertIsDisplayed()
     }
 
     private fun tags(name: String) = composeRule.onAllNodesWithText(name.uppercase(), useUnmergedTree = true)

@@ -12,9 +12,11 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -69,6 +71,8 @@ class SettingsScreenTest {
         composeRule.enableAccessibilityChecks()
     }
 
+    private val isSelectableGroup = SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup)
+
     private fun hub() {
         composeRule.setContent { AppTheme { SettingsScreen(version = "1.23.12", onClose = { closes++ }, onOpen = { opened += it }) } }
         composeRule.waitForIdle()
@@ -102,6 +106,15 @@ class SettingsScreenTest {
             .onNode(hasSetTextAction() and hasContentDescription("Chat name"))
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString("Alex")))
         composeRule.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun onlySingleChoicesAreAnnouncedAsGroups() {
+        page(SettingsSection.Chat)
+
+        composeRule.onAllNodes(isSelectableGroup).assertCountEquals(2)
+        composeRule.onAllNodes(isSelectableGroup and hasAnyDescendant(hasSetTextAction())).assertCountEquals(0)
+        composeRule.onAllNodes(isSelectableGroup and hasAnyDescendant(isToggleable())).assertCountEquals(0)
     }
 
     @Test

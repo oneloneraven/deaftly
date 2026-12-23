@@ -4,7 +4,7 @@ import android.content.ClipData
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +28,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.res.stringResource
@@ -36,7 +35,6 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.isTraversalGroup
-import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
@@ -50,6 +48,7 @@ import com.oneloneraven.deaftly.core.chat.Message
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
+import com.oneloneraven.deaftly.ui.components.focusRing
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.ParticipantColours
 import com.oneloneraven.deaftly.ui.theme.colours
@@ -84,9 +83,7 @@ fun MessageList(
         }
         return
     }
-    LaunchedEffect(count, textSize) {
-        if (lastItem >= 0) listState.animateScrollToItem(lastItem)
-    }
+    ScrollToNewMessages(listState, count, textSize)
     StayAtEndWhenShrunk(listState, lastItem)
     LazyColumn(
         modifier = modifier.semantics { isTraversalGroup = true },
@@ -150,13 +147,13 @@ private fun ScriptMessage(
     editing: Editability,
 ) {
     val onRight = side.onRight
-    val editable = editing.allowed
-    val beingEdited = editing.active
+    val (editable, beingEdited) = editing
     var menuOpen by remember { mutableStateOf(false) }
     var openMark by remember { mutableStateOf<Int?>(null) }
     val commands =
         rememberMessageCommands(message, actions, editable) + rememberMarkCommands(message.plainText, message.marks) { openMark = it }
     val menuLabel = stringResource(R.string.chat_message_actions)
+    val editLabel = stringResource(R.string.chat_edit_action)
     val author = conversation.participant(message.author).labelled()
     val description = messageDescription(message, author.displayName.orEmpty(), beingEdited)
     Box {
@@ -181,18 +178,18 @@ private fun ScriptMessage(
                 ),
             modifier =
                 Modifier
-                    .pointerInput(editable) {
-                        detectTapGestures(
-                            onTap = { if (editable) actions.onEdit(message.id) else actions.onNotYours() },
-                            onLongPress = { menuOpen = true },
-                        )
-                    }.semantics(mergeDescendants = true) {
+                    .focusRing(Deaftly.shapes.controlSmall)
+                    .combinedClickable(
+                        interactionSource = null,
+                        indication = null,
+                        onClickLabel = editLabel.takeIf { editable },
+                        onLongClickLabel = menuLabel,
+                        onLongClick = { menuOpen = true },
+                        hapticFeedbackEnabled = false,
+                    ) { if (editable) actions.onEdit(message.id) else actions.onNotYours() }
+                    .semantics {
                         contentDescription = description
                         traversalIndex = message.id.toFloat()
-                        onLongClick(menuLabel) {
-                            menuOpen = true
-                            true
-                        }
                         customActions =
                             commands.map { command ->
                                 CustomAccessibilityAction(command.label) {

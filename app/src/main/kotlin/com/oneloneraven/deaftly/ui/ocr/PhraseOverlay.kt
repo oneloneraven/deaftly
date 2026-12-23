@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.ocr
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -19,6 +20,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -38,6 +45,7 @@ import com.oneloneraven.deaftly.core.ocr.Quad
 import com.oneloneraven.deaftly.core.ocr.SelectedRun
 import com.oneloneraven.deaftly.core.ocr.SelectionDrag
 import com.oneloneraven.deaftly.core.ocr.TextSelection
+import com.oneloneraven.deaftly.ui.components.focusRing
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import kotlin.math.hypot
 import kotlin.math.max
@@ -140,6 +148,9 @@ private fun PhraseNodes(
             Modifier
                 .offset { IntOffset((centreX - boxWidth / 2).toInt(), (centreY - boxHeight / 2).toInt()) }
                 .size(with(density) { boxWidth.toDp() }, with(density) { boxHeight.toDp() })
+                .focusRing(Deaftly.shapes.controlSmall, Color.White)
+                .onKeyEvent { event -> event.isActivation().also { if (it && event.type == KeyEventType.KeyUp) onTapPhrase(phrase.id) } }
+                .focusable()
                 .semantics {
                     contentDescription = phrase.text
                     role = Role.Button
@@ -152,6 +163,9 @@ private fun PhraseNodes(
         )
     }
 }
+
+// Taps go through the overlay, which picks the nearest phrase, so these boxes only add the keyboard.
+private fun KeyEvent.isActivation() = key == Key.Enter || key == Key.NumPadEnter || key == Key.DirectionCenter || key == Key.Spacebar
 
 @Composable
 private fun Highlights(

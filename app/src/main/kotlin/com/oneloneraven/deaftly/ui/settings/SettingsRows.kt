@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -57,7 +56,7 @@ internal fun Section(
     title: String,
     content: @Composable () -> Unit,
 ) {
-    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
