@@ -15,6 +15,5 @@ public object TemplateSearch {
         return needle in fold(template.title) || needle in fold(text)
     }
 
-    public fun fold(text: String): String =
-        withStraightApostrophes(withoutAccents(text.trim())).lowercase(Locale.ROOT)
+    public fun fold(text: String): String = withStraightApostrophes(withoutAccents(text.trim())).lowercase(Locale.ROOT)
 }

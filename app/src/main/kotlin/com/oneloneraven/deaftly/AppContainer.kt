@@ -107,10 +107,9 @@ class AppContainer(
     fun feedbackViewModelFactory(
         kind: FeedbackKind,
         message: String,
-    ) =
-        viewModelFactory {
-            initializer { FeedbackViewModel(kind, feedbackSender, createSavedStateHandle(), message) }
-        }
+    ) = viewModelFactory {
+        initializer { FeedbackViewModel(kind, feedbackSender, createSavedStateHandle(), message) }
+    }
 
     val helpRepository by lazy { HelpRepository(context.assets) }
 

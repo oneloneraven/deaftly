@@ -1,8 +1,8 @@
 package com.oneloneraven.deaftly.core.correction
 
-import com.oneloneraven.deaftly.core.text.withoutAccents
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
+import com.oneloneraven.deaftly.core.text.withoutAccents
 import java.io.InputStream
 
 internal class Scored(
