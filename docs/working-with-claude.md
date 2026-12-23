@@ -33,7 +33,7 @@ One Sonnet-class subagent does all delegated work, one at a time.
   from scratch. While the subagent is running, the main session doesn't
   write, commit or switch branches in the checkout.
 - **Briefs are self-contained**: the files involved, what done looks like,
-  and the instruction to run slow commands (test suites, e2e) in the
+  and the instruction to run slow commands (test suites, emulator runs) in the
   foreground, never in the background. While working, the subagent runs
   only the affected tests; it runs the full `./gradlew check` once before
   pushing.
@@ -69,10 +69,8 @@ shipped by a plugin, not by a project's own `.claude/` directory.
   Capture the full output and find the cause.
 - Wait on PR checks with `gh pr checks --watch --fail-fast` and act on the
   first failure at once.
-- Run the type checker locally before pushing; CI runs it as its own job.
-- Run the e2e suite once per verification pass, not twice by default.
-- Before blaming a file watcher for stale output, check for a duplicate dev
-  server (`ps aux`).
+- Run `./gradlew check` once before pushing. Never run two Gradle builds, or
+  a build and an emulator, at the same time: the machine runs out of memory.
 - Never `pgrep -f` inside a `bash -c` wait loop: it matches itself.
 - Test setup never reaches real external services. Local secrets files hold
   real keys.

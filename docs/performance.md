@@ -4,7 +4,7 @@ Covers requirements N1 (the app starts in under 1 second on a mid-range device) 
 
 ## Baseline Profile
 
-The `:baselineprofile` module generates a Baseline Profile and holds the startup benchmark. The profile is committed at `app/src/release/generated/baselineProfiles/baseline-prof.txt` (with `startup-prof.txt` for dex layout) and is compiled into release builds by the Android Gradle Plugin. `androidx.profileinstaller` installs it on first launch, which matters because releases are sideloaded APKs rather than Play installs.
+The `:baselineprofile` module generates a Baseline Profile and holds the startup benchmark. The profile is committed at `app/src/release/generated/baselineProfiles/baseline-prof.txt` (with `startup-prof.txt` for dex layout) and is compiled into release builds by the Android Gradle Plugin. `androidx.profileinstaller` installs it on first launch, which matters most for the APKs people install from GitHub rather than Google Play.
 
 The generator walks: cold start (with app data cleared, so the first-run setup is included), Home, a template through Fill to Show, and opening Chat. The OCR camera path is excluded because it needs a camera.
 
@@ -18,7 +18,7 @@ The module's managed device uses the `aosp` system image (API 36, x86_64). The `
 
 ### Release manifest
 
-Profile installation uses the `ProfileInstallReceiver` from `profileinstaller`. The app manifest overrides its `exported` attribute with a placeholder: `false` everywhere, `true` only in the benchmark build types so the benchmark can install the profile over adb. The release manifest gains that receiver (not exported, guarded by `android.permission.DUMP`) and nothing else. It has no `INTERNET` permission, and `verifyReleaseManifest` passes (the only exported component is `MainActivity`).
+Profile installation uses the `ProfileInstallReceiver` from `profileinstaller`. The app manifest overrides its `exported` attribute with a placeholder: `false` everywhere, `true` only in the benchmark build types so the benchmark can install the profile over adb. The release manifest gains that receiver (not exported, guarded by `android.permission.DUMP`) and nothing else. `verifyReleaseManifest` checks the permissions against the allowlist and that `MainActivity` is the only exported component.
 
 ## Cold start
 
@@ -38,7 +38,9 @@ Result on 2026-11-09, Android emulator ("Android SDK built for x86_64", API 36, 
 | No compilation | 918 ms | 1004 ms | 833 ms | 1030 ms |
 | Baseline Profile | 1011 ms | 1141 ms | 831 ms | 1190 ms |
 
-On this emulator the profile gives no measurable improvement; the two distributions overlap, and the profile run was slower at the median. The emulator uses software rendering and a different CPU architecture, so it says little about a phone. Do not read this as proof that the profile helps or hurts.
+The `startup-benchmark` job in `device-tests.yml` runs the same benchmark on GitHub's runners. On 2026-12-22 its median was 850 ms with the profile and 809 ms without.
+
+On an emulator the profile gives no measurable improvement; the two distributions overlap, and the profile run was slower at the median. The emulator uses software rendering and a different CPU architecture, so it says little about a phone. Do not read this as proof that the profile helps or hurts.
 
 ## OCR latency
 
@@ -49,4 +51,3 @@ On this emulator the profile gives no measurable improvement; the two distributi
 - N1 (cold start under 1 s on the reference phone) has not been measured on a real device. The emulator median of about 0.9 to 1.0 s is not evidence either way.
 - N2 (OCR under 500 ms on the reference phone) has not been measured on a real device. The emulator p95 is above 500 ms.
 - The hand checks on the reference device for both are outstanding (#54).
-- The CI benchmark job (`startup-benchmark` in `device-tests.yml`) has not run on GitHub-hosted runners yet; KVM availability and run time there are unconfirmed. zizmor was not run locally.
