@@ -1,13 +1,12 @@
 import { createSign } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { PLAY_NOTES_LANGUAGE, playNotes } from "./play-notes.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
 const VERSION = /^v(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 const PLAY = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
 export const PACKAGE = "com.oneloneraven.deaftly";
-export const PLAY_NOTES_LIMIT = 500;
-export const PLAY_NOTES_LANGUAGE = "en-GB";
 
 function parts(tag) {
   const match = VERSION.exec(tag);
@@ -60,16 +59,6 @@ export function mergeNotes(bodies) {
   return (lines.length ? lines : [GENERIC_NOTE]).map(change => `- ${change}`).join("\n");
 }
 
-export function playNotes(notes) {
-  const text = notes.replace(/^- /gm, "• ");
-  if ([...text].length > PLAY_NOTES_LIMIT) {
-    throw new Error(
-      `The merged notes are ${[...text].length} characters; Play allows ${PLAY_NOTES_LIMIT}. Shorten them on the GitHub Release and run this again.`,
-    );
-  }
-  return text;
-}
-
 const base64url = value => Buffer.from(value).toString("base64url");
 
 export function serviceAccountAssertion(account, now = Math.floor(Date.now() / 1000)) {
@@ -118,14 +107,13 @@ async function main([command, tag, releasesFile]) {
   if (command === "plan") {
     const releases = JSON.parse(readFileSync(releasesFile, "utf8"));
     const plan = planPromotion(releases, tag);
-    if (process.env.PLAY_PRODUCTION_ENABLED === "true") playNotes(plan.notes);
     writeFileSync(process.env.NOTES_FILE, `${plan.notes}\n`);
     console.log(`Promoting ${plan.tag} over ${plan.production ?? "no earlier release"}, with notes from ${plan.betas.join(", ")}`);
     return;
   }
   if (command === "play") {
     const account = JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON);
-    const text = playNotes(readFileSync(process.env.NOTES_FILE, "utf8").trim());
+    const text = playNotes(readFileSync(process.env.NOTES_FILE, "utf8"));
     await releaseToProduction({ account, code: versionCode(tag), text });
     console.log(`${tag} (version code ${versionCode(tag)}) is released to production on Google Play`);
     return;

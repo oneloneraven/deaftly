@@ -91,6 +91,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/play-turn.mjs
+      - name: Write this version's What's new for Google Play
+        if: steps.turn.outputs.upload == 'true'
+        env:
+          RELEASE_NOTES: ${{ github.event.release.body }}
+        run: node .github/scripts/play-notes.mjs "$RUNNER_TEMP/whatsnew"
       - name: Upload the bundle to Google Play internal and closed testing
         if: steps.turn.outputs.upload == 'true'
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
@@ -99,5 +104,6 @@ jobs:
           packageName: com.oneloneraven.deaftly
           releaseFiles: ${{ steps.bundle.outputs.file }}
           releaseName: ${{ env.TAG }}
+          whatsNewDirectory: ${{ runner.temp }}/whatsnew
           tracks: ${{ vars.PLAY_TRACKS || 'internal' }}
           status: completed
