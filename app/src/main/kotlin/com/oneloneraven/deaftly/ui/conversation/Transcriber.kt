@@ -23,14 +23,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
 
-private const val VOICE_TYPING_KEY = "voice_typing"
+private const val TRANSCRIBING_KEY = "transcribing"
 
 data class Heard(
     val text: String,
     val marks: List<WordMark> = emptyList(),
 )
 
-data class VoiceTypingState(
+data class TranscriberState(
     val on: Boolean = false,
     val listening: Boolean = false,
     val hearing: Boolean = false,
@@ -38,7 +38,7 @@ data class VoiceTypingState(
     val unavailable: Boolean = false,
 )
 
-class VoiceTyping(
+class Transcriber(
     private val savedState: SavedStateHandle,
     private val scope: CoroutineScope,
     private val work: CoroutineDispatcher,
@@ -48,8 +48,8 @@ class VoiceTyping(
     private val trace: (String) -> Unit = {},
     private val onUtterance: (Heard) -> Unit,
 ) : AutoCloseable {
-    private val mutableState = MutableStateFlow(VoiceTypingState(on = savedState[VOICE_TYPING_KEY] ?: false))
-    val state: StateFlow<VoiceTypingState> = mutableState
+    private val mutableState = MutableStateFlow(TranscriberState(on = savedState[TRANSCRIBING_KEY] ?: false))
+    val state: StateFlow<TranscriberState> = mutableState
 
     private val lock = Any()
     private var recogniser: SpeechRecogniser? = null
@@ -89,7 +89,7 @@ class VoiceTyping(
 
     private fun setOn(on: Boolean) {
         mutableState.update { it.copy(on = on) }
-        savedState[VOICE_TYPING_KEY] = on
+        savedState[TRANSCRIBING_KEY] = on
     }
 
     private fun reconcile() {
@@ -176,7 +176,7 @@ class VoiceTyping(
     }
 }
 
-fun VoiceTyping.toggle() = if (state.value.on) turnOff(tapped = true) else turnOn(tapped = true)
+fun Transcriber.toggle() = if (state.value.on) turnOff(tapped = true) else turnOn(tapped = true)
 
 private fun CoroutineScope.capture(
     audio: AudioSource,

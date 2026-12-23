@@ -9,14 +9,12 @@ import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ThemeMode
 import com.oneloneraven.deaftly.core.template.TemplateRepository
-import kotlinx.coroutines.flow.SharingStarted
+import com.oneloneraven.deaftly.ui.WhileShown
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 
 sealed interface SettingsUiState {
     data object Loading : SettingsUiState
@@ -59,7 +57,7 @@ class SettingsViewModel(
                 swapped,
                 look.rotateWithPhone,
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), SettingsUiState.Loading)
+        }.stateIn(viewModelScope, WhileShown, SettingsUiState.Loading)
 
     fun changeProfile(change: (ChatProfile) -> ChatProfile) {
         viewModelScope.launch { settings.updateChatProfile(change) }

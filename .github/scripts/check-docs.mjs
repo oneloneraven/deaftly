@@ -3,7 +3,21 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOTS = ["app", "baselineprofile", "buildSrc", "config", "core", "docs", "gradle", "help", "licences", "third_party", "tools", "\\.github", "\\.claude"];
+const ROOTS = [
+  "app",
+  "baselineprofile",
+  "buildSrc",
+  "config",
+  "core",
+  "docs",
+  "gradle",
+  "help",
+  "licences",
+  "third_party",
+  "tools",
+  "\\.github",
+  "\\.claude",
+];
 const PATH = new RegExp(`^(?:${ROOTS.join("|")})/[\\w./-]+$`);
 const TEST = /^([A-Z]\w*(?:Test|Benchmark))(?:\.(\w+))?$/;
 

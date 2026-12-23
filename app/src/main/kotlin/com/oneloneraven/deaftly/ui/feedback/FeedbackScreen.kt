@@ -13,7 +13,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +36,7 @@ import com.oneloneraven.deaftly.ui.components.CheckRow
 import com.oneloneraven.deaftly.ui.components.ChoiceRow
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
+import com.oneloneraven.deaftly.ui.components.fieldColours
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private const val MESSAGE_LINES = 6
@@ -251,24 +251,7 @@ private fun Field(
         textStyle = MaterialTheme.typography.bodyLarge,
         shape = Deaftly.shapes.control,
         keyboardOptions = keyboard,
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedTextColor = c.ink,
-                unfocusedTextColor = c.ink,
-                focusedContainerColor = c.surface,
-                unfocusedContainerColor = c.surface,
-                errorContainerColor = c.surface,
-                focusedBorderColor = c.accent,
-                unfocusedBorderColor = c.outline,
-                focusedLabelColor = c.accentStrong,
-                unfocusedLabelColor = c.inkMuted,
-                focusedSupportingTextColor = c.inkSecondary,
-                unfocusedSupportingTextColor = c.inkSecondary,
-                errorBorderColor = c.error,
-                errorLabelColor = c.error,
-                errorSupportingTextColor = c.error,
-                cursorColor = c.accent,
-            ),
+        colors = fieldColours(container = c.surface),
     )
 }
 

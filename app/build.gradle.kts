@@ -22,6 +22,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.androidx.baselineprofile)
+    alias(libs.plugins.kover)
 }
 
 val appVersion = AppVersion(providers.gradleProperty("appVersion").getOrElse("0.0.0"))
@@ -32,6 +33,17 @@ val wordLists = registerWordLists()
 val licences = LicenceTasks(project)
 
 registerCaptureTasks()
+
+kover {
+    currentProject {
+        createVariant("tested") { add("debug") }
+        instrumentation {
+            // Measuring coverage makes the tests about a third slower, so only runs with -Pcoverage do it.
+            disabledForAll = !providers.gradleProperty("coverage").isPresent
+            disabledForTestTasks.addAll("captureMarketingScreens", "capturePlayScreens")
+        }
+    }
+}
 
 android {
     namespace = "com.oneloneraven.deaftly"

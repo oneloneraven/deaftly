@@ -68,13 +68,13 @@ import com.oneloneraven.deaftly.ui.components.focusRing
 import com.oneloneraven.deaftly.ui.conversation.labelled
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 import com.oneloneraven.deaftly.ui.theme.colours
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 private val TrackWidth = 96.dp
 private val TrackHeight = 44.dp
-private val SwitchTarget = 48.dp
 private val ThumbSize = 38.dp
 private val ThumbInset = 3.dp
 private val ThumbShadow = 4.dp
@@ -134,7 +134,7 @@ private fun NameButton(
     Box(
         modifier =
             modifier
-                .heightIn(min = SwitchTarget)
+                .heightIn(min = TouchTarget)
                 .clip(Deaftly.shapes.controlSmall)
                 .clickable(role = Role.Button, onClick = onClick)
                 .semantics { selected = isActive }
@@ -171,7 +171,7 @@ private fun ThumbSwitch(
     Box(
         modifier =
             Modifier
-                .size(TrackWidth, SwitchTarget)
+                .size(TrackWidth, TouchTarget)
                 .focusRing(CircleShape)
                 .semantics {
                     contentDescription = label

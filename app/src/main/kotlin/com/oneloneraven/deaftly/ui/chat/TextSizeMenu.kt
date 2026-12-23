@@ -37,8 +37,8 @@ import com.oneloneraven.deaftly.ui.conversation.chatTextStyle
 import com.oneloneraven.deaftly.ui.conversation.label
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
-private val ButtonTarget = 48.dp
 private val MenuBorder = 1.dp
 private val GlyphSize = 20.sp
 private val LetterColumn = 54.sp
@@ -56,7 +56,7 @@ fun TextSizeMenu(
         Box(
             modifier =
                 Modifier
-                    .defaultMinSize(ButtonTarget, ButtonTarget)
+                    .defaultMinSize(TouchTarget, TouchTarget)
                     .clip(Deaftly.shapes.controlSmall)
                     .clickable(role = Role.DropdownList) { expanded = true }
                     .semantics {

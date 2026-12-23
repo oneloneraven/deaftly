@@ -130,7 +130,7 @@ private fun SectionContent(
             AppearanceSection(state, viewModel)
         }
 
-        SettingsSection.VoiceTyping -> {}
+        SettingsSection.Transcribe -> {}
     }
 }
 

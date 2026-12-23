@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.conversation
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,17 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.theme.Deaftly
-
-private val TargetSize = 48.dp
-
-enum class EndChatWording(
-    @param:StringRes val title: Int,
-    @param:StringRes val saveFailed: Int,
-    @param:StringRes val keepGoing: Int,
-) {
-    SideBySide(R.string.chat_keep_title, R.string.chat_keep_failed, R.string.chat_end_keep),
-    Transcribe(R.string.listen_keep_title, R.string.listen_keep_failed, R.string.listen_end_keep),
-}
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 @Composable
 fun EndChatDialog(
@@ -67,10 +56,10 @@ fun EndChatDialog(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !saving,
                 )
-                TextButton(onClick = onDelete, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize), enabled = !saving) {
+                TextButton(onClick = onDelete, modifier = Modifier.fillMaxWidth().heightIn(min = TouchTarget), enabled = !saving) {
                     Text(stringResource(R.string.chat_keep_delete), color = c.error, fontWeight = FontWeight.Bold)
                 }
-                TextButton(onClick = onKeepChatting, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize), enabled = !saving) {
+                TextButton(onClick = onKeepChatting, modifier = Modifier.fillMaxWidth().heightIn(min = TouchTarget), enabled = !saving) {
                     Text(stringResource(wording.keepGoing), color = c.ink)
                 }
             }

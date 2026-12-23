@@ -48,7 +48,7 @@ import com.oneloneraven.deaftly.ui.chat.silentRecogniser
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.Heard
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceActions
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceContent
 import com.oneloneraven.deaftly.ui.fill.FillScreen
@@ -292,7 +292,7 @@ open class WebsiteScreenshotTest {
                             Heard("Hi, welcome in. A table for two by the window?"),
                             Heard("Of course. Follow me, it's just over here."),
                         ),
-                    voice = VoiceTypingState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while"),
+                    voice = TranscriberState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while"),
                 ),
                 permissionPrompt = null,
                 actions = TranscribeActions({}, {}, {}, {}, { false }),

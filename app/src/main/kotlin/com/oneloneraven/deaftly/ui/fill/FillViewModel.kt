@@ -15,6 +15,7 @@ import com.oneloneraven.deaftly.core.template.TemplateSegment
 import com.oneloneraven.deaftly.core.template.TextSpan
 import com.oneloneraven.deaftly.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ocr.OcrOutcomes
+import com.oneloneraven.deaftly.ui.WhileShown
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +26,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val FILL_KEY = "fill"
 private const val ACTIVE_KEY = "active"
 private const val TYPING_KEY = "typing"
@@ -84,7 +84,7 @@ class FillViewModel(
 
     val state: StateFlow<FillUiState> =
         combine(loaded, fill, activeKey, typingKey, ::buildState)
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), FillUiState.Loading)
+            .stateIn(viewModelScope, WhileShown, FillUiState.Loading)
 
     init {
         viewModelScope.launch {

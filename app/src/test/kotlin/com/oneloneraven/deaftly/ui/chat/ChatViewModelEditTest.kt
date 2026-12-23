@@ -181,9 +181,9 @@ class ChatViewModelEditTest {
         }
 
     @Test
-    fun editingWorksOnVoiceTypedMessages() =
+    fun editingWorksOnTranscribedMessages() =
         runTest {
-            val viewModel = viewModel(orderingConversation(ParticipantId.B).appendVoiceTyped("Thursday"))
+            val viewModel = viewModel(orderingConversation(ParticipantId.B).appendTranscribed("Thursday"))
 
             viewModel.startEdit(4)
             viewModel.type("Friday")
@@ -191,14 +191,14 @@ class ChatViewModelEditTest {
 
             val message = viewModel.conversation().messages[4]
             assertEquals("Friday", message.plainText)
-            assertTrue(message.voiceTyped)
+            assertTrue(message.transcribed)
             assertTrue(message.edited)
         }
 
     @Test
-    fun startingAnEditTurnsVoiceTypingOff() =
+    fun startingAnEditTurnsTranscribingOff() =
         runTest {
-            val viewModel = viewModel(orderingConversation(ParticipantId.B).appendVoiceTyped("Thursday"))
+            val viewModel = viewModel(orderingConversation(ParticipantId.B).appendTranscribed("Thursday"))
             viewModel.setListeningAllowed(foreground = true, permitted = true)
             viewModel.voice.turnOn()
             runCurrent()

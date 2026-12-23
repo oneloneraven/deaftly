@@ -49,12 +49,12 @@ import com.oneloneraven.deaftly.core.template.TemplateParser
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.DeaftlyColors
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 private const val NO_BREAK_SPACE = ' '
 private val MessageTextSize = 20.sp
 private val MessageLineHeight = 32.sp
 private val MessageMinHeight = 112.dp
-private val AddMinHeight = 48.dp
 private val AddIconSize = 18.dp
 
 private class TokenTransformation(
@@ -85,7 +85,7 @@ private class TokenTransformation(
 }
 
 @Composable
-fun MessageField(
+fun TemplateMessageField(
     draft: EditorDraft,
     onChange: (TextFieldValue) -> Unit,
     onAddPlaceholder: () -> Unit,
@@ -149,7 +149,7 @@ private fun AddPlaceholder(onClick: () -> Unit) {
         modifier =
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = AddMinHeight)
+                .heightIn(min = TouchTarget)
                 .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = Deaftly.spacing.space16, vertical = Deaftly.spacing.space8),
         verticalAlignment = Alignment.CenterVertically,

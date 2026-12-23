@@ -151,7 +151,7 @@ private fun Message.toDto() =
         spans = spans.map { span -> SpanDto(span.text, span.styles.map { it.toDto() }.toSet()) },
         quoteId = quote?.messageId,
         quoteText = quote?.text,
-        voiceTyped = voiceTyped,
+        voiceTyped = transcribed,
         edited = edited,
         marks = marks.map { MarkDto(it.start, it.end, it.alternatives, it.corrected) },
     )
@@ -163,7 +163,7 @@ private fun MessageDto.toDomain(id: Int): Message {
         author = author.domain,
         spans = spans.map { span -> Span(span.text, span.styles.map { it.domain }.toSet()) },
         quote = quoteText?.let { Quote(quoteId, it) },
-        voiceTyped = voiceTyped,
+        transcribed = voiceTyped,
         edited = edited,
         marks =
             marks

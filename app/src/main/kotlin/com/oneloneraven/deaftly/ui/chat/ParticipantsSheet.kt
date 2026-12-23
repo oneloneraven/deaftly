@@ -26,9 +26,9 @@ import com.oneloneraven.deaftly.ui.components.ActionLink
 import com.oneloneraven.deaftly.ui.components.DeaftlyBottomSheet
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
+import com.oneloneraven.deaftly.ui.conversation.ChatNameField
 import com.oneloneraven.deaftly.ui.conversation.ChatNameLabel
 import com.oneloneraven.deaftly.ui.conversation.ColourChoices
-import com.oneloneraven.deaftly.ui.conversation.NameField
 import com.oneloneraven.deaftly.ui.conversation.labelled
 import com.oneloneraven.deaftly.ui.conversation.limitChatName
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -41,10 +41,10 @@ fun ParticipantsSheet(
     onUseDifferentName: () -> Unit,
     onChange: (Participant) -> Unit,
     onDone: () -> Unit,
-    onOpenVoiceTyping: (() -> Unit)? = null,
+    onOpenTranscribeSettings: (() -> Unit)? = null,
 ) {
     DeaftlyBottomSheet(title = stringResource(R.string.participants_title), onDismiss = onDone) {
-        ParticipantsSheetContent(conversation, onChange, onDone, firstNameInChats, onUseDifferentName, onOpenVoiceTyping)
+        ParticipantsSheetContent(conversation, onChange, onDone, firstNameInChats, onUseDifferentName, onOpenTranscribeSettings)
     }
 }
 
@@ -55,7 +55,7 @@ fun ColumnScope.ParticipantsSheetContent(
     onDone: () -> Unit,
     firstNameInChats: String? = null,
     onUseDifferentName: () -> Unit = {},
-    onOpenVoiceTyping: (() -> Unit)? = null,
+    onOpenTranscribeSettings: (() -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
@@ -76,10 +76,10 @@ fun ColumnScope.ParticipantsSheetContent(
             nameHint = stringResource(R.string.participants_other_name_hint),
             colourHint = stringResource(R.string.participants_other_colour_hint),
         )
-        if (onOpenVoiceTyping != null) {
+        if (onOpenTranscribeSettings != null) {
             SecondaryButton(
-                text = stringResource(R.string.voice_typing_settings),
-                onClick = onOpenVoiceTyping,
+                text = stringResource(R.string.transcribe_settings),
+                onClick = onOpenTranscribeSettings,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -116,7 +116,7 @@ private fun ParticipantSection(
             if (firstNameInChats != null) {
                 FirstNameInUse(firstNameInChats, onUseDifferentName)
             } else {
-                NameField(
+                ChatNameField(
                     value = text,
                     placeholder = fallback,
                     hint = nameHint,

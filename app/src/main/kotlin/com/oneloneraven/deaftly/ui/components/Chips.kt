@@ -17,8 +17,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
-private val ChipTarget = 48.dp
 private val ChipHeight = 40.dp
 private val ChipOutline = 1.5.dp
 
@@ -34,8 +34,8 @@ fun CategoryChip(
     Box(
         modifier =
             modifier
-                .heightIn(min = ChipTarget)
-                .widthIn(min = ChipTarget)
+                .heightIn(min = TouchTarget)
+                .widthIn(min = TouchTarget)
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

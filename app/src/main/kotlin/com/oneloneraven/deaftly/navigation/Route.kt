@@ -69,7 +69,7 @@ sealed interface Route : NavKey {
     ) : Route
 
     @Serializable
-    data object VoiceTyping : Route
+    data object TranscribeSettings : Route
 
     @Serializable
     data object DeveloperSettings : Route

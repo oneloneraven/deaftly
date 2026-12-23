@@ -94,7 +94,7 @@ class ChatScreenVoiceTest {
         conversation: Conversation = orderingConversation(ParticipantId.B),
     ) = show(conversation, createSpeechRecogniser = { FakeSpeechRecogniser(speech) }, audio = HangingAudio(1))
 
-    private fun startVoiceTyping() {
+    private fun startTranscribing() {
         composeRule.onNodeWithContentDescription("Start Transcribe").performClick()
         composeRule.waitForIdle()
     }
@@ -130,7 +130,7 @@ class ChatScreenVoiceTest {
     @Test
     fun switchingBackToTheHearingPersonWithVoiceOnLeavesNoFieldToType() {
         showListening()
-        startVoiceTyping()
+        startTranscribing()
         tapName("Sam")
         composeRule.waitForIdle()
         composeRule.onNode(isMessageField).performClick()
@@ -142,9 +142,9 @@ class ChatScreenVoiceTest {
     }
 
     @Test
-    fun passingTheTurnToTheDeafUserWhileVoiceTypingIsOnFocusesTheirField() {
+    fun passingTheTurnToTheDeafUserWhileTranscribingIsOnFocusesTheirField() {
         showListening()
-        startVoiceTyping()
+        startTranscribing()
 
         tapName("Sam")
         composeRule.waitForIdle()
@@ -157,7 +157,7 @@ class ChatScreenVoiceTest {
         showListening()
         composeRule.onNode(isMessageField).assertIsDisplayed()
 
-        startVoiceTyping()
+        startTranscribing()
 
         composeRule.onNode(isMessageField).assertDoesNotExist()
         listOf("Send", "Bold", "Italic", "Highlight", "Insert template").forEach {
@@ -171,9 +171,9 @@ class ChatScreenVoiceTest {
     }
 
     @Test
-    fun stoppingVoiceTypingBringsTheFieldBack() {
+    fun stoppingTranscribingBringsTheFieldBack() {
         showListening(speech = emptyList())
-        startVoiceTyping()
+        startTranscribing()
 
         composeRule.onNodeWithContentDescription("Stop Transcribe").performClick()
         composeRule.waitForIdle()
@@ -187,7 +187,7 @@ class ChatScreenVoiceTest {
     fun voiceOnShowsTheStatusLine() {
         showListening()
 
-        startVoiceTyping()
+        startTranscribing()
 
         composeRule
             .onNodeWithText("Transcribe is on. Speak clearly towards the device.")
@@ -201,7 +201,7 @@ class ChatScreenVoiceTest {
     fun liveTextShowsInTheEntryUnderTheHearingPersonsName() {
         showListening()
 
-        startVoiceTyping()
+        startTranscribing()
 
         composeRule
             .onNodeWithContentDescription("Waiter: Tuesday works")
@@ -216,7 +216,7 @@ class ChatScreenVoiceTest {
         microphoneAccess = PermissionAccess.NotAsked
         showListening()
 
-        startVoiceTyping()
+        startTranscribing()
 
         assertEquals(1, permissionRequests)
         composeRule.onNodeWithText("To use Transcribe", substring = true).assertIsDisplayed()
@@ -227,10 +227,10 @@ class ChatScreenVoiceTest {
     }
 
     @Test
-    fun grantingThePermissionTurnsVoiceTypingOn() {
+    fun grantingThePermissionTurnsTranscribingOn() {
         microphoneAccess = PermissionAccess.NotAsked
         showListening()
-        startVoiceTyping()
+        startTranscribing()
 
         microphoneAccess = PermissionAccess.Granted
         composeRule.waitForIdle()
@@ -241,10 +241,10 @@ class ChatScreenVoiceTest {
     }
 
     @Test
-    fun startingAnEditDismissesThePermissionPromptSoGrantingDoesNotTurnVoiceTypingOn() {
+    fun startingAnEditDismissesThePermissionPromptSoGrantingDoesNotTurnTranscribingOn() {
         microphoneAccess = PermissionAccess.NotAsked
         showListening()
-        startVoiceTyping()
+        startTranscribing()
         val own = (viewModel.state.value as ChatUiState.Ready).conversation.messages.first { it.author == ParticipantId.B }
 
         composeRule.runOnIdle { viewModel.startEdit(own.id) }
@@ -259,7 +259,7 @@ class ChatScreenVoiceTest {
     fun deniedOffersAnotherGo() {
         microphoneAccess = PermissionAccess.Denied
         showListening()
-        startVoiceTyping()
+        startTranscribing()
 
         composeRule.onNodeWithText("Allow microphone").performClick()
 
@@ -271,7 +271,7 @@ class ChatScreenVoiceTest {
         microphoneAccess = PermissionAccess.DeniedForGood
         showListening()
 
-        startVoiceTyping()
+        startTranscribing()
 
         assertEquals(0, permissionRequests)
         composeRule.onNodeWithText("To use Transcribe", substring = true).assertIsDisplayed()
@@ -289,7 +289,7 @@ class ChatScreenVoiceTest {
             audio = HangingAudio(1),
         )
 
-        startVoiceTyping()
+        startTranscribing()
 
         composeRule.onNodeWithText("Transcribe isn\u2019t available right now. You can still type normally.").assertDoesNotExist()
         composeRule.onNode(isMessageField).assertIsDisplayed()
@@ -310,7 +310,7 @@ class ChatScreenVoiceTest {
         show(createSpeechRecogniser = { FakeSpeechRecogniser(listOf(SpeechEvent.Partial("Tuesday works"))) }, audio = HangingAudio(1))
         tapName("Them")
         composeRule.waitForIdle()
-        startVoiceTyping()
+        startTranscribing()
         composeRule.onNodeWithContentDescription("Them: Tuesday works").assertIsDisplayed()
 
         composeRule.onNodeWithContentDescription("End chat").performClick()

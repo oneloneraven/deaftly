@@ -57,7 +57,7 @@ class ChatKeyboardTest {
 
     private val conversation =
         Conversation(Participant.defaultA("Amara"), Participant.defaultB("Sam"))
-            .appendVoiceTyped("Bouque", listOf(WordMark(0, 6, listOf("book"))))
+            .appendTranscribed("Bouque", listOf(WordMark(0, 6, listOf("book"))))
 
     private fun show() {
         composeRule.setContent {

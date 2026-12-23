@@ -22,7 +22,7 @@ import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.Heard
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -81,7 +81,7 @@ class TranscribeScreenTest {
                         isEmpty = { state.heard.isEmpty() && state.voice.live.isBlank() },
                         onCorrectWord = { id, start, word -> calls.corrections += Triple(id, start, word) },
                         onKeepWord = { id, start -> calls.kept += id to start },
-                        onOpenVoiceTyping = { calls.markingOpened++ },
+                        onOpenTranscribeSettings = { calls.markingOpened++ },
                         onToggleBanner = { calls.bannerToggled++ },
                     ),
                     save,
@@ -93,21 +93,21 @@ class TranscribeScreenTest {
 
     @Test
     fun theMessageSaysWhatTheySayAppearsAboveWhenItFacesThem() {
-        show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerFacesThem = true))
+        show(TranscribeUiState(voice = TranscriberState(on = true), bannerFacesThem = true))
 
         composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertIsDisplayed()
     }
 
     @Test
     fun theMessageSaysWhatTheySayAppearsBelowWhenItFacesYou() {
-        show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerFacesThem = false))
+        show(TranscribeUiState(voice = TranscriberState(on = true), bannerFacesThem = false))
 
         composeRule.onNodeWithText(text(R.string.listen_banner_below)).assertIsDisplayed()
     }
 
     @Test
     fun theThumbHidesTheMessageAndIsAFortyEightDpTarget() {
-        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(voice = TranscriberState(on = true)))
 
         composeRule
             .onNodeWithContentDescription(text(R.string.listen_banner_hide))
@@ -120,7 +120,7 @@ class TranscribeScreenTest {
 
     @Test
     fun swipingUpOnTheThumbHidesTheMessageButSwipingDownDoesNot() {
-        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(voice = TranscriberState(on = true)))
         val thumb = composeRule.onNodeWithContentDescription(text(R.string.listen_banner_hide))
 
         thumb.performTouchInput { swipeDown() }
@@ -134,7 +134,7 @@ class TranscribeScreenTest {
 
     @Test
     fun aHiddenMessageLeavesTheThumbToShowItAgain() {
-        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true), bannerHidden = true))
+        val calls = show(TranscribeUiState(voice = TranscriberState(on = true), bannerHidden = true))
 
         composeRule.onNodeWithText(text(R.string.listen_banner_above)).assertDoesNotExist()
         composeRule.onNodeWithContentDescription(text(R.string.listen_banner_show)).performTouchInput { swipeDown() }
@@ -144,17 +144,17 @@ class TranscribeScreenTest {
     }
 
     @Test
-    fun theHeaderOpensVoiceTypingSettings() {
-        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
+    fun theHeaderOpensTranscribeSettings() {
+        val calls = show(TranscribeUiState(voice = TranscriberState(on = true)))
 
-        composeRule.onNodeWithContentDescription(text(R.string.voice_typing_settings)).performClick()
+        composeRule.onNodeWithContentDescription(text(R.string.transcribe_settings)).performClick()
 
         assertEquals(1, calls.markingOpened)
     }
 
     @Test
     fun endingWithNothingHeardLeavesStraightAway() {
-        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(voice = TranscriberState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
 
@@ -163,7 +163,7 @@ class TranscribeScreenTest {
 
     @Test
     fun savingEndsOnceItIsSaved() {
-        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), TranscriberState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
         composeRule.onNodeWithText("Save this as a chat?").assertIsDisplayed()
@@ -176,7 +176,7 @@ class TranscribeScreenTest {
 
     @Test
     fun aFailedSaveSaysSoAndStays() {
-        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)), saves = false)
+        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), TranscriberState(on = true)), saves = false)
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
         composeRule.onNodeWithText(text(R.string.chat_keep_confirm)).performClick()
@@ -188,7 +188,7 @@ class TranscribeScreenTest {
 
     @Test
     fun endingAfterTheySpokeAsksFirst() {
-        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(listOf(Heard("Table for two?")), TranscriberState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_close)).performClick()
         composeRule.onNodeWithText(text(R.string.listen_end_keep)).performClick()
@@ -202,7 +202,7 @@ class TranscribeScreenTest {
 
     @Test
     fun controlsReachTheirActions() {
-        val calls = show(TranscribeUiState(voice = VoiceTypingState(on = true)))
+        val calls = show(TranscribeUiState(voice = TranscriberState(on = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_flip_to_you)).performClick()
         composeRule.onNodeWithContentDescription(text(R.string.listen_pause)).performClick()
@@ -215,7 +215,7 @@ class TranscribeScreenTest {
 
     @Test
     fun listenIsOfferedWhenPausedAndDisabledWhenUnavailable() {
-        show(TranscribeUiState(voice = VoiceTypingState(unavailable = true)))
+        show(TranscribeUiState(voice = TranscriberState(unavailable = true)))
 
         composeRule.onNodeWithContentDescription(text(R.string.listen_resume)).assertIsNotEnabled()
         composeRule.onNodeWithText(text(R.string.listen_unavailable)).assertExists()
@@ -224,7 +224,7 @@ class TranscribeScreenTest {
     private val bouque =
         TranscribeUiState(
             listOf(Heard("Hello"), Heard("I can bouque a table", listOf(WordMark(6, 12, listOf("book", "back"))))),
-            VoiceTypingState(on = true),
+            TranscriberState(on = true),
         )
 
     @Test
@@ -260,7 +260,7 @@ class TranscribeScreenTest {
     private fun saying(
         lines: Int,
         live: String,
-    ) = TranscribeUiState(heard = (1..lines).map { Heard("Line $it") }, voice = VoiceTypingState(on = true, live = live))
+    ) = TranscribeUiState(heard = (1..lines).map { Heard("Line $it") }, voice = TranscriberState(on = true, live = live))
 
     private fun transcript() = composeRule.onNodeWithContentDescription(text(R.string.listen_transcript))
 

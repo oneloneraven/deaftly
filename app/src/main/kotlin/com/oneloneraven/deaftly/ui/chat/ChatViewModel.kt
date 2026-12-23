@@ -16,18 +16,18 @@ import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChat
+import com.oneloneraven.deaftly.ui.WhileShown
 import com.oneloneraven.deaftly.ui.conversation.ChatInsertions
 import com.oneloneraven.deaftly.ui.conversation.ChatKeeper
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
-import com.oneloneraven.deaftly.ui.conversation.VoiceTyping
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.Transcriber
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.conversation.WordChecks
 import com.oneloneraven.deaftly.ui.conversation.startedWith
 import com.oneloneraven.deaftly.ui.conversation.startingProfile
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -37,7 +37,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val DRAFT_A_KEY = "draft_a"
 private const val DRAFT_B_KEY = "draft_b"
 private const val LISTENING_STARTED_KEY = "listening_started"
@@ -58,7 +57,7 @@ sealed interface ChatUiState {
         val drafts: Map<ParticipantId, Draft>,
         val firstNameInChats: String? = null,
         val kept: Boolean = false,
-        val voice: VoiceTypingState = VoiceTypingState(),
+        val voice: TranscriberState = TranscriberState(),
         val keepScreenOn: Boolean = false,
     ) : ChatUiState {
         val draft: Draft get() = drafts[conversation.turn] ?: Draft()
@@ -86,7 +85,7 @@ class ChatViewModel(
     val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
     val save = ChatSave(stores.writeScope, session::end) { conversation.value?.let { keeper.keep(it) } == true }
     val voice =
-        VoiceTyping(
+        Transcriber(
             savedState,
             viewModelScope,
             speechWork,
@@ -95,7 +94,7 @@ class ChatViewModel(
             markTranscript,
             { trace(it, emptyMap()) },
         ) { heard ->
-            change { it.appendVoiceTyped(heard.text, heard.marks) }
+            change { it.appendTranscribed(heard.text, heard.marks) }
         }
     val people = ChatPeople(settings, viewModelScope, ::change) { conversation.value }
     val words = WordChecks(::change, { conversation.value }, trace)
@@ -106,8 +105,8 @@ class ChatViewModel(
 
     val state: StateFlow<ChatUiState> =
         combine(
-            combine(conversation, keeper.keptId, voice.state, settings.voiceTyping) { chat, id, speech, voiceTyping ->
-                Live(chat, id != null, speech, speech.listening && voiceTyping.keepScreenOn)
+            combine(conversation, keeper.keptId, voice.state, settings.transcribeSettings) { chat, id, speech, transcribeSettings ->
+                Live(chat, id != null, speech, speech.listening && transcribeSettings.keepScreenOn)
             },
             display.textSize,
             display.sidesSwapped,
@@ -121,7 +120,7 @@ class ChatViewModel(
                 val firstName = names.chatName?.takeIf { it == conversation.participantA.name }
                 ChatUiState.Ready(conversation, textSize, swapped, drafts, firstName, live.kept, live.voice, live.keepScreenOn)
             }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ChatUiState.Loading)
+        }.stateIn(viewModelScope, WhileShown, ChatUiState.Loading)
 
     init {
         addCloseable(voice)
@@ -236,6 +235,6 @@ private fun SavedStateHandle.saveDrafts(drafts: Map<ParticipantId, Draft>) {
 private data class Live(
     val conversation: Conversation?,
     val kept: Boolean,
-    val voice: VoiceTypingState,
+    val voice: TranscriberState,
     val keepScreenOn: Boolean,
 )

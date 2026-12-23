@@ -1,8 +1,5 @@
 package com.oneloneraven.deaftly.ui.show
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.rememberScrollableState
@@ -47,15 +44,17 @@ import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.navigation.HighlightRange
 import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
+import com.oneloneraven.deaftly.ui.components.KeepScreenOn
 import com.oneloneraven.deaftly.ui.components.labelRes
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
+import com.oneloneraven.deaftly.ui.permissions.findActivity
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 import com.oneloneraven.deaftly.ui.theme.colours
 import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 
 private const val GESTURE_GAP_NANOS = 300_000_000L
 private val SwipeToLeave = 96.dp
-private val BarTarget = 48.dp
 
 data class ShowActions(
     val onClose: () -> Unit,
@@ -102,7 +101,7 @@ fun ShowContent(
 ) {
     val colours = scheme.colours
     if (!LocalInspectionMode.current) {
-        KeepScreenOn()
+        KeepScreenOn(enabled = true)
         ImmersiveMode()
     }
     Column(
@@ -166,21 +165,21 @@ private fun ShowHeader(
     Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
         IconButton(
             onClick = actions.onClose,
-            modifier = Modifier.align(Alignment.CenterStart).size(BarTarget),
+            modifier = Modifier.align(Alignment.CenterStart).size(TouchTarget),
             colors = barColours,
         ) {
             Icon(DeaftlyIcons.Close, contentDescription = stringResource(R.string.close))
         }
         IconButton(
             onClick = onCycleScheme,
-            modifier = Modifier.align(Alignment.Center).size(BarTarget),
+            modifier = Modifier.align(Alignment.Center).size(TouchTarget),
             colors = barColours,
         ) {
             Icon(DeaftlyIcons.Contrast, contentDescription = change)
         }
         IconButton(
             onClick = actions.onEdit,
-            modifier = Modifier.align(Alignment.CenterEnd).size(BarTarget),
+            modifier = Modifier.align(Alignment.CenterEnd).size(TouchTarget),
             colors = barColours,
         ) {
             Icon(DeaftlyIcons.Edit, contentDescription = stringResource(R.string.show_edit))
@@ -225,15 +224,6 @@ private class SwipeTracker {
 }
 
 @Composable
-private fun KeepScreenOn() {
-    val view = LocalView.current
-    DisposableEffect(view) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
-    }
-}
-
-@Composable
 private fun ImmersiveMode() {
     val view = LocalView.current
     DisposableEffect(view) {
@@ -244,13 +234,6 @@ private fun ImmersiveMode() {
         onDispose { controller?.show(WindowInsetsCompat.Type.systemBars()) }
     }
 }
-
-private tailrec fun Context.findActivity(): Activity? =
-    when (this) {
-        is Activity -> this
-        is ContextWrapper -> baseContext.findActivity()
-        else -> null
-    }
 
 private fun ShowTextSize.labelRes(): Int =
     when (this) {

@@ -48,7 +48,7 @@ public data class Conversation(
         return copy(messages = messages + message)
     }
 
-    public fun appendVoiceTyped(
+    public fun appendTranscribed(
         text: String,
         marks: List<WordMark> = emptyList(),
     ): Conversation {
@@ -60,7 +60,7 @@ public data class Conversation(
                 it.start >= 0 &&
                     it.end <= trimmed.length
             }
-        val message = Message(messages.size, ParticipantId.B, RichText.spans(trimmed), voiceTyped = true, marks = kept)
+        val message = Message(messages.size, ParticipantId.B, RichText.spans(trimmed), transcribed = true, marks = kept)
         return copy(messages = messages + message)
     }
 

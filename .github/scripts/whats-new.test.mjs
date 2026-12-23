@@ -19,10 +19,7 @@ Ran it.
 `;
 
 test("takes the lines under the heading, without bullets or the template comment", () => {
-  assert.deepEqual(whatsNewFromPrBody(PR_BODY), [
-    "Templates can join gaps with and or or.",
-    "Fatima's saved phrases keep their order.",
-  ]);
+  assert.deepEqual(whatsNewFromPrBody(PR_BODY), ["Templates can join gaps with and or or.", "Fatima's saved phrases keep their order."]);
 });
 
 test("is empty when the section is empty, missing or the body absent", () => {
@@ -50,12 +47,7 @@ test("detects the heading", () => {
 });
 
 test("flags placeholders", () => {
-  assert.deepEqual(placeholdersIn(["None", "Nothing user-facing.", "n/a", "-", "A real change."]), [
-    "None",
-    "Nothing user-facing.",
-    "n/a",
-    "-",
-  ]);
+  assert.deepEqual(placeholdersIn(["None", "Nothing user-facing.", "n/a", "-", "A real change."]), ["None", "Nothing user-facing.", "n/a", "-"]);
 });
 
 test("formats release notes as bullets, empty when there are none", () => {
@@ -145,9 +137,11 @@ test("without an event PR (a manual run) every lookup goes to the API", () => {
 });
 
 test("the merged PR is read from the workflow's environment, and a manual run has none", () => {
-  assert.deepEqual(
-    mergedPrFromEnv({ MERGE_SHA: "m", PR_NUMBER: "9", PR_LABELS: '["release: patch"]', PR_BODY: "body" }),
-    { sha: "m", number: 9, labels: ["release: patch"], body: "body" },
-  );
+  assert.deepEqual(mergedPrFromEnv({ MERGE_SHA: "m", PR_NUMBER: "9", PR_LABELS: '["release: patch"]', PR_BODY: "body" }), {
+    sha: "m",
+    number: 9,
+    labels: ["release: patch"],
+    body: "body",
+  });
   assert.equal(mergedPrFromEnv({ MERGE_SHA: "", PR_NUMBER: "", PR_LABELS: "", PR_BODY: "" }), null);
 });

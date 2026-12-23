@@ -41,12 +41,12 @@ import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 enum class ChipState { Empty, Filled, Focused }
 
 enum class ChipTone { Accent, PersonB }
 
-private val MinTarget = 48.dp
 private val DashedStroke = 2.dp
 private val SolidStroke = 2.dp
 private val Halo = 4.dp
@@ -168,8 +168,8 @@ fun PlaceholderChip(
         Box(
             modifier =
                 Modifier
-                    .heightIn(min = MinTarget)
-                    .widthIn(min = MinTarget)
+                    .heightIn(min = TouchTarget)
+                    .widthIn(min = TouchTarget)
                     .clickable(
                         interactionSource = interaction,
                         indication = null,
@@ -186,7 +186,7 @@ fun PlaceholderChip(
             Box(
                 modifier =
                     Modifier
-                        .size(MinTarget)
+                        .size(TouchTarget)
                         .clickable(role = Role.Button, onClick = requireNotNull(onRemove))
                         .semantics { contentDescription = removeLabel },
                 contentAlignment = Alignment.Center,
@@ -215,8 +215,8 @@ fun AddMoreChip(
         Row(
             modifier =
                 Modifier
-                    .heightIn(min = MinTarget)
-                    .widthIn(min = MinTarget)
+                    .heightIn(min = TouchTarget)
+                    .widthIn(min = TouchTarget)
                     .clickable(role = Role.Button, onClick = onClick)
                     .padding(horizontal = ChipPadding),
             verticalAlignment = Alignment.CenterVertically,

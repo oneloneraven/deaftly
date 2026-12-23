@@ -210,7 +210,7 @@ The website uses 28 px (`--radius`) for large panels and 18 px (`--radius-small`
 
 ## Spacing
 
-The app spaces things in steps of 4, 8, 10, 12, 14, 16, 20, 22, 24 and 32 dp (`DeaftlySpacing.kt`). Screen edges use 16 or 20 dp. Touch targets are at least 48 dp.
+The app spaces things in steps of 4, 8, 10, 12, 14, 16, 20, 22, 24 and 32 dp (`DeaftlySpacing.kt`). Screen edges use 16 or 20 dp. Touch targets are at least 48 dp (`TouchTarget`). A disabled control fades to 38% (`DISABLED_ALPHA`).
 
 Vertical space shows what belongs together: the closer two things are, the more they belong together. **Page layout** sets the gaps for pages; elsewhere, follow the same rhythm where you can.
 

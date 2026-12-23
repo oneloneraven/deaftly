@@ -8,13 +8,13 @@ class WordMarkTest {
     private val empty = Conversation(Participant.defaultA("Me"), Participant.defaultB("Them"))
 
     private val heard =
-        empty.appendVoiceTyped(
+        empty.appendTranscribed(
             "  I can bouque a nite table",
             listOf(WordMark(8, 14, listOf("book", "back")), WordMark(17, 21, listOf("night"))),
         )
 
     @Test
-    fun voiceTypedMarksFollowTheTrimmedText() {
+    fun transcribedMarksFollowTheTrimmedText() {
         val message = heard.messages.single()
         assertEquals("I can bouque a nite table", message.plainText)
         assertEquals(listOf("bouque", "nite"), message.marks.map { message.plainText.substring(it.start, it.end) })
@@ -30,7 +30,7 @@ class WordMarkTest {
 
     @Test
     fun correctingKeepsACapitalAndCanBeUndone() {
-        val capital = empty.appendVoiceTyped("Bouque it", listOf(WordMark(0, 6, listOf("book"))))
+        val capital = empty.appendTranscribed("Bouque it", listOf(WordMark(0, 6, listOf("book"))))
         val corrected = capital.correctWord(0, 0, "book")
         assertEquals("Book it", corrected.messages.single().plainText)
         assertEquals(
@@ -45,7 +45,7 @@ class WordMarkTest {
 
     @Test
     fun casingFollowsThePositionNotTheHeardWord() {
-        val pronoun = empty.appendVoiceTyped("So I can", listOf(WordMark(3, 4, listOf("at"))))
+        val pronoun = empty.appendTranscribed("So I can", listOf(WordMark(3, 4, listOf("at"))))
         assertEquals(
             "So at can",
             pronoun
@@ -54,7 +54,7 @@ class WordMarkTest {
                 .single()
                 .plainText,
         )
-        val article = empty.appendVoiceTyped("So a can. A table", listOf(WordMark(3, 4, listOf("i")), WordMark(10, 11, listOf("the"))))
+        val article = empty.appendTranscribed("So a can. A table", listOf(WordMark(3, 4, listOf("i")), WordMark(10, 11, listOf("the"))))
         assertEquals(
             "So I can. A table",
             article

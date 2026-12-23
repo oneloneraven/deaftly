@@ -35,7 +35,7 @@ import kotlin.test.assertFalse
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
-class VoiceTypingSettingsScreenTest {
+class TranscribeSettingsScreenTest {
     @get:Rule
     val composeRule = accessibleComposeRule()
 
@@ -48,8 +48,8 @@ class VoiceTypingSettingsScreenTest {
 
     @Before
     fun setUp() {
-        val viewModel = VoiceTypingSettingsViewModel(settings)
-        composeRule.setContent { AppTheme { VoiceTypingSettingsScreen(viewModel, onBack = { backs++ }) } }
+        val viewModel = TranscribeSettingsViewModel(settings)
+        composeRule.setContent { AppTheme { TranscribeSettingsScreen(viewModel, onBack = { backs++ }) } }
         composeRule.waitForIdle()
     }
 
@@ -65,14 +65,14 @@ class VoiceTypingSettingsScreenTest {
         composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { check(it(0f)) }
         composeRule.waitForIdle()
 
-        assertEquals(MarkingLevel.Off, runBlocking { settings.voiceTyping.first().markingLevel })
+        assertEquals(MarkingLevel.Off, runBlocking { settings.transcribeSettings.first().markingLevel })
         composeRule.onNode(slider).assert(levelIs("Level 0, Off"))
         composeRule.onNodeWithText("No words are underlined,", substring = true).assertExists()
 
         composeRule.onNode(slider).performSemanticsAction(SemanticsActions.SetProgress) { check(it(3f)) }
         composeRule.waitForIdle()
 
-        assertEquals(MarkingLevel.Medium, runBlocking { settings.voiceTyping.first().markingLevel })
+        assertEquals(MarkingLevel.Medium, runBlocking { settings.transcribeSettings.first().markingLevel })
         composeRule.onNodeWithText("3 · Similar sounds too").assertExists()
         composeRule.onNodeWithText("Also underlines words Deaftly was less sure about", substring = true).assertExists()
     }
@@ -93,7 +93,7 @@ class VoiceTypingSettingsScreenTest {
         composeRule.waitForIdle()
 
         tickBox.assertIsOff()
-        assertFalse(runBlocking { settings.voiceTyping.first().keepScreenOn })
+        assertFalse(runBlocking { settings.transcribeSettings.first().keepScreenOn })
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -106,7 +106,7 @@ class VoiceTypingSettingsScreenTest {
         composeRule.waitForIdle()
 
         tickBox.assertIsOff()
-        assertFalse(runBlocking { settings.voiceTyping.first().hideFillerWords })
+        assertFalse(runBlocking { settings.transcribeSettings.first().hideFillerWords })
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 }

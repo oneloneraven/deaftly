@@ -10,9 +10,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -64,7 +61,7 @@ fun DropDown(
             textStyle = MaterialTheme.typography.bodyMedium,
             shape = Deaftly.shapes.control,
             trailingIcon = { MenuIcon(DeaftlyIcons.ChevronDown, Modifier.rotate(if (expanded) HALF_TURN else 0f)) },
-            colors = dropDownFieldColors(container = c.surface),
+            colors = fieldColours(container = c.surface),
         )
         ExposedDropdownMenu(
             expanded = expanded,
@@ -95,20 +92,4 @@ internal fun MenuIcon(
     modifier: Modifier = Modifier,
 ) {
     Icon(icon, contentDescription = null, modifier = modifier.size(MenuIconSize), tint = Deaftly.colors.accentStrong)
-}
-
-@Composable
-internal fun dropDownFieldColors(container: Color): TextFieldColors {
-    val c = Deaftly.colors
-    return OutlinedTextFieldDefaults.colors(
-        focusedTextColor = c.ink,
-        unfocusedTextColor = c.ink,
-        focusedContainerColor = container,
-        unfocusedContainerColor = container,
-        focusedBorderColor = c.accent,
-        unfocusedBorderColor = c.outline,
-        focusedLabelColor = c.accentStrong,
-        unfocusedLabelColor = c.inkMuted,
-        cursorColor = c.accent,
-    )
 }

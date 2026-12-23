@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,21 +31,6 @@ internal fun LabelledTextField(
         textStyle = MaterialTheme.typography.bodyMedium,
         shape = Deaftly.shapes.control,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedTextColor = c.ink,
-                unfocusedTextColor = c.ink,
-                focusedContainerColor = c.ground,
-                unfocusedContainerColor = c.ground,
-                focusedBorderColor = c.accent,
-                unfocusedBorderColor = c.outline,
-                focusedLabelColor = c.accentStrong,
-                unfocusedLabelColor = c.inkMuted,
-                focusedPlaceholderColor = c.inkMuted,
-                unfocusedPlaceholderColor = c.inkMuted,
-                focusedSupportingTextColor = c.inkSecondary,
-                unfocusedSupportingTextColor = c.inkSecondary,
-                cursorColor = c.accent,
-            ),
+        colors = fieldColours(container = c.ground),
     )
 }

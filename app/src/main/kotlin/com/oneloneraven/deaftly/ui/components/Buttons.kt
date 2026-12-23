@@ -22,9 +22,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 internal val ButtonMinHeight = 60.dp
-private val IconButtonSize = 48.dp
 private val ButtonIconSize = 22.dp
 private val ButtonIconGap = 8.dp
 private val ButtonPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
@@ -90,7 +90,7 @@ fun DeaftlyIconButton(
 ) {
     IconButton(
         onClick = onClick,
-        modifier = modifier.size(IconButtonSize),
+        modifier = modifier.size(TouchTarget),
         enabled = enabled,
         shape = Deaftly.shapes.controlSmall,
         colors = IconButtonDefaults.iconButtonColors(contentColor = Deaftly.colors.ink),

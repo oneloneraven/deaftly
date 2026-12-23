@@ -8,7 +8,7 @@ import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
-import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
+import com.oneloneraven.deaftly.core.settings.TranscribeSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -49,9 +49,9 @@ class DataStoreSettingsRepositoryTest {
         }
 
     @Test
-    fun voiceTypingUsesTheDefaultsUntilChanged() =
+    fun transcribeSettingsUseTheDefaultsUntilChanged() =
         runTest {
-            val settings = repository(backgroundScope).voiceTyping.first()
+            val settings = repository(backgroundScope).transcribeSettings.first()
 
             assertEquals(MarkingLevel.Default, settings.markingLevel)
             assertTrue(settings.keepScreenOn)
@@ -59,17 +59,17 @@ class DataStoreSettingsRepositoryTest {
         }
 
     @Test
-    fun voiceTypingChangesSurviveAFreshStore() =
+    fun transcribeSettingsChangesSurviveAFreshStore() =
         runTest {
             val firstRun = Job()
-            repository(CoroutineScope(firstRun)).updateVoiceTyping {
+            repository(CoroutineScope(firstRun)).updateTranscribeSettings {
                 it.copy(markingLevel = MarkingLevel.Off, keepScreenOn = false, hideFillerWords = false)
             }
             firstRun.cancelAndJoin()
 
             assertEquals(
-                VoiceTypingSettings(MarkingLevel.Off, keepScreenOn = false, hideFillerWords = false),
-                repository(backgroundScope).voiceTyping.first(),
+                TranscribeSettings(MarkingLevel.Off, keepScreenOn = false, hideFillerWords = false),
+                repository(backgroundScope).transcribeSettings.first(),
             )
         }
 

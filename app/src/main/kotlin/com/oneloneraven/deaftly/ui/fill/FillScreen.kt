@@ -24,6 +24,7 @@ import androidx.lifecycle.findViewTreeLifecycleOwner
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.HighlightRange
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.components.BottomDock
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
@@ -104,21 +105,15 @@ fun FillContent(
                     modifier = Modifier.padding(start = Deaftly.spacing.space4, top = Deaftly.spacing.space10),
                 )
             }
-            PrimaryButton(
-                text = stringResource(if (insertIntoChat) R.string.fill_insert else R.string.fill_show),
-                onClick = actions.onShow,
-                enabled = state.canShow,
-                icon = if (insertIntoChat) DeaftlyIcons.Template else DeaftlyIcons.Expand,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = Deaftly.spacing.space20,
-                            top = Deaftly.spacing.space14,
-                            end = Deaftly.spacing.space20,
-                            bottom = Deaftly.spacing.space24,
-                        ),
-            )
+            BottomDock {
+                PrimaryButton(
+                    text = stringResource(if (insertIntoChat) R.string.fill_insert else R.string.fill_show),
+                    onClick = actions.onShow,
+                    enabled = state.canShow,
+                    icon = if (insertIntoChat) DeaftlyIcons.Template else DeaftlyIcons.Expand,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
     if (!isBackPreview()) state.active?.let { FillSheet(it, actions.onChoose, actions.onScan, actions.onDismiss) }

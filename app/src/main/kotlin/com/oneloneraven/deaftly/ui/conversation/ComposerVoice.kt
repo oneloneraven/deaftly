@@ -24,7 +24,9 @@ import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
+import com.oneloneraven.deaftly.ui.theme.DISABLED_ALPHA
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 @Composable
 internal fun MicButton(
@@ -48,7 +50,7 @@ internal fun MicButton(
     Box(
         modifier =
             Modifier
-                .size(ControlSize)
+                .size(TouchTarget)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
                 .background(if (unavailable) c.ground else container)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick)

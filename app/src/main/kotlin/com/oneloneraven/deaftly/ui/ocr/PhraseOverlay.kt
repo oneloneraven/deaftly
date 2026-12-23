@@ -47,13 +47,13 @@ import com.oneloneraven.deaftly.core.ocr.SelectionDrag
 import com.oneloneraven.deaftly.core.ocr.TextSelection
 import com.oneloneraven.deaftly.ui.components.focusRing
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 import kotlin.math.hypot
 import kotlin.math.max
 
 private val OutlineWidth = 2.dp
 private val OutlineGrow = 3.dp
 private val TouchSlop = 12.dp
-private val MinTarget = 48.dp
 private val HandleRadius = 7.dp
 private val HandleGrab = 28.dp
 private val HandleRing = 3.dp
@@ -137,7 +137,7 @@ private fun PhraseNodes(
     height: Float,
 ) {
     val density = LocalDensity.current
-    val target = with(density) { MinTarget.toPx() }
+    val target = with(density) { TouchTarget.toPx() }
     phrases.forEach { phrase ->
         val area = phrase.quad.boundingBox()
         val boxWidth = max(area.width * width, target)

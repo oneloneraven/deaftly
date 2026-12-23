@@ -20,6 +20,7 @@ import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 @Composable
 internal fun DraftContext(
@@ -72,7 +73,7 @@ private fun CloseButton(
     Box(
         modifier =
             Modifier
-                .size(ControlSize)
+                .size(TouchTarget)
                 .clip(Deaftly.shapes.controlSmall)
                 .clickable(role = Role.Button, onClick = onClick)
                 .semantics { contentDescription = label },

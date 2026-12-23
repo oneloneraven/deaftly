@@ -50,19 +50,18 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 private const val NO_BREAK_SPACE = " "
 private val HubIconDiscSize = 64.dp
 private val HubIconSize = 32.dp
-private val HubInfoTarget = 48.dp
 private val HubCardIconSize = 36.dp
 private val HubCardOutline = 1.5.dp
 private val HubHelpTab = 32.dp
 private val HubHelpTabShape = RoundedCornerShape(bottomStart = 20.dp)
 private val HubHelpGlyph = 18.dp
 private val HubHelpGlyphInset = 7.dp
-private val HubHelpTargetOutset = (HubInfoTarget - HubHelpTab) / 2
-private val CardMinHeight = 48.dp
+private val HubHelpTargetOutset = (TouchTarget - HubHelpTab) / 2
 private val NavigationCardMinHeight = 72.dp
 private val NavigationCardIconSize = 28.dp
 private val NavigationCardChevronSize = 20.dp
@@ -86,7 +85,7 @@ fun ListCard(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = CardMinHeight)
+                .heightIn(min = TouchTarget)
                 .clip(shape)
                 .background(Deaftly.colors.surface, shape)
                 .pinnedEdge(pinned != null)
@@ -233,7 +232,7 @@ fun HubCard(
                 Modifier
                     .align(Alignment.TopEnd)
                     .offset(x = HubHelpTargetOutset, y = -HubHelpTargetOutset)
-                    .size(HubInfoTarget)
+                    .size(TouchTarget)
                     .clickable(interactionSource = helpInteraction, indication = null, role = Role.Button, onClick = onInfo)
                     .semantics { contentDescription = infoLabel },
         )

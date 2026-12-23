@@ -17,11 +17,12 @@ import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChat
+import com.oneloneraven.deaftly.ui.WhileShown
 import com.oneloneraven.deaftly.ui.conversation.ChatKeeper
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.Heard
-import com.oneloneraven.deaftly.ui.conversation.VoiceTyping
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.Transcriber
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.conversation.correction
 import com.oneloneraven.deaftly.ui.conversation.startedWith
 import com.oneloneraven.deaftly.ui.conversation.startingProfile
@@ -29,7 +30,6 @@ import com.oneloneraven.deaftly.ui.conversation.toggle
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -38,12 +38,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val STARTED_KEY = "listen_started"
 
 data class TranscribeUiState(
     val heard: List<Heard> = emptyList(),
-    val voice: VoiceTypingState = VoiceTypingState(),
+    val voice: TranscriberState = TranscriberState(),
     val textSize: ChatTextSize = ChatTextSize.Default,
     val bannerFacesThem: Boolean = true,
     val bannerHidden: Boolean = false,
@@ -62,7 +61,7 @@ class TranscribeViewModel(
 ) : ViewModel() {
     val session = stores.open.session(ChatScreenKind.Transcribe)
 
-    // What they said is kept as their voice-typed messages, so it corrects and carries into a chat like Side by side.
+    // What they said is kept as their transcribed messages, so it corrects and carries into a chat like Side by side.
     private val transcript =
         MutableStateFlow(session.resume()?.conversation ?: Conversation(Participant.defaultA(), Participant.defaultB()))
     private val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
@@ -72,7 +71,7 @@ class TranscribeViewModel(
     private val heard = transcript.map { chat -> chat.messages.map { Heard(it.plainText, it.marks) } }
 
     val voice =
-        VoiceTyping(
+        Transcriber(
             savedState,
             viewModelScope,
             speechWork,
@@ -81,16 +80,16 @@ class TranscribeViewModel(
             markTranscript,
             { trace(it, emptyMap()) },
         ) { said ->
-            change { it.appendVoiceTyped(said.text, said.marks) }
+            change { it.appendTranscribed(said.text, said.marks) }
         }
 
     val state: StateFlow<TranscribeUiState> =
-        combine(heard, voice.state, settings.chatTextSize, settings.transcribeBanner, settings.voiceTyping) {
+        combine(heard, voice.state, settings.chatTextSize, settings.transcribeBanner, settings.transcribeSettings) {
             heard,
             voice,
             size,
             banner,
-            voiceTyping,
+            transcribeSettings,
             ->
             TranscribeUiState(
                 heard,
@@ -99,9 +98,9 @@ class TranscribeViewModel(
                 banner.facesThem,
                 banner.hidden,
                 keepScreenOn =
-                    voice.listening && voiceTyping.keepScreenOn,
+                    voice.listening && transcribeSettings.keepScreenOn,
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), TranscribeUiState())
+        }.stateIn(viewModelScope, WhileShown, TranscribeUiState())
 
     init {
         addCloseable(voice)

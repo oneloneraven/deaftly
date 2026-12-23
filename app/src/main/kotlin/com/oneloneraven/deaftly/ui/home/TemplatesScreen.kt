@@ -10,7 +10,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +32,7 @@ import com.oneloneraven.deaftly.ui.components.ConfirmDialog
 import com.oneloneraven.deaftly.ui.components.ConfirmSpec
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.fieldColours
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
@@ -184,19 +184,6 @@ internal fun SearchField(
         shape = Deaftly.shapes.control,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedTextColor = c.ink,
-                unfocusedTextColor = c.ink,
-                focusedContainerColor = c.surface,
-                unfocusedContainerColor = c.surface,
-                focusedBorderColor = c.accent,
-                unfocusedBorderColor = c.outline,
-                focusedLabelColor = c.accentStrong,
-                unfocusedLabelColor = c.inkMuted,
-                focusedLeadingIconColor = c.accentStrong,
-                unfocusedLeadingIconColor = c.inkMuted,
-                cursorColor = c.accent,
-            ),
+        colors = fieldColours(container = c.surface),
     )
 }
