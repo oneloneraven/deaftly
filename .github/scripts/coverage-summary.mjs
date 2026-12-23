@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const SOURCE = /^(?:app|core)\/src\/main\/kotlin\/(.+)\.kt$/;
@@ -13,6 +13,11 @@ export function readCoverage(xml) {
     }
   }
   return files;
+}
+
+// Kover also measures code that is only in debug builds.
+export function onlyShipped(files, exists = existsSync) {
+  return new Map([...files].filter(([path]) => ["app", "core"].some(module => exists(`${module}/src/main/kotlin/${path}`))));
 }
 
 export function addedLines(patch) {
@@ -37,9 +42,9 @@ export function ranges(numbers) {
   return found.map(([from, to]) => (from === to ? `${from}` : `${from}-${to}`)).join(", ");
 }
 
-function untested(files, { filename, patch }) {
+function untested(files, { filename, status, changes, patch }) {
   const source = SOURCE.exec(filename);
-  if (!source) return [];
+  if (!source || status === "removed" || changes === 0) return [];
   if (patch === undefined) return [`| \`${filename}\` | too large a change for GitHub to list |`];
   const covered = files.get(`${source[1]}.kt`) ?? new Map();
   const lines = addedLines(patch).filter(number => covered.get(number) === false);
@@ -60,5 +65,5 @@ export function summary(files, changed) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [report, changes] = process.argv.slice(2);
   const changed = changes && JSON.parse(readFileSync(changes, "utf8")).flat();
-  console.log(summary(readCoverage(readFileSync(report, "utf8")), changed));
+  console.log(summary(onlyShipped(readCoverage(readFileSync(report, "utf8"))), changed));
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addedLines, ranges, readCoverage, summary } from "./coverage-summary.mjs";
+import { addedLines, onlyShipped, ranges, readCoverage, summary } from "./coverage-summary.mjs";
 
 const line = (number, hits) => `<line nr="${number}" mi="${hits ? 0 : 3}" ci="${hits}" mb="0" cb="0"/>`;
 const report = `<report name="tested"><package name="com/oneloneraven/deaftly/ui">
@@ -20,6 +20,11 @@ test("reads which lines ran", () => {
       [9, false],
     ],
   );
+});
+
+test("leaves out code that isn't in the app people get", () => {
+  const both = new Map([...files, ["com/oneloneraven/deaftly/developer/Tools.kt", new Map([[1, true]])]]);
+  assert.deepEqual([...onlyShipped(both, path => path === chat).keys()], ["com/oneloneraven/deaftly/ui/Chat.kt"]);
 });
 
 test("finds the lines a patch adds, across hunks", () => {
@@ -48,7 +53,13 @@ test("gives only the total when none of the app's code changed", () => {
 });
 
 test("says when GitHub leaves out a large change", () => {
-  assert.match(summary(files, [{ filename: chat }]), /too large a change/);
+  assert.match(summary(files, [{ filename: chat, status: "modified", changes: 9000 }]), /too large a change/);
+});
+
+test("has nothing to say about a file that only moved or was deleted", () => {
+  const moved = { filename: chat, status: "renamed", changes: 0 };
+  const deleted = { filename: chat, status: "removed", changes: 9000 };
+  assert.match(summary(files, [moved, deleted]), /every line this PR adds or changes/);
 });
 
 test("gives only the total without a PR", () => {

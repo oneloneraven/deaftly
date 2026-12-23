@@ -16,6 +16,7 @@ kotlin {
 kover {
     currentProject {
         createVariant("tested") { add("jvm") }
+        sources { excludedSourceSets.add("testFixtures") }
         instrumentation { disabledForAll = !providers.gradleProperty("coverage").isPresent }
     }
 }
