@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -109,21 +108,6 @@ fun MessageList(
     }
 }
 
-@Composable
-private fun ScrollToNewMessages(
-    listState: LazyListState,
-    count: Int,
-    textSize: ChatTextSize,
-) {
-    val shown = remember { intArrayOf(0) }
-    LaunchedEffect(count) {
-        val added = count > shown[0]
-        shown[0] = count
-        if (added) listState.animateScrollToItem(count - 1)
-    }
-    LaunchedEffect(textSize) { listState.animateScrollToItem(count - 1) }
-}
-
 fun Conversation.entryGap(): Dp =
     when (messages.lastOrNull()?.author.runFrom(turn)) {
         Run.First -> 0.dp
@@ -163,8 +147,7 @@ private fun ScriptMessage(
     editing: Editability,
 ) {
     val onRight = side.onRight
-    val editable = editing.allowed
-    val beingEdited = editing.active
+    val (editable, beingEdited) = editing
     var menuOpen by remember { mutableStateOf(false) }
     var openMark by remember { mutableStateOf<Int?>(null) }
     val commands =
