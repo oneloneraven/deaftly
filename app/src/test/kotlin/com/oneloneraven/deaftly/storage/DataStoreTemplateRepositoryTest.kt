@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.storage
 
 import com.oneloneraven.deaftly.core.template.Template
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -18,6 +19,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class DataStoreTemplateRepositoryTest {
     @get:Rule
     val folder = TemporaryFolder()

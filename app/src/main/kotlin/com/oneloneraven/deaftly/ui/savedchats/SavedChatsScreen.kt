@@ -81,23 +81,10 @@ fun SavedChatsScreen(
                     }
                 }
                 if (couldNotOpen) {
-                    item {
-                        Text(
-                            text = stringResource(R.string.saved_chats_could_not_open),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = Deaftly.colors.ink,
-                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                    }
+                    item { CouldNotOpenNotice() }
                 }
                 if (loaded && chats.isEmpty()) {
-                    item {
-                        Text(
-                            text = stringResource(R.string.saved_chats_empty),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = Deaftly.colors.inkSecondary,
-                        )
-                    }
+                    item { NoSavedChats() }
                 }
                 items(chats, key = { it.id }) { chat ->
                     SavedChatRow(chat, dates, onOpen = { viewModel.open(chat.id, onOpen) }, onDelete = { deleting = chat.id })
@@ -115,6 +102,25 @@ fun SavedChatsScreen(
             onDismiss = { deleting = null },
         )
     }
+}
+
+@Composable
+private fun CouldNotOpenNotice() {
+    Text(
+        text = stringResource(R.string.saved_chats_could_not_open),
+        style = MaterialTheme.typography.bodyLarge,
+        color = Deaftly.colors.ink,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    )
+}
+
+@Composable
+private fun NoSavedChats() {
+    Text(
+        text = stringResource(R.string.saved_chats_empty),
+        style = MaterialTheme.typography.bodyLarge,
+        color = Deaftly.colors.inkSecondary,
+    )
 }
 
 @Composable
