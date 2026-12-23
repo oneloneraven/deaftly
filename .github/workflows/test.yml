@@ -62,6 +62,8 @@ jobs:
         run: node --test ".github/scripts/*.test.mjs"
       - name: Check the help pages
         run: node .github/scripts/check-help.mjs
+      - name: Check that everything the docs name exists
+        run: node .github/scripts/check-docs.mjs
       - name: Run the Gradle check
         if: steps.scope.outputs.docs-only != 'true'
         run: node .github/scripts/gradle.mjs check

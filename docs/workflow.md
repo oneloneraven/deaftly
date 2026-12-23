@@ -82,15 +82,14 @@ minute and 500 per hour.
 - Propose before building when there's an open design question. A concrete
   fix with a clear direction goes straight ahead.
 - Change only what was asked. Flag wider improvements and wait for an answer.
-- Verify before claiming something works. For anything user-facing, drive it
-  in a browser. For platform behaviour, check it empirically rather than
+- Verify before claiming something works. For anything user-facing, run it
+  on an emulator or a phone. For platform behaviour, check it empirically rather than
   trusting docs.
 - Report failures, skipped steps and anything unverified plainly.
 
 ## Dependencies
 
-- Start each piece of work with `pnpm outdated` (or the stack's equivalent)
-  and the open Dependabot alerts. Bring anything behind up to date in its own
+- Start each piece of work with the open Dependabot PRs and alerts. Bring anything behind up to date in its own
   PR.
 - Default to the latest stable version. A breaking bump gets its own issue
   first, never applied blindly or skipped silently.
