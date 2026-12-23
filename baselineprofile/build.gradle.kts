@@ -1,3 +1,4 @@
+import com.oneloneraven.deaftly.devicetests.CopyAppTextTask
 import com.oneloneraven.deaftly.devicetests.registerDeviceTestLibraries
 
 plugins {
@@ -48,8 +49,16 @@ baselineProfile {
     useConnectedDevices = false
 }
 
+// The journeys find controls by the app's own text, so renaming a label can't break them.
+val copyAppText =
+    tasks.register<CopyAppTextTask>("copyAppText") {
+        val appResources = rootProject.layout.projectDirectory.dir("app/src/main/res")
+        text.from(fileTree(appResources) { include("values*/strings.xml", "values*/templates.xml") })
+    }
+
 androidComponents {
     onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(copyAppText, CopyAppTextTask::outputDir)
         val loader = variant.artifacts.getBuiltArtifactsLoader()
         variant.instrumentationRunnerArguments.put("targetAppId", variant.testedApks.map { loader.load(it)?.applicationId })
     }

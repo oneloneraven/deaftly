@@ -30,6 +30,7 @@ import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.random.Random
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 // Every tracker variant sees the same detections, so any difference comes from tracking alone.
@@ -37,12 +38,20 @@ import kotlin.test.assertTrue
 class TrackingReplayTest {
     private class Scene(
         val name: String,
+        val limits: Limits,
         val frames: () -> List<RecognitionFrame>,
     )
 
     private class Variant(
         val name: String,
         val tracker: () -> PhraseTracker,
+    )
+
+    private class Limits(
+        val overlapping: Double,
+        val overNothing: Double,
+        val newIds: Double,
+        val lag: Double,
     )
 
     private class Totals {
@@ -54,6 +63,13 @@ class TrackingReplayTest {
         var newIds = 0
         var lagSum = 0.0
         var lagCount = 0
+
+        fun within(limits: Limits): Boolean =
+            overlapping.toDouble() / frames <= limits.overlapping &&
+                overNothing.toDouble() / frames <= limits.overNothing &&
+                newIds.toDouble() / (frames - 1) <= limits.newIds &&
+                lagCount > 0 &&
+                lagSum / lagCount <= limits.lag
 
         fun line(name: String): String =
             "%-14s shown %5.1f  detected %5.1f  overlapping pairs %5.1f  over nothing %4.1f  new ids/frame %4.1f  lag %5.1f px".format(
@@ -70,8 +86,9 @@ class TrackingReplayTest {
     private fun synthetic(
         name: String,
         region: RectF?,
+        limits: Limits,
     ): Scene =
-        Scene("$name (label-cereal, $FRAMES frames of seeded wobble)") {
+        Scene("$name (label-cereal, $FRAMES frames of seeded wobble)", limits) {
             val source = checkNotNull(FixtureSet.load().firstOrNull { it.truth.id == "label-cereal" }) { "Missing label-cereal" }.bitmap
             wobble(Random(SEED), FRAMES).map { frameOf(source, region, it) }
         }
@@ -85,7 +102,7 @@ class TrackingReplayTest {
                 .filter { it.endsWith(".jpg") }
                 .sorted()
         check(names.isNotEmpty()) { "No recorded frames in $RECORDED_DIRECTORY" }
-        return Scene("recorded (${names.size} frames of a nutrition table, hand-held phone)") {
+        return Scene("recorded (${names.size} frames of a nutrition table, hand-held phone)", RECORDED_LIMITS) {
             names.map { name ->
                 val bitmap = assets.open("$RECORDED_DIRECTORY/$name").use { BitmapFactory.decodeStream(it) }
                 frameOf(checkNotNull(bitmap) { "Cannot decode $name" })
@@ -93,12 +110,17 @@ class TrackingReplayTest {
         }
     }
 
-    private val scenes get() = listOf(synthetic("close", RectF(95f, 360f, 670f, 840f)), synthetic("far", null), recorded())
+    private val scenes get() =
+        listOf(
+            synthetic("close", RectF(95f, 360f, 670f, 840f), CLOSE_LIMITS),
+            synthetic("far", null, FAR_LIMITS),
+            recorded(),
+        )
 
     private val variants =
         listOf(
-            Variant("defaults") { PhraseTracker() },
-            Variant("before #222") { PhraseTracker(minOverlap = 0.4f, smoothing = 0.6f, maxMisses = 2) },
+            Variant(DEFAULTS) { PhraseTracker() },
+            Variant(BEFORE_222) { PhraseTracker(minOverlap = 0.4f, smoothing = 0.6f, maxMisses = 2) },
             Variant("no stale") { PhraseTracker(maxMisses = 0) },
             Variant("no easing") { PhraseTracker(smoothing = 1f) },
         )
@@ -107,6 +129,7 @@ class TrackingReplayTest {
     fun replaysAHandHeldCameraOverSmallDenseText() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val report = StringBuilder()
+        val within = mutableMapOf<Pair<String, String>, Boolean>()
         PaddleOcrNcnnRecogniser(context).use { recogniser ->
             val live = LiveRecognition(recogniser)
             scenes.forEach { scene ->
@@ -122,12 +145,21 @@ class TrackingReplayTest {
                     }
                 }
                 report.appendLine(scene.name)
-                variants.forEachIndexed { v, variant -> report.appendLine("  " + totals[v].line(variant.name)) }
+                variants.forEachIndexed { v, variant ->
+                    report.appendLine("  " + totals[v].line(variant.name))
+                    within[scene.name to variant.name] = totals[v].within(scene.limits)
+                }
             }
         }
         Log.i(TAG, "\n" + report)
         File(OcrBenchmark.outputDirectory().also { it.mkdirs() }, "tracking-replay.txt").writeText(report.toString())
-        assertTrue(report.isNotEmpty())
+        scenes.forEach { scene ->
+            assertTrue(
+                within.getValue(scene.name to DEFAULTS),
+                "The outlines follow the text less well than they did in ${scene.name}\n$report",
+            )
+            assertFalse(within.getValue(scene.name to BEFORE_222), "The limits no longer catch the old tracker in ${scene.name}\n$report")
+        }
     }
 
     private fun record(
@@ -229,6 +261,13 @@ class TrackingReplayTest {
 
     private companion object {
         const val TAG = "TrackingReplay"
+        const val DEFAULTS = "defaults"
+        const val BEFORE_222 = "before #222"
+
+        // The replay gives the same figures on every run, so these sit just above them.
+        val CLOSE_LIMITS = Limits(overlapping = 1.5, overNothing = 0.7, newIds = 1.6, lag = 6.0)
+        val FAR_LIMITS = Limits(overlapping = 3.2, overNothing = 0.2, newIds = 0.7, lag = 2.0)
+        val RECORDED_LIMITS = Limits(overlapping = 3.0, overNothing = 1.0, newIds = 3.0, lag = 4.5)
         const val FRAME_WIDTH = 720
         const val FRAME_HEIGHT = 960
         const val FRAMES = 40
