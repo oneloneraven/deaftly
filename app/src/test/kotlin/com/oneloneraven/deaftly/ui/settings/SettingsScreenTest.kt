@@ -17,8 +17,6 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -41,7 +39,7 @@ import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import org.junit.Before
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,7 +53,7 @@ import kotlin.test.assertTrue
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class SettingsScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green), ShowScheme.WhiteOnBlack)
     private val builtIn = Template("a", "A", "Everyday", "Hello", builtIn = true)
@@ -65,11 +63,6 @@ class SettingsScreenTest {
     private var closes = 0
     private var backs = 0
     private val opened = mutableListOf<SettingsSection>()
-
-    @Before
-    fun setUp() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private val isSelectableGroup = SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup)
 

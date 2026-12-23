@@ -4,8 +4,6 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -13,7 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.theme.AppTheme
-import org.junit.Before
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,14 +24,9 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class CameraGateTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val calls = mutableListOf<String>()
-
-    @Before
-    fun enableChecks() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun show(
         access: CameraAccess,

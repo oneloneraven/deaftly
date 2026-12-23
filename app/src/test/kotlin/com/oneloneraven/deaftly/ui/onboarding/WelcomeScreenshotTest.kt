@@ -1,10 +1,10 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,7 +16,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class WelcomeScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private fun capture(dark: Boolean = false) {
         composeRule.setContent { AppTheme(darkTheme = dark) { WelcomeScreen(onGetStarted = {}, onSkip = {}) } }

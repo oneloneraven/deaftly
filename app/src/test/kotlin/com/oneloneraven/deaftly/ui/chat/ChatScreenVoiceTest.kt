@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.chat
 
-import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,8 +16,6 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -42,7 +39,7 @@ import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.Dispatchers
-import org.junit.Before
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,7 +53,7 @@ import kotlin.test.assertTrue
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class ChatScreenVoiceTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green))
     private var ended = 0
@@ -64,11 +61,6 @@ class ChatScreenVoiceTest {
     private var permissionRequests = 0
     private var settingsOpened = 0
     private lateinit var viewModel: ChatViewModel
-
-    @Before
-    fun enableChecks() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun show(
         conversation: Conversation? = null,

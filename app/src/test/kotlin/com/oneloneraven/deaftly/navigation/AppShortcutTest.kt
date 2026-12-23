@@ -1,11 +1,9 @@
 package com.oneloneraven.deaftly.navigation
 
 import android.content.Intent
-import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.core.content.pm.ShortcutManagerCompat
@@ -16,6 +14,7 @@ import com.oneloneraven.deaftly.DeaftlyApplication
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.runBlocking
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,7 +30,7 @@ private const val LOAD_TIMEOUT_MILLIS = 10_000L
 @Config(qualifiers = "en-rGB-w390dp-h800dp")
 class AppShortcutTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private fun container(): AppContainer = (composeRule.activity.application as DeaftlyApplication).container
 

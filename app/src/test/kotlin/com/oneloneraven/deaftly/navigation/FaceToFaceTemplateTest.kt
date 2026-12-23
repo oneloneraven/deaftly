@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.navigation
 
-import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -9,7 +8,6 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -24,6 +22,7 @@ import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.ui.chat.isMessageField
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.runBlocking
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,7 +36,7 @@ private const val LOAD_TIMEOUT_MILLIS = 10_000L
 @Config(qualifiers = "en-rGB-w390dp-h800dp")
 class FaceToFaceTemplateTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private fun text(id: Int) = composeRule.activity.getString(id)
 

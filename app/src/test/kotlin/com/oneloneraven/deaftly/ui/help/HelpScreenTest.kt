@@ -14,8 +14,6 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -32,7 +30,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.feedback.FeedbackKind
 import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.ui.theme.AppTheme
-import org.junit.Before
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -60,7 +58,7 @@ private val titlesInOrder =
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class HelpScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val repository = HelpRepository(ApplicationProvider.getApplicationContext<Context>().assets)
     private val opened = mutableListOf<String>()
@@ -73,11 +71,6 @@ class HelpScreenTest {
                 externalLinks += uri
             }
         }
-
-    @Before
-    fun setUp() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun isHeading() = SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
 

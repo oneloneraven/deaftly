@@ -17,8 +17,6 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
@@ -32,7 +30,7 @@ import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.ui.theme.AppTheme
-import org.junit.Before
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,7 +46,7 @@ private const val LONG_PRESS_MILLIS = 1_000L
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class ChatKeyboardTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val edited = mutableListOf<Int>()
     private val turns = mutableListOf<ParticipantId>()
@@ -58,9 +56,6 @@ class ChatKeyboardTest {
     private val conversation =
         Conversation(Participant.defaultA("Amara"), Participant.defaultB("Sam"))
             .appendVoiceTyped("Bouque", listOf(WordMark(0, 6, listOf("book"))))
-
-    @Before
-    fun setUp() = composeRule.enableAccessibilityChecks()
 
     private fun show() {
         composeRule.setContent {

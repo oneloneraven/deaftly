@@ -1,14 +1,13 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
 import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,7 +20,7 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class WelcomeScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private var started = 0
     private var skipped = 0
@@ -49,7 +48,6 @@ class WelcomeScreenTest {
 
     @Test
     fun theWelcomePassesAccessibilityChecks() {
-        composeRule.enableAccessibilityChecks()
         show()
         composeRule.waitForIdle()
 

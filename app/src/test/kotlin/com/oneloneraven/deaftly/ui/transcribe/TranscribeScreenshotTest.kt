@@ -1,7 +1,6 @@
 package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -15,6 +14,7 @@ import com.oneloneraven.deaftly.ui.chat.VoicePermissionPrompt
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestName
@@ -30,7 +30,7 @@ private const val PACKAGE = "com.oneloneraven.deaftly.ui.transcribe"
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class TranscribeScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()

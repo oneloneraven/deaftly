@@ -1,8 +1,6 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -15,6 +13,7 @@ import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.home.HomeViewModel
 import com.oneloneraven.deaftly.ui.home.homeTemplates
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -28,7 +27,7 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class TemplatePickerScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val filled = mutableListOf<String>()
     private val inserted = mutableListOf<String>()
@@ -36,7 +35,6 @@ class TemplatePickerScreenTest {
 
     @Before
     fun setUp() {
-        composeRule.enableAccessibilityChecks()
         val viewModel = HomeViewModel(FakeTemplateRepository(homeTemplates))
         composeRule.setContent {
             AppTheme { TemplatePickerScreen(viewModel, onFill = { filled += it }, onInsert = { inserted += it }, onBack = { backs++ }) }

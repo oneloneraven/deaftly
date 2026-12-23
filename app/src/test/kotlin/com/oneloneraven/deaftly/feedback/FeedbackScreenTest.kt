@@ -2,8 +2,6 @@ package com.oneloneraven.deaftly.feedback
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -14,7 +12,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.CompletableDeferred
-import org.junit.Before
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,16 +25,11 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class FeedbackScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val sent = mutableListOf<FeedbackSubmission>()
     private var reply = CompletableDeferred(SendResult.Sent)
     private var done = 0
-
-    @Before
-    fun enableChecks() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun show(kind: FeedbackKind) {
         val viewModel =

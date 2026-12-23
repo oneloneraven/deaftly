@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.settings
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollTo
@@ -9,6 +8,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,7 +20,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class VoiceTypingSettingsScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private fun capture(
         dark: Boolean,

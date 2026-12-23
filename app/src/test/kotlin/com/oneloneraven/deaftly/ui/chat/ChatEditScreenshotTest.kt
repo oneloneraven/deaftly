@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.chat
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -12,6 +11,7 @@ import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestName
@@ -27,7 +27,7 @@ private const val PACKAGE = "com.oneloneraven.deaftly.ui.chat"
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class ChatEditScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()

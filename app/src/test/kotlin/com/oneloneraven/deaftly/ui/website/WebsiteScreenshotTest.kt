@@ -6,7 +6,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -69,6 +68,7 @@ import com.oneloneraven.deaftly.ui.transcribe.TranscribeUiState
 import com.oneloneraven.deaftly.ui.typeshow.TypeShowContent
 import org.json.JSONArray
 import org.json.JSONObject
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestName
@@ -142,7 +142,7 @@ private fun viewportOf(
 @Config(qualifiers = "en-rGB-w390dp-h600dp")
 open class WebsiteScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()

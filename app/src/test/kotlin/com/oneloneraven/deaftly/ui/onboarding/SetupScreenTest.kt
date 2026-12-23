@@ -1,12 +1,9 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -21,6 +18,7 @@ import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -34,14 +32,13 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class SetupScreenTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private val settings = FakeSettingsRepository()
     private var leaves = 0
 
     @Before
     fun setUp() {
-        composeRule.enableAccessibilityChecks()
         val viewModel = SetupViewModel(settings)
         composeRule.setContent { AppTheme { SetupScreen(viewModel, onLeave = { leaves++ }) } }
         composeRule.waitForIdle()

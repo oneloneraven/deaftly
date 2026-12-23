@@ -10,8 +10,6 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isToggleable
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -24,6 +22,7 @@ import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -38,7 +37,7 @@ import kotlin.test.assertFalse
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class VoiceTypingSettingsScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val settings = FakeSettingsRepository()
     private var backs = 0
@@ -49,7 +48,6 @@ class VoiceTypingSettingsScreenTest {
 
     @Before
     fun setUp() {
-        composeRule.enableAccessibilityChecks()
         val viewModel = VoiceTypingSettingsViewModel(settings)
         composeRule.setContent { AppTheme { VoiceTypingSettingsScreen(viewModel, onBack = { backs++ }) } }
         composeRule.waitForIdle()

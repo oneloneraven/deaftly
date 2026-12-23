@@ -2,8 +2,6 @@ package com.oneloneraven.deaftly.ui.unfinished
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -16,6 +14,7 @@ import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.StoredChat
 import com.oneloneraven.deaftly.ui.chat.storedChat
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -38,7 +37,7 @@ private val Today = LocalDate.of(2026, 11, 17)
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class UnfinishedChatScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()
@@ -75,7 +74,6 @@ class UnfinishedChatScreenshotTest {
 
     @Test
     fun lightTheme() {
-        composeRule.enableAccessibilityChecks()
         show()
         composeRule.onNodeWithText("Deaftly closed before you finished in Side by side, today at 14:32.").assertIsDisplayed()
         composeRule.onNode(isDialog()).tryPerformAccessibilityChecks()

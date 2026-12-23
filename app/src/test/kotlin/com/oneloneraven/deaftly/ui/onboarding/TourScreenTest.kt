@@ -1,11 +1,8 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -14,6 +11,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,12 +25,11 @@ import kotlin.test.assertTrue
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class TourScreenTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private var leaves = 0
 
     private fun show(fromHelp: Boolean = false) {
-        composeRule.enableAccessibilityChecks()
         composeRule.setContent { AppTheme { TourScreen(fromHelp = fromHelp, onLeave = { leaves++ }) } }
         composeRule.waitForIdle()
     }

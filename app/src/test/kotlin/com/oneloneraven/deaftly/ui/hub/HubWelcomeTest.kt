@@ -2,12 +2,12 @@ package com.oneloneraven.deaftly.ui.hub
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,7 +22,7 @@ private const val WELCOME = "Welcome to Deaftly"
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class HubWelcomeTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private fun show(showWelcome: Boolean) {
         composeRule.setContent { AppTheme { HubScreen(onNavigate = {}, showWelcome = showWelcome) } }

@@ -1,11 +1,11 @@
 package com.oneloneraven.deaftly.ui.typeshow
 
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestName
@@ -22,7 +22,7 @@ private const val MESSAGE = "Could I have a table for two by the window, please?
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class TypeShowScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()

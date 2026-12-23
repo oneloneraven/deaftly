@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.localisation
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -21,6 +20,7 @@ import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,7 +33,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "en-rUS-w390dp-h844dp")
 class LocalisedScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val templates get() = builtInTemplates(RuntimeEnvironment.getApplication().resources)
 

@@ -1,7 +1,6 @@
 package com.oneloneraven.deaftly.ui.ocr
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -11,6 +10,7 @@ import com.oneloneraven.deaftly.core.ocr.PhraseSelection
 import com.oneloneraven.deaftly.core.ocr.TextSelection
 import com.oneloneraven.deaftly.core.ocr.WordRef
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestName
@@ -26,7 +26,7 @@ private const val PACKAGE = "com.oneloneraven.deaftly.ui.ocr"
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class OcrScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()
