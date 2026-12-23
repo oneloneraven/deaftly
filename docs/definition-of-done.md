@@ -14,8 +14,9 @@ which their plans and results must meet: [research spikes](spikes/README.md).
    out of scope, never because it's small.
 3. **Tested.** New or changed behaviour is covered at the right layer and
    the test suite passes.
-4. **Verified.** User-facing changes have been driven in a browser, in light
-   and dark themes, at desktop and phone widths.
+4. **Verified.** User-facing changes have been run on an emulator or a phone, in the
+   light and dark themes and at the largest font size, with TalkBack on for
+   anything people interact with.
 5. **Screened.** Any new dependency or vendor has been checked and recorded
    (ADR-0002 (in the vault)).
    Anything the app ships is listed with its licence in

@@ -46,8 +46,8 @@ class EditorTestRepository private constructor(
 
     val snapshot: List<Template> get() = inner.snapshot
 
-    override suspend fun restoreBuiltIn(id: String) {
-        val original = originals.firstOrNull { it.id == id } ?: return
-        if (snapshot.any { it.id == id }) inner.update(original) else inner.add(original)
+    override suspend fun restoreBuiltIn(id: String): Boolean {
+        val original = originals.firstOrNull { it.id == id } ?: return true
+        return if (snapshot.any { it.id == id }) inner.update(original) else inner.add(original)
     }
 }

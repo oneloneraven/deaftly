@@ -1,8 +1,8 @@
 package com.oneloneraven.deaftly.storage
 
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.ParticipantId
-import com.oneloneraven.deaftly.ui.chat.Draft
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changedAt": 1766502000000,
+  "conversation": {
+    "a": { "colour": "Indigo", "name": "Amira" },
+    "b": { "colour": "Orange", "name": "Kwame" },
+    "turn": "B",
+    "messages": [
+      {
+        "author": "A",
+        "spans": [
+          { "text": "I'm " },
+          { "text": "allergic", "styles": ["Bold", "Highlight"] },
+          { "text": " to nuts", "styles": ["Italic"] }
+        ],
+        "edited": true
+      },
+      {
+        "author": "B",
+        "spans": [{ "text": "I can bouque a table" }],
+        "quoteId": 0,
+        "quoteText": "to nuts",
+        "voiceTyped": true,
+        "marks": [{ "start": 6, "end": 12, "alternatives": ["book", "back"], "corrected": false }]
+      }
+    ]
+  }
+}

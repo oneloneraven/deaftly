@@ -58,41 +58,30 @@ to fix first and a short paragraph on what's done well.
 - Hold work to real rigour: the principles above applied while building,
   not just while reviewing. When the honest scope is bigger than the
   cheapest version, say so and let the owner choose.
-- Validate all input at trust boundaries on the server. Client-side
-  validation is never a trust boundary.
-- Never trust an identity or owner id supplied in a request body; derive it
-  from the authenticated session.
+- Validate whatever crosses a trust boundary: files read back from storage,
+  saved state, camera frames and audio passed to native code, and intents.
 - Let errors reach the boundary. Don't catch an error just to tidy it up;
-  the boundary logs it once and returns a reference the user can quote.
-- Use timing-safe comparison for any secret, token or signature, and rate
-  limit the endpoint that checks it.
+  the boundary logs it once and the screen tells the user what happened.
 
 ### Logging
 
-- Use a structured logger, not raw console output: one JSON object per
-  event with request id, route, environment and release version.
-- Name events as stable dotted names (`email.failed`); put details in
-  fields.
-- Levels: `error` needs looking at, `warn` a handled failure, `info` a
-  notable step that worked, `debug` for investigation only.
-- The logger passes only allowlisted fields and redacts the rest. Never log
-  a body, an email address, a password, token or cookie, or user content.
-- Identify a person by internal id only.
+- Log an event and the type of any error, never what the user wrote, said or
+  captured, at any level or in any build type.
+- Use an error for something that needs looking at and a warning for a failure
+  the app handled.
 
 ### Testing
 
 - Test at the right layer: unit tests for logic, integration tests against
-  the real runtime, end-to-end tests against the real application. Mock only
+  the real runtime, device tests against the real app. Mock only
   states the real backend can't produce.
 - A failing test is a bad test or a real bug. Never dismiss one as flaky.
-- For anything user-facing, verify in a real browser, not just by reading
-  the code.
+- For anything user-facing, check it running, not just by reading the code.
 
 ### Accessibility
 
-Where there's a UI, every page meets WCAG 2.2 AA, checked automatically and
-by hand at phone and desktop widths in light and dark themes.
-
+Every screen meets WCAG 2.2 AA, checked automatically and by hand in the light
+and dark themes and at the largest font size.
 ### Comments and docs
 
 - Code documents itself. The default is no comment.
@@ -123,6 +112,31 @@ by hand at phone and desktop widths in light and dark themes.
   a `-latest` label. Dependabot doesn't move it: when GitHub moves a
   `-latest` label to a new image, move every pin to that image by hand in
   one PR.
+
+### Compose
+
+Based on Android's guidance for [state](https://developer.android.com/develop/ui/compose/state-hoisting),
+[side effects](https://developer.android.com/develop/ui/compose/side-effects),
+[gestures](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures)
+and [architecture](https://developer.android.com/topic/architecture/recommendations).
+
+- **State.** A screen's view model exposes one `StateFlow`, collected with
+  `collectAsStateWithLifecycle`. Keep state at the lowest place that everything
+  reading or changing it shares. Pass state and callbacks down, never a view
+  model. A view model never holds an activity.
+- **State that must survive.** Anything the user typed or chose survives
+  Android closing the app: small inputs in `rememberSaveable` or
+  `SavedStateHandle`, conversations in their encrypted file. Treat saved state
+  that can't be read as empty.
+- **Side effects.** A composable only describes the screen. Work that suspends
+  goes in `LaunchedEffect`, keyed on what it uses; anything that needs undoing
+  goes in `DisposableEffect`; work started by a tap uses
+  `rememberCoroutineScope`. A long-lived effect or gesture reads its callbacks
+  through `rememberUpdatedState`, or it keeps calling the old ones.
+- **Input.** Use a component first, then `clickable`, `combinedClickable`,
+  `selectable` or `toggleable`. They bring the label, focus and keyboard
+  support with them. `pointerInput` is only for gestures none of those cover,
+  and then the control needs its own keyboard and TalkBack route.
 
 ### Android toolchain
 
@@ -179,8 +193,6 @@ and the APK's size and startup.
   with an update to the threat model and record of processing. Backups
   and device transfer include only the template store and kept chats, through
   explicit rules (ADR-0012 (in the vault)).
-- **Never log user content**, at any level, in any build type. Log events
-  and error types, not what the user wrote, said or captured.
 - **Export nothing but the launcher activity.** Every other component sets
   `android:exported="false"`; a library component that would be exported is
   removed in the manifest with `tools:node="remove"`. Check the merged
@@ -191,7 +203,7 @@ and the APK's size and startup.
   `major × 1,000,000 + minor × 1,000 + patch`, so each part stays below
   1,000. Nothing reads a version from a file; local builds are `0.0.0`. A
   keystore never enters the repository.
-- **Verifying on Android** replaces "drive it in a browser": run the change
+- **Verifying a change**: run it
   on an emulator (or a device), in the light and dark themes and at the
   largest font scale, with TalkBack on for anything interactive.
 - **detekt 1.23** is the current stable line. It uses Gradle APIs that

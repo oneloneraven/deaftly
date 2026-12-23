@@ -11,6 +11,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -87,6 +90,18 @@ class ChatKeeperTest {
             dispatcher.flush()
 
             assertEquals(chat("One", "Two", "Three"), store.load(keeper.keptId.value!!)?.conversation)
+        }
+
+    @Test
+    fun keepingTwiceBeforeTheFirstWriteFinishesMakesOneChat() =
+        runTest {
+            val keeper = ChatKeeper(store, SavedStateHandle(), CoroutineScope(StandardTestDispatcher(testScheduler)))
+
+            val first = launch { keeper.keep(chat("Hello")) }
+            val second = launch { keeper.keep(chat("Hello")) }
+            joinAll(first, second)
+
+            assertEquals(1, store.summaries.value.size)
         }
 
     @Test

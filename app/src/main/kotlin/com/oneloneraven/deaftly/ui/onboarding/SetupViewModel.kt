@@ -58,9 +58,8 @@ class SetupViewModel(
     fun finish(onDone: () -> Unit) {
         val ready = draft.value as? SetupState.Ready ?: return
         viewModelScope.launch {
-            settings.updatePersonalNames { ready.names }
-            settings.updateChatProfile { ready.profile }
-            onDone()
+            val saved = settings.updatePersonalNames { ready.names } && settings.updateChatProfile { ready.profile }
+            if (saved) onDone()
         }
     }
 

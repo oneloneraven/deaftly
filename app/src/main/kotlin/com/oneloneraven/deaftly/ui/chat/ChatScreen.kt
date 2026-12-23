@@ -98,7 +98,7 @@ private fun ChatContent(
     }
     if (confirmingEnd) {
         KeepChatDialog(
-            onSave = { viewModel.keeper.keep(viewModel.latestConversation ?: current.conversation) },
+            save = viewModel.save,
             onEnd = {
                 confirmingEnd = false
                 onEnd()

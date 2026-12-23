@@ -13,6 +13,7 @@ import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.HangingAudio
 import com.oneloneraven.deaftly.ui.chat.Heard
+import com.oneloneraven.deaftly.ui.chat.SaveProgress
 import com.oneloneraven.deaftly.ui.chat.openChats
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +33,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -210,9 +212,13 @@ class TranscribeViewModelTest {
             val store = FakeSavedChatStore()
             settings.updateChatProfile { it.copy(name = "Amira") }
             val speech = listOf(SpeechEvent.Utterance("I can bouque a table"), SpeechEvent.Partial("We also have"))
-            val viewModel = listening(speech, mark = bouque, store = store)
+            val open = openChats()
+            val viewModel = listening(speech, mark = bouque, store = store, open = open)
 
-            assertTrue(viewModel.save())
+            viewModel.save.start()
+
+            assertEquals(SaveProgress.Saved, viewModel.save.progress.value)
+            assertNull(open.unfinished.value)
 
             val chat =
                 assertNotNull(

@@ -18,6 +18,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +47,7 @@ import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.core.template.TemplateFill
 import com.oneloneraven.deaftly.ui.chat.ChatHeaderActions
 import com.oneloneraven.deaftly.ui.chat.ChatNotice
+import com.oneloneraven.deaftly.ui.chat.ChatSave
 import com.oneloneraven.deaftly.ui.chat.ChatUiState
 import com.oneloneraven.deaftly.ui.chat.ComposerActions
 import com.oneloneraven.deaftly.ui.chat.Heard
@@ -247,5 +249,6 @@ private fun TranscribeScreen() {
                 onContinue = {},
                 isEmpty = { true },
             ),
+        save = ChatSave(rememberCoroutineScope()) { false },
     )
 }

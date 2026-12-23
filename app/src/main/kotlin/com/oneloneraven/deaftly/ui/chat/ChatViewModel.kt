@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
@@ -78,6 +79,7 @@ class ChatViewModel(
     val display = ChatDisplay(settings, viewModelScope)
     val drafts = ChatDrafts(resumed?.drafts ?: savedState.drafts(), ::persist) { conversation.value?.turn }
     val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
+    val save = ChatSave(stores.writeScope, session::end) { conversation.value?.let { keeper.keep(it) } == true }
     val voice =
         VoiceTyping(
             savedState,

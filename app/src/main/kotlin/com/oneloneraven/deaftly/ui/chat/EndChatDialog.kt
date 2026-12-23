@@ -9,11 +9,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -21,10 +19,10 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.theme.Deaftly
-import kotlinx.coroutines.launch
 
 private val TargetSize = 48.dp
 
@@ -44,10 +42,11 @@ fun EndChatDialog(
     onDelete: () -> Unit,
     onKeepChatting: () -> Unit,
     wording: EndChatWording = EndChatWording.SideBySide,
+    saving: Boolean = false,
 ) {
     val c = Deaftly.colors
     AlertDialog(
-        onDismissRequest = onKeepChatting,
+        onDismissRequest = { if (!saving) onKeepChatting() },
         containerColor = c.surface,
         titleContentColor = c.ink,
         textContentColor = c.inkSecondary,
@@ -62,11 +61,16 @@ fun EndChatDialog(
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
-                PrimaryButton(text = stringResource(R.string.chat_keep_confirm), onClick = onKeep, modifier = Modifier.fillMaxWidth())
-                TextButton(onClick = onDelete, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize)) {
+                PrimaryButton(
+                    text = stringResource(R.string.chat_keep_confirm),
+                    onClick = onKeep,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !saving,
+                )
+                TextButton(onClick = onDelete, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize), enabled = !saving) {
                     Text(stringResource(R.string.chat_keep_delete), color = c.error, fontWeight = FontWeight.Bold)
                 }
-                TextButton(onClick = onKeepChatting, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize)) {
+                TextButton(onClick = onKeepChatting, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize), enabled = !saving) {
                     Text(stringResource(wording.keepGoing), color = c.ink)
                 }
             }
@@ -77,18 +81,23 @@ fun EndChatDialog(
 
 @Composable
 fun KeepChatDialog(
-    onSave: suspend () -> Boolean,
+    save: ChatSave,
     onEnd: () -> Unit,
     onKeepChatting: () -> Unit,
     wording: EndChatWording = EndChatWording.SideBySide,
 ) {
-    var saveFailed by rememberSaveable { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
+    val progress by save.progress.collectAsStateWithLifecycle()
+    val latestEnd by rememberUpdatedState(onEnd)
+    LaunchedEffect(progress) { if (progress == SaveProgress.Saved) latestEnd() }
     EndChatDialog(
-        saveFailed = saveFailed,
-        onKeep = { scope.launch { if (onSave()) onEnd() else saveFailed = true } },
+        saveFailed = progress == SaveProgress.Failed,
+        onKeep = save::start,
         onDelete = onEnd,
-        onKeepChatting = onKeepChatting,
+        onKeepChatting = {
+            save.forgetFailure()
+            onKeepChatting()
+        },
         wording = wording,
+        saving = progress == SaveProgress.Saving || progress == SaveProgress.Saved,
     )
 }
