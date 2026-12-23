@@ -13,7 +13,7 @@ private const val WAIT_MILLIS = 5_000L
 
 // The first launch walks through the welcome, Setup and the all set screen, slowly on an emulator.
 private const val ONBOARDING_WAIT_MILLIS = 30_000L
-private const val TEMPLATE_TITLE = "Explain I'm deaf"
+private const val TEMPLATE_TITLE = "Explain I’m deaf"
 private const val POLL_MILLIS = 100L
 private const val SKIP_WELCOME_LABEL = "Skip"
 private const val SKIP_SETUP_LABEL = "Skip for now"

@@ -51,6 +51,11 @@ Once the owner approves the release, `release-artefacts.yml` attaches the
 signed APK and sends the build to Google Play's testing tracks. That makes
 every release a beta: testers get it, and the website doesn't.
 
+Several releases can be approved together. They build at the same time and
+upload to Google Play one at a time, lowest version first. If a newer version
+has already gone to Google Play, an older one keeps its APK on GitHub and
+skips the upload.
+
 ## Releasing to everyone
 
 Running `promote.yml` with a beta's tag sends that build to everyone, after
