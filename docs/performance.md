@@ -6,12 +6,18 @@ Covers requirements N1 (the app starts in under 1 second on a mid-range device) 
 
 The `:baselineprofile` module generates a Baseline Profile and holds the startup benchmark. The profile is committed at `app/src/release/generated/baselineProfiles/baseline-prof.txt` (with `startup-prof.txt` for dex layout) and is compiled into release builds by the Android Gradle Plugin. `androidx.profileinstaller` installs it on first launch, which matters most for the APKs people install from GitHub rather than Google Play.
 
-The generator walks: cold start (with app data cleared, so the first-run setup is included), Home, a template through Fill to Show, and opening Chat. The OCR camera path is excluded because it needs a camera.
+The generator walks: cold start (with app data cleared, so the first-run setup is included), Home, a template through Fill to Show, Face to face, Transcribe, and opening Side by side. The OCR camera path is excluded because it needs a camera.
 
-Regenerate after a change to a startup or navigation path:
+### Keeping it up to date
+
+Every `release: minor` and `release: major` pull request must carry an up-to-date profile. The `baseline-profile` job in `device-tests.yml` generates one and fails if it covers different files from the committed one. To fix that, commit the two files from the run's `baseline-profile` artifact to `app/src/release/generated/baselineProfiles/`.
+
+Patches skip this and ship the last committed profile, which can name files that have since gone or miss new ones. That costs some start-up speed and nothing else. The job also runs when the profile, its journeys or the job itself change, and every night, so a broken journey is found within a day.
+
+To generate it locally:
 
 ```
-./gradlew :app:generateBaselineProfile -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
+./gradlew :app:generateReleaseBaselineProfile -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
 ```
 
 The module's managed device uses the `aosp` system image (API 36, x86_64). The `aosp-atd` image used by the app's instrumented tests was not tried for macrobenchmarks. The benchmark and generator builds (`benchmarkRelease`, `nonMinifiedRelease`) add the `x86_64` ABI so they run on the emulator; shipped releases stay arm64-v8a and armeabi-v7a.

@@ -41,7 +41,8 @@ Name a branch by what the change does for users, with the issue number:
 - The required checks are `check`, `check-label` and `device-tests`. Device
   tests run on an emulator for any PR that changes the app, `core`, the
   baseline profile or the build, and take longer than `check`; other PRs skip
-  them and pass.
+  them and pass. A `release: minor` or `release: major` PR also needs an
+  up-to-date [start-up profile](performance.md#baseline-profile).
 - Claude merges a PR once it meets the definition of done and every check on
   it has passed, including PRs that cut a release. This is standing approval:
   it asks first only when it needs the maintainer's input.
