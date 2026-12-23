@@ -40,9 +40,9 @@ owner choose. Never silently narrow the scope to the easy part.
 
 - Verify assumptions empirically, especially about platform and tooling
   behaviour: a one-line probe beats a confident guess.
-- Drive anything user-facing in a real browser. Check the effect of a change
-  (a computed style, a DOM count, a real response), not just that it didn't
-  throw.
+- Run anything user-facing on an emulator or a phone. Check the effect of a
+  change (what's on screen, what TalkBack reads, what was stored), not just
+  that it didn't crash.
 - Re-verify after a clean rebuild for anything involving build output.
 - Treat claims in Claude-written docs as unverified until a person confirms
   them.

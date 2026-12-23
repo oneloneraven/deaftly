@@ -3,11 +3,11 @@ package com.oneloneraven.deaftly.storage
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
-import com.oneloneraven.deaftly.ui.chat.Draft
 import com.oneloneraven.deaftly.ui.chat.FakeOpenChatFiles
 import com.oneloneraven.deaftly.ui.chat.storedChat
 import kotlinx.coroutines.ExperimentalCoroutinesApi

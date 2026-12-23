@@ -2,7 +2,7 @@
 
 Status: Approved (2026-11-07)
 Tech stack: tech-stack.md (in the vault).
-Source: [PRD.md](PRD.md). Research: [research.md](research.md) (Appendix A). Deferred items: the [Post-MVP epic](https://github.com/oneloneraven/deaftly/issues/13). Delivery: the [project board](https://github.com/users/ravendarque/projects/7).
+Source: [PRD.md](PRD.md). Research: [research.md](research.md) (Appendix A). Deferred items: the [Post-MVP epic](https://github.com/oneloneraven/deaftly/issues/13). Delivery: the [project board](https://github.com/orgs/oneloneraven/projects/2).
 
 Requirements added or amended in step 2 are marked with *(A: F*n*)*, where F*n* is the supporting finding in Appendix A.
 
@@ -77,7 +77,7 @@ Deaftly is an Android app that helps deaf people communicate quickly and with li
 |----|-------------|
 | H1 | A single screen holds a conversation between two people, each with their own side of the screen for message bubbles. |
 | H2 | Each person has a colour (with a sensible default) and an optional name and avatar. |
-| H3 | Turns are switched with a swipe. The active side is always visually obvious. |
+| H3 | Turns are switched with one button. The active side is always visually obvious. |
 | H9 | **Face to face** replaces the split-screen chat layout: the top half, rotated 180°, shows the deaf user's sent messages and the text being typed, live, in medium text for the person opposite; the bottom half is the deaf user's field and Send button. The stranger can scroll back without disturbing the keyboard. The user can continue side by side, which opens the chat with each sent message from the deaf user and the turn passed on. *(Decisions D38–D41, issue #125; supersedes D5)* |
 | H4 | Messages support simple formatting (bold, italic), highlighting, and quoting an earlier message. |
 | H5 | Bubbles are easy to read for both people, with an adjustable text size. |
