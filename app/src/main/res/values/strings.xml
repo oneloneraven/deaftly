@@ -186,8 +186,8 @@
     <string name="ocr_denied_body">Deaftly can’t read text without the camera. You can type it instead, or allow the camera.</string>
     <string name="ocr_blocked_body">Camera access is blocked for Deaftly. You can type it instead, or turn the camera on in settings.</string>
     <string name="ocr_open_settings">Open settings</string>
-    <string name="ocr_unavailable_title">No camera found</string>
-    <string name="ocr_unavailable_body">Deaftly can’t find a camera on this device. You can type it instead.</string>
+    <string name="ocr_unavailable_title">The camera isn’t available</string>
+    <string name="ocr_unavailable_body">Deaftly can’t use the camera right now. You can type it instead.</string>
     <string name="ocr_tray_hint">Tap lines, or drag across words.</string>
     <string name="ocr_add">Add to message</string>
     <string name="ocr_clear">Clear text</string>
