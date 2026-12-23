@@ -18,7 +18,7 @@ test("a profile that covers the same files is up to date, whatever else differs"
 test("a new file and one that has gone are both named", () => {
   const found = problems(HUB, CHAT);
   assert.equal(found.length, 2);
-  assert.match(found[0], /ChatViewModel is used at start-up/);
+  assert.match(found[0], /ChatViewModel is used on the main journeys/);
   assert.match(found[1], /HubScreen is in the committed profile/);
 });
 

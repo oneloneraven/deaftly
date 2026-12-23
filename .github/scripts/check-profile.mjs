@@ -12,7 +12,7 @@ export function problems(committed, generated) {
   const has = ourFiles(generated);
   if (has.size === 0) return ["The generated profile names none of the app's own code"];
   return [
-    ...[...has].filter(file => !had.has(file)).map(file => `${file} is used at start-up but isn't in the committed profile`),
+    ...[...has].filter(file => !had.has(file)).map(file => `${file} is used on the main journeys but isn't in the committed profile`),
     ...[...had].filter(file => !has.has(file)).map(file => `${file} is in the committed profile but isn't used any more`),
   ].sort();
 }
