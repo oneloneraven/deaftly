@@ -25,8 +25,6 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.moveTo
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -45,8 +43,8 @@ import com.oneloneraven.deaftly.core.ocr.OcrSelection
 import com.oneloneraven.deaftly.core.ocr.PhraseSelection
 import com.oneloneraven.deaftly.core.ocr.TextSelection
 import com.oneloneraven.deaftly.core.ocr.WordRef
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -59,7 +57,7 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class OcrScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private var closes = 0
     private val taps = mutableListOf<Long>()
@@ -72,11 +70,6 @@ class OcrScreenTest {
     private var freezes = 0
     private val added = mutableListOf<String>()
     private var torches = 0
-
-    @Before
-    fun enableChecks() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun show() {
         composeRule.setContent {

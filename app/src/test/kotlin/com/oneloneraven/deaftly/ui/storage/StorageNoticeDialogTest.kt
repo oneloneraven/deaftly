@@ -2,8 +2,6 @@ package com.oneloneraven.deaftly.ui.storage
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -12,6 +10,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.storage.StorageNotice
 import com.oneloneraven.deaftly.storage.StorageNotices
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -29,7 +28,7 @@ private const val PACKAGE = "com.oneloneraven.deaftly.ui.storage"
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class StorageNoticeDialogTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()
@@ -46,7 +45,6 @@ class StorageNoticeDialogTest {
 
     @Test
     fun templateNotSavedLightTheme() {
-        composeRule.enableAccessibilityChecks()
         show(StorageNotice.TemplateNotSaved)
         composeRule.onNode(isDialog()).tryPerformAccessibilityChecks()
         shoot()

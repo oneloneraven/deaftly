@@ -14,8 +14,6 @@ import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isSelectable
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -30,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Before
 import org.junit.Rule
@@ -46,7 +45,7 @@ import kotlin.test.assertTrue
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class TemplatesScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val navigated = mutableListOf<Route>()
     private var closes = 0
@@ -55,7 +54,6 @@ class TemplatesScreenTest {
 
     @Before
     fun setUp() {
-        composeRule.enableAccessibilityChecks()
         val viewModel = HomeViewModel(repository, SavedStateHandle())
         composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onClose = { closes++ }) } }
         composeRule.waitForIdle()

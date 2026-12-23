@@ -2,7 +2,6 @@ package com.oneloneraven.deaftly.ui.chat
 
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -21,8 +20,6 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -51,10 +48,10 @@ import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.chat.StyleRange
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,7 +66,7 @@ import kotlin.test.assertTrue
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class ChatScreenTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private val settings = FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green))
     private var ended = 0
@@ -82,11 +79,6 @@ class ChatScreenTest {
             }
         }
     private lateinit var viewModel: ChatViewModel
-
-    @Before
-    fun enableChecks() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun show(conversation: Conversation? = null) {
         viewModel =

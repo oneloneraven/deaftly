@@ -1,13 +1,13 @@
 package com.oneloneraven.deaftly.ui.help
 
 import android.content.Context
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.help.HelpRepository
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -22,7 +22,7 @@ private const val LOAD_TIMEOUT_MILLIS = 10_000L
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class HelpScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val repository = HelpRepository(ApplicationProvider.getApplicationContext<Context>().assets)
 

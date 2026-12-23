@@ -204,7 +204,6 @@ dependencies {
     testImplementation(testFixtures(project(":core")))
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
-    testImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
     testImplementation(libs.androidx.test.junit)
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
