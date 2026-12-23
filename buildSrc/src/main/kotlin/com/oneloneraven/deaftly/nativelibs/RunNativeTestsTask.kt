@@ -40,19 +40,25 @@ abstract class RunNativeTestsTask
             processes.exec {
                 executable(ndk.file("toolchains/llvm/prebuilt/linux-x86_64/bin/clang++").get().asFile)
                 args(FLAGS)
-                args(headers.files.map { it.parentFile }.distinct().map { "-I$it" })
+                args(
+                    headers.files
+                        .map { it.parentFile }
+                        .distinct()
+                        .map { "-I$it" },
+                )
                 args(sources.files)
                 args("-o", program)
             }
             report.get().asFile.outputStream().use { output ->
-                processes.exec {
-                    executable(program)
-                    standardOutput = output
-                    isIgnoreExitValue = true
-                }.let { result ->
-                    output.flush()
-                    check(result.exitValue == 0) { "Native tests failed:\n${report.get().asFile.readText()}" }
-                }
+                processes
+                    .exec {
+                        executable(program)
+                        standardOutput = output
+                        isIgnoreExitValue = true
+                    }.let { result ->
+                        output.flush()
+                        check(result.exitValue == 0) { "Native tests failed:\n${report.get().asFile.readText()}" }
+                    }
             }
         }
 
