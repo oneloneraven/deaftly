@@ -1,6 +1,8 @@
 package com.oneloneraven.deaftly.ui.transcribe
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -50,10 +52,16 @@ class TranscribeScreenTest {
     private fun show(
         state: TranscribeUiState,
         saves: Boolean = true,
+    ): Calls = show(mutableStateOf(state), saves)
+
+    private fun show(
+        current: State<TranscribeUiState>,
+        saves: Boolean = true,
     ): Calls {
         val calls = Calls()
         composeRule.setContent {
             AppTheme {
+                val state = current.value
                 TranscribeContent(
                     state,
                     null,
@@ -242,5 +250,51 @@ class TranscribeScreenTest {
         composeRule.runOnIdle { check.action() }
         composeRule.onNodeWithText("Keep “bouque”").performClick()
         assertEquals(listOf(1 to 6), calls.kept)
+    }
+
+    private fun saying(
+        lines: Int,
+        live: String,
+    ) = TranscribeUiState(heard = (1..lines).map { Heard("Line $it") }, voice = VoiceTypingState(on = true, live = live))
+
+    private fun transcript() = composeRule.onNodeWithContentDescription(text(R.string.listen_transcript))
+
+    private fun live(text: String) = composeRule.onNodeWithContentDescription(composeRule.activity.getString(R.string.listen_live, text))
+
+    @Test
+    fun liveTextStaysInViewWhileReadingTheEnd() {
+        val state = mutableStateOf(saying(lines = 60, live = "and"))
+        show(state)
+
+        state.value = saying(lines = 61, live = "and then we")
+
+        live("and then we").assertIsDisplayed()
+    }
+
+    @Test
+    fun scrollingBackStaysPutWhileTheyKeepTalking() {
+        val state = mutableStateOf(saying(lines = 60, live = "and"))
+        show(state)
+        transcript().performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
+
+        state.value = saying(lines = 60, live = "and then")
+        composeRule.waitForIdle()
+        state.value = saying(lines = 61, live = "we")
+
+        live("we").assertDoesNotExist()
+    }
+
+    @Test
+    fun scrollingBackToTheEndFollowsThemAgain() {
+        val state = mutableStateOf(saying(lines = 60, live = "and"))
+        show(state)
+        transcript().performTouchInput { swipeDown() }
+        repeat(5) { transcript().performTouchInput { swipeUp() } }
+        composeRule.waitForIdle()
+
+        state.value = saying(lines = 62, live = "and then we")
+
+        live("and then we").assertIsDisplayed()
     }
 }
