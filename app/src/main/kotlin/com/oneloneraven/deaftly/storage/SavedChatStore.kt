@@ -2,9 +2,6 @@ package com.oneloneraven.deaftly.storage
 
 import android.util.AtomicFile
 import com.oneloneraven.deaftly.core.chat.Conversation
-import com.oneloneraven.deaftly.ui.chat.ConversationDto
-import com.oneloneraven.deaftly.ui.chat.toDomain
-import com.oneloneraven.deaftly.ui.chat.toDto
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -53,7 +50,6 @@ interface SavedChatStore {
 
 private val SavedChatId = Regex("^[0-9a-f-]{36}$")
 private const val SUFFIX = ".json"
-private const val FORMAT_VERSION = 1
 private val json = Json { ignoreUnknownKeys = true }
 
 @Serializable
@@ -64,14 +60,15 @@ private data class SavedChatDto(
 )
 
 private fun encode(chat: SavedChat): String =
-    json.encodeToString(SavedChatDto.serializer(), SavedChatDto(FORMAT_VERSION, chat.changedAt, chat.conversation.toDto()))
+    json.encodeToString(SavedChatDto.serializer(), SavedChatDto(CHAT_FORMAT_VERSION, chat.changedAt, chat.conversation.toDto()))
 
-private fun decode(
+internal fun decodeSavedChat(
     id: String,
     text: String,
 ): SavedChat? =
     runCatching {
         val dto = json.decodeFromString(SavedChatDto.serializer(), text)
+        requireKnownChatVersion(dto.version)
         SavedChat(id, dto.conversation.toDomain(), dto.changedAt)
     }.getOrNull()
 
@@ -171,7 +168,7 @@ class FileSavedChatStore(
         File(dir, id + SUFFIX)
             .takeIf { isSavedChatId(id) && it.exists() }
             ?.let { file -> runCatching { AtomicFile(file).readFully().decodeToString() }.getOrNull() }
-            ?.let { text -> decode(id, text) }
+            ?.let { text -> decodeSavedChat(id, text) }
 
     private fun SavedChat.summary() =
         SavedChatSummary(
