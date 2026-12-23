@@ -141,7 +141,7 @@ class EditorScreenTest {
 
         choose("Category", "Food & drink")
 
-        assertEquals("Food & drink", viewModel.draft.category)
+        assertEquals("Food & drink", viewModel.state.value.draft.category)
         dropDown("Category").assert(hasText("Food & drink"))
     }
 
@@ -201,7 +201,7 @@ class EditorScreenTest {
         composeRule.onNode(hasSetTextAction() and hasText("Message")).performTouchInput { click(Offset(90.dp.toPx(), 56.dp.toPx())) }
         composeRule.waitForIdle()
 
-        assertEquals("name", viewModel.draft.selectedKey)
+        assertEquals("name", viewModel.state.value.draft.selectedKey)
         field("Name in the message").assertExists()
     }
 
@@ -237,7 +237,7 @@ class EditorScreenTest {
 
         field("Name in the message").replaceText("item")
 
-        assertEquals("Hello {name}, I need {item}.", viewModel.draft.body)
+        assertEquals("Hello {name}, I need {item}.", viewModel.state.value.draft.body)
         composeRule.onNodeWithText("Done").performClick()
         composeRule.waitForIdle()
         composeRule.onNode(hasText("item") and hasClickAction()).assertExists()
@@ -252,7 +252,7 @@ class EditorScreenTest {
 
         composeRule.onNodeWithText("Another placeholder already has that name").assertExists()
         composeRule.onNodeWithText("Done").assertIsNotEnabled()
-        assertEquals("Hello {name}, I need {thing}.", viewModel.draft.body)
+        assertEquals("Hello {name}, I need {thing}.", viewModel.state.value.draft.body)
         composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
     }
 
@@ -280,7 +280,11 @@ class EditorScreenTest {
         composeRule.onNode(hasSetTextAction() and hasText("Choice 3")).performTextInput("a menu")
         composeRule.onNodeWithContentDescription("Remove choice 1").performScrollTo().performClick()
 
-        assertEquals(listOf("a chair", "a menu"), viewModel.draft.selected?.options)
+        assertEquals(
+            listOf("a chair", "a menu"),
+            viewModel.state.value.draft.selected
+                ?.options,
+        )
     }
 
     @Test
@@ -292,7 +296,11 @@ class EditorScreenTest {
 
         composeRule.onNodeWithText("Choice 1").assertDoesNotExist()
         option("Scan it").assertIsSelected()
-        assertEquals(PlaceholderType.Camera, viewModel.draft.selected?.type)
+        assertEquals(
+            PlaceholderType.Camera,
+            viewModel.state.value.draft.selected
+                ?.type,
+        )
     }
 
     @Test
@@ -306,13 +314,25 @@ class EditorScreenTest {
         composeRule.onNodeWithText("I’d like to book in for Tuesday and Thursday, please.").assertExists()
         choose("Join values with", "or")
 
-        assertEquals(true, viewModel.draft.selected?.repeatable)
-        assertEquals(Join.Or, viewModel.draft.selected?.join)
+        assertEquals(
+            true,
+            viewModel.state.value.draft.selected
+                ?.repeatable,
+        )
+        assertEquals(
+            Join.Or,
+            viewModel.state.value.draft.selected
+                ?.join,
+        )
         composeRule.onNodeWithText("I’d like to book in for Tuesday or Thursday, please.").assertExists()
         composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
 
         choose("How many values", "Just one")
-        assertEquals(false, viewModel.draft.selected?.repeatable)
+        assertEquals(
+            false,
+            viewModel.state.value.draft.selected
+                ?.repeatable,
+        )
         dropDown("Join values with").assertDoesNotExist()
     }
 
@@ -327,12 +347,19 @@ class EditorScreenTest {
         composeRule.onNodeWithText("Hello Amara Okafor, I need thing.").assertExists()
         choose("Which name", "Last name")
 
-        assertEquals(PersonalField.LastName, viewModel.draft.selected?.fillsWith)
+        assertEquals(
+            PersonalField.LastName,
+            viewModel.state.value.draft.selected
+                ?.fillsWith,
+        )
         composeRule.onNodeWithText("Hello Okafor, I need thing.").assertExists()
         composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
 
         option("Type it").performScrollTo().performClick()
-        assertNull(viewModel.draft.selected?.fillsWith)
+        assertNull(
+            viewModel.state.value.draft.selected
+                ?.fillsWith,
+        )
     }
 
     @Test
@@ -342,7 +369,7 @@ class EditorScreenTest {
 
         composeRule.onNodeWithContentDescription("Delete placeholder").performClick()
 
-        assertEquals("Hello {name}, I need .", viewModel.draft.body)
+        assertEquals("Hello {name}, I need .", viewModel.state.value.draft.body)
         composeRule.onNodeWithContentDescription("Delete placeholder").assertDoesNotExist()
     }
 
@@ -420,7 +447,7 @@ class EditorScreenTest {
     fun restoringAsksFirstThenPutsTheOriginalBack() {
         show("order-food")
         field("Template name").replaceText("Changed")
-        assertEquals("Changed", viewModel.draft.name)
+        assertEquals("Changed", viewModel.state.value.draft.name)
 
         tap("Restore the original template")
         composeRule.onNodeWithText("Restore the original template?").assertExists()
@@ -428,12 +455,12 @@ class EditorScreenTest {
             .onNodeWithText("This replaces your changes with the version that came with Deaftly.")
             .assert(hasContentDescription("This replaces your changes with the version that came with Deftly."))
         composeRule.onRoot().tryPerformAccessibilityChecks()
-        assertEquals("Changed", viewModel.draft.name)
+        assertEquals("Changed", viewModel.state.value.draft.name)
 
         composeRule.onNodeWithText("Restore").performClick()
         composeRule.waitForIdle()
 
-        assertEquals("Order food", viewModel.draft.name)
+        assertEquals("Order food", viewModel.state.value.draft.name)
         composeRule.onNodeWithText("Restore the original template?").assertDoesNotExist()
     }
 

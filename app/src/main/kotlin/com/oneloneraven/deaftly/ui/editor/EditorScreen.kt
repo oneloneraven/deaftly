@@ -20,8 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.ui.components.CategoryField
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
@@ -29,18 +29,9 @@ import com.oneloneraven.deaftly.ui.components.PageTitle
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import kotlinx.coroutines.Dispatchers
 
 private enum class EditorDialog { Discard, Delete, Restore }
-
-data class EditorUiState(
-    val draft: EditorDraft,
-    val categories: List<String>,
-    val names: PersonalNames,
-    val isNew: Boolean,
-    val builtIn: Boolean,
-    val showErrors: Boolean,
-    val dirty: Boolean,
-)
 
 data class EditorActions(
     val onEdit: ((EditorDraft) -> EditorDraft) -> Unit,
@@ -57,9 +48,10 @@ fun EditorScreen(
     viewModel: EditorViewModel,
     onExit: (EditorExit) -> Unit,
 ) {
-    val exit = viewModel.exit
-    LaunchedEffect(exit) { exit?.let(onExit) }
-    when (viewModel.phase) {
+    // Collected at once, because a text field that gets its text back late loses keystrokes.
+    val state by viewModel.state.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
+    LaunchedEffect(state.exit) { state.exit?.let(onExit) }
+    when (state.phase) {
         EditorPhase.Loading -> {
             Surface(modifier = Modifier.fillMaxSize()) {}
         }
@@ -71,16 +63,7 @@ fun EditorScreen(
 
         EditorPhase.Ready -> {
             EditorContent(
-                state =
-                    EditorUiState(
-                        draft = viewModel.draft,
-                        categories = viewModel.categories,
-                        names = viewModel.names,
-                        isNew = viewModel.isNew,
-                        builtIn = viewModel.builtIn,
-                        showErrors = viewModel.showErrors,
-                        dirty = viewModel.isDirty,
-                    ),
+                state = state,
                 actions =
                     EditorActions(
                         onEdit = viewModel::edit,

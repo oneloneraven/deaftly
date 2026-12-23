@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
+import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.template.Template
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -33,7 +34,7 @@ class HomePinOrderTest {
     }
 
     private fun TestScope.viewModel() =
-        HomeViewModel(repository).also { viewModel ->
+        HomeViewModel(repository, SavedStateHandle()).also { viewModel ->
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
         }
 

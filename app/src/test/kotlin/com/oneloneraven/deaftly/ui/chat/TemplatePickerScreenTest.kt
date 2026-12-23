@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
+import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
@@ -35,7 +36,7 @@ class TemplatePickerScreenTest {
 
     @Before
     fun setUp() {
-        val viewModel = HomeViewModel(FakeTemplateRepository(homeTemplates))
+        val viewModel = HomeViewModel(FakeTemplateRepository(homeTemplates), SavedStateHandle())
         composeRule.setContent {
             AppTheme { TemplatePickerScreen(viewModel, onFill = { filled += it }, onInsert = { inserted += it }, onBack = { backs++ }) }
         }

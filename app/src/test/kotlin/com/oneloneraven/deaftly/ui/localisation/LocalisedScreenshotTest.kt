@@ -49,7 +49,7 @@ class LocalisedScreenshotTest {
     private fun hub(dark: Boolean) = capture(dark) { HubScreen(onNavigate = {}) }
 
     private fun templatesList(dark: Boolean) {
-        val viewModel = HomeViewModel(FakeTemplateRepository(templates))
+        val viewModel = HomeViewModel(FakeTemplateRepository(templates), SavedStateHandle())
         capture(dark) { TemplatesScreen(viewModel, onNavigate = {}, onClose = {}) }
     }
 

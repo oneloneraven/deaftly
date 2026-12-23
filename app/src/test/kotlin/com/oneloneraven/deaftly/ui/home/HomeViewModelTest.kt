@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
+import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.template.Placeholder
 import com.oneloneraven.deaftly.core.template.PlaceholderType
 import com.oneloneraven.deaftly.core.template.RenderedPart
@@ -50,12 +51,29 @@ class HomeViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun TestScope.viewModel(repository: TemplateRepository = FakeTemplateRepository(all)) =
-        HomeViewModel(repository).also { viewModel ->
-            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
-        }
+    private fun TestScope.viewModel(
+        repository: TemplateRepository = FakeTemplateRepository(all),
+        savedState: SavedStateHandle = SavedStateHandle(),
+    ) = HomeViewModel(repository, savedState).also { viewModel ->
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
+    }
 
     private fun TestScope.viewModel(templates: List<Template>) = viewModel(FakeTemplateRepository(templates))
+
+    @Test
+    fun theSearchAndTheCategorySurviveRecreation() =
+        runTest {
+            val savedState = SavedStateHandle()
+            val first = viewModel(savedState = savedState)
+            first.onQueryChange("caf")
+            first.onCategorySelected("Food & drink")
+
+            val second = viewModel(savedState = savedState).state.value
+
+            assertEquals("caf", second.query)
+            assertEquals("Food & drink", second.selectedCategory)
+            assertEquals(listOf("cafe"), second.templates.map { it.id })
+        }
 
     @Test
     fun startsLoadingThenExposesTheRepositoryTemplates() =

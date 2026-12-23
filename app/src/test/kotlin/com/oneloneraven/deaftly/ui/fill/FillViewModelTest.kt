@@ -236,6 +236,15 @@ class FillViewModelTest {
             assertEquals("how to reply", state.active?.placeholder?.key)
         }
 
+    @Test
+    fun aFillThatCannotBeReadBackStartsEmpty() =
+        runTest {
+            val viewModel = viewModel(savedState = SavedStateHandle(mapOf("fill" to "not json")))
+            collect(viewModel)
+
+            assertTrue(viewModel.ready().parts[1] is FillPart.Empty)
+        }
+
     private fun FillViewModel.menuItems() = (ready().parts.filterIsInstance<FillPart.Filled>().single()).values
 
     @Test

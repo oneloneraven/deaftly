@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
+import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.settings.PersonalNames
@@ -37,14 +38,14 @@ class SetupViewModelTest {
 
         assertEquals(
             SetupState.Ready(SetupStep.AboutYou, names, ChatProfile("Kez", ColourRole.Green), sidesSwapped = true),
-            SetupViewModel(settings).ready(),
+            SetupViewModel(settings, SavedStateHandle()).ready(),
         )
     }
 
     @Test
     fun editsStayInTheDraftUntilNext() {
         val settings = FakeSettingsRepository()
-        val viewModel = SetupViewModel(settings)
+        val viewModel = SetupViewModel(settings, SavedStateHandle())
 
         viewModel.changeNames { it.copy(firstName = "Jamal") }
 
@@ -56,7 +57,7 @@ class SetupViewModelTest {
     fun nextSavesTheNamesAndMovesToChats() =
         runTest {
             val settings = FakeSettingsRepository()
-            val viewModel = SetupViewModel(settings)
+            val viewModel = SetupViewModel(settings, SavedStateHandle())
             viewModel.changeNames { names }
 
             viewModel.next()
@@ -66,8 +67,29 @@ class SetupViewModelTest {
         }
 
     @Test
+    fun whatWasEnteredSurvivesRecreation() {
+        val savedState = SavedStateHandle()
+        val first = SetupViewModel(FakeSettingsRepository(), savedState)
+        first.changeNames { names }
+        first.next()
+        first.changeProfile { it.copy(colour = ColourRole.Blue, otherColour = ColourRole.Gold) }
+
+        val second = SetupViewModel(FakeSettingsRepository(), savedState)
+
+        assertEquals(first.ready(), second.ready())
+        assertEquals(SetupStep.Chats, second.ready().step)
+    }
+
+    @Test
+    fun savedEntriesThatCannotBeReadAreIgnored() {
+        val savedState = SavedStateHandle(mapOf("setup" to "not json"))
+
+        assertEquals(names, SetupViewModel(FakeSettingsRepository(names = names), savedState).ready().names)
+    }
+
+    @Test
     fun backReturnsToAboutYou() {
-        val viewModel = SetupViewModel(FakeSettingsRepository())
+        val viewModel = SetupViewModel(FakeSettingsRepository(), SavedStateHandle())
         viewModel.next()
 
         viewModel.back()
@@ -79,7 +101,7 @@ class SetupViewModelTest {
     fun finishSavesTheChatChoicesAndThenLeaves() =
         runTest {
             val settings = FakeSettingsRepository()
-            val viewModel = SetupViewModel(settings)
+            val viewModel = SetupViewModel(settings, SavedStateHandle())
             viewModel.next()
             viewModel.changeNames { it.copy(useFirstNameInChats = true) }
             viewModel.changeProfile { it.copy(colour = ColourRole.Blue, otherColour = ColourRole.Gold) }
@@ -99,7 +121,7 @@ class SetupViewModelTest {
                 object : SettingsRepository by FakeSettingsRepository() {
                     override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile): Boolean = false
                 }
-            val viewModel = SetupViewModel(settings)
+            val viewModel = SetupViewModel(settings, SavedStateHandle())
             viewModel.changeProfile { it.copy(colour = ColourRole.Blue) }
             var left = false
 
