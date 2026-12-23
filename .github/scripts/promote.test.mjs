@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeNotes, planPromotion, playNotes, releaseToProduction, serviceAccountAssertion, versionCode } from "./promote.mjs";
+import { mergeNotes, PLAY_NOTES, planPromotion, releaseToProduction, serviceAccountAssertion, versionCode } from "./promote.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
 const apk = tag => [{ name: `deaftly-${tag.slice(1)}.apk` }];
@@ -54,11 +54,6 @@ test("notes keep each change once and fall back to the generic note", () => {
   assert.equal(mergeNotes([`- ${GENERIC_NOTE}`, null]), `- ${GENERIC_NOTE}`);
 });
 
-test("Play notes use bullets and stop at Play's limit", () => {
-  assert.equal(playNotes("- A\n- B"), "• A\n• B");
-  assert.throws(() => playNotes(`- ${"x".repeat(499)}`), /Play allows 500/);
-});
-
 test("the version code matches the app's build", () => {
   assert.equal(versionCode("v1.24.3"), 1_024_003);
   assert.equal(versionCode("v0.0.0"), 1);
@@ -93,7 +88,7 @@ test("releasing to production edits the production track and commits", async () 
     return { ok: true, status: 200, text: async () => JSON.stringify(reply) };
   };
 
-  await releaseToProduction({ account, code: 1_025_000, text: "• A", fetchImpl });
+  await releaseToProduction({ account, code: 1_025_000, fetchImpl });
 
   const edits = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.oneloneraven.deaftly/edits";
   assert.deepEqual(
@@ -101,7 +96,7 @@ test("releasing to production edits the production track and commits", async () 
     [`POST ${account.token_uri}`, `POST ${edits}`, `PUT ${edits}/e1/tracks/production`, `POST ${edits}/e1:commit`],
   );
   assert.deepEqual(JSON.parse(calls[2].body).releases, [
-    { versionCodes: ["1025000"], status: "completed", releaseNotes: [{ language: "en-GB", text: "• A" }] },
+    { versionCodes: ["1025000"], status: "completed", releaseNotes: [{ language: "en-GB", text: PLAY_NOTES }] },
   ]);
 });
 
@@ -112,29 +107,18 @@ test("a Play error stops before committing", async () => {
     text: async () => JSON.stringify(url === account.token_uri ? { access_token: "t" } : { id: "e1" }),
   });
 
-  await assert.rejects(releaseToProduction({ account, code: 1, text: "• A", fetchImpl }), /tracks\/production returned 403/);
+  await assert.rejects(releaseToProduction({ account, code: 1, fetchImpl }), /tracks\/production returned 403/);
 });
 
-function runPlan(playEnabled) {
+test("the plan writes the notes in full, however long they are", () => {
   const dir = mkdtempSync(join(tmpdir(), "promote-"));
   const change = "x".repeat(600);
-  const release = { tag_name: "v1.0.0", draft: false, prerelease: true, body: `- ${change}`, assets: [{ name: "deaftly.apk" }] };
   const [releases, notes] = [join(dir, "releases.json"), join(dir, "notes.md")];
-  writeFileSync(releases, JSON.stringify([release]));
+  writeFileSync(releases, JSON.stringify([release("v1.0.0", { body: `- ${change}` })]));
   const script = fileURLToPath(new URL("./promote.mjs", import.meta.url));
-  const env = { ...process.env, NOTES_FILE: notes, PLAY_PRODUCTION_ENABLED: playEnabled };
-  const run = spawnSync(process.execPath, [script, "plan", "v1.0.0", releases], { env, encoding: "utf8" });
-  return { run, notes, change };
-}
 
-test("notes too long for Play are published in full when Play is skipped", () => {
-  const { run, notes, change } = runPlan("");
+  const run = spawnSync(process.execPath, [script, "plan", "v1.0.0", releases], { env: { ...process.env, NOTES_FILE: notes }, encoding: "utf8" });
+
   assert.equal(run.status, 0, run.stderr);
   assert.equal(readFileSync(notes, "utf8"), `- ${change}\n`);
-});
-
-test("notes too long for Play stop the run when it releases to Play", () => {
-  const { run } = runPlan("true");
-  assert.equal(run.status, 1);
-  assert.match(run.stderr, /Play allows 500/);
 });

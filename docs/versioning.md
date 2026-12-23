@@ -67,16 +67,13 @@ name, `Promote vX.Y.Z`. Each run uses Promote as it was at that tag:
 1. it gathers the notes of every approved beta since the last release to
    everyone, keeping each change once, and refuses a tag that isn't newer
    than that release;
-2. it releases the same build to production on Google Play, with those notes,
-   when `PLAY_PRODUCTION_ENABLED` is `true`;
+2. it releases the same build to production on Google Play when
+   `PLAY_PRODUCTION_ENABLED` is `true`. Play allows only 500 characters of
+   notes, so its notes point to deaftly.com/whats-new instead;
 3. it gives the tag's GitHub Release those notes and marks it as the latest
    release. Earlier betas stay pre-releases;
 4. it asks deaftly.com to rebuild, so the download and What's new show the
    release to everyone.
-
-Play allows 500 characters of notes. When the run releases to Play and the
-merged notes are longer, it stops before changing anything; shorten the notes
-on the GitHub Releases it gathers and run it again.
 
 The tag is pushed with a short-lived token from the release GitHub App,
 because a push made with the default `GITHUB_TOKEN` doesn't trigger other

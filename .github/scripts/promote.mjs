@@ -6,7 +6,7 @@ import { GENERIC_NOTE } from "./whats-new.mjs";
 const VERSION = /^v(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 const PLAY = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
 export const PACKAGE = "com.oneloneraven.deaftly";
-export const PLAY_NOTES_LIMIT = 500;
+export const PLAY_NOTES = "See what's new in this version at deaftly.com/whats-new";
 export const PLAY_NOTES_LANGUAGE = "en-GB";
 
 function parts(tag) {
@@ -60,16 +60,6 @@ export function mergeNotes(bodies) {
   return (lines.length ? lines : [GENERIC_NOTE]).map(change => `- ${change}`).join("\n");
 }
 
-export function playNotes(notes) {
-  const text = notes.replace(/^- /gm, "• ");
-  if ([...text].length > PLAY_NOTES_LIMIT) {
-    throw new Error(
-      `The merged notes are ${[...text].length} characters; Play allows ${PLAY_NOTES_LIMIT}. Shorten them on the GitHub Release and run this again.`,
-    );
-  }
-  return text;
-}
-
 const base64url = value => Buffer.from(value).toString("base64url");
 
 export function serviceAccountAssertion(account, now = Math.floor(Date.now() / 1000)) {
@@ -94,7 +84,7 @@ async function call(fetchImpl, url, init) {
   return text ? JSON.parse(text) : {};
 }
 
-export async function releaseToProduction({ account, code, text, fetchImpl = fetch }) {
+export async function releaseToProduction({ account, code, fetchImpl = fetch }) {
   const { access_token: token } = await call(fetchImpl, account.token_uri, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -108,7 +98,7 @@ export async function releaseToProduction({ account, code, text, fetchImpl = fet
     headers,
     body: JSON.stringify({
       track: "production",
-      releases: [{ versionCodes: [String(code)], status: "completed", releaseNotes: [{ language: PLAY_NOTES_LANGUAGE, text }] }],
+      releases: [{ versionCodes: [String(code)], status: "completed", releaseNotes: [{ language: PLAY_NOTES_LANGUAGE, text: PLAY_NOTES }] }],
     }),
   });
   await call(fetchImpl, `${edits}/${id}:commit`, { method: "POST", headers });
@@ -118,15 +108,13 @@ async function main([command, tag, releasesFile]) {
   if (command === "plan") {
     const releases = JSON.parse(readFileSync(releasesFile, "utf8"));
     const plan = planPromotion(releases, tag);
-    if (process.env.PLAY_PRODUCTION_ENABLED === "true") playNotes(plan.notes);
     writeFileSync(process.env.NOTES_FILE, `${plan.notes}\n`);
     console.log(`Promoting ${plan.tag} over ${plan.production ?? "no earlier release"}, with notes from ${plan.betas.join(", ")}`);
     return;
   }
   if (command === "play") {
     const account = JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON);
-    const text = playNotes(readFileSync(process.env.NOTES_FILE, "utf8").trim());
-    await releaseToProduction({ account, code: versionCode(tag), text });
+    await releaseToProduction({ account, code: versionCode(tag) });
     console.log(`${tag} (version code ${versionCode(tag)}) is released to production on Google Play`);
     return;
   }
