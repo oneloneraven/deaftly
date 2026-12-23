@@ -296,7 +296,7 @@ class AppNavigationTest {
         composeRule.onNodeWithContentDescription("Me: Hello there").assertExists()
         composeRule
             .onNode(isMessageField)
-            .assert(hasText("Please wait. I'm deaf. I can't hear you so if you need to talk to me, please $option."))
+            .assert(hasText("Please wait. I’m deaf. I can’t hear you so if you need to talk to me, please $option."))
         composeRule.onNodeWithText(text(R.string.fill_insert)).assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
@@ -436,7 +436,7 @@ class AppNavigationTest {
         composeRule.onAllNodesWithText(text(R.string.template_order_food_title))[0].performClick()
         composeRule.onNode(hasText("menu item") and hasClickAction()).performClick()
 
-        composeRule.onNodeWithText(text(R.string.fill_scan_menu)).performClick()
+        composeRule.onNodeWithText(text(R.string.fill_use_camera)).performClick()
 
         composeRule.onNodeWithText(text(R.string.ocr_permission_body)).assertExists()
         composeRule.onRoot().tryPerformAccessibilityChecks()
@@ -453,7 +453,7 @@ class AppNavigationTest {
         openTemplates()
         composeRule.onAllNodesWithText(text(R.string.template_order_food_title))[0].performClick()
         composeRule.onNode(hasText("menu item") and hasClickAction()).performClick()
-        composeRule.onNodeWithText(text(R.string.fill_scan_menu)).performClick()
+        composeRule.onNodeWithText(text(R.string.fill_use_camera)).performClick()
         composeRule.onNodeWithText(text(R.string.ocr_permission_body)).assertExists()
 
         container.ocrOutcomes.post(OcrOutcome.Text("builtin.order-food", "menu item", "Lasagne"))

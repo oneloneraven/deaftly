@@ -65,6 +65,7 @@ class HelpScreenTest {
     private val repository = HelpRepository(ApplicationProvider.getApplicationContext<Context>().assets)
     private val opened = mutableListOf<String>()
     private val feedback = mutableListOf<FeedbackKind>()
+    private val reports = mutableListOf<String>()
     private var tours = 0
     private val externalLinks = mutableListOf<String>()
     private val external =
@@ -103,10 +104,29 @@ class HelpScreenTest {
     ) {
         composeRule.setContent {
             CompositionLocalProvider(LocalUriHandler provides external) {
-                AppTheme { HelpPageScreen(slug, repository, onOpenTopic = { opened += it }, onBack = onBack) }
+                AppTheme { HelpPageScreen(slug, repository, onOpenTopic = { opened += it }, onReport = { reports += it }, onBack = onBack) }
             }
         }
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) { composeRule.onAllNodesWithText(waitFor).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    fun aPageThatDoesNotExistSaysSoAndOffersAWayBack() {
+        var backs = 0
+        showPage("no-such-page", "This help page can’t be found. Go back to see all the help pages.") { backs++ }
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun aPageThatDoesNotExistCanBeReportedWithItsNameFilledIn() {
+        showPage("no-such-page", "Report an issue")
+
+        composeRule.onNodeWithText("Report an issue").assertHeightIsAtLeast(48.dp).performClick()
+
+        assertEquals(listOf("The help page “no-such-page” can’t be found."), reports)
+        composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test

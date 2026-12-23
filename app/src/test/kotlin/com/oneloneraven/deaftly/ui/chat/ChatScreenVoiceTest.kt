@@ -103,7 +103,7 @@ class ChatScreenVoiceTest {
     ) = show(conversation, createSpeechRecogniser = { FakeSpeechRecogniser(speech) }, audio = HangingAudio(1))
 
     private fun startVoiceTyping() {
-        composeRule.onNodeWithContentDescription("Start voice typing").performClick()
+        composeRule.onNodeWithContentDescription("Start Transcribe").performClick()
         composeRule.waitForIdle()
     }
 
@@ -122,13 +122,13 @@ class ChatScreenVoiceTest {
     @Test
     fun micShowsOnlyOnTheHearingPersonsTurn() {
         showOrdering(ParticipantId.A)
-        composeRule.onNodeWithContentDescription("Start voice typing").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Start Transcribe").assertDoesNotExist()
 
         tapName("Waiter")
         composeRule.waitForIdle()
 
         composeRule
-            .onNodeWithContentDescription("Start voice typing")
+            .onNodeWithContentDescription("Start Transcribe")
             .assertIsDisplayed()
             .assertWidthIsAtLeast(48.dp)
             .assertHeightIsAtLeast(48.dp)
@@ -172,7 +172,7 @@ class ChatScreenVoiceTest {
             composeRule.onNodeWithContentDescription(it).assertDoesNotExist()
         }
         composeRule
-            .onNodeWithContentDescription("Stop voice typing")
+            .onNodeWithContentDescription("Stop Transcribe")
             .assertIsEnabled()
             .assert(hasState("On"))
         composeRule.onRoot().tryPerformAccessibilityChecks()
@@ -183,11 +183,11 @@ class ChatScreenVoiceTest {
         showListening(speech = emptyList())
         startVoiceTyping()
 
-        composeRule.onNodeWithContentDescription("Stop voice typing").performClick()
+        composeRule.onNodeWithContentDescription("Stop Transcribe").performClick()
         composeRule.waitForIdle()
 
         composeRule.onNode(isMessageField).assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Start voice typing").assert(hasState("Off"))
+        composeRule.onNodeWithContentDescription("Start Transcribe").assert(hasState("Off"))
         composeRule.onNodeWithContentDescription("Send").assertIsNotEnabled()
     }
 
@@ -198,10 +198,10 @@ class ChatScreenVoiceTest {
         startVoiceTyping()
 
         composeRule
-            .onNodeWithText("Voice typing is on. Speak clearly towards the device.")
+            .onNodeWithText("Transcribe is on. Speak clearly towards the device.")
             .assertIsDisplayed()
         composeRule
-            .onNode(hasAnyDescendant(hasText("Voice typing is on. Speak clearly towards the device.")) and hasPoliteLiveRegion)
+            .onNode(hasAnyDescendant(hasText("Transcribe is on. Speak clearly towards the device.")) and hasPoliteLiveRegion)
             .assertExists()
     }
 
@@ -227,7 +227,7 @@ class ChatScreenVoiceTest {
         startVoiceTyping()
 
         assertEquals(1, permissionRequests)
-        composeRule.onNodeWithText("To use voice typing", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("To use Transcribe", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Allow microphone").assertIsDisplayed()
         composeRule.onNode(isMessageField).assertIsDisplayed()
         assertEquals(false, viewModel.voice.state.value.on)
@@ -244,7 +244,7 @@ class ChatScreenVoiceTest {
         composeRule.waitForIdle()
 
         assertTrue(viewModel.voice.state.value.on)
-        composeRule.onNodeWithText("To use voice typing", substring = true).assertDoesNotExist()
+        composeRule.onNodeWithText("To use Transcribe", substring = true).assertDoesNotExist()
         composeRule.onNodeWithContentDescription("Waiter: Tuesday works").assertIsDisplayed()
     }
 
@@ -260,7 +260,7 @@ class ChatScreenVoiceTest {
         composeRule.waitForIdle()
 
         assertEquals(false, viewModel.voice.state.value.on)
-        composeRule.onNodeWithText("To use voice typing", substring = true).assertDoesNotExist()
+        composeRule.onNodeWithText("To use Transcribe", substring = true).assertDoesNotExist()
     }
 
     @Test
@@ -282,7 +282,7 @@ class ChatScreenVoiceTest {
         startVoiceTyping()
 
         assertEquals(0, permissionRequests)
-        composeRule.onNodeWithText("To use voice typing", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("To use Transcribe", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Allow microphone").assertDoesNotExist()
         composeRule.onNodeWithText("Open settings").assertIsDisplayed().performClick()
         assertEquals(1, settingsOpened)
@@ -299,18 +299,18 @@ class ChatScreenVoiceTest {
 
         startVoiceTyping()
 
-        composeRule.onNodeWithText("Voice typing isn\u2019t available right now. You can still type normally.").assertDoesNotExist()
+        composeRule.onNodeWithText("Transcribe isn\u2019t available right now. You can still type normally.").assertDoesNotExist()
         composeRule.onNode(isMessageField).assertIsDisplayed()
         composeRule.onRoot().tryPerformAccessibilityChecks()
 
-        composeRule.onNodeWithContentDescription("Voice typing unavailable").performClick()
+        composeRule.onNodeWithContentDescription("Transcribe unavailable").performClick()
         composeRule.waitForIdle()
 
         assertEquals(false, viewModel.voice.state.value.on)
         composeRule.mainClock.autoAdvance = false
-        composeRule.onNodeWithContentDescription("Voice typing unavailable").performClick()
+        composeRule.onNodeWithContentDescription("Transcribe unavailable").performClick()
         composeRule.mainClock.advanceTimeBy(UNAVAILABLE_NOTICE_SHOWN_MILLIS)
-        composeRule.onNodeWithText("Voice typing isn\u2019t available right now. You can still type normally.").assertIsDisplayed()
+        composeRule.onNodeWithText("Transcribe isn\u2019t available right now. You can still type normally.").assertIsDisplayed()
     }
 
     @Test

@@ -1,6 +1,6 @@
 # Speech benchmark on a phone
 
-Measures voice typing on a real phone: how fast the speech model keeps up, how
+Measures Transcribe on a real phone: how fast the speech model keeps up, how
 accurate it is in quiet and in noise, and how much memory the app uses. Use it
 before changing the speech model or its settings, and to check a new class of
 phone.
@@ -48,7 +48,7 @@ deleting the results before they can be pulled.
 
 ## Long-stream check
 
-The app keeps one recogniser for a whole voice typing session, so its state
+The app keeps one recogniser for a whole Transcribe session, so its state
 has to survive hours of audio. `SpeechLongStreamTest` feeds every benchmark
 clip back to back through one recogniser and fails if messages stop coming. It
 needs the same clips, and takes about 15 minutes:

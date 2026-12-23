@@ -22,6 +22,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.oneloneraven.deaftly.AppContainer
+import com.oneloneraven.deaftly.feedback.FeedbackKind
 import com.oneloneraven.deaftly.feedback.FeedbackScreen
 import com.oneloneraven.deaftly.feedback.FeedbackViewModel
 import com.oneloneraven.deaftly.ui.chat.ChatExit
@@ -200,7 +201,7 @@ private fun EntryProviderScope<NavKey>.helpEntries(
         )
     }
     entry<Route.Feedback> { route ->
-        val viewModel = viewModel<FeedbackViewModel>(factory = container.feedbackViewModelFactory(route.kind))
+        val viewModel = viewModel<FeedbackViewModel>(factory = container.feedbackViewModelFactory(route.kind, route.message))
         FeedbackScreen(viewModel, container.appVersion, onDone = { backStack.removeLastOrNull() })
     }
     entry<Route.HelpPage> { route ->
@@ -208,6 +209,7 @@ private fun EntryProviderScope<NavKey>.helpEntries(
             route.slug,
             container.helpRepository,
             onOpenTopic = { backStack.add(Route.HelpPage(it)) },
+            onReport = { backStack.add(Route.Feedback(FeedbackKind.Issue, it)) },
             onBack = { backStack.removeLastOrNull() },
         )
     }

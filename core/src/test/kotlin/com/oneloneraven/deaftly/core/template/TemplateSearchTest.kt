@@ -55,4 +55,9 @@ class TemplateSearchTest {
     fun foldRemovesAccentsAndCase() {
         assertEquals("cafe", TemplateSearch.fold("  CAFÉ "))
     }
+
+    @Test
+    fun `finds a curly apostrophe from a straight one`() {
+        assertEquals(TemplateSearch.fold("I'm"), TemplateSearch.fold("I’m"))
+    }
 }

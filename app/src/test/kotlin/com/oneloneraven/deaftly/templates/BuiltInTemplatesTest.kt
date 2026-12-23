@@ -143,7 +143,7 @@ class BuiltInTemplatesTest {
         assertEquals("BSL interpreter", interpreter.title)
         assertEquals("Everyday", interpreter.category)
         assertEquals(
-            "Hi! I'm deaf. My name is {name}. I should have a BSL interpreter booked. Are they here yet? To reply, please {how to reply}.",
+            "Hi! I’m deaf. My name is {name}. I should have a BSL interpreter booked. Are they here yet? To reply, please {how to reply}.",
             interpreter.body,
         )
         assertEquals(setOf("name", "how to reply"), interpreter.placeholders.keys)
@@ -156,7 +156,7 @@ class BuiltInTemplatesTest {
         val communicate = doctor.placeholders.getValue("how I communicate")
 
         assertEquals(
-            "Hi! I'm deaf. My name is {name}. I have an appointment at {time} with {doctor}. " +
+            "Hi! I’m deaf. My name is {name}. I have an appointment at {time} with {doctor}. " +
                 "I prefer to communicate by {how I communicate}. If you need to reply, please {how to reply}.",
             doctor.body,
         )
@@ -183,7 +183,7 @@ class BuiltInTemplatesTest {
                 .set("how to reply", "write it down")
 
         assertEquals(
-            "Hi! I'm deaf. My name is Marcus Campbell. I have an appointment at 10:30 with Dr Shah. " +
+            "Hi! I’m deaf. My name is Marcus Campbell. I have an appointment at 10:30 with Dr Shah. " +
                 "I prefer to communicate by lipreading or typing. If you need to reply, please write it down.",
             TemplateRenderer.render(byId(BuiltInIds.DOCTOR), fill).text,
         )
@@ -201,7 +201,7 @@ class BuiltInTemplatesTest {
                 .add("how to reply", "type here")
 
         assertEquals(
-            "Hi! I'm deaf. My name is Marcus Campbell. I have an appointment at 10:30 with Dr Shah. " +
+            "Hi! I’m deaf. My name is Marcus Campbell. I have an appointment at 10:30 with Dr Shah. " +
                 "I prefer to communicate by typing. " +
                 "If you need to reply, please write it down or type here.",
             TemplateRenderer.render(byId(BuiltInIds.DOCTOR), fill).text,

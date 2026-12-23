@@ -34,10 +34,10 @@ class AllSetScreenTest {
         show()
 
         listOf(
-            "It's called Deaftly, and it's all set up.",
-            "Great, let's talk!",
+            "It’s called Deaftly, and it’s all set up.",
+            "Great, let’s talk!",
             "deaftly",
-            "You're all set.",
+            "You’re all set.",
             "by One Lone Raven",
             "Start",
         ).forEach { composeRule.onNodeWithText(it).assertExists() }

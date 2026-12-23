@@ -8,12 +8,17 @@ import kotlin.test.assertTrue
 class FillerSpeechRecogniserTest {
     @Test
     fun `drops each filler sound`() {
-        assertEquals("So I think we go", withoutFillers("Um so I think uh er erm we hmm mm go"))
+        assertEquals("So I think we go", withoutFillers("Um so uhm I think uh er erm we hm hmm mm go"))
     }
 
     @Test
     fun `keeps words that only look like fillers`() {
         assertEquals("Like you know a summer error", withoutFillers("Like you know a summer error"))
+    }
+
+    @Test
+    fun `keeps sounds that can be an answer`() {
+        assertEquals("Mhm ah eh", withoutFillers("Mhm ah eh"))
     }
 
     @Test

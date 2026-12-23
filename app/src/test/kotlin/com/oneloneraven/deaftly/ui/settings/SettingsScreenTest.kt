@@ -304,7 +304,7 @@ class SettingsScreenTest {
         hub()
 
         val tops =
-            listOf("Templates", "Chat", "Show", "Voice typing", "Appearance").map {
+            listOf("Templates", "Chat", "Show", "Transcribe", "Appearance").map {
                 composeRule
                     .onNodeWithText(it)
                     .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
@@ -322,7 +322,7 @@ class SettingsScreenTest {
         hub()
 
         composeRule.onNodeWithText("Appearance").performClick()
-        composeRule.onNodeWithText("Voice typing").performClick()
+        composeRule.onNodeWithText("Transcribe").performClick()
 
         assertEquals(listOf(SettingsSection.Appearance, SettingsSection.VoiceTyping), opened)
     }

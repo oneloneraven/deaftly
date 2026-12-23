@@ -91,6 +91,7 @@ sealed interface Route : NavKey {
     @Serializable
     data class Feedback(
         val kind: FeedbackKind,
+        val message: String = "",
     ) : Route
 
     @Serializable
