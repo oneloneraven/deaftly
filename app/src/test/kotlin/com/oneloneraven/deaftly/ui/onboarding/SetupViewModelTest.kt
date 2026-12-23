@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.ui.onboarding
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.settings.PersonalNames
+import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -14,6 +15,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
@@ -88,5 +90,22 @@ class SetupViewModelTest {
             assertTrue(left)
             assertEquals(ChatProfile(colour = ColourRole.Blue, otherColour = ColourRole.Gold), settings.saved)
             assertTrue(settings.savedNames.useFirstNameInChats)
+        }
+
+    @Test
+    fun finishStaysWhenTheChoicesCannotBeSaved() =
+        runTest {
+            val settings =
+                object : SettingsRepository by FakeSettingsRepository() {
+                    override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile): Boolean = false
+                }
+            val viewModel = SetupViewModel(settings)
+            viewModel.changeProfile { it.copy(colour = ColourRole.Blue) }
+            var left = false
+
+            viewModel.finish { left = true }
+
+            assertFalse(left)
+            assertEquals(ColourRole.Blue, viewModel.ready().profile.colour)
         }
 }
