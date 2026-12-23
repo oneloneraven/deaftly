@@ -9,7 +9,7 @@ Deaftly helps you talk with people who can hear, by text. You type or pick a mes
 
 ## The first time you open it
 
-A short tour shows what each part of Deaftly is for. Tap **Skip** if you'd rather not see it. You can take it again from **Help**.
+A short tour shows what each part of Deaftly is for. Tap **Skip** if you’d rather not see it. You can take it again from **Help**.
 
 Then there are two steps to set up, **About you** and **Chats**, for your name and your chat colours. Both are optional, and you can change everything later in [Settings](settings.md).
 
@@ -41,6 +41,6 @@ Each option has an **About** button that explains it in a sentence or two.
 To get to Start typing, Face to face, Side by side or Transcribe faster:
 
 - **Long-press the Deaftly icon** on your home screen or in your apps list, then tap the one you want.
-- **Add one to your home screen**: on Deaftly's home screen, tap the option's **About** button, then **Add to home screen**. You can also drag it out of the long-press list onto your home screen.
+- **Add one to your home screen**: on Deaftly’s home screen, tap the option’s **About** button, then **Add to home screen**. You can also drag it out of the long-press list onto your home screen.
 
-Some devices don't support shortcuts. If you don't see them, your device's home screen app doesn't offer them.
+Some devices don’t support shortcuts. If you don’t see them, your device’s home screen app doesn’t offer them.
