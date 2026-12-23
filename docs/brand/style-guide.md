@@ -123,7 +123,7 @@ Show offers three high-contrast schemes. The user cycles them on the Show screen
 
 ### Chat colours
 
-Each person in a side by side chat picks a colour. Their name sits on a solid label in that colour, flush with the screen edge on their side, at the start of each run of their messages, so the conversation reads like a script.
+Each person in a side by side chat picks a colour. Their name sits on a solid label in that colour, flush with the screen edge on their side, at the start of each run of their messages, so the conversation reads like a script. Messages in a run are 12 dp apart, so a short one isn't too close to the next to tap.
 
 Face to face uses the same message box and bar as Side by side, in the user's own chat colour. It leaves out the name label, because only one person types there. The line beside the text they're typing, on the other person's half, uses the same colour.
 
