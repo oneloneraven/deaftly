@@ -9,7 +9,7 @@ Used for Transcribe, both on its own and in side by side chat. The model was cho
 
 ## Source tarballs
 
-`./gradlew` runs `fetchSherpaSources` (`fetchSherpaNcnn`, `fetchKaldiNativeFbank`, `fetchKissFft`, registered in `app/build.gradle.kts`) before any CMake step. Each download is refused unless its SHA-256 matches, and only the listed paths are extracted into `third_party/sherpa-ncnn/src/`. The recogniser is compiled into the app's own `deaftly_native` library against the app's ncnn (see `third_party/ncnn/README.md`). sherpa-ncnn's prebuilt Android libraries are not used.
+`./gradlew` runs `fetchSherpaNcnn`, `fetchKaldiNativeFbank` and `fetchKissFft` (`NativeLibraries.kt` in `buildSrc`) before any CMake step. Each download is refused unless its SHA-256 matches, and only the listed paths are extracted into `third_party/sherpa-ncnn/src/`. The recogniser is compiled into the app's own `deaftly_native` library against the app's ncnn (see `third_party/ncnn/README.md`). sherpa-ncnn's prebuilt Android libraries are not used.
 
 | Artefact | Source | Licence | SHA-256 |
 |---|---|---|---|
