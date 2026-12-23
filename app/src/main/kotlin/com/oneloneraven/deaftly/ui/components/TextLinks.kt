@@ -18,8 +18,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
-private val LinkMinHeight = 48.dp
 private val LinkIconSize = 20.sp
 private val LinkPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
 
@@ -32,7 +32,7 @@ fun ActionLink(
 ) {
     TextButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = LinkMinHeight),
+        modifier = modifier.heightIn(min = TouchTarget),
         contentPadding = LinkPadding,
         colors = ButtonDefaults.textButtonColors(contentColor = Deaftly.colors.accent),
     ) {

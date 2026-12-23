@@ -37,7 +37,7 @@ internal fun ChatSettings(
         Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
             ChatNameLabel()
             if (!names.useFirstNameInChats) {
-                NameField(
+                ChatNameField(
                     value = name,
                     placeholder = stringResource(R.string.chat_name_me),
                     hint = stringResource(R.string.participants_you_name_hint),

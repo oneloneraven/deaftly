@@ -26,12 +26,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.oneloneraven.deaftly.ui.theme.DISABLED_ALPHA
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val TileMinHeight = 64.dp
 private val TilePadding = 2.dp
 private val TileIconSize = 24.dp
-private const val DISABLED_ALPHA = 0.38f
 private const val WRAPPED_COLUMNS = 3
 
 data class TileAction(

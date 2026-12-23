@@ -35,7 +35,7 @@ internal fun ChatNameLabel() {
 }
 
 @Composable
-internal fun NameField(
+internal fun ChatNameField(
     value: String,
     placeholder: String,
     hint: String,

@@ -72,8 +72,8 @@ internal fun ColumnScope.PlaceholderSheetContent(
         modifier = Modifier.weight(1f, fill = false).imePadding().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
     ) {
-        NameField(draft, onEdit)
-        LabelledTextField(
+        PlaceholderNameField(draft, onEdit)
+        EditorTextField(
             label = stringResource(R.string.editor_placeholder_question),
             value = placeholder.label,
             onValueChange = { value -> update { it.copy(label = value) } },
@@ -93,14 +93,14 @@ internal fun ColumnScope.PlaceholderSheetContent(
 }
 
 @Composable
-private fun NameField(
+private fun PlaceholderNameField(
     draft: EditorDraft,
     onEdit: ((EditorDraft) -> EditorDraft) -> Unit,
 ) {
     val focus = remember { FocusRequester() }
     val adding = draft.adding != null
     if (adding) LaunchedEffect(Unit) { focus.requestFocus() }
-    LabelledTextField(
+    EditorTextField(
         label = stringResource(R.string.editor_placeholder_name),
         value = draft.keyInput,
         onValueChange = { value -> onEdit { it.renameSelected(value) } },

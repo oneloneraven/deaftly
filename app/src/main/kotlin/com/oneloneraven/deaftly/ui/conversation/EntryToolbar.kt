@@ -26,6 +26,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.ParticipantColours
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 private val ToolbarLine = 2.dp
 
@@ -38,7 +39,7 @@ internal fun EntryToolbar(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = ControlSize)
+                .heightIn(min = TouchTarget)
                 .toolbarEdge(colours.fill, Deaftly.colors.surface),
         verticalAlignment = Alignment.CenterVertically,
         content = content,

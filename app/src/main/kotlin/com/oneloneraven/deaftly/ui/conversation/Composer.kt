@@ -67,16 +67,16 @@ import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.ui.components.hintedFieldDecorator
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
+import com.oneloneraven.deaftly.ui.theme.DISABLED_ALPHA
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.ParticipantColours
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 import com.oneloneraven.deaftly.ui.theme.colours
 
-internal val ControlSize = 48.dp
 private val InputMinHeight = 44.dp
 internal val ToolbarIcon = 20.dp
 private val OnMarkHeight = 4.dp
 private val OnMarkInset = 6.dp
-internal const val DISABLED_ALPHA = 0.4f
 private const val MAX_LINES = 4
 private const val GLYPH_SP = 18
 
@@ -134,7 +134,7 @@ fun Composer(
                 val live = voice.live.ifBlank { if (voice.listening && !voice.hearing) stringResource(R.string.listen_starting) else "" }
                 LiveText(stringResource(R.string.chat_message_from, name, live), live, textStyle)
             } else {
-                MessageField(state, name, colours.fill, textStyle, send, hint = hint)
+                ComposerField(state, name, colours.fill, textStyle, send, hint = hint)
             }
             voicePermission?.let { VoicePermissionCard(it) }
         }
@@ -299,7 +299,7 @@ private fun ToolbarButton(
     Box(
         modifier =
             Modifier
-                .size(ControlSize)
+                .size(TouchTarget)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
                 .drawWithContent {
                     drawContent()
@@ -331,7 +331,7 @@ internal fun SendButton(
     Box(
         modifier =
             Modifier
-                .size(ControlSize)
+                .size(TouchTarget)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
                 .background(container)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -343,7 +343,7 @@ internal fun SendButton(
 }
 
 @Composable
-internal fun MessageField(
+internal fun ComposerField(
     state: ComposerState,
     owner: String,
     cursor: Color,

@@ -23,10 +23,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 private val HandleWidth = 40.dp
 private val HandleHeight = 5.dp
-private val HandleTarget = 48.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,7 +53,7 @@ fun DeaftlyBottomSheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SheetHandle(color: Color = Deaftly.colors.lineStrong) {
-    Box(modifier = Modifier.widthIn(min = HandleTarget), contentAlignment = Alignment.Center) {
+    Box(modifier = Modifier.widthIn(min = TouchTarget), contentAlignment = Alignment.Center) {
         BottomSheetDefaults.DragHandle(
             width = HandleWidth,
             height = HandleHeight,

@@ -24,7 +24,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -50,6 +49,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.template.PlaceholderType
 import com.oneloneraven.deaftly.ui.components.DeaftlyBottomSheet
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
+import com.oneloneraven.deaftly.ui.components.fieldColours
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
@@ -163,14 +163,14 @@ private fun CameraChoice(
 ) {
     var typing by rememberSaveable(typeInstead) { mutableStateOf(typeInstead) }
     Row(modifier = Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
-        ActionTile(
+        ChoiceTile(
             stringResource(R.string.fill_use_camera),
             DeaftlyIcons.Scan,
             dark = true,
             onClick = onScan,
             modifier = Modifier.weight(1f).fillMaxHeight(),
         )
-        ActionTile(
+        ChoiceTile(
             stringResource(R.string.fill_type_it),
             DeaftlyIcons.Type,
             dark = false,
@@ -184,7 +184,7 @@ private fun CameraChoice(
 }
 
 @Composable
-private fun ActionTile(
+private fun ChoiceTile(
     text: String,
     icon: ImageVector,
     dark: Boolean,
@@ -238,19 +238,6 @@ private fun CustomValueField(
         shape = Deaftly.shapes.control,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { submit() }),
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedTextColor = c.ink,
-                unfocusedTextColor = c.ink,
-                focusedContainerColor = c.ground,
-                unfocusedContainerColor = c.ground,
-                focusedBorderColor = c.accent,
-                unfocusedBorderColor = c.outline,
-                focusedLabelColor = c.accentStrong,
-                unfocusedLabelColor = c.inkMuted,
-                focusedLeadingIconColor = c.accentStrong,
-                unfocusedLeadingIconColor = c.inkMuted,
-                cursorColor = c.accent,
-            ),
+        colors = fieldColours(container = c.ground),
     )
 }

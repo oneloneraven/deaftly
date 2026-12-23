@@ -17,6 +17,7 @@ import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChat
+import com.oneloneraven.deaftly.ui.WhileShown
 import com.oneloneraven.deaftly.ui.conversation.ChatKeeper
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.Heard
@@ -29,7 +30,6 @@ import com.oneloneraven.deaftly.ui.conversation.toggle
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -38,7 +38,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val STARTED_KEY = "listen_started"
 
 data class TranscribeUiState(
@@ -101,7 +100,7 @@ class TranscribeViewModel(
                 keepScreenOn =
                     voice.listening && voiceTyping.keepScreenOn,
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), TranscribeUiState())
+        }.stateIn(viewModelScope, WhileShown, TranscribeUiState())
 
     init {
         addCloseable(voice)
