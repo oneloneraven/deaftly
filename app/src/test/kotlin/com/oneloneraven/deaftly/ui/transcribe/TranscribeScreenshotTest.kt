@@ -9,9 +9,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
+import com.oneloneraven.deaftly.ui.chat.ChatSave
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoicePermissionPrompt
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
+import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -48,7 +50,12 @@ class TranscribeScreenshotTest {
     ) {
         composeRule.setContent {
             AppTheme(darkTheme = dark) {
-                TranscribeContent(state, prompt, TranscribeActions({}, {}, {}, {}, { state.heard.isEmpty() }))
+                TranscribeContent(
+                    state,
+                    prompt,
+                    TranscribeActions({}, {}, {}, {}, { state.heard.isEmpty() }),
+                    ChatSave(testWriteScope) { false },
+                )
             }
         }
         composeRule.waitForIdle()
@@ -68,7 +75,12 @@ class TranscribeScreenshotTest {
     private fun captureEnding(dark: Boolean = false) {
         composeRule.setContent {
             AppTheme(darkTheme = dark) {
-                TranscribeContent(TranscribeUiState(heard, listening), null, TranscribeActions({}, {}, {}, {}, { false }))
+                TranscribeContent(
+                    TranscribeUiState(heard, listening),
+                    null,
+                    TranscribeActions({}, {}, {}, {}, { false }),
+                    ChatSave(testWriteScope) { false },
+                )
             }
         }
         composeRule.onNodeWithContentDescription("End listening").performClick()

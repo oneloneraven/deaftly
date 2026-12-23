@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.ui.chat.ChatSave
 import com.oneloneraven.deaftly.ui.chat.EndChatWording
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.KeepChatDialog
@@ -116,13 +117,13 @@ fun TranscribeScreen(
     TranscribeContent(
         state = state,
         permissionPrompt = prompt,
+        save = viewModel.save,
         actions =
             TranscribeActions(
                 onEnd = {
                     viewModel.session.end()
                     onEnd()
                 },
-                onSave = viewModel::save,
                 onFlip = viewModel::flipBanner,
                 onToggleBanner = viewModel::toggleBanner,
                 onToggleListening = viewModel::toggleListening,
@@ -150,7 +151,6 @@ class TranscribeActions(
     val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
     val onOpenVoiceTyping: () -> Unit = {},
     val onToggleBanner: () -> Unit = {},
-    val onSave: suspend () -> Boolean = { false },
 )
 
 @Composable
@@ -158,6 +158,7 @@ fun TranscribeContent(
     state: TranscribeUiState,
     permissionPrompt: VoicePermissionPrompt?,
     actions: TranscribeActions,
+    save: ChatSave,
 ) {
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
     val requestEnd = { if (actions.isEmpty()) actions.onEnd() else confirmingEnd = true }
@@ -173,7 +174,7 @@ fun TranscribeContent(
     }
     if (confirmingEnd) {
         KeepChatDialog(
-            onSave = actions.onSave,
+            save = save,
             onEnd = {
                 confirmingEnd = false
                 actions.onEnd()
