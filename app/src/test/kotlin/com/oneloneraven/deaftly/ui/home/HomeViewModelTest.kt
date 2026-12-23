@@ -55,8 +55,8 @@ class HomeViewModelTest {
         repository: TemplateRepository = FakeTemplateRepository(all),
         savedState: SavedStateHandle = SavedStateHandle(),
     ) = HomeViewModel(repository, savedState).also { viewModel ->
-            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
-        }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
+    }
 
     private fun TestScope.viewModel(templates: List<Template>) = viewModel(FakeTemplateRepository(templates))
 

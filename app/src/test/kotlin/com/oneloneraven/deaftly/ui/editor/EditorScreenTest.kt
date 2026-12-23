@@ -287,7 +287,11 @@ class EditorScreenTest {
         composeRule.onNode(hasSetTextAction() and hasText("Choice 3")).performTextInput("a menu")
         composeRule.onNodeWithContentDescription("Remove choice 1").performScrollTo().performClick()
 
-        assertEquals(listOf("a chair", "a menu"), viewModel.state.value.draft.selected?.options)
+        assertEquals(
+            listOf("a chair", "a menu"),
+            viewModel.state.value.draft.selected
+                ?.options,
+        )
     }
 
     @Test
@@ -299,7 +303,11 @@ class EditorScreenTest {
 
         composeRule.onNodeWithText("Choice 1").assertDoesNotExist()
         option("Scan it").assertIsSelected()
-        assertEquals(PlaceholderType.Camera, viewModel.state.value.draft.selected?.type)
+        assertEquals(
+            PlaceholderType.Camera,
+            viewModel.state.value.draft.selected
+                ?.type,
+        )
     }
 
     @Test
@@ -313,13 +321,25 @@ class EditorScreenTest {
         composeRule.onNodeWithText("I’d like to book in for Tuesday and Thursday, please.").assertExists()
         choose("Join values with", "or")
 
-        assertEquals(true, viewModel.state.value.draft.selected?.repeatable)
-        assertEquals(Join.Or, viewModel.state.value.draft.selected?.join)
+        assertEquals(
+            true,
+            viewModel.state.value.draft.selected
+                ?.repeatable,
+        )
+        assertEquals(
+            Join.Or,
+            viewModel.state.value.draft.selected
+                ?.join,
+        )
         composeRule.onNodeWithText("I’d like to book in for Tuesday or Thursday, please.").assertExists()
         composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
 
         choose("How many values", "Just one")
-        assertEquals(false, viewModel.state.value.draft.selected?.repeatable)
+        assertEquals(
+            false,
+            viewModel.state.value.draft.selected
+                ?.repeatable,
+        )
         dropDown("Join values with").assertDoesNotExist()
     }
 
@@ -334,12 +354,19 @@ class EditorScreenTest {
         composeRule.onNodeWithText("Hello Amara Okafor, I need thing.").assertExists()
         choose("Which name", "Last name")
 
-        assertEquals(PersonalField.LastName, viewModel.state.value.draft.selected?.fillsWith)
+        assertEquals(
+            PersonalField.LastName,
+            viewModel.state.value.draft.selected
+                ?.fillsWith,
+        )
         composeRule.onNodeWithText("Hello Okafor, I need thing.").assertExists()
         composeRule.onNodeWithText("Done").tryPerformAccessibilityChecks()
 
         option("Type it").performScrollTo().performClick()
-        assertNull(viewModel.state.value.draft.selected?.fillsWith)
+        assertNull(
+            viewModel.state.value.draft.selected
+                ?.fillsWith,
+        )
     }
 
     @Test

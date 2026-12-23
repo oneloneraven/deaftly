@@ -255,8 +255,16 @@ class EditorViewModelTest {
 
             assertEquals("Hello {name}, I need {item}.", viewModel.state.value.draft.body)
             assertEquals("item", viewModel.state.value.draft.selectedKey)
-            assertEquals(listOf("name", "item"), viewModel.state.value.draft.placeholders.map { it.key })
-            assertEquals(listOf("water", "a chair"), viewModel.state.value.draft.selected?.options)
+            assertEquals(
+                listOf("name", "item"),
+                viewModel.state.value.draft.placeholders
+                    .map { it.key },
+            )
+            assertEquals(
+                listOf("water", "a chair"),
+                viewModel.state.value.draft.selected
+                    ?.options,
+            )
             assertNull(viewModel.state.value.draft.keyError)
         }
 
@@ -319,7 +327,11 @@ class EditorViewModelTest {
             viewModel.edit { it.deleteSelected() }
 
             assertEquals("Hello {name}, I need .", viewModel.state.value.draft.body)
-            assertEquals(listOf("name"), viewModel.state.value.draft.placeholders.map { it.key })
+            assertEquals(
+                listOf("name"),
+                viewModel.state.value.draft.placeholders
+                    .map { it.key },
+            )
             assertNull(viewModel.state.value.draft.selectedKey)
         }
 
@@ -342,7 +354,11 @@ class EditorViewModelTest {
 
             viewModel.type("Hello {name}, I need {thing.", cursor = 27)
 
-            assertEquals(listOf("name"), viewModel.state.value.draft.placeholders.map { it.key })
+            assertEquals(
+                listOf("name"),
+                viewModel.state.value.draft.placeholders
+                    .map { it.key },
+            )
         }
 
     @Test
@@ -353,7 +369,11 @@ class EditorViewModelTest {
 
             viewModel.type("Hello {name}, {name", cursor = 19)
 
-            assertEquals(listOf("name"), viewModel.state.value.draft.placeholders.map { it.key })
+            assertEquals(
+                listOf("name"),
+                viewModel.state.value.draft.placeholders
+                    .map { it.key },
+            )
         }
 
     @Test

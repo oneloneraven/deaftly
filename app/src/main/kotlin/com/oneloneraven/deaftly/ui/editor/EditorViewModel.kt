@@ -84,7 +84,14 @@ class EditorViewModel(
     fun makeCopy() {
         launchGuarded {
             val copyId = newId()
-            val copy = buildTemplate(copyId)?.copy(title = strings.copyTitle(current.value.draft.name.trim())) ?: return@launchGuarded
+            val copy =
+                buildTemplate(copyId)?.copy(
+                    title =
+                        strings.copyTitle(
+                            current.value.draft.name
+                                .trim(),
+                        ),
+                ) ?: return@launchGuarded
             if (repository.add(copy.copy(pinned = false, builtIn = false))) current.update { it.copy(exit = EditorExit.Copied(copyId)) }
         }
     }
@@ -148,7 +155,10 @@ class EditorViewModel(
         } else {
             val target = id ?: original.id
             val latest = if (id == null) repository.templates.first().firstOrNull { it.id == target } else null
-            draft.copy(category = categories.matching(draft.category)).toTemplate(target, latest?.pinned ?: original.pinned, original.builtIn)
+            draft
+                .copy(
+                    category = categories.matching(draft.category),
+                ).toTemplate(target, latest?.pinned ?: original.pinned, original.builtIn)
         }
     }
 
