@@ -12,6 +12,18 @@ plugins {
     alias(libs.plugins.roborazzi) apply false
     alias(libs.plugins.spotless)
     alias(libs.plugins.detekt)
+    alias(libs.plugins.kover)
+}
+
+dependencies {
+    kover(project(":app"))
+    kover(project(":core"))
+}
+
+kover {
+    currentProject {
+        createVariant("tested") {}
+    }
 }
 
 val ktlintRules =
@@ -55,7 +67,7 @@ val verifyComments =
             fileTree(".") {
                 include("*/src/**/*.kt", "*/src/**/*.cpp", "*/src/**/*.h", "*/src/**/*.xml", "app/src/main/cpp/CMakeLists.txt")
                 include("*.kts", "*/*.kts", "*/*.pro", "gradle.properties", "config/**", ".github/**")
-                exclude("**/build/**", ".github/**/*.md", "**/src/test/resources/**")
+                exclude("**/build/**", "**/node_modules/**", ".github/**/*.md", "**/src/test/resources/**")
             },
         )
         report.set(layout.buildDirectory.file("reports/comments/long.txt"))

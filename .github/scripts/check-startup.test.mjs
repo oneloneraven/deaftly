@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EXPECTED, MAX_MEDIAN_MILLIS, problems } from "./check-startup.mjs";
 
-const results = (...medians) => [{ benchmarks: medians.map((median, i) => ({ name: EXPECTED[i], metrics: { timeToInitialDisplayMs: { median } } })) }];
+const results = (...medians) => [
+  { benchmarks: medians.map((median, i) => ({ name: EXPECTED[i], metrics: { timeToInitialDisplayMs: { median } } })) },
+];
 
 test("usual start-up times pass", () => {
   assert.deepEqual(problems(results(1174, 1177)), []);

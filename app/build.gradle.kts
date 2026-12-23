@@ -15,6 +15,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.androidx.baselineprofile)
+    alias(libs.plugins.kover)
 }
 
 val appVersion = providers.gradleProperty("appVersion").orElse("0.0.0").get()
@@ -119,6 +120,17 @@ fun signingEnv(name: String): String =
     requireNotNull(providers.environmentVariable(name).orNull) {
         "$name must be set when ANDROID_KEYSTORE_PATH is"
     }
+
+kover {
+    currentProject {
+        createVariant("tested") { add("debug") }
+        instrumentation {
+            // Measuring coverage makes the tests about a third slower, so only runs with -Pcoverage do it.
+            disabledForAll = !providers.gradleProperty("coverage").isPresent
+            disabledForTestTasks.addAll("captureMarketingScreens", "capturePlayScreens")
+        }
+    }
+}
 
 android {
     namespace = "com.oneloneraven.deaftly"

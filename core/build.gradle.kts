@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.android.lint)
+    alias(libs.plugins.kover)
     `java-test-fixtures`
 }
 
@@ -9,6 +10,13 @@ kotlin {
     explicitApi()
     compilerOptions {
         allWarningsAsErrors = true
+    }
+}
+
+kover {
+    currentProject {
+        createVariant("tested") { add("jvm") }
+        instrumentation { disabledForAll = !providers.gradleProperty("coverage").isPresent }
     }
 }
 

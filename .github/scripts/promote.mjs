@@ -11,7 +11,7 @@ export const PLAY_NOTES_LANGUAGE = "en-GB";
 
 function parts(tag) {
   const match = VERSION.exec(tag);
-  return match && match.slice(1).map(Number);
+  return match?.slice(1).map(Number);
 }
 
 export function compareVersions(a, b) {
@@ -63,7 +63,9 @@ export function mergeNotes(bodies) {
 export function playNotes(notes) {
   const text = notes.replace(/^- /gm, "• ");
   if ([...text].length > PLAY_NOTES_LIMIT) {
-    throw new Error(`The merged notes are ${[...text].length} characters; Play allows ${PLAY_NOTES_LIMIT}. Shorten them on the GitHub Release and run this again.`);
+    throw new Error(
+      `The merged notes are ${[...text].length} characters; Play allows ${PLAY_NOTES_LIMIT}. Shorten them on the GitHub Release and run this again.`,
+    );
   }
   return text;
 }

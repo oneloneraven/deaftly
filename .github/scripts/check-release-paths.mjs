@@ -8,9 +8,7 @@ export function matches(path, entry) {
 }
 
 export function checkReleasePaths(changed, { noneAllowed, noneForbidden }) {
-  const offending = changed.filter(
-    path => !noneAllowed.some(entry => matches(path, entry)) || noneForbidden.some(entry => matches(path, entry)),
-  );
+  const offending = changed.filter(path => !noneAllowed.some(entry => matches(path, entry)) || noneForbidden.some(entry => matches(path, entry)));
   return { ok: offending.length === 0, offending };
 }
 
