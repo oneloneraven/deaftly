@@ -17,7 +17,6 @@ internal fun loadCorrector(context: Context): Corrector {
     }
 }
 
-// Corrects a finished message, reading the marks the model was trained with at each of its levels.
 internal class Correction(
     private val context: Context,
     private val markers: Markers,

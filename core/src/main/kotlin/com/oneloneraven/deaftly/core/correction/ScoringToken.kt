@@ -72,7 +72,7 @@ private val CONTRACTIONS =
 // What the correction model was trained to count, so changing it means training the model again.
 internal val MODEL_FILLERS = setOf("um", "uh", "ah", "er", "erm", "hmm", "mm", "mhm", "eh", "uhm", "hm")
 
-// The research scoring tokens (#466): lowercased, contractions expanded, British spelling; spans point into the folded text.
+// Must match how the model's training text was prepared.
 internal fun scoringTokens(
     text: String,
     spelling: (String) -> String,

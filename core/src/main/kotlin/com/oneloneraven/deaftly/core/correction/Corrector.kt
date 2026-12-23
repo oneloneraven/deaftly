@@ -10,7 +10,6 @@ internal class Scored(
     val probability: Double,
 )
 
-// Spike #481's correction model: applies the edits from the engine's own guesses that the model is confident in.
 public class Corrector internal constructor(
     private val model: TreeModel,
     trigram: Trigram,
@@ -18,10 +17,7 @@ public class Corrector internal constructor(
 ) {
     private val featurer = Featurer(trigram)
 
-    /**
-     * The shown text with the confident edits applied. [marks] are the marks on [text] at Medium, Tight and UnknownWords,
-     * as character ranges, which the model reads as features.
-     */
+    // The model reads the marks at all three levels as features.
     public fun correct(
         text: String,
         hypotheses: List<SpeechHypothesis>,
@@ -62,7 +58,7 @@ public class Corrector internal constructor(
     internal fun probability(features: DoubleArray): Double = model.probability(features)
 
     public companion object {
-        /** [spelling] maps one lowercase word to British spelling, as the model's training data was. */
+        // The model's training data was in British spelling.
         public fun read(
             trees: InputStream,
             trigram: InputStream,

@@ -10,7 +10,6 @@ import java.nio.ByteBuffer
 private const val BYTES_PER_PIXEL = 4
 
 object FrameImage {
-    /** The part of [frame] the user sees, turned upright, as a bitmap. Reads the frame's pixels; copies them. */
     fun toBitmap(
         frame: RecognitionFrame,
         crop: BoundingBox?,

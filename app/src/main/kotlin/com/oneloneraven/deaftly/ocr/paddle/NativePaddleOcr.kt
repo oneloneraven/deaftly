@@ -3,15 +3,10 @@ package com.oneloneraven.deaftly.ocr.paddle
 import android.content.res.AssetManager
 import java.nio.ByteBuffer
 
-@Suppress("LongParameterList")
 internal class NativePaddleOcr {
     external fun create(
         assets: AssetManager,
-        detParam: String,
-        detBin: String,
-        recParam: String,
-        recBin: String,
-        dict: String,
+        modelDirectory: String,
         detSide: Int,
         threads: Int,
         fp16: Boolean,
@@ -22,10 +17,7 @@ internal class NativePaddleOcr {
     external fun recognise(
         handle: Long,
         pixels: ByteBuffer,
-        width: Int,
-        height: Int,
-        strideBytes: Int,
-        rotation: Int,
+        widthHeightStrideRotation: IntArray,
     ): Int
 
     external fun geometry(handle: Long): FloatArray

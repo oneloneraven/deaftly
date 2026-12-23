@@ -1,8 +1,9 @@
+<!-- One long path, because splitting it leaves hairline gaps between the squares. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:ignore="VectorPath,VectorRaster"
-    android:width="240dp"
-    android:height="240dp"
+    tools:ignore="VectorPath"
+    android:width="200dp"
+    android:height="200dp"
     android:viewportWidth="1248.78"
     android:viewportHeight="1248.78">
     <path android:fillColor="#FFFFFF" android:pathData="M 92.41,0 L 1156.37,0 A 92.41,92.41 0 0,1 1248.78,92.41 L 1248.78,1156.37 A 92.41,92.41 0 0,1 1156.37,1248.78 L 92.41,1248.78 A 92.41,92.41 0 0,1 0,1156.37 L 0,92.41 A 92.41,92.41 0 0,1 92.41,0 Z" />

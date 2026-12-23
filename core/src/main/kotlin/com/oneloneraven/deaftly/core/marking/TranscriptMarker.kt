@@ -28,7 +28,6 @@ public class TranscriptMarker(
         }
     }
 
-    /** The characters [mark] would mark, without working out suggestions. */
     public fun spans(
         text: String,
         hypotheses: List<SpeechHypothesis>,

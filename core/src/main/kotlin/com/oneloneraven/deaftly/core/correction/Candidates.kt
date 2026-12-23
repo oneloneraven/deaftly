@@ -10,7 +10,7 @@ private const val NO_RANK = 9
 private const val WORDS_BEFORE = 2
 private const val WORDS_AFTER = 3
 
-// The marking levels, loosest first, as the spike's features numbered them.
+// The model was trained with these numbers, so they can't change without retraining it.
 internal val FEATURE_LEVELS = listOf(MarkingLevel.Medium, MarkingLevel.Tight, MarkingLevel.UnknownWords)
 
 internal data class Edit(
@@ -20,7 +20,7 @@ internal data class Edit(
 )
 
 internal class Evidence(
-    // The words as the first guess holding them writes them, in the user's spelling, or null if they split a word.
+    // Null if the guess splits a word.
     val written: List<String>?,
 ) {
     var guesses = 0
@@ -28,7 +28,6 @@ internal class Evidence(
     var rank = NO_RANK
 }
 
-// How the shown text's own score stands among the guesses.
 internal class Scores(
     val guesses: Int,
     val shown: Double,
@@ -52,7 +51,6 @@ internal class Span(
     val end: Int,
 )
 
-// Every word-level difference, up to three words, between the shown text and each of the engine's guesses (#481).
 internal fun message(
     text: String,
     hypotheses: List<SpeechHypothesis>,
@@ -158,7 +156,6 @@ internal class Featurer(
 
     private fun ln1p(word: String) = kotlin.math.ln1p(trigram.continuationCount(word).toDouble())
 
-    // Sum of log10 p over positions lo until hi of the sequence, with sentence boundaries, as corr.Featurer.lm.
     private fun logp(
         seq: List<String>,
         lo: Int,

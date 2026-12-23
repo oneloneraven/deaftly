@@ -16,7 +16,7 @@ private const val TRANSFORMATION = "AES/GCM/NoPadding"
 private const val KEY_BITS = 256
 private const val TAG_BITS = 128
 
-/** Encrypts each chat with a key of its own. [open] returns null only when the chat can never be read again. */
+// Null only when the chat can never be read again, so the caller may delete it.
 interface ChatCipher {
     fun seal(
         id: String,

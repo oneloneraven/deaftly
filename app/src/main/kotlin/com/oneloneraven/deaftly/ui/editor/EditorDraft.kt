@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
 
 enum class KeyError { Blank, Braces, Taken }
 
-enum class EditorError { NameBlank, CategoryBlank, MessageBlank, DuplicateKey }
+enum class EditorError { NameBlank, CategoryBlank, MessageBlank }
 
 @Serializable
 data class DraftPlaceholder(
@@ -91,7 +91,6 @@ data class EditorDraft(
                 if (name.isBlank()) add(EditorError.NameBlank)
                 if (category.isBlank()) add(EditorError.CategoryBlank)
                 if (body.isBlank()) add(EditorError.MessageBlank)
-                if (placeholders.map { it.key }.let { it.size != it.toSet().size }) add(EditorError.DuplicateKey)
             }
 
     fun toTemplate(
