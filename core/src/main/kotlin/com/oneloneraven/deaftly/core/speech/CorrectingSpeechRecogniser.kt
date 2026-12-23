@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.core.speech
 
-// Corrects each finished message's text; partial results and the engine's guesses pass through unchanged.
 public class CorrectingSpeechRecogniser(
     private val recogniser: SpeechRecogniser,
     private val correct: (SpeechEvent.Utterance) -> String,

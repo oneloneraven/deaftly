@@ -244,7 +244,7 @@ android {
         disable += "ChromeOsAbiSupport"
         // English variants are overrides of values/, so most keys are missing from them by design; SpellingTest checks what matters.
         disable += "MissingTranslation"
-        // D257 (#536): portrait is only the default; "Rotate with my phone" turns rotation back on, as WCAG 2.2 1.3.4 needs.
+        // Portrait is only the default: "Rotate with my phone" turns rotation back on, as WCAG 2.2 1.3.4 needs.
         disable += "SourceLockedOrientationActivity"
     }
 }
@@ -293,6 +293,7 @@ dependencies {
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(testFixtures(project(":core")))
 
+    testImplementation(testFixtures(project(":core")))
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.compose.ui.test.junit4.accessibility)

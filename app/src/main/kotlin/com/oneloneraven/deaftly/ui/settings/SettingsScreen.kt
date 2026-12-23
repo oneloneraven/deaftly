@@ -155,7 +155,6 @@ private fun SectionContent(
             AppearanceSection(state, viewModel)
         }
 
-        // Voice typing has its own screen and view model, reached through Route.VoiceTyping.
         SettingsSection.VoiceTyping -> {}
     }
 }

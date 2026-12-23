@@ -27,11 +27,7 @@ class NativeInputValidationTest {
         handle =
             native.create(
                 assets,
-                "ocr/ppocrv5_mobile_det.param",
-                "ocr/ppocrv5_mobile_det.bin",
-                "ocr/ppocrv5_latin_rec.param",
-                "ocr/ppocrv5_latin_rec.bin",
-                "ocr/ppocrv5_latin_dict.txt",
+                "ocr",
                 SIDE,
                 1,
                 true,
@@ -59,14 +55,14 @@ class NativeInputValidationTest {
                 Geometry(MAX_SIDE, MAX_SIDE, MAX_SIDE * 4, 0),
             )
         for (g in invalid) {
-            assertEquals(-1, native.recognise(handle, buffer, g.width, g.height, g.stride, g.rotation), "$g")
+            assertEquals(-1, native.recognise(handle, buffer, intArrayOf(g.width, g.height, g.stride, g.rotation)), "$g")
         }
     }
 
     @Test
     fun rejectsABufferThatIsNotDirect() {
         val heap = ByteBuffer.allocate(SMALL * SMALL * 4)
-        assertEquals(-1, native.recognise(handle, heap, SMALL, SMALL, SMALL * 4, 0))
+        assertEquals(-1, native.recognise(handle, heap, intArrayOf(SMALL, SMALL, SMALL * 4, 0)))
     }
 
     @Test

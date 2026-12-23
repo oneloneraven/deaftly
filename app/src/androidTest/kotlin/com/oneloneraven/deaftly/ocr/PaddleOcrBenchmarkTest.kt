@@ -13,12 +13,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.test.assertTrue
 
-/**
- * Regression gates on the generated fixture set (docs/spikes/25-paddleocr-ncnn/results.md). The limits sit just
- * above the measured word-bag character error rate (9.8% at 960, 5.8% at 1280) and just below the line recall
- * (81.8% and 92.2%). The detection-size sweep only runs with
- * `-Pandroid.testInstrumentationRunnerArguments.ocrBenchFull=true`.
- */
+// The limits sit just outside the results measured in docs/spikes/25-paddleocr-ncnn/results.md.
 @RunWith(AndroidJUnit4::class)
 class PaddleOcrBenchmarkTest {
     private fun benchmark(
@@ -29,7 +24,7 @@ class PaddleOcrBenchmarkTest {
         val candidate =
             Candidate(
                 name = name,
-                settings = mapOf("engine" to "PaddleOCR PP-OCRv5 mobile on ncnn 20261020", "config" to config.label),
+                settings = mapOf("engine" to "PaddleOCR PP-OCRv5 mobile on ncnn 20261020", "config" to config.toString()),
                 create = { PaddleOcrNcnnRecogniser(context, config) },
                 stageTimings = { (it as PaddleOcrNcnnRecogniser).lastStageTimingsMs() },
             )

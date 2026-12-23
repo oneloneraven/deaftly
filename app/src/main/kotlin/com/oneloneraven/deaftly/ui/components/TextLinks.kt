@@ -17,7 +17,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val LinkMinHeight = 48.dp
@@ -25,31 +24,11 @@ private val LinkIconSize = 20.sp
 private val LinkPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
 
 @Composable
-fun NavigationLink(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    TextLink(text = text, onClick = onClick, modifier = modifier, trailing = DeaftlyIcons.ArrowRight)
-}
-
-@Composable
 fun ActionLink(
     text: String,
     icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-) {
-    TextLink(text = text, onClick = onClick, modifier = modifier, leading = icon)
-}
-
-@Composable
-private fun TextLink(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier,
-    leading: ImageVector? = null,
-    trailing: ImageVector? = null,
 ) {
     TextButton(
         onClick = onClick,
@@ -59,9 +38,8 @@ private fun TextLink(
     ) {
         val iconSize = with(LocalDensity.current) { LinkIconSize.toDp() }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
-            leading?.let { Icon(it, contentDescription = null, modifier = Modifier.size(iconSize)) }
+            Icon(icon, contentDescription = null, modifier = Modifier.size(iconSize))
             Text(text = text, style = MaterialTheme.typography.labelLarge)
-            trailing?.let { Icon(it, contentDescription = null, modifier = Modifier.size(iconSize)) }
         }
     }
 }

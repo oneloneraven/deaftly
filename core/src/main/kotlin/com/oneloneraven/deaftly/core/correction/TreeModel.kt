@@ -3,7 +3,6 @@ package com.oneloneraven.deaftly.core.correction
 import java.io.InputStream
 import kotlin.math.exp
 
-// One exported node row: feature, threshold, left, right, leaf, value.
 private class Node(
     columns: List<String>,
 ) {
@@ -31,7 +30,7 @@ private class Tree(
     }
 }
 
-// scikit-learn's HistGradientBoostingClassifier for two classes, from the flat node arrays it was exported as.
+// Matches scikit-learn's HistGradientBoostingClassifier, which trained the model.
 internal class TreeModel private constructor(
     private val baseline: Double,
     val threshold: Double,

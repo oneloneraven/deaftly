@@ -30,8 +30,6 @@ public data class Conversation(
 
     public fun withTurn(turn: ParticipantId): Conversation = copy(turn = turn)
 
-    public fun switchTurn(): Conversation = withTurn(if (turn == ParticipantId.A) ParticipantId.B else ParticipantId.A)
-
     public fun quote(
         messageId: Int,
         excerpt: String? = null,

@@ -9,7 +9,6 @@ class CorrectorTest {
 
     @Test
     fun restoresTheOpeningWordsTheGuessesHeard() {
-        // An EdAcc development message the spike's model corrects.
         val guesses =
             listOf(
                 SpeechHypothesis("is there any other subject to so much about", -7.454391f),

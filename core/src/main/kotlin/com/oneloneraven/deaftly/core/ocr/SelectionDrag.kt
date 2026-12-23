@@ -2,7 +2,6 @@ package com.oneloneraven.deaftly.core.ocr
 
 import kotlin.math.hypot
 
-/** The size of the view the viewport units are drawn into, in pixels, and how close a touch must be. */
 public class DragGeometry(
     public val width: Float,
     public val height: Float,
@@ -10,12 +9,7 @@ public class DragGeometry(
     public val handleRadius: Float,
 )
 
-/**
- * Drag selection over words: a drag that starts on a word (or within [DragGeometry.startSlop] of one)
- * starts a new range; a drag that starts on a handle of the current range moves that end. While
- * dragging, the moving end is the word nearest the finger, so the range follows reading order across
- * lines and never needs an exact hit.
- */
+// The moving end is the word nearest the finger, so a drag never needs an exact hit.
 public object SelectionDrag {
     public fun begin(
         phrases: List<Phrase>,

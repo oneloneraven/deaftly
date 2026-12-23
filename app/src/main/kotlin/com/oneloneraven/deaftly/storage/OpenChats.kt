@@ -37,7 +37,6 @@ data class StoredChat(
     val recovered: Boolean = false,
 )
 
-/** The one conversation that hasn't been ended yet, kept in an encrypted file so it survives the app closing. */
 class OpenChats(
     private val files: OpenChatFiles,
     scope: CoroutineScope,
@@ -134,7 +133,7 @@ class OpenChats(
     }
 }
 
-/** One screen's hold on the open conversation. Once it ends, anything that screen still sends is ignored. */
+// Once the chat ends, anything the screen still sends is ignored.
 class OpenChatSession internal constructor(
     private val chats: OpenChats,
     internal val screen: ChatScreenKind,

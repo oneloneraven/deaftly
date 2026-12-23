@@ -11,6 +11,14 @@ class TemplateParserTest {
 
     private fun ref(key: String) = TemplateSegment.PlaceholderRef(key)
 
+    private fun written(segments: List<TemplateSegment>): String =
+        segments.joinToString("") { segment ->
+            when (segment) {
+                is TemplateSegment.Text -> segment.value.replace("{", "{{").replace("}", "}}")
+                is TemplateSegment.PlaceholderRef -> "{${segment.key}}"
+            }
+        }
+
     @Test
     fun parsesTextAndPlaceholders() {
         assertEquals(
@@ -93,11 +101,6 @@ class TemplateParserTest {
     }
 
     @Test
-    fun serialiseEscapesBracesInText() {
-        assertEquals("a {{b}} {c}", TemplateSerialiser.serialise(listOf(text("a {b} "), ref("c"))))
-    }
-
-    @Test
     fun placeholderRefRejectsBadKeys() {
         assertFailsWith<IllegalArgumentException> { ref("") }
         assertFailsWith<IllegalArgumentException> { ref("   ") }
@@ -128,20 +131,20 @@ class TemplateParserTest {
     }
 
     @Test
-    fun parseOfSerialiseRoundTripsOverRandomSegments() {
+    fun parsingWrittenSegmentsGivesThemBack() {
         val random = Random(SEED)
         repeat(ITERATIONS) {
             val segments = randomSegments(random)
-            assertEquals(segments, TemplateParser.parse(TemplateSerialiser.serialise(segments)))
+            assertEquals(segments, TemplateParser.parse(written(segments)))
         }
     }
 
     @Test
-    fun serialiseOfParseRoundTripsOverRandomWellFormedStrings() {
+    fun parsingLosesNothingFromWellFormedText() {
         val random = Random(SEED)
         repeat(ITERATIONS) {
             val input = randomWellFormed(random)
-            assertEquals(input, TemplateSerialiser.serialise(TemplateParser.parse(input)))
+            assertEquals(input, written(TemplateParser.parse(input)))
         }
     }
 
