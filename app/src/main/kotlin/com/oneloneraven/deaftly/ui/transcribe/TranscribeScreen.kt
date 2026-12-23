@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.DraggableAnchors
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.anchoredDraggable
 import androidx.compose.foundation.gestures.animateTo
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,6 +75,7 @@ import com.oneloneraven.deaftly.ui.chat.markedDescription
 import com.oneloneraven.deaftly.ui.chat.rememberMarkCommands
 import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
+import com.oneloneraven.deaftly.ui.components.FollowNewest
 import com.oneloneraven.deaftly.ui.components.KeepScreenOn
 import com.oneloneraven.deaftly.ui.components.SheetHandle
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -88,7 +88,6 @@ import kotlin.math.roundToInt
 
 private const val HALF_ROTATION = 180f
 private const val QUARTER_ROTATION = 90f
-private const val SCROLL_TO_END = 100_000f
 private val CaretWidth = 3.dp
 
 @Composable
@@ -306,7 +305,7 @@ private fun Transcript(
 ) {
     val list = rememberLazyListState()
     val live = state.voice.live
-    LaunchedEffect(state.heard.size, live) { list.scrollBy(SCROLL_TO_END) }
+    FollowNewest(list, newest = state.heard.size to live)
     val c = Deaftly.colors
     val style = chatTextStyle(state.textSize.sp)
     val description = stringResource(R.string.listen_transcript)

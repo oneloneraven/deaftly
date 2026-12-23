@@ -2,7 +2,6 @@ package com.oneloneraven.deaftly.ui.facetoface
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,13 +23,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -58,6 +54,7 @@ import com.oneloneraven.deaftly.ui.chat.EntryLayout
 import com.oneloneraven.deaftly.ui.chat.rememberChatFormatting
 import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
+import com.oneloneraven.deaftly.ui.components.FollowNewest
 import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
 import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -68,7 +65,6 @@ private const val HALF_ROTATION = 180f
 private const val OWN_INDEX = 0f
 private const val STRANGER_INDEX = 1f
 private const val BAR_INDEX = 2f
-private const val SCROLL_TO_END = 1_000_000f
 private val CaretWidth = 3.dp
 
 data class FaceToFaceActions(
@@ -175,14 +171,7 @@ private fun StrangerHalf(
     modifier: Modifier,
 ) {
     val list = rememberLazyListState()
-    var following by remember { mutableStateOf(true) }
-    LaunchedEffect(list) {
-        snapshotFlow { list.isScrollInProgress }.collect { scrolling -> if (!scrolling) following = !list.canScrollForward }
-    }
-    LaunchedEffect(messages.size) { following = true }
-    LaunchedEffect(messages.size, live) {
-        if (following) list.scrollBy(SCROLL_TO_END)
-    }
+    FollowNewest(list, newest = live, returnOn = messages.size)
     val description = stringResource(R.string.f2f_stranger_list)
     val liveLabel = stringResource(R.string.f2f_live, live.text)
     val formatting = rememberChatFormatting()
