@@ -37,7 +37,7 @@ class MenuPriceSplitTest {
     fun menuItemsAreNeverBoxedWithTheirPrices() {
         val menus = FixtureSet.load().filter { it.truth.id in MENUS }
         assertEquals(MENUS.size, menus.size)
-        val merged = menus.flatMap { phrases(it.frame) }.filter { ITEM_THEN_PRICE.containsMatchIn(it) }
+        val merged = menus.flatMap { phrases(it.frame()) }.filter { ITEM_THEN_PRICE.containsMatchIn(it) }
 
         assertTrue(merged.isEmpty(), "Item and price share a box: $merged")
     }

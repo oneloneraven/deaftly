@@ -22,7 +22,7 @@ class OcrSendsNothingTest {
         val uid = Process.myUid()
         val before = TrafficStats.getUidTxBytes(uid) to TrafficStats.getUidRxBytes(uid)
         PaddleOcrNcnnRecogniser(context, PaddleOcrConfig(threads = 2)).use { recogniser ->
-            FixtureSet.load().take(SAMPLE).forEach { runBlocking { recogniser.recognise(it.frame) } }
+            FixtureSet.load().take(SAMPLE).forEach { runBlocking { recogniser.recognise(it.frame()) } }
         }
         val after = TrafficStats.getUidTxBytes(uid) to TrafficStats.getUidRxBytes(uid)
         assertEquals(before, after)
