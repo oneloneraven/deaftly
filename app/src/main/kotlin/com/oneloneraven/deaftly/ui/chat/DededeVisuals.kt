@@ -53,6 +53,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.Participant
+import com.oneloneraven.deaftly.ui.components.reducedMotion
+import com.oneloneraven.deaftly.ui.conversation.EntryLayout
+import com.oneloneraven.deaftly.ui.conversation.EntryLine
+import com.oneloneraven.deaftly.ui.conversation.LiveText
+import com.oneloneraven.deaftly.ui.conversation.VoiceBar
+import com.oneloneraven.deaftly.ui.conversation.chatTextStyle
+import com.oneloneraven.deaftly.ui.conversation.labelled
 import com.oneloneraven.deaftly.ui.theme.DededeColours
 import com.oneloneraven.deaftly.ui.theme.colours
 

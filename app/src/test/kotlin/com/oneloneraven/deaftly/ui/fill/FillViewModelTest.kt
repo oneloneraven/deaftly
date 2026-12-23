@@ -3,10 +3,10 @@ package com.oneloneraven.deaftly.ui.fill
 import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.template.PersonalField
+import com.oneloneraven.deaftly.ocr.OcrOutcome
+import com.oneloneraven.deaftly.ocr.OcrOutcomes
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
-import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
-import com.oneloneraven.deaftly.ui.ocr.OcrOutcomes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch

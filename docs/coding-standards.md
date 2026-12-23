@@ -120,6 +120,10 @@ Based on Android's guidance for [state](https://developer.android.com/develop/ui
 [gestures](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures)
 and [architecture](https://developer.android.com/topic/architecture/recommendations).
 
+- **Packages.** Each screen has its own package under `ui/`, and none imports
+  from another screen's. What screens share goes in `ui/components`, or
+  `ui/conversation` for parts of a chat. `ScreenBoundariesTest` checks this;
+  the tour is the one exception, because its pictures are the app's screens.
 - **State.** A screen's view model exposes one `StateFlow`, collected with
   `collectAsStateWithLifecycle`. Keep state at the lowest place that everything
   reading or changing it shares. Pass state and callbacks down, never a view

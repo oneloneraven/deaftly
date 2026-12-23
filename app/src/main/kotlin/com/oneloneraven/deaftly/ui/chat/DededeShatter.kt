@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.chat
 
-import android.provider.Settings
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -20,7 +19,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.ui.theme.DededeColours
 import kotlin.math.PI
@@ -162,10 +160,4 @@ internal fun Shatter(
             }
         }
     }
-}
-
-@Composable
-internal fun reducedMotion(): Boolean {
-    val resolver = LocalContext.current.contentResolver
-    return remember { Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
 }

@@ -36,7 +36,7 @@ internal class Scores(
     val shownIsTop: Boolean,
 )
 
-internal class Message(
+internal class ScoredMessage(
     val tokens: List<ScoringToken>,
     val scores: Scores,
     val candidates: Map<Edit, Evidence>,
@@ -46,7 +46,7 @@ internal class Message(
     val words: List<String> = tokens.map { it.word }
 }
 
-internal class Span(
+internal class MarkedSpan(
     val start: Int,
     val end: Int,
 )
@@ -54,9 +54,9 @@ internal class Span(
 internal fun message(
     text: String,
     hypotheses: List<SpeechHypothesis>,
-    marks: Map<MarkingLevel, List<Span>>,
+    marks: Map<MarkingLevel, List<MarkedSpan>>,
     spelling: (String) -> String,
-): Message {
+): ScoredMessage {
     val tokens = scoringTokens(text, spelling)
     val words = tokens.map { it.word }
     val scores = hypotheses.map { it.logProbability.toDouble() }
@@ -88,7 +88,7 @@ internal fun message(
     }
     val all = scores.ifEmpty { listOf(0.0) }
     val stats = Scores(hypotheses.size, shownScore, all.max() - shownScore, all.max() - all.min(), shownScore >= all.max())
-    return Message(tokens, stats, candidates, level, touched)
+    return ScoredMessage(tokens, stats, candidates, level, touched)
 }
 
 private fun written(
@@ -110,7 +110,7 @@ internal class Featurer(
     private val trigram: Trigram,
 ) {
     fun features(
-        message: Message,
+        message: ScoredMessage,
         edit: Edit,
         evidence: Evidence,
     ): Map<String, Double> {
