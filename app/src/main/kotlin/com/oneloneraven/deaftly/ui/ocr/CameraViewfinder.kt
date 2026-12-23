@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.oneloneraven.deaftly.core.ocr.BoundingBox
 import com.oneloneraven.deaftly.core.ocr.RecognitionFrame
+import com.oneloneraven.deaftly.ui.tryRecognition
 import kotlinx.coroutines.awaitCancellation
 import java.util.concurrent.Executors
 
@@ -68,30 +69,27 @@ fun CameraViewfinder(
         }
     LaunchedEffect(lifecycleOwner, size, rotation) {
         if (size == IntSize.Zero) return@LaunchedEffect
-        val provider = ProcessCameraProvider.awaitInstance(context)
-        if (!provider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
-            onUnavailable()
-            return@LaunchedEffect
-        }
-        preview.targetRotation = rotation
-        imageAnalysis.targetRotation = rotation
-        val viewPort = ViewPort.Builder(Rational(size.width, size.height), rotation).setScaleType(ViewPort.FILL_CENTER).build()
-        val group =
-            UseCaseGroup
-                .Builder()
-                .setViewPort(viewPort)
-                .addUseCase(preview)
-                .addUseCase(imageAnalysis)
-                .build()
-        try {
-            camera = provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, group)
-            camera?.let { torch.onAvailable(it.cameraInfo.hasFlashUnit()) }
-            awaitCancellation()
-        } catch (_: IllegalArgumentException) {
-            onUnavailable()
-        } finally {
-            camera = null
-            provider.unbind(preview, imageAnalysis)
+        orUnavailable(onUnavailable) {
+            val provider = ProcessCameraProvider.awaitInstance(context)
+            if (!provider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) return@orUnavailable onUnavailable()
+            preview.targetRotation = rotation
+            imageAnalysis.targetRotation = rotation
+            val viewPort = ViewPort.Builder(Rational(size.width, size.height), rotation).setScaleType(ViewPort.FILL_CENTER).build()
+            val group =
+                UseCaseGroup
+                    .Builder()
+                    .setViewPort(viewPort)
+                    .addUseCase(preview)
+                    .addUseCase(imageAnalysis)
+                    .build()
+            try {
+                camera = provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, group)
+                camera?.let { torch.onAvailable(it.cameraInfo.hasFlashUnit()) }
+                awaitCancellation()
+            } finally {
+                camera = null
+                provider.unbind(preview, imageAnalysis)
+            }
         }
     }
     LaunchedEffect(camera, torch.on) {
@@ -100,6 +98,13 @@ fun CameraViewfinder(
     val sized = modifier.onSizeChanged { size = it }
     val request = surfaceRequest
     if (request != null) CameraXViewfinder(surfaceRequest = request, modifier = sized) else Box(sized)
+}
+
+internal suspend fun orUnavailable(
+    onUnavailable: () -> Unit,
+    start: suspend () -> Unit,
+) {
+    tryRecognition("Starting the camera") { start() }.onFailure { onUnavailable() }
 }
 
 private fun analysisResolution(): ResolutionSelector =

@@ -6,6 +6,7 @@ import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.AudioUnavailableException
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
+import com.oneloneraven.deaftly.ui.tryRecognition
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -106,7 +107,7 @@ class VoiceTyping(
         mutableState.update { it.copy(listening = true, hearing = false, live = "") }
         job =
             scope.launch {
-                try {
+                tryRecognition("Voice typing") {
                     // The microphone opens before the engine loads, so speech that starts at once is held, not lost.
                     val chunks =
                         capture(audio) {
@@ -123,7 +124,7 @@ class VoiceTyping(
                             mutableState.update { it.copy(live = event.text) }
                         } else if (event is SpeechEvent.Utterance && event.text.isNotBlank()) {
                             mutableState.update { it.copy(live = event.text) }
-                            val marks = withContext(work) { runCatching { mark(event) }.getOrDefault(emptyList()) }
+                            val marks = withContext(work) { tryRecognition("Marking words") { mark(event) }.getOrDefault(emptyList()) }
                             if (id != generation) return@consumeEach
                             mutableState.update { it.copy(live = "") }
                             onUtterance(Heard(event.text, marks))
@@ -132,9 +133,7 @@ class VoiceTyping(
                         }
                     }
                     if (id == generation) stop()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
+                }.onFailure {
                     trace("unavailable")
                     if (id == generation) {
                         stop()
@@ -149,12 +148,10 @@ class VoiceTyping(
     private fun obtain(id: Int): SpeechRecogniser {
         synchronized(lock) { recogniser }?.let { return it }
         val created = createRecogniser()
-        synchronized(lock) {
-            if (id != generation) {
-                created.close()
-                throw CancellationException("Listening was stopped while the engine loaded")
-            }
-            recogniser = created
+        val wanted = synchronized(lock) { (id == generation).also { if (it) recogniser = created } }
+        if (!wanted) {
+            created.close()
+            throw CancellationException("Listening was stopped while the engine loaded")
         }
         return created
     }
@@ -173,10 +170,9 @@ class VoiceTyping(
     }
 
     private fun closeRecogniser() {
-        synchronized(lock) {
-            recogniser?.close()
-            recogniser = null
-        }
+        val closing = synchronized(lock) { recogniser.also { recogniser = null } } ?: return
+        // Closing waits for the sound being recognised, and has to happen even once the screen has gone.
+        CoroutineScope(work).launch { closing.close() }
     }
 }
 
