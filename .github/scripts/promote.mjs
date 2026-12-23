@@ -1,13 +1,12 @@
 import { createSign } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { PLAY_NOTES_LANGUAGE, playNotes } from "./play-notes.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
 const VERSION = /^v(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 const PLAY = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
 export const PACKAGE = "com.oneloneraven.deaftly";
-export const PLAY_NOTES = "See what's new in this version at deaftly.com/whats-new";
-export const PLAY_NOTES_LANGUAGE = "en-GB";
 
 function parts(tag) {
   const match = VERSION.exec(tag);
@@ -84,7 +83,7 @@ async function call(fetchImpl, url, init) {
   return text ? JSON.parse(text) : {};
 }
 
-export async function releaseToProduction({ account, code, fetchImpl = fetch }) {
+export async function releaseToProduction({ account, code, text, fetchImpl = fetch }) {
   const { access_token: token } = await call(fetchImpl, account.token_uri, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -98,7 +97,7 @@ export async function releaseToProduction({ account, code, fetchImpl = fetch }) 
     headers,
     body: JSON.stringify({
       track: "production",
-      releases: [{ versionCodes: [String(code)], status: "completed", releaseNotes: [{ language: PLAY_NOTES_LANGUAGE, text: PLAY_NOTES }] }],
+      releases: [{ versionCodes: [String(code)], status: "completed", releaseNotes: [{ language: PLAY_NOTES_LANGUAGE, text }] }],
     }),
   });
   await call(fetchImpl, `${edits}/${id}:commit`, { method: "POST", headers });
@@ -114,7 +113,8 @@ async function main([command, tag, releasesFile]) {
   }
   if (command === "play") {
     const account = JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON);
-    await releaseToProduction({ account, code: versionCode(tag) });
+    const text = playNotes(readFileSync(process.env.NOTES_FILE, "utf8"));
+    await releaseToProduction({ account, code: versionCode(tag), text });
     console.log(`${tag} (version code ${versionCode(tag)}) is released to production on Google Play`);
     return;
   }

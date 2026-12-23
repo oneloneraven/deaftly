@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeNotes, PLAY_NOTES, planPromotion, releaseToProduction, serviceAccountAssertion, versionCode } from "./promote.mjs";
+import { mergeNotes, planPromotion, releaseToProduction, serviceAccountAssertion, versionCode } from "./promote.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
 const apk = tag => [{ name: `deaftly-${tag.slice(1)}.apk` }];
@@ -88,7 +88,7 @@ test("releasing to production edits the production track and commits", async () 
     return { ok: true, status: 200, text: async () => JSON.stringify(reply) };
   };
 
-  await releaseToProduction({ account, code: 1_025_000, fetchImpl });
+  await releaseToProduction({ account, code: 1_025_000, text: "• A", fetchImpl });
 
   const edits = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.oneloneraven.deaftly/edits";
   assert.deepEqual(
@@ -96,7 +96,7 @@ test("releasing to production edits the production track and commits", async () 
     [`POST ${account.token_uri}`, `POST ${edits}`, `PUT ${edits}/e1/tracks/production`, `POST ${edits}/e1:commit`],
   );
   assert.deepEqual(JSON.parse(calls[2].body).releases, [
-    { versionCodes: ["1025000"], status: "completed", releaseNotes: [{ language: "en-GB", text: PLAY_NOTES }] },
+    { versionCodes: ["1025000"], status: "completed", releaseNotes: [{ language: "en-GB", text: "• A" }] },
   ]);
 });
 
@@ -107,7 +107,7 @@ test("a Play error stops before committing", async () => {
     text: async () => JSON.stringify(url === account.token_uri ? { access_token: "t" } : { id: "e1" }),
   });
 
-  await assert.rejects(releaseToProduction({ account, code: 1, fetchImpl }), /tracks\/production returned 403/);
+  await assert.rejects(releaseToProduction({ account, code: 1, text: "• A", fetchImpl }), /tracks\/production returned 403/);
 });
 
 test("the plan writes the notes in full, however long they are", () => {

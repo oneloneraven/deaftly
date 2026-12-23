@@ -48,8 +48,9 @@ When a labelled PR merges, `release.yml`:
    "- Behind-the-scenes improvements and security updates."
 
 Once the owner approves the release, `release-artefacts.yml` attaches the
-signed APK and sends the build to Google Play's testing tracks. That makes
-every release a beta: testers get it, and the website doesn't.
+signed APK and sends the build to Google Play's testing tracks, with that
+version's What's new. That makes every release a beta: testers get it, and the
+website doesn't.
 
 Several releases can be approved together. They build at the same time and
 upload to Google Play one at a time, lowest version first. If a newer version
@@ -68,8 +69,8 @@ name, `Promote vX.Y.Z`. Each run uses Promote as it was at that tag:
    everyone, keeping each change once, and refuses a tag that isn't newer
    than that release;
 2. it releases the same build to production on Google Play when
-   `PLAY_PRODUCTION_ENABLED` is `true`. Play allows only 500 characters of
-   notes, so its notes point to deaftly.com/whats-new instead;
+   `PLAY_PRODUCTION_ENABLED` is `true`, with those notes. Play allows 500
+   characters, so longer notes become a link to deaftly.com/whats-new;
 3. it gives the tag's GitHub Release those notes and marks it as the latest
    release. Earlier betas stay pre-releases;
 4. it asks deaftly.com to rebuild, so the download and What's new show the
