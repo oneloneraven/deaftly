@@ -90,8 +90,8 @@ class FakeSettingsRepository(
         return true
     }
 
-    override suspend fun setChatSidesSwapped(swapped: Boolean): Boolean {
-        this.swapped.value = swapped
+    override suspend fun updateChatSidesSwapped(change: (Boolean) -> Boolean): Boolean {
+        swapped.value = change(swapped.value)
         return true
     }
 

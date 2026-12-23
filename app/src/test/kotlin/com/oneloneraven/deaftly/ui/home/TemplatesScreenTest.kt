@@ -27,6 +27,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -55,7 +56,7 @@ class TemplatesScreenTest {
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
-        val viewModel = HomeViewModel(repository)
+        val viewModel = HomeViewModel(repository, SavedStateHandle())
         composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onClose = { closes++ }) } }
         composeRule.waitForIdle()
     }

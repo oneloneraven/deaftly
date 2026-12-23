@@ -35,7 +35,7 @@ public interface SettingsRepository {
 
     public suspend fun setChatTextSize(size: ChatTextSize): Boolean
 
-    public suspend fun setChatSidesSwapped(swapped: Boolean): Boolean
+    public suspend fun updateChatSidesSwapped(change: (Boolean) -> Boolean): Boolean
 
     public suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner): Boolean
 

@@ -4,7 +4,6 @@ import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class ChatDisplay(
@@ -20,6 +19,6 @@ class ChatDisplay(
     }
 
     fun switchSides() {
-        scope.launch { settings.setChatSidesSwapped(!settings.chatSidesSwapped.first()) }
+        scope.launch { settings.updateChatSidesSwapped { !it } }
     }
 }
