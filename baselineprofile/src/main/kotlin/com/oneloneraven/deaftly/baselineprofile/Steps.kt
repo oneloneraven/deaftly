@@ -10,6 +10,7 @@ import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.Until
 
 private const val WAIT_MILLIS = 5_000L
+
 // The first launch walks through the welcome, Setup and the all set screen, slowly on an emulator.
 internal const val ONBOARDING_WAIT_MILLIS = 30_000L
 internal const val CONFIRMATION_WAIT_MILLIS = 1_500L
