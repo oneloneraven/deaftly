@@ -12,7 +12,7 @@ The generator walks: cold start (with app data cleared, so the first-run setup i
 
 Every `release: minor` and `release: major` pull request must carry an up-to-date profile. The `baseline-profile` job in `device-tests.yml` generates one and fails if it covers different files from the committed one. To fix that, commit the two files from the run's `baseline-profile` artifact to `app/src/release/generated/baselineProfiles/`.
 
-Patches skip this and ship the last committed profile, which can name files that have since gone or miss new ones. That costs some start-up speed and nothing else. The job also runs when the profile, its journeys or the job itself change. If a patch breaks a journey, the next minor or major finds it.
+Patches skip this and ship the last committed profile, which can name files that have since gone or miss new ones. Code the profile misses still runs, just without being compiled ahead of time. The job also runs when the profile, its journeys or the job itself change. If a patch breaks a journey, the next minor or major finds it.
 
 To generate it locally:
 
