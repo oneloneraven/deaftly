@@ -5,6 +5,7 @@ import com.oneloneraven.deaftly.help.CopyHelpTask
 import com.oneloneraven.deaftly.licences.UpdateLicencesPageTask
 import com.oneloneraven.deaftly.licences.VerifyLicencesTask
 import com.oneloneraven.deaftly.nativelibs.FetchArchiveTask
+import com.oneloneraven.deaftly.nativelibs.RunNativeTestsTask
 import com.oneloneraven.deaftly.wordlist.BuildWordListsTask
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
@@ -422,10 +423,20 @@ registerCapture(
     "$websitePackage.PlayScreenshotTest",
 )
 
+val runNativeTests =
+    tasks.register<RunNativeTestsTask>("runNativeTests") {
+        group = "verification"
+        description = "Tests the parts of our C++ that need no model."
+        sources.from("src/main/cpp/line_text.cpp", "src/main/cpp/text_boxes.cpp", fileTree("src/test/cpp") { include("*.cpp") })
+        headers.from("src/main/cpp/line_text.h", "src/main/cpp/text_boxes.h")
+        ndk.set(androidComponents.sdkComponents.ndkDirectory)
+        report.set(layout.buildDirectory.file("reports/nativeTests/result.txt"))
+    }
+
 val downloadDeviceTestLibraries = registerDeviceTestLibraries("debugAndroidTest")
 
 tasks.named("check") {
-    dependsOn("verifyRoborazziDebug", "assembleRelease", downloadDeviceTestLibraries)
+    dependsOn("verifyRoborazziDebug", "assembleRelease", runNativeTests, downloadDeviceTestLibraries)
 }
 
 tasks
