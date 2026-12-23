@@ -179,7 +179,7 @@ private fun EqualCardHeights(
         val widestWord = titles.flatMap { it.split(' ') }.maxOf { measurer.measure(it, labelStyle).size.width }
         val perRow = if (widestWord <= halfWidth - 2 * padding.roundToPx()) 2 else 1
         val cardWidth = if (perRow == 2) halfWidth else constraints.maxWidth
-        val titleWidth = Constraints(maxWidth = cardWidth - 2 * padding.roundToPx())
+        val titleWidth = Constraints(maxWidth = (cardWidth - 2 * padding.roundToPx()).coerceAtLeast(0))
         // Cards differ only in how far their title wraps, so one card is enough to find the height of them all.
         val tallestOption = options[titles.indices.maxBy { measurer.measure(titles[it], labelStyle, constraints = titleWidth).size.height }]
         val tallest =
