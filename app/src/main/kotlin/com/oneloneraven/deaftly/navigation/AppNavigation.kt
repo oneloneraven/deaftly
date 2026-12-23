@@ -64,7 +64,8 @@ fun AppNavigation(
     onShortcutHandled: () -> Unit = {},
 ) {
     val firstRunDone by produceState<Boolean?>(null) { value = container.settingsRepository.firstRunDone.first() }
-    when (val done = firstRunDone) {
+    val openChatLoaded by container.openChats.loaded.collectAsStateWithLifecycle()
+    when (val done = firstRunDone.takeIf { openChatLoaded }) {
         null -> Box(Modifier.fillMaxSize().background(Deaftly.colors.ground))
         else -> AppNavigationHost(container, if (done) Route.Home else Route.Welcome, shortcut, onShortcutHandled)
     }
@@ -78,11 +79,12 @@ internal fun NavBackStack<NavKey>.closeModule() {
 private fun OpenShortcut(
     backStack: NavBackStack<NavKey>,
     shortcut: Route?,
+    open: (Route) -> Unit,
     onHandled: () -> Unit,
 ) {
     LaunchedEffect(shortcut) {
         if (shortcut == null) return@LaunchedEffect
-        if (backStack.firstOrNull() == Route.Home && backStack.lastOrNull() != shortcut) backStack.add(shortcut)
+        if (backStack.firstOrNull() == Route.Home && backStack.lastOrNull() != shortcut) open(shortcut)
         onHandled()
     }
 }
@@ -95,7 +97,8 @@ private fun AppNavigationHost(
     onShortcutHandled: () -> Unit,
 ) {
     val backStack = rememberNavBackStack(start)
-    OpenShortcut(backStack, shortcut, onShortcutHandled)
+    val unfinished = remember(backStack) { UnfinishedChats(container.openChats, backStack) }
+    OpenShortcut(backStack, shortcut, unfinished::open, onShortcutHandled)
     val insertIntoChat: (String) -> Unit = { text ->
         while (backStack.size > 1 && backStack.last() !is Route.Chat && backStack.last() !is Route.FaceToFace) backStack.removeLastOrNull()
         val insertions = if (backStack.last() is Route.FaceToFace) container.faceToFaceInsertions else container.chatInsertions
@@ -135,7 +138,7 @@ private fun AppNavigationHost(
                             ShowActions(
                                 onClose = backStack::closeModule,
                                 onEdit = { backStack.removeLastOrNull() },
-                                onContinueAsChat = { backStack.add(Route.Chat(listOf(StyledText(route.text)))) },
+                                onContinueAsChat = { unfinished.open(Route.Chat(listOf(StyledText(route.text)))) },
                             ),
                     )
                 }
@@ -146,6 +149,7 @@ private fun AppNavigationHost(
                 shareEntry(backStack)
             },
     )
+    UnfinishedChatPrompt(unfinished)
 }
 
 private fun EntryProviderScope<NavKey>.homeEntry(
@@ -224,7 +228,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
         FaceToFaceScreen(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
-            onContinue = { backStack[backStack.lastIndex] = it },
+            onContinue = { backStack[backStack.lastIndex] = Route.Chat() },
             onInsertTemplate = { backStack.add(Route.TemplatePicker) },
         )
     }
@@ -233,7 +237,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
         TranscribeScreen(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
-            onContinue = { backStack[backStack.lastIndex] = it },
+            onContinue = { backStack[backStack.lastIndex] = Route.Chat(listening = true) },
             onOpenVoiceTyping = { backStack.add(Route.VoiceTyping) },
         )
     }
@@ -244,9 +248,8 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
                     container.chatViewModelFactory(
                         ChatOpening(
                             route.messages.map { it.toFormatted() },
-                            route.draft.toFormatted(),
                             route.savedChatId,
-                            route.heard.map { it.toHeard() },
+                            route.listening,
                         ),
                     ),
             )

@@ -22,5 +22,7 @@ old one's status becomes "Superseded by ADR-NNNN".
 | 0012 | Back up kept chats |
 | 0013 | Transcribe speech with sherpa-ncnn, bundled in the app |
 | 0014 | Distribute through Google Play and GitHub Releases |
+| 0015 | Learn device performance from Play vitals and user-sent reports |
+| 0016 | Keep open chats in one encrypted file |
 
 Every ADR is kept in the private vault, at `oneloneraven-vault/deaftly/adr/`. This index lists their numbers and titles only.

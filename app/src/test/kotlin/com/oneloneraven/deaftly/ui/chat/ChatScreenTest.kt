@@ -43,12 +43,14 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.Quote
 import com.oneloneraven.deaftly.core.chat.Span
 import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.chat.StyleRange
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -86,13 +88,12 @@ class ChatScreenTest {
         composeRule.enableAccessibilityChecks()
     }
 
-    private fun show(savedState: SavedStateHandle = SavedStateHandle()) {
+    private fun show(conversation: Conversation? = null) {
         viewModel =
             ChatViewModel(
                 settings,
-                savedState,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), openChats(conversation), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
@@ -104,8 +105,7 @@ class ChatScreenTest {
         composeRule.waitForIdle()
     }
 
-    private fun showOrdering(turn: ParticipantId = ParticipantId.B) =
-        show(SavedStateHandle(mapOf("conversation" to ChatCodec.encode(orderingConversation(turn)))))
+    private fun showOrdering(turn: ParticipantId = ParticipantId.B) = show(orderingConversation(turn))
 
     private fun setup() = composeRule.onNodeWithContentDescription("Names and colours")
 
@@ -257,7 +257,7 @@ class ChatScreenTest {
 
     @Test
     fun theHearingPersonsPromptShowsUntilTheyHaveSent() {
-        show(SavedStateHandle(mapOf("conversation" to ChatCodec.encode(deafUserHasSpoken()))))
+        show(deafUserHasSpoken())
 
         composeRule.onNodeWithText("Your turn: type your reply here").assertIsDisplayed()
         turnControl().assert(hasState("Waiter\u2019s turn"))
@@ -414,7 +414,7 @@ class ChatScreenTest {
         val long = "A very long name indeed for a waiter"
         val ordering = orderingConversation(ParticipantId.B)
         val renamed = ordering.withParticipant(ordering.participantB.copy(name = long))
-        show(SavedStateHandle(mapOf("conversation" to ChatCodec.encode(renamed))))
+        show(renamed)
 
         composeRule.onNodeWithText(long).assertExists()
         turnControl().assert(hasState("$long\u2019s turn"))
@@ -726,7 +726,7 @@ class ChatScreenTest {
     @Test
     fun aVeryLongQuoteIsTruncatedWithAnEllipsisInTheBubbleButKeptInFull() {
         val long = "word ".repeat(80).trim()
-        show(SavedStateHandle(mapOf("conversation" to ChatCodec.encode(orderingConversation(ParticipantId.A)))))
+        show(orderingConversation(ParticipantId.A))
         viewModel.quote(0, long)
         composeRule.onNode(isMessageField).performTextInput("ok")
         composeRule.onNodeWithContentDescription("Send").performClick()

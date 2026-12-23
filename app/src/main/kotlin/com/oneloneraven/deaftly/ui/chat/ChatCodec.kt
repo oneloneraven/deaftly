@@ -55,7 +55,7 @@ internal data class SpanDto(
 )
 
 @Serializable
-private data class DraftDto(
+internal data class DraftDto(
     val text: String = "",
     val ranges: List<RangeDto> = emptyList(),
     val selectionStart: Int = 0,
@@ -68,7 +68,7 @@ private data class DraftDto(
 )
 
 @Serializable
-private data class RangeDto(
+internal data class RangeDto(
     val start: Int,
     val end: Int,
     val style: SpanStyle,
@@ -77,18 +77,13 @@ private data class RangeDto(
 internal object ChatCodec {
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun encode(conversation: Conversation): String = json.encodeToString(ConversationDto.serializer(), conversation.toDto())
-
-    fun decode(encoded: String?): Conversation? =
-        encoded?.let { runCatching { json.decodeFromString(ConversationDto.serializer(), it).toDomain() }.getOrNull() }
-
     fun encodeDraft(draft: Draft): String = json.encodeToString(DraftDto.serializer(), draft.toDto())
 
     fun decodeDraft(encoded: String?): Draft =
         encoded?.let { runCatching { json.decodeFromString(DraftDto.serializer(), it).toDomain() }.getOrNull() } ?: Draft()
 }
 
-private fun Draft.toDto(): DraftDto =
+internal fun Draft.toDto(): DraftDto =
     DraftDto(
         text = composition.text,
         ranges = composition.content.ranges.map { RangeDto(it.start, it.end, it.style) },
@@ -101,7 +96,7 @@ private fun Draft.toDto(): DraftDto =
         resume = editing?.resume?.toDto(),
     )
 
-private fun DraftDto.toDomain(): Draft {
+internal fun DraftDto.toDomain(): Draft {
     val content = FormattedText(text, ranges.map { range -> StyleRange(range.start, range.end, range.style) })
     return Draft(
         composition = Composition(content, selectionStart, selectionEnd, typing),

@@ -30,9 +30,14 @@ import com.oneloneraven.deaftly.speech.SherpaSpeechRecogniser
 import com.oneloneraven.deaftly.speech.loadSpelling
 import com.oneloneraven.deaftly.speech.speechTrace
 import com.oneloneraven.deaftly.speech.speechTuning
+import com.oneloneraven.deaftly.storage.ChatCipher
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.DataStoreSettingsRepository
 import com.oneloneraven.deaftly.storage.DataStoreTemplateRepository
+import com.oneloneraven.deaftly.storage.EncryptedOpenChatFiles
 import com.oneloneraven.deaftly.storage.FileSavedChatStore
+import com.oneloneraven.deaftly.storage.KeystoreChatCipher
+import com.oneloneraven.deaftly.storage.OpenChats
 import com.oneloneraven.deaftly.storage.SavedChatStore
 import com.oneloneraven.deaftly.storage.createTemplateStore
 import com.oneloneraven.deaftly.storage.refreshBuiltIns
@@ -65,6 +70,7 @@ import java.net.URL
 
 class AppContainer(
     private val context: Context,
+    private val chatCipher: ChatCipher = KeystoreChatCipher(),
 ) {
     private val store by lazy { createTemplateStore(context, builtInTemplates(context.resources)) }
 
@@ -78,7 +84,12 @@ class AppContainer(
 
     val savedChatStore: SavedChatStore by lazy { FileSavedChatStore(File(context.filesDir, "chats"), Dispatchers.IO, appScope) }
 
-    fun startReadingSavedChats() {
+    val openChats by lazy { OpenChats(EncryptedOpenChatFiles(File(context.noBackupFilesDir, "open-chat"), chatCipher), appScope) }
+
+    private val chatStores by lazy { ChatStores(savedChatStore, openChats, appScope) }
+
+    fun startReadingChats() {
+        openChats
         savedChatStore
     }
 
@@ -137,7 +148,7 @@ class AppContainer(
 
     val faceToFaceViewModelFactory =
         viewModelFactory {
-            initializer { FaceToFaceViewModel(settingsRepository, createSavedStateHandle(), faceToFaceInsertions) }
+            initializer { FaceToFaceViewModel(settingsRepository, openChats, faceToFaceInsertions) }
         }
 
     val transcribeViewModelFactory =
@@ -148,8 +159,7 @@ class AppContainer(
                     createSavedStateHandle(),
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = microphone("transcribe"),
-                    store = savedChatStore,
-                    writeScope = appScope,
+                    stores = chatStores,
                     markTranscript = ::mark,
                     trace = { event, details -> speechTrace.note("transcribe", event, recordings, details) },
                 )
@@ -189,8 +199,7 @@ class AppContainer(
                     createSavedStateHandle(),
                     opening,
                     chatInsertions,
-                    savedChatStore,
-                    appScope,
+                    chatStores,
                     createSpeechRecogniser = ::speechRecogniser,
                     audio = microphone("chat"),
                     markTranscript = ::mark,

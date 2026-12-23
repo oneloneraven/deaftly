@@ -10,6 +10,8 @@ import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.chat.StyleRange
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.storage.OpenChats
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,17 +48,16 @@ class ChatViewModelEditTest {
 
     private fun TestScope.viewModel(
         conversation: Conversation = orderingConversation(ParticipantId.A),
-        savedState: SavedStateHandle = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(conversation))),
+        open: OpenChats = openChats(conversation),
         speech: List<SpeechEvent?> = emptyList(),
     ): ChatViewModel {
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
-                savedState,
+                SavedStateHandle(),
                 ChatOpening(),
                 ChatInsertions(),
-                store,
-                CoroutineScope(UnconfinedTestDispatcher()),
+                ChatStores(store, open, CoroutineScope(UnconfinedTestDispatcher())),
                 { FakeSpeechRecogniser(speech) },
                 HangingAudio(1),
                 StandardTestDispatcher(testScheduler),
@@ -286,13 +287,13 @@ class ChatViewModelEditTest {
     @Test
     fun editingSurvivesProcessDeath() =
         runTest {
-            val savedState = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(orderingConversation(ParticipantId.A))))
-            val first = viewModel(savedState = savedState)
+            val open = openChats(orderingConversation(ParticipantId.A))
+            val first = viewModel(open = open)
             first.type("Half typed")
             first.startEdit(2)
             first.type("Medium please")
 
-            val second = viewModel(savedState = savedState)
+            val second = viewModel(open = open)
 
             val draft = second.draft()
             assertEquals(2, draft.editing?.messageId)

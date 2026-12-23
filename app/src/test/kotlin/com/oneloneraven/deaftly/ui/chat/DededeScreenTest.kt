@@ -22,6 +22,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -66,8 +67,7 @@ class DededeScreenTest {
             ChatViewModel(
                 FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green)),
                 SavedStateHandle(),
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                stores = ChatStores(FakeSavedChatStore(), openChats(), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )

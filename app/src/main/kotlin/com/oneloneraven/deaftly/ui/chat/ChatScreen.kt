@@ -56,7 +56,10 @@ private fun ChatContent(
     microphone: RuntimePermission,
     routes: ChatRoutes,
 ) {
-    val onEnd = routes.onEnd
+    val onEnd = {
+        viewModel.session.end()
+        routes.onEnd()
+    }
     KeepScreenOn(current.keepScreenOn)
     var editingParticipants by rememberSaveable { mutableStateOf(false) }
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
@@ -116,14 +119,14 @@ private fun EditParticipants(
     onClose: () -> Unit,
 ) {
     val done = {
-        viewModel.rememberOwnDefaults()
+        viewModel.people.rememberOwnDefaults()
         onClose()
     }
     ParticipantsSheet(
         conversation = current.conversation,
         firstNameInChats = current.firstNameInChats,
-        onUseDifferentName = viewModel::useDifferentName,
-        onChange = viewModel::updateParticipant,
+        onUseDifferentName = viewModel.people::useDifferentName,
+        onChange = viewModel.people::update,
         onOpenVoiceTyping = {
             done()
             onOpenVoiceTyping()

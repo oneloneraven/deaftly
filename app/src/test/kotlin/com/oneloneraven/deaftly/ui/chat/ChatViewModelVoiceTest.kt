@@ -4,10 +4,12 @@ import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.FormattedText
+import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.storage.ChatStores
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -55,8 +57,7 @@ class ChatViewModelVoiceTest {
                 SavedStateHandle(),
                 ChatOpening(listOfNotNull(firstMessage).map { FormattedText(it) }),
                 ChatInsertions(),
-                store,
-                CoroutineScope(UnconfinedTestDispatcher()),
+                ChatStores(store, openChats(), CoroutineScope(UnconfinedTestDispatcher())),
                 { FakeSpeechRecogniser(speech) },
                 audio,
                 StandardTestDispatcher(testScheduler),
@@ -157,20 +158,16 @@ class ChatViewModelVoiceTest {
     fun whatTheySaidInTranscribeOpensAsTheirVoiceTypedMessagesOnTheirTurn() =
         runTest {
             val audio = HangingAudio(0)
+            val said =
+                listOf(Heard("Any allergies?"), Heard("We also have a vegan menu", listOf(WordMark(15, 20, listOf("vegetarian")))))
+            val open = openChats(Conversation(Participant.defaultA(), Participant.defaultB()).startedWith(heard = said))
             val viewModel =
                 ChatViewModel(
                     FakeSettingsRepository(),
                     SavedStateHandle(),
-                    ChatOpening(
-                        heard =
-                            listOf(
-                                Heard("Any allergies?"),
-                                Heard("We also have a vegan menu", listOf(WordMark(15, 20, listOf("vegetarian")))),
-                            ),
-                    ),
+                    ChatOpening(listening = true),
                     ChatInsertions(),
-                    store,
-                    CoroutineScope(UnconfinedTestDispatcher()),
+                    ChatStores(store, open, CoroutineScope(UnconfinedTestDispatcher())),
                     { FakeSpeechRecogniser(emptyList()) },
                     audio,
                     StandardTestDispatcher(testScheduler),

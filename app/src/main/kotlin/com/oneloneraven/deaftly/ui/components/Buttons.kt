@@ -37,6 +37,7 @@ fun PrimaryButton(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     enabled: Boolean = true,
+    destructive: Boolean = false,
 ) {
     Button(
         onClick = onClick,
@@ -46,8 +47,8 @@ fun PrimaryButton(
         contentPadding = ButtonPadding,
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = Deaftly.colors.accent,
-                contentColor = Deaftly.colors.onAccent,
+                containerColor = if (destructive) Deaftly.colors.error else Deaftly.colors.accent,
+                contentColor = if (destructive) Deaftly.colors.onError else Deaftly.colors.onAccent,
             ),
     ) {
         ButtonContent(text, icon)

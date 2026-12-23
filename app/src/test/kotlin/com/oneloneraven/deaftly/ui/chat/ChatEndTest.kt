@@ -12,6 +12,7 @@ import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.storage.ChatStores
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
@@ -41,14 +42,12 @@ class ChatEndTest {
         conversation: Conversation? = orderingConversation(),
         savedChatId: String? = null,
     ) {
-        val saved = SavedStateHandle(listOfNotNull(conversation?.let { "conversation" to ChatCodec.encode(it) }).toMap())
         viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
-                saved,
+                SavedStateHandle(),
                 ChatOpening(savedChatId = savedChatId),
-                store = store,
-                writeScope = testWriteScope,
+                stores = ChatStores(store, openChats(conversation), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )

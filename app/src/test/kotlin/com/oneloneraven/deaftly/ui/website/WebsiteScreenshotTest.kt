@@ -35,15 +35,16 @@ import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.template.TemplateFill
 import com.oneloneraven.deaftly.core.template.TemplateRenderer
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.templates.builtInTemplates
-import com.oneloneraven.deaftly.ui.chat.ChatCodec
 import com.oneloneraven.deaftly.ui.chat.ChatScreen
 import com.oneloneraven.deaftly.ui.chat.ChatViewModel
 import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
+import com.oneloneraven.deaftly.ui.chat.openChats
 import com.oneloneraven.deaftly.ui.chat.silentAudio
 import com.oneloneraven.deaftly.ui.chat.silentRecogniser
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
@@ -272,9 +273,8 @@ open class WebsiteScreenshotTest {
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
-                SavedStateHandle(mapOf("conversation" to ChatCodec.encode(conversation))),
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), openChats(conversation), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )

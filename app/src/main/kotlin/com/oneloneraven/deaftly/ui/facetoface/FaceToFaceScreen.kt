@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,7 +47,6 @@ import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
-import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.ui.chat.Composer
 import com.oneloneraven.deaftly.ui.chat.ComposerActions
 import com.oneloneraven.deaftly.ui.chat.Draft
@@ -60,6 +60,7 @@ import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.colours
+import kotlinx.coroutines.launch
 
 private const val HALF_ROTATION = 180f
 private const val OWN_INDEX = 0f
@@ -79,10 +80,11 @@ data class FaceToFaceActions(
 fun FaceToFaceScreen(
     viewModel: FaceToFaceViewModel,
     onEnd: () -> Unit,
-    onContinue: (Route.Chat) -> Unit,
+    onContinue: () -> Unit,
     onInsertTemplate: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
     state.own?.let { own ->
         FaceToFaceContent(
             messages = state.messages,
@@ -93,8 +95,16 @@ fun FaceToFaceScreen(
                     onDraft = viewModel::updateDraft,
                     onInsertTemplate = onInsertTemplate,
                     onSend = viewModel::send,
-                    onEnd = onEnd,
-                    onContinue = { onContinue(viewModel.continueAsChat()) },
+                    onEnd = {
+                        viewModel.session.end()
+                        onEnd()
+                    },
+                    onContinue = {
+                        scope.launch {
+                            viewModel.continueAsChat()
+                            onContinue()
+                        }
+                    },
                 ),
         )
     }

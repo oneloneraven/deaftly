@@ -37,6 +37,7 @@ import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -77,9 +78,8 @@ class ChatScreenVoiceTest {
         viewModel =
             ChatViewModel(
                 settings,
-                SavedStateHandle(listOfNotNull(conversation?.let { "conversation" to ChatCodec.encode(it) }).toMap()),
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), openChats(conversation), testWriteScope),
                 createSpeechRecogniser = createSpeechRecogniser,
                 audio = audio,
                 speechWork = Dispatchers.Unconfined,
