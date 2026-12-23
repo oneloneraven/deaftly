@@ -30,6 +30,7 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
+import com.oneloneraven.deaftly.ui.conversation.PARTICIPANT_NAME_MAX_LENGTH
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test

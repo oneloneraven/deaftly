@@ -3,7 +3,6 @@ package com.oneloneraven.deaftly.ui.chat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.FormattedText
@@ -11,13 +10,20 @@ import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
-import com.oneloneraven.deaftly.core.settings.withChatName
 import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChat
+import com.oneloneraven.deaftly.ui.conversation.ChatInsertions
+import com.oneloneraven.deaftly.ui.conversation.ChatKeeper
+import com.oneloneraven.deaftly.ui.conversation.ChatSave
+import com.oneloneraven.deaftly.ui.conversation.VoiceTyping
+import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.WordChecks
+import com.oneloneraven.deaftly.ui.conversation.startedWith
+import com.oneloneraven.deaftly.ui.conversation.startingProfile
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +32,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.updateAndGet
@@ -215,19 +220,6 @@ class ChatViewModel(
         val chat = conversation.value ?: return
         if (reopened) savedState.saveDrafts(drafts.all.value) else session.update(OpenChat(chat, drafts.all.value))
     }
-}
-
-internal suspend fun SettingsRepository.startingProfile(): ChatProfile = chatProfile.first().withChatName(personalNames.first())
-
-internal fun Conversation.startedWith(
-    messages: List<FormattedText> = emptyList(),
-    heard: List<Heard> = emptyList(),
-): Conversation {
-    val sent = messages.map { it.trimmed() }.filterNot { it.isBlank }
-    val said = heard.filter { it.text.isNotBlank() }
-    if (sent.isEmpty() && said.isEmpty()) return this
-    val withSent = sent.fold(this) { chat, text -> chat.append(text.spans) }
-    return said.fold(withSent.withTurn(ParticipantId.B)) { chat, next -> chat.appendVoiceTyped(next.text, next.marks) }
 }
 
 private fun SavedStateHandle.drafts(): Map<ParticipantId, Draft> =

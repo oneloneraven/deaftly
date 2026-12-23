@@ -13,8 +13,8 @@ import com.oneloneraven.deaftly.core.template.TemplateRenderer
 import com.oneloneraven.deaftly.core.template.TemplateRepository
 import com.oneloneraven.deaftly.core.template.TemplateSegment
 import com.oneloneraven.deaftly.core.template.TextSpan
-import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
-import com.oneloneraven.deaftly.ui.ocr.OcrOutcomes
+import com.oneloneraven.deaftly.ocr.OcrOutcome
+import com.oneloneraven.deaftly.ocr.OcrOutcomes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

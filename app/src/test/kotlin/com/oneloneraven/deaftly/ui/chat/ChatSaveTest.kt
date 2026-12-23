@@ -6,6 +6,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
+import com.oneloneraven.deaftly.ui.conversation.ChatSave
+import com.oneloneraven.deaftly.ui.conversation.KeepChatDialog
+import com.oneloneraven.deaftly.ui.conversation.SaveProgress
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Rule

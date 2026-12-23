@@ -19,7 +19,7 @@ class CorrectorParityTest {
     private class Case(
         val text: String,
         val hypotheses: List<SpeechHypothesis>,
-        val marks: Map<MarkingLevel, List<Span>>,
+        val marks: Map<MarkingLevel, List<MarkedSpan>>,
         val tokens: List<String>,
         val candidates: List<Expected>,
     )
@@ -39,14 +39,14 @@ class CorrectorParityTest {
         while (i < lines.size) {
             val text = lines[i++].removePrefix("M\t")
             val hyps = ArrayList<SpeechHypothesis>()
-            val marks = HashMap<MarkingLevel, MutableList<Span>>()
+            val marks = HashMap<MarkingLevel, MutableList<MarkedSpan>>()
             while (lines[i].startsWith("H\t")) {
                 val (_, score, h) = lines[i++].split('\t', limit = 3)
                 hyps += SpeechHypothesis(h, score.toDouble().toFloat())
             }
             while (lines[i].startsWith("K\t")) {
                 val k = lines[i++].split('\t')
-                marks.getOrPut(MarkingLevel.valueOf(k[1])) { ArrayList() } += Span(k[2].toInt(), k[3].toInt())
+                marks.getOrPut(MarkingLevel.valueOf(k[1])) { ArrayList() } += MarkedSpan(k[2].toInt(), k[3].toInt())
             }
             val tokens = lines[i++].removePrefix("T\t").split(' ').filter(String::isNotEmpty)
             val cands = ArrayList<Expected>()

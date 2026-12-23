@@ -24,13 +24,13 @@ public class Corrector internal constructor(
         marks: (MarkingLevel) -> List<IntRange>,
     ): String {
         if (hypotheses.isEmpty() || withoutAccents(text).length != text.length) return text
-        val spans = FEATURE_LEVELS.associateWith { level -> marks(level).map { Span(it.first, it.last + 1) } }
+        val spans = FEATURE_LEVELS.associateWith { level -> marks(level).map { MarkedSpan(it.first, it.last + 1) } }
         val message = message(text, hypotheses, spans, spelling)
         val chosen = chosen(scored(message))
         return if (chosen.isEmpty()) text else rendered(text, message.tokens, chosen) { message.candidates[it]?.written }
     }
 
-    internal fun scored(message: Message): List<Scored> =
+    internal fun scored(message: ScoredMessage): List<Scored> =
         message.candidates
             .filterKeys { edit -> !(message.words.subList(edit.start, edit.end) + edit.words).all { it in MODEL_FILLERS } }
             .map { (edit, evidence) ->
@@ -48,7 +48,7 @@ public class Corrector internal constructor(
     }
 
     internal fun features(
-        message: Message,
+        message: ScoredMessage,
         edit: Edit,
     ): DoubleArray {
         val f = featurer.features(message, edit, message.candidates.getValue(edit))

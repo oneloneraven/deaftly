@@ -1,12 +1,19 @@
 import com.android.build.api.artifact.SingleArtifact
+import com.oneloneraven.deaftly.devicetests.TestEmulator
 import com.oneloneraven.deaftly.devicetests.registerDeviceTestLibraries
 import com.oneloneraven.deaftly.guard.VerifyReleaseManifestTask
 import com.oneloneraven.deaftly.help.CopyHelpTask
-import com.oneloneraven.deaftly.licences.UpdateLicencesPageTask
-import com.oneloneraven.deaftly.licences.VerifyLicencesTask
+import com.oneloneraven.deaftly.licences.LicenceTasks
 import com.oneloneraven.deaftly.nativelibs.FetchArchiveTask
-import com.oneloneraven.deaftly.nativelibs.RunNativeTestsTask
+import com.oneloneraven.deaftly.nativelibs.registerNativeLibraries
+import com.oneloneraven.deaftly.nativelibs.registerNativeTests
+import com.oneloneraven.deaftly.release.AppVersion
+import com.oneloneraven.deaftly.release.releaseKeystore
+import com.oneloneraven.deaftly.screenshots.registerCaptureTasks
+import com.oneloneraven.deaftly.speech.registerSpeechBenchmarkClips
+import com.oneloneraven.deaftly.speech.registerSpeechModel
 import com.oneloneraven.deaftly.wordlist.BuildWordListsTask
+import com.oneloneraven.deaftly.wordlist.registerWordLists
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
 plugins {
@@ -18,108 +25,14 @@ plugins {
     alias(libs.plugins.kover)
 }
 
-val appVersion = providers.gradleProperty("appVersion").orElse("0.0.0").get()
-val appVersionParts =
-    requireNotNull(Regex("""(\d{1,3})\.(\d{1,3})\.(\d{1,3})""").matchEntire(appVersion)) {
-        "appVersion must be X.Y.Z with each part 0-999, not $appVersion"
-    }.destructured.toList().map(String::toInt)
-val (appMajor, appMinor, appPatch) = appVersionParts
+val appVersion = AppVersion(providers.gradleProperty("appVersion").getOrElse("0.0.0"))
+val nativeLibraries = registerNativeLibraries()
+val speechModel = registerSpeechModel()
+val speechBenchmarkClips = registerSpeechBenchmarkClips()
+val wordLists = registerWordLists()
+val licences = LicenceTasks(project)
 
-val ncnnDist = rootProject.layout.projectDirectory.dir("third_party/ncnn/dist")
-
-val ncnnAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
-
-val fetchNcnn =
-    tasks.register<FetchArchiveTask>("fetchNcnn") {
-        url.set("https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-android.zip")
-        sha256.set("62a9edb493ceb42a5c9cbf2d3a79b3f44bff06c625134ffb64d183dcc42c25fc")
-        includes.set(ncnnAbis.map { "*/$it/**" })
-        outputDir.set(ncnnDist)
-    }
-
-val sherpaSources = rootProject.layout.projectDirectory.dir("third_party/sherpa-ncnn/src")
-
-val fetchSherpaNcnn =
-    tasks.register<FetchArchiveTask>("fetchSherpaNcnn") {
-        url.set("https://github.com/k2-fsa/sherpa-ncnn/archive/refs/tags/v2.1.15.tar.gz")
-        sha256.set("f4bb8bdd3cea20049cff97aa90dec1cee048b7fdac9a92464ca64df7efe5f27b")
-        includes.set(listOf("*/sherpa-ncnn/csrc/**", "*/LICENSE"))
-        outputDir.set(sherpaSources.dir("sherpa-ncnn"))
-    }
-
-val fetchKaldiNativeFbank =
-    tasks.register<FetchArchiveTask>("fetchKaldiNativeFbank") {
-        url.set("https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.21.5.tar.gz")
-        sha256.set("499966d4cdeb05060df2b26a0c171f92a6a2a119e7747b69e621e62c7fad0e9c")
-        includes.set(listOf("*/kaldi-native-fbank/csrc/**", "*/LICENSE"))
-        outputDir.set(sherpaSources.dir("kaldi-native-fbank"))
-    }
-
-val fetchKissFft =
-    tasks.register<FetchArchiveTask>("fetchKissFft") {
-        url.set("https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip")
-        sha256.set("497103e664168ebe39580b757adbe616f6cf85a16572af581ca7bc42d0ab13fd")
-        includes.set(listOf("*/*.c", "*/*.h", "*/COPYING"))
-        outputDir.set(sherpaSources.dir("kissfft"))
-    }
-
-val fetchSherpaSources =
-    tasks.register("fetchSherpaSources") {
-        dependsOn(fetchSherpaNcnn, fetchKaldiNativeFbank, fetchKissFft)
-    }
-
-val fetchSpeechModel =
-    tasks.register<FetchArchiveTask>("fetchSpeechModel") {
-        url.set(
-            "https://github.com/oneloneraven/deaftly/releases/download/speech-model-libri-giga-2023-04-04/speech-model-libri-giga-2023-04-04.zip",
-        )
-        sha256.set("f2fcb07c3971fd49730ab1d0ab6c5228ef44f962a2dfa8cfa9a93767ee01704a")
-        stripFirstDir.set(false)
-        prefix.set("speech")
-        outputDir.set(layout.buildDirectory.dir("generated/speechModel"))
-    }
-
-val speechBenchmark = providers.gradleProperty("speechBenchmark").isPresent
-
-val fetchSpeechBenchmarkClips =
-    tasks.register<FetchArchiveTask>("fetchSpeechBenchmarkClips") {
-        url.set(
-            "https://github.com/oneloneraven/deaftly/releases/download/speech-benchmark-clips-2026-12-05/speech-benchmark-clips-2026-12-05.zip",
-        )
-        sha256.set("5b9eb47959fe93dbdf3b50e04900e0b935da9d7c32938e758f8d5ac51966ef6f")
-        stripFirstDir.set(false)
-        outputDir.set(layout.buildDirectory.dir("generated/speechBenchmark"))
-    }
-
-val fetchScowl =
-    tasks.register<FetchArchiveTask>("fetchScowl") {
-        url.set("https://downloads.sourceforge.net/wordlist/scowl-2020.12.07.tar.gz")
-        sha256.set("5587667caa20c4891390c2d42dbb4d5c4c3f41bee77af1457ece3ba23fb859cc")
-        includes.set(listOf("*/final/**", "*/Copyright"))
-        outputDir.set(layout.buildDirectory.dir("wordListSources/scowl"))
-    }
-
-val fetchVarcon =
-    tasks.register<FetchArchiveTask>("fetchVarcon") {
-        url.set("https://downloads.sourceforge.net/wordlist/varcon-2020.12.07.tar.gz")
-        sha256.set("3b0720c5718008f37c02658a83d51d5598dd86531f0a2206d410c854006cb184")
-        includes.set(listOf("*/varcon.txt", "*/README"))
-        outputDir.set(layout.buildDirectory.dir("wordListSources/varcon"))
-    }
-
-val buildWordLists =
-    tasks.register<BuildWordListsTask>("buildWordLists") {
-        scowlDir.set(fetchScowl.flatMap { it.outputDir })
-        varconDir.set(fetchVarcon.flatMap { it.outputDir })
-        outputDir.set(layout.buildDirectory.dir("generated/wordLists"))
-    }
-
-val releaseKeystore = providers.environmentVariable("ANDROID_KEYSTORE_PATH")
-
-fun signingEnv(name: String): String =
-    requireNotNull(providers.environmentVariable(name).orNull) {
-        "$name must be set when ANDROID_KEYSTORE_PATH is"
-    }
+registerCaptureTasks()
 
 kover {
     currentProject {
@@ -140,19 +53,13 @@ android {
         applicationId = "com.oneloneraven.deaftly"
         minSdk = 26
         targetSdk = 36
-        versionName = appVersion
+        versionName = appVersion.name
         manifestPlaceholders["profileInstallExported"] = "false"
-        versionCode = (appMajor * 1_000_000 + appMinor * 1_000 + appPatch).coerceAtLeast(1)
+        versionCode = appVersion.code
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
-                arguments(
-                    "-DNCNN_DIST=${ncnnDist.asFile.absolutePath}",
-                    "-DSHERPA_NCNN_SRC=${sherpaSources.dir("sherpa-ncnn").asFile.absolutePath}",
-                    "-DKALDI_FBANK_SRC=${sherpaSources.dir("kaldi-native-fbank").asFile.absolutePath}",
-                    "-DKISSFFT_SRC=${sherpaSources.dir("kissfft").asFile.absolutePath}",
-                    "-DANDROID_STL=c++_static",
-                )
+                arguments(*nativeLibraries.toTypedArray())
             }
         }
     }
@@ -167,12 +74,12 @@ android {
     }
 
     signingConfigs {
-        if (releaseKeystore.isPresent) {
+        releaseKeystore()?.let { keystore ->
             create("release") {
-                storeFile = file(releaseKeystore.get())
-                storePassword = signingEnv("ANDROID_KEYSTORE_PASSWORD")
-                keyAlias = signingEnv("ANDROID_KEY_ALIAS")
-                keyPassword = signingEnv("ANDROID_KEY_PASSWORD")
+                storeFile = file(keystore.path)
+                storePassword = keystore.password
+                keyAlias = keystore.keyAlias
+                keyPassword = keystore.keyPassword
             }
         }
     }
@@ -203,11 +110,11 @@ android {
     testOptions {
         managedDevices {
             localDevices {
-                create("pixel6Api36") {
-                    device = "Pixel 6"
-                    apiLevel = 36
+                create(TestEmulator.NAME) {
+                    device = TestEmulator.DEVICE
+                    apiLevel = TestEmulator.API_LEVEL
                     systemImageSource = "aosp-atd"
-                    testedAbi = "x86_64"
+                    testedAbi = TestEmulator.ABI
                 }
             }
         }
@@ -327,39 +234,25 @@ roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }
 
-val licenceListFile = rootProject.layout.projectDirectory.file("licences/components.txt")
-val licenceTexts = fileTree(rootProject.layout.projectDirectory.dir("licences/texts"))
-val ownLicenceFile = rootProject.layout.projectDirectory.file("LICENSE.md")
-val licencesPageFile = rootProject.layout.projectDirectory.file("help/licences.md")
-
-val updateLicencesPage =
-    tasks.register<UpdateLicencesPageTask>("updateLicencesPage") {
-        description = "Rebuilds the Licences help page from the licences folder."
-        licenceList.set(licenceListFile)
-        texts.from(licenceTexts)
-        ownLicence.set(ownLicenceFile)
-        page.set(licencesPageFile)
-    }
-
 androidComponents {
     onVariants { variant ->
         val copyHelp =
             tasks.register<CopyHelpTask>("copy${variant.name.replaceFirstChar { it.uppercase() }}HelpPages") {
                 pages.from(fileTree(rootProject.layout.projectDirectory.dir("help")) { include("*.md") })
-                mustRunAfter(updateLicencesPage)
+                mustRunAfter(licences.updatePage)
             }
         variant.sources.assets?.addGeneratedSourceDirectory(copyHelp, CopyHelpTask::outputDir)
-        variant.sources.assets?.addGeneratedSourceDirectory(fetchSpeechModel, FetchArchiveTask::outputDir)
-        variant.sources.assets?.addGeneratedSourceDirectory(buildWordLists, BuildWordListsTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(speechModel, FetchArchiveTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(wordLists, BuildWordListsTask::outputDir)
         variant.androidTest
             ?.sources
             ?.assets
             ?.addStaticSourceDirectory(rootProject.file("core/src/test/resources").path)
-        if (speechBenchmark) {
+        if (providers.gradleProperty("speechBenchmark").isPresent) {
             variant.androidTest
                 ?.sources
                 ?.assets
-                ?.addGeneratedSourceDirectory(fetchSpeechBenchmarkClips, FetchArchiveTask::outputDir)
+                ?.addGeneratedSourceDirectory(speechBenchmarkClips, FetchArchiveTask::outputDir)
         }
     }
     finalizeDsl { extension ->
@@ -380,79 +273,18 @@ androidComponents {
                 report.set(layout.buildDirectory.file("reports/verifyReleaseManifest/result.txt"))
             }
         val verifyLicences =
-            tasks.register<VerifyLicencesTask>("verifyLicences") {
-                shippedModules.set(
-                    variant.runtimeConfiguration.incoming.artifacts.resolvedArtifacts.map { artifacts ->
-                        artifacts.mapNotNull { (it.id.componentIdentifier as? ModuleComponentIdentifier)?.run { "$group:$module" } }.toSet()
-                    },
-                )
-                licenceList.set(licenceListFile)
-                texts.from(licenceTexts)
-                ownLicence.set(ownLicenceFile)
-                page.set(licencesPageFile)
-                mustRunAfter(updateLicencesPage)
-                report.set(layout.buildDirectory.file("reports/verifyLicences/result.txt"))
-            }
+            licences.registerVerify(
+                variant.runtimeConfiguration.incoming.artifacts.resolvedArtifacts.map { artifacts ->
+                    artifacts.mapNotNull { (it.id.componentIdentifier as? ModuleComponentIdentifier)?.run { "$group:$module" } }.toSet()
+                },
+            )
         tasks.named("check") { dependsOn(verify, verifyLicences) }
     }
 }
 
-fun registerCapture(
-    name: String,
-    description: String,
-    outDir: Provider<String>,
-    vararg tests: String,
-) = tasks.register<Test>(name) {
-    val unitTest = tasks.named<Test>("testDebugUnitTest").get()
-    this.description = description
-    group = "verification"
-    testClassesDirs = unitTest.testClassesDirs
-    classpath = unitTest.classpath
-    jvmArgumentProviders.addAll(unitTest.jvmArgumentProviders)
-    jvmArgs(unitTest.jvmArgs.orEmpty())
-    tests.forEach(filter::includeTestsMatching)
-    inputs.property("outDir", outDir)
-    outDir.orNull?.let { systemProperty("deaftly.captureDir", it) }
-    systemProperty("roborazzi.test.record", "true")
-    outputs.upToDateWhen { false }
-}
-
-val websitePackage = "com.oneloneraven.deaftly.ui.website"
-val requestedOutDir = providers.gradleProperty("outDir")
-
-registerCapture(
-    "captureMarketingScreens",
-    "Renders the marketing screens, and the website's as website-*.png, to -PoutDir; not part of check.",
-    requestedOutDir.map { File(it).absolutePath },
-    "$websitePackage.MarketingScreenshotTest",
-    "$websitePackage.WebsiteScreenshotTest",
-)
-
-registerCapture(
-    "capturePlayScreens",
-    "Renders the Google Play screenshots to -PoutDir/play for the brand kit; not part of check.",
-    requestedOutDir.map { File(it, "play").absolutePath },
-    "$websitePackage.PlayScreenshotTest",
-)
-
-val runNativeTests =
-    tasks.register<RunNativeTestsTask>("runNativeTests") {
-        group = "verification"
-        description = "Tests the parts of our C++ that need no model."
-        sources.from("src/main/cpp/line_text.cpp", "src/main/cpp/text_boxes.cpp", fileTree("src/test/cpp") { include("*.cpp") })
-        headers.from("src/main/cpp/line_text.h", "src/main/cpp/text_boxes.h")
-        // Configuring CMake is what installs the NDK on a machine that doesn't have it.
-        dependsOn(tasks.named { it.startsWith("configureCMakeRelWithDebInfo") })
-        ndk.set(androidComponents.sdkComponents.ndkDirectory)
-        report.set(layout.buildDirectory.file("reports/nativeTests/result.txt"))
-    }
-
+val runNativeTests = registerNativeTests(androidComponents.sdkComponents.ndkDirectory)
 val downloadDeviceTestLibraries = registerDeviceTestLibraries("debugAndroidTest")
 
 tasks.named("check") {
     dependsOn("verifyRoborazziDebug", "assembleRelease", runNativeTests, downloadDeviceTestLibraries)
 }
-
-tasks
-    .matching { it.name.startsWith("configureCMake") || it.name.startsWith("generateJsonModel") }
-    .configureEach { dependsOn(fetchNcnn, fetchSherpaSources) }

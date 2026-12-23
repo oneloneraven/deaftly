@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ThemeMode
-import com.oneloneraven.deaftly.ui.show.labelRes
+import com.oneloneraven.deaftly.ui.components.labelRes
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val PhoneThumbnailWidth = 72.dp

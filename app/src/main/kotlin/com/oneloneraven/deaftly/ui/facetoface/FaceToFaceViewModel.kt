@@ -12,9 +12,9 @@ import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.OpenChat
 import com.oneloneraven.deaftly.storage.OpenChats
-import com.oneloneraven.deaftly.ui.chat.ChatInsertions
-import com.oneloneraven.deaftly.ui.chat.startedWith
-import com.oneloneraven.deaftly.ui.chat.startingProfile
+import com.oneloneraven.deaftly.ui.conversation.ChatInsertions
+import com.oneloneraven.deaftly.ui.conversation.startedWith
+import com.oneloneraven.deaftly.ui.conversation.startingProfile
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull

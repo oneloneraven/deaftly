@@ -1,26 +1,15 @@
 package com.oneloneraven.deaftly.ui.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,35 +17,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.core.chat.ChatProfile
-import com.oneloneraven.deaftly.core.settings.PersonalNames
-import com.oneloneraven.deaftly.core.settings.ShowScheme
-import com.oneloneraven.deaftly.core.settings.ThemeMode
-import com.oneloneraven.deaftly.core.settings.withChatName
-import com.oneloneraven.deaftly.ui.chat.ChatNameLabel
-import com.oneloneraven.deaftly.ui.chat.ChatPreview
-import com.oneloneraven.deaftly.ui.chat.ColourChoices
-import com.oneloneraven.deaftly.ui.chat.LabelledTextField
-import com.oneloneraven.deaftly.ui.chat.NameField
-import com.oneloneraven.deaftly.ui.chat.limitChatName
+import com.oneloneraven.deaftly.ui.components.CheckRow
+import com.oneloneraven.deaftly.ui.components.ConfirmDialog
+import com.oneloneraven.deaftly.ui.components.ConfirmSpec
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.Hint
+import com.oneloneraven.deaftly.ui.components.NameFields
 import com.oneloneraven.deaftly.ui.components.NavigationCard
 import com.oneloneraven.deaftly.ui.components.PageTitle
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
-import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
-import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
+import com.oneloneraven.deaftly.ui.components.Section
+import com.oneloneraven.deaftly.ui.conversation.ChatSettings
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
@@ -249,103 +225,9 @@ private fun RestoreBuiltIns(
 }
 
 @Composable
-internal fun NameFields(
-    names: PersonalNames,
-    onChange: ((PersonalNames) -> PersonalNames) -> Unit,
-) {
-    Section(stringResource(R.string.settings_your_name_heading)) {
-        Text(
-            text = stringResource(R.string.settings_names_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = Deaftly.colors.inkSecondary,
-        )
-        NameInput(names.firstName, stringResource(R.string.settings_first_name_label)) { value ->
-            onChange { it.copy(firstName = value) }
-        }
-        NameInput(names.lastName, stringResource(R.string.settings_last_name_label)) { value ->
-            onChange { it.copy(lastName = value) }
-        }
-        CheckRow(
-            checked = names.legalNameDiffers,
-            label = stringResource(R.string.settings_legal_name_differs),
-            onChange = { value -> onChange { it.copy(legalNameDiffers = value) } },
-        )
-        if (names.legalNameDiffers) {
-            NameInput(names.legalName, stringResource(R.string.settings_legal_name_label)) { value ->
-                onChange { it.copy(legalName = value) }
-            }
-        }
-    }
-}
-
-@Composable
 private fun ChatSection(
     state: SettingsUiState.Ready,
     viewModel: SettingsViewModel,
 ) {
     ChatSettings(state.profile, state.names, state.sidesSwapped, viewModel::changeProfile, viewModel::changeNames)
-}
-
-@Composable
-internal fun ChatSettings(
-    profile: ChatProfile,
-    names: PersonalNames,
-    sidesSwapped: Boolean,
-    onProfile: ((ChatProfile) -> ChatProfile) -> Unit,
-    onNames: ((PersonalNames) -> PersonalNames) -> Unit,
-    halo: Color? = null,
-    preview: @Composable (@Composable () -> Unit) -> Unit = { it() },
-) {
-    var name by rememberSaveable { mutableStateOf(profile.name.orEmpty()) }
-    Section(stringResource(R.string.settings_preview_heading)) {
-        preview { ChatPreview(profile.withChatName(names), sidesSwapped) }
-    }
-    Section(stringResource(R.string.participants_you)) {
-        Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
-            ChatNameLabel()
-            if (!names.useFirstNameInChats) {
-                NameField(
-                    value = name,
-                    placeholder = stringResource(R.string.chat_name_me),
-                    hint = stringResource(R.string.participants_you_name_hint),
-                    onValueChange = {
-                        name = limitChatName(it)
-                        onProfile { current -> current.copy(name = name) }
-                    },
-                )
-            }
-            CheckRow(
-                checked = names.useFirstNameInChats,
-                label = stringResource(R.string.settings_use_first_name),
-                onChange = { value -> onNames { it.copy(useFirstNameInChats = value) } },
-            )
-        }
-        ColourChoices(selected = profile.colour, onChoose = { colour -> onProfile { it.copy(colour = colour) } }, halo = halo)
-    }
-    Section(stringResource(R.string.participants_other)) {
-        Text(
-            text = stringResource(R.string.settings_other_colour_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = Deaftly.colors.inkSecondary,
-        )
-        ColourChoices(selected = profile.otherColour, onChoose = { colour -> onProfile { it.copy(otherColour = colour) } }, halo = halo)
-    }
-}
-
-@Composable
-private fun NameInput(
-    initial: String,
-    label: String,
-    onChange: (String) -> Unit,
-) {
-    var text by rememberSaveable { mutableStateOf(initial) }
-    LabelledTextField(
-        value = text,
-        label = label,
-        supporting = null,
-        onValueChange = {
-            text = it
-            onChange(it)
-        },
-    )
 }

@@ -1,4 +1,5 @@
 import com.oneloneraven.deaftly.devicetests.CopyAppTextTask
+import com.oneloneraven.deaftly.devicetests.TestEmulator
 import com.oneloneraven.deaftly.devicetests.registerDeviceTestLibraries
 
 plugins {
@@ -26,11 +27,11 @@ android {
     testOptions {
         managedDevices {
             localDevices {
-                create("pixel6Api36") {
-                    device = "Pixel 6"
-                    apiLevel = 36
+                create(TestEmulator.NAME) {
+                    device = TestEmulator.DEVICE
+                    apiLevel = TestEmulator.API_LEVEL
                     systemImageSource = "aosp"
-                    testedAbi = "x86_64"
+                    testedAbi = TestEmulator.ABI
                 }
             }
         }
@@ -45,7 +46,7 @@ kotlin {
 }
 
 baselineProfile {
-    managedDevices += "pixel6Api36"
+    managedDevices += TestEmulator.NAME
     useConnectedDevices = false
 }
 
