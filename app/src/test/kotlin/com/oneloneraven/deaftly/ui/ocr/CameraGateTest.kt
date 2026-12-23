@@ -124,7 +124,7 @@ class CameraGateTest {
     fun aPhoneWithoutACameraOffersTyping() {
         show(CameraAccess.Granted, unavailable = true)
 
-        composeRule.onNodeWithText("No camera found").assertIsDisplayed()
+        composeRule.onNodeWithText("The camera isn’t available").assertIsDisplayed()
         composeRule.onNodeWithText("Type it instead").performClick()
         assertEquals(listOf("type"), calls)
         composeRule.onRoot().tryPerformAccessibilityChecks()

@@ -168,8 +168,10 @@ and the APK's size and startup.
   are errors in their own right. The checks that only say a newer version
   exists are off, because a new upstream release must not fail an unrelated
   PR. Don't suppress a lint issue without a comment saying why.
-- **Test UI with Robolectric and Compose's test APIs** on the JVM, with
-  accessibility checks on (`enableAccessibilityChecks()`). Screenshot tests
+- **Test UI with Robolectric and Compose's test APIs** on the JVM. Use
+  `accessibleComposeRule()`, which runs the accessibility checks on every
+  screen a test shows. `uncheckedComposeRule` leaves them out and needs a
+  reason. `ComposeRulesTest` fails if a test uses a plain rule. Screenshot tests
   use Roborazzi; the reference images live in `app/src/test/screenshots`.
   When a UI change is intended, run `./gradlew recordRoborazziDebug`, look at
   every changed image, and commit them with the change. Screenshot the light

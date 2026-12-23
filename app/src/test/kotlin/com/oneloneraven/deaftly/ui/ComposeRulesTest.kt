@@ -15,6 +15,7 @@ class ComposeRulesTest {
 
         val plain = tests.filter { plainRules.containsMatchIn(it.readText()) }.map { it.name }.sorted()
 
+        // MainActivityShortcutTest launches the activity itself, which the shared rule can't do.
         assertEquals(listOf("AccessibleComposeRule.kt", "MainActivityShortcutTest.kt"), plain)
     }
 }
