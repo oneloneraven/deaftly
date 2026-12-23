@@ -118,7 +118,12 @@ class TrackingReplayTest {
         }
     }
 
-    private val scenes get() = listOf(synthetic("close", RectF(95f, 360f, 670f, 840f), CLOSE_LIMITS), synthetic("far", null, FAR_LIMITS), recorded())
+    private val scenes get() =
+        listOf(
+            synthetic("close", RectF(95f, 360f, 670f, 840f), CLOSE_LIMITS),
+            synthetic("far", null, FAR_LIMITS),
+            recorded(),
+        )
 
     private val variants =
         listOf(
@@ -148,7 +153,7 @@ class TrackingReplayTest {
                     }
                 }
                 report.appendLine(scene.name)
-                variants.forEachIndexed { v, variant -> 
+                variants.forEachIndexed { v, variant ->
                     report.appendLine("  " + totals[v].line(variant.name))
                     within[scene.name to variant.name] = totals[v].within(scene.limits)
                 }
@@ -157,7 +162,10 @@ class TrackingReplayTest {
         Log.i(TAG, "\n" + report)
         File(OcrBenchmark.outputDirectory().also { it.mkdirs() }, "tracking-replay.txt").writeText(report.toString())
         scenes.forEach { scene ->
-            assertTrue(within.getValue(scene.name to DEFAULTS), "The outlines follow the text less well than they did in ${scene.name}\n$report")
+            assertTrue(
+                within.getValue(scene.name to DEFAULTS),
+                "The outlines follow the text less well than they did in ${scene.name}\n$report",
+            )
             assertFalse(within.getValue(scene.name to BEFORE_222), "The limits no longer catch the old tracker in ${scene.name}\n$report")
         }
     }

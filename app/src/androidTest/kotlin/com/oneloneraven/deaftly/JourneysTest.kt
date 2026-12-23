@@ -65,7 +65,9 @@ class JourneysTest {
 
     @Before
     fun skipOnboarding() {
-        composeRule.waitUntil(WAIT_MILLIS) { shows(hasText(text(R.string.hub_side_by_side))) || shows(hasText(text(R.string.welcome_skip))) }
+        composeRule.waitUntil(
+            WAIT_MILLIS,
+        ) { shows(hasText(text(R.string.hub_side_by_side))) || shows(hasText(text(R.string.welcome_skip))) }
         if (shows(hasText(text(R.string.welcome_skip)))) {
             tapText(R.string.welcome_skip)
             tapText(R.string.setup_skip)
@@ -76,7 +78,10 @@ class JourneysTest {
 
     @Test
     fun aTemplateIsFilledInAndShown() {
-        val reply = composeRule.activity.resources.getStringArray(R.array.placeholder_how_to_reply_options).first()
+        val reply =
+            composeRule.activity.resources
+                .getStringArray(R.array.placeholder_how_to_reply_options)
+                .first()
         openFromHub(R.string.hub_use_template)
         tapText(R.string.template_explain_deaf_title)
         tap(hasText("how to reply"))
