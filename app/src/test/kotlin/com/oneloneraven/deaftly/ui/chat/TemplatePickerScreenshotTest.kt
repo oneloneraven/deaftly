@@ -31,7 +31,7 @@ class TemplatePickerScreenshotTest {
         get() = FakeTemplateRepository(builtInTemplates(ApplicationProvider.getApplicationContext<Context>().resources))
 
     private fun picker(dark: Boolean) {
-        val viewModel = HomeViewModel(repository)
+        val viewModel = HomeViewModel(repository, SavedStateHandle())
         composeRule.setContent {
             AppTheme(darkTheme = dark) { TemplatePickerScreen(viewModel, onFill = {}, onInsert = {}, onBack = {}) }
         }

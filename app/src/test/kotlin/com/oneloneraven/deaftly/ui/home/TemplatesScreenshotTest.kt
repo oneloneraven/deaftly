@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
+import androidx.lifecycle.SavedStateHandle
 import android.content.Context
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -32,7 +33,7 @@ class TemplatesScreenshotTest {
     ) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val templates = if (empty) emptyList() else builtInTemplates(context.resources)
-        val viewModel = HomeViewModel(FakeTemplateRepository(templates))
+        val viewModel = HomeViewModel(FakeTemplateRepository(templates), SavedStateHandle())
         composeRule.setContent { AppTheme(darkTheme = dark) { TemplatesScreen(viewModel, onNavigate = {}, onClose = {}) } }
         composeRule.waitForIdle()
         if (scrolledToEnd) {

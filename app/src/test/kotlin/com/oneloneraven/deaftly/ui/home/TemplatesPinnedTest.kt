@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -41,7 +42,7 @@ class TemplatesPinnedTest {
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
-        val viewModel = HomeViewModel(repository)
+        val viewModel = HomeViewModel(repository, SavedStateHandle())
         composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = {}, onClose = {}) } }
         composeRule.waitForIdle()
     }

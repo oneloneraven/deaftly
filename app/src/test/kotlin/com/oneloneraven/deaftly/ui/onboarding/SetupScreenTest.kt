@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.onboarding
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
@@ -42,7 +43,7 @@ class SetupScreenTest {
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
-        val viewModel = SetupViewModel(settings)
+        val viewModel = SetupViewModel(settings, SavedStateHandle())
         composeRule.setContent { AppTheme { SetupScreen(viewModel, onLeave = { leaves++ }) } }
         composeRule.waitForIdle()
     }

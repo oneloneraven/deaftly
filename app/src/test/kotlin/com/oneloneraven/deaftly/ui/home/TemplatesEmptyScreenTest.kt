@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -31,7 +32,7 @@ class TemplatesEmptyScreenTest {
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
-        val viewModel = HomeViewModel(FakeTemplateRepository(emptyList()))
+        val viewModel = HomeViewModel(FakeTemplateRepository(emptyList()), SavedStateHandle())
         composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onClose = {}) } }
         composeRule.waitForIdle()
     }

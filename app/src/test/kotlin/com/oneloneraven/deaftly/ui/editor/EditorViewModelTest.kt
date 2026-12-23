@@ -62,20 +62,20 @@ class EditorViewModelTest {
         runTest {
             val viewModel = viewModel()
 
-            assertEquals(EditorPhase.Ready, viewModel.phase)
-            assertEquals("My note", viewModel.draft.name)
-            assertEquals("Hello {name}, I need {thing}.", viewModel.draft.body)
-            assertEquals(listOf("Everyday", "Food & drink"), viewModel.categories)
-            assertFalse(viewModel.isNew)
-            assertFalse(viewModel.builtIn)
-            assertFalse(viewModel.isDirty)
-            assertNull(viewModel.draft.selectedKey)
+            assertEquals(EditorPhase.Ready, viewModel.state.value.phase)
+            assertEquals("My note", viewModel.state.value.draft.name)
+            assertEquals("Hello {name}, I need {thing}.", viewModel.state.value.draft.body)
+            assertEquals(listOf("Everyday", "Food & drink"), viewModel.state.value.categories)
+            assertFalse(viewModel.state.value.isNew)
+            assertFalse(viewModel.state.value.builtIn)
+            assertFalse(viewModel.state.value.dirty)
+            assertNull(viewModel.state.value.draft.selectedKey)
         }
 
     @Test
     fun anUnknownTemplateIsMissing() =
         runTest {
-            assertEquals(EditorPhase.Missing, viewModel("nope").phase)
+            assertEquals(EditorPhase.Missing, viewModel("nope").state.value.phase)
         }
 
     @Test
@@ -83,10 +83,10 @@ class EditorViewModelTest {
         runTest {
             val viewModel = viewModel(null)
 
-            assertTrue(viewModel.isNew)
-            assertEquals("", viewModel.draft.name)
-            assertEquals("Everyday", viewModel.draft.category)
-            assertFalse(viewModel.isDirty)
+            assertTrue(viewModel.state.value.isNew)
+            assertEquals("", viewModel.state.value.draft.name)
+            assertEquals("Everyday", viewModel.state.value.draft.category)
+            assertFalse(viewModel.state.value.dirty)
         }
 
     @Test
@@ -96,9 +96,9 @@ class EditorViewModelTest {
 
             viewModel.save()
 
-            assertTrue(viewModel.showErrors)
-            assertEquals(setOf(EditorError.NameBlank, EditorError.MessageBlank), viewModel.draft.errors)
-            assertNull(viewModel.exit)
+            assertTrue(viewModel.state.value.showErrors)
+            assertEquals(setOf(EditorError.NameBlank, EditorError.MessageBlank), viewModel.state.value.draft.errors)
+            assertNull(viewModel.state.value.exit)
             assertEquals(editorTemplates, repository.snapshot)
         }
 
@@ -110,8 +110,8 @@ class EditorViewModelTest {
 
             viewModel.save()
 
-            assertEquals(setOf(EditorError.CategoryBlank), viewModel.draft.errors)
-            assertNull(viewModel.exit)
+            assertEquals(setOf(EditorError.CategoryBlank), viewModel.state.value.draft.errors)
+            assertNull(viewModel.state.value.exit)
         }
 
     @Test
@@ -123,7 +123,7 @@ class EditorViewModelTest {
 
             viewModel.save()
 
-            assertEquals(EditorExit.Saved, viewModel.exit)
+            assertEquals(EditorExit.Saved, viewModel.state.value.exit)
             val added = stored("new-id")
             assertEquals("Greeting", added.title)
             assertEquals("Social", added.category)
@@ -141,14 +141,14 @@ class EditorViewModelTest {
             viewModel.edit(EditorDraft::startPlaceholder)
             viewModel.edit { it.renameSelected("drink") }
             viewModel.edit { it.updateSelected { p -> p.copy(repeatable = true) } }
-            assertEquals("Could I have  please?", viewModel.draft.body)
+            assertEquals("Could I have  please?", viewModel.state.value.draft.body)
 
             viewModel.edit(EditorDraft::closePlaceholder)
 
-            assertEquals("Could I have {drink} please?", viewModel.draft.body)
-            assertEquals(listOf(DraftPlaceholder("drink", repeatable = true)), viewModel.draft.placeholders)
-            assertEquals(20, viewModel.draft.selectionStart)
-            assertNull(viewModel.draft.selected)
+            assertEquals("Could I have {drink} please?", viewModel.state.value.draft.body)
+            assertEquals(listOf(DraftPlaceholder("drink", repeatable = true)), viewModel.state.value.draft.placeholders)
+            assertEquals(20, viewModel.state.value.draft.selectionStart)
+            assertNull(viewModel.state.value.draft.selected)
         }
 
     @Test
@@ -159,9 +159,9 @@ class EditorViewModelTest {
 
                 viewModel.addPlaceholder(name)
 
-                assertEquals("Hello {name}, I need {thing}.", viewModel.draft.body, name)
-                assertNull(viewModel.draft.selected, name)
-                assertFalse(viewModel.isDirty, name)
+                assertEquals("Hello {name}, I need {thing}.", viewModel.state.value.draft.body, name)
+                assertNull(viewModel.state.value.draft.selected, name)
+                assertFalse(viewModel.state.value.dirty, name)
             }
         }
 
@@ -169,11 +169,11 @@ class EditorViewModelTest {
     fun aNewPlaceholderNeverSplitsAnother() =
         runTest {
             val viewModel = viewModel()
-            viewModel.type(viewModel.draft.body, cursor = 8)
+            viewModel.type(viewModel.state.value.draft.body, cursor = 8)
 
             viewModel.addPlaceholder("who")
 
-            assertEquals("Hello {name}{who}, I need {thing}.", viewModel.draft.body)
+            assertEquals("Hello {name}{who}, I need {thing}.", viewModel.state.value.draft.body)
         }
 
     @Test
@@ -184,10 +184,10 @@ class EditorViewModelTest {
 
             viewModel.addPlaceholder("who")
 
-            assertEquals("Hello {who}, I need {thing}.", viewModel.draft.body)
+            assertEquals("Hello {who}, I need {thing}.", viewModel.state.value.draft.body)
             assertEquals(
                 setOf("who", "thing"),
-                viewModel.draft.placeholders
+                viewModel.state.value.draft.placeholders
                     .map { it.key }
                     .toSet(),
             )
@@ -198,9 +198,9 @@ class EditorViewModelTest {
         runTest {
             val viewModel = viewModel()
 
-            viewModel.type(viewModel.draft.body, cursor = 8)
+            viewModel.type(viewModel.state.value.draft.body, cursor = 8)
 
-            assertNull(viewModel.draft.selected)
+            assertNull(viewModel.state.value.draft.selected)
         }
 
     @Test
@@ -210,8 +210,8 @@ class EditorViewModelTest {
 
             viewModel.type("Hi {who}")
 
-            assertEquals(listOf(DraftPlaceholder("who")), viewModel.draft.placeholders)
-            assertNull(viewModel.draft.selected)
+            assertEquals(listOf(DraftPlaceholder("who")), viewModel.state.value.draft.placeholders)
+            assertNull(viewModel.state.value.draft.selected)
         }
 
     @Test
@@ -253,11 +253,11 @@ class EditorViewModelTest {
 
             viewModel.edit { it.renameSelected("item") }
 
-            assertEquals("Hello {name}, I need {item}.", viewModel.draft.body)
-            assertEquals("item", viewModel.draft.selectedKey)
-            assertEquals(listOf("name", "item"), viewModel.draft.placeholders.map { it.key })
-            assertEquals(listOf("water", "a chair"), viewModel.draft.selected?.options)
-            assertNull(viewModel.draft.keyError)
+            assertEquals("Hello {name}, I need {item}.", viewModel.state.value.draft.body)
+            assertEquals("item", viewModel.state.value.draft.selectedKey)
+            assertEquals(listOf("name", "item"), viewModel.state.value.draft.placeholders.map { it.key })
+            assertEquals(listOf("water", "a chair"), viewModel.state.value.draft.selected?.options)
+            assertNull(viewModel.state.value.draft.keyError)
         }
 
     @Test
@@ -268,8 +268,8 @@ class EditorViewModelTest {
             viewModel.type("{a} and {a} now", cursor = 14)
             viewModel.edit { it.select("a").renameSelected("long") }
 
-            assertEquals("{long} and {long} now", viewModel.draft.body)
-            assertEquals(viewModel.draft.body.length - 1, viewModel.draft.selectionStart)
+            assertEquals("{long} and {long} now", viewModel.state.value.draft.body)
+            assertEquals(viewModel.state.value.draft.body.length - 1, viewModel.state.value.draft.selectionStart)
         }
 
     @Test
@@ -278,10 +278,10 @@ class EditorViewModelTest {
             val viewModel = viewModel()
             viewModel.edit { it.select("thing").renameSelected("name") }
 
-            assertEquals(KeyError.Taken, viewModel.draft.keyError)
-            assertEquals("Hello {name}, I need {thing}.", viewModel.draft.body)
-            assertEquals("thing", viewModel.draft.selectedKey)
-            assertEquals("name", viewModel.draft.keyInput)
+            assertEquals(KeyError.Taken, viewModel.state.value.draft.keyError)
+            assertEquals("Hello {name}, I need {thing}.", viewModel.state.value.draft.body)
+            assertEquals("thing", viewModel.state.value.draft.selectedKey)
+            assertEquals("name", viewModel.state.value.draft.keyInput)
         }
 
     @Test
@@ -289,15 +289,15 @@ class EditorViewModelTest {
         runTest {
             val viewModel = viewModel()
             viewModel.edit { it.select("thing").renameSelected("  ") }
-            assertEquals(KeyError.Blank, viewModel.draft.keyError)
+            assertEquals(KeyError.Blank, viewModel.state.value.draft.keyError)
 
             viewModel.edit { it.renameSelected("a{b") }
-            assertEquals(KeyError.Braces, viewModel.draft.keyError)
-            assertEquals("Hello {name}, I need {thing}.", viewModel.draft.body)
+            assertEquals(KeyError.Braces, viewModel.state.value.draft.keyError)
+            assertEquals("Hello {name}, I need {thing}.", viewModel.state.value.draft.body)
 
             viewModel.edit { it.renameSelected("fixed") }
-            assertNull(viewModel.draft.keyError)
-            assertEquals("Hello {name}, I need {fixed}.", viewModel.draft.body)
+            assertNull(viewModel.state.value.draft.keyError)
+            assertEquals("Hello {name}, I need {fixed}.", viewModel.state.value.draft.body)
         }
 
     @Test
@@ -307,7 +307,7 @@ class EditorViewModelTest {
 
             viewModel.edit { it.select("thing").renameSelected(" item ") }
 
-            assertEquals("Hello {name}, I need {item}.", viewModel.draft.body)
+            assertEquals("Hello {name}, I need {item}.", viewModel.state.value.draft.body)
         }
 
     @Test
@@ -318,9 +318,9 @@ class EditorViewModelTest {
 
             viewModel.edit { it.deleteSelected() }
 
-            assertEquals("Hello {name}, I need .", viewModel.draft.body)
-            assertEquals(listOf("name"), viewModel.draft.placeholders.map { it.key })
-            assertNull(viewModel.draft.selectedKey)
+            assertEquals("Hello {name}, I need .", viewModel.state.value.draft.body)
+            assertEquals(listOf("name"), viewModel.state.value.draft.placeholders.map { it.key })
+            assertNull(viewModel.state.value.draft.selectedKey)
         }
 
     @Test
@@ -330,9 +330,9 @@ class EditorViewModelTest {
 
             viewModel.type("Hello {name}, I need {thing.", cursor = 27)
 
-            assertEquals("Hello {name}, I need .", viewModel.draft.body)
-            assertEquals(21, viewModel.draft.selectionStart)
-            assertNull(viewModel.draft.selectedKey)
+            assertEquals("Hello {name}, I need .", viewModel.state.value.draft.body)
+            assertEquals(21, viewModel.state.value.draft.selectionStart)
+            assertNull(viewModel.state.value.draft.selectedKey)
         }
 
     @Test
@@ -342,7 +342,7 @@ class EditorViewModelTest {
 
             viewModel.type("Hello {name}, I need {thing.", cursor = 27)
 
-            assertEquals(listOf("name"), viewModel.draft.placeholders.map { it.key })
+            assertEquals(listOf("name"), viewModel.state.value.draft.placeholders.map { it.key })
         }
 
     @Test
@@ -353,7 +353,7 @@ class EditorViewModelTest {
 
             viewModel.type("Hello {name}, {name", cursor = 19)
 
-            assertEquals(listOf("name"), viewModel.draft.placeholders.map { it.key })
+            assertEquals(listOf("name"), viewModel.state.value.draft.placeholders.map { it.key })
         }
 
     @Test
@@ -363,7 +363,7 @@ class EditorViewModelTest {
 
             viewModel.type("Hello {naxme}, I need {thing}.", cursor = 10)
 
-            assertEquals("Hello {name}x, I need {thing}.", viewModel.draft.body)
+            assertEquals("Hello {name}x, I need {thing}.", viewModel.state.value.draft.body)
         }
 
     @Test
@@ -473,7 +473,7 @@ class EditorViewModelTest {
 
             viewModel.save()
 
-            assertEquals(EditorExit.Saved, viewModel.exit)
+            assertEquals(EditorExit.Saved, viewModel.state.value.exit)
             assertEquals("Renamed", stored("my-note").title)
             assertTrue(stored("my-note").pinned)
             assertEquals(3, repository.snapshot.size)
@@ -509,10 +509,10 @@ class EditorViewModelTest {
             val viewModel = viewModel()
 
             viewModel.edit { it.copy(name = "Other") }
-            assertTrue(viewModel.isDirty)
+            assertTrue(viewModel.state.value.dirty)
 
             viewModel.edit { it.copy(name = "My note") }
-            assertFalse(viewModel.isDirty)
+            assertFalse(viewModel.state.value.dirty)
         }
 
     @Test
@@ -523,7 +523,7 @@ class EditorViewModelTest {
 
             viewModel.discard()
 
-            assertEquals(EditorExit.Cancelled, viewModel.exit)
+            assertEquals(EditorExit.Cancelled, viewModel.state.value.exit)
             assertEquals(editorTemplates, repository.snapshot)
         }
 
@@ -535,7 +535,7 @@ class EditorViewModelTest {
 
             viewModel.makeCopy()
 
-            assertEquals(EditorExit.Copied("new-id"), viewModel.exit)
+            assertEquals(EditorExit.Copied("new-id"), viewModel.state.value.exit)
             val copy = stored("new-id")
             assertEquals("Copy of Order a meal", copy.title)
             assertFalse(copy.builtIn)
@@ -553,8 +553,8 @@ class EditorViewModelTest {
 
             viewModel.makeCopy()
 
-            assertTrue(viewModel.showErrors)
-            assertNull(viewModel.exit)
+            assertTrue(viewModel.state.value.showErrors)
+            assertNull(viewModel.state.value.exit)
             assertEquals(3, repository.snapshot.size)
         }
 
@@ -565,7 +565,7 @@ class EditorViewModelTest {
 
             viewModel.delete()
 
-            assertEquals(EditorExit.Deleted, viewModel.exit)
+            assertEquals(EditorExit.Deleted, viewModel.state.value.exit)
             assertEquals(listOf("check-in", "order-food"), repository.snapshot.map { it.id })
         }
 
@@ -576,7 +576,7 @@ class EditorViewModelTest {
 
             viewModel.delete()
 
-            assertEquals(EditorExit.Deleted, viewModel.exit)
+            assertEquals(EditorExit.Deleted, viewModel.state.value.exit)
             assertEquals(listOf("check-in", "my-note"), repository.snapshot.map { it.id })
         }
 
@@ -591,9 +591,9 @@ class EditorViewModelTest {
             again.restoreOriginal()
 
             assertEquals(builtInOrderFood, stored("order-food"))
-            assertEquals("Order food", again.draft.name)
-            assertFalse(again.isDirty)
-            assertNull(again.exit)
+            assertEquals("Order food", again.state.value.draft.name)
+            assertFalse(again.state.value.dirty)
+            assertNull(again.state.value.exit)
         }
 
     @Test
@@ -604,7 +604,7 @@ class EditorViewModelTest {
 
             viewModel.restoreOriginal()
 
-            assertEquals("Other", viewModel.draft.name)
+            assertEquals("Other", viewModel.state.value.draft.name)
         }
 
     @Test
@@ -617,9 +617,9 @@ class EditorViewModelTest {
 
             val second = viewModel(savedState = handle)
 
-            assertEquals(first.draft, second.draft)
-            assertEquals("In progress", second.draft.name)
-            assertTrue(second.isDirty)
+            assertEquals(first.state.value.draft, second.state.value.draft)
+            assertEquals("In progress", second.state.value.draft.name)
+            assertTrue(second.state.value.dirty)
         }
 
     @Test
@@ -629,7 +629,7 @@ class EditorViewModelTest {
 
             val viewModel = viewModel(savedState = handle)
 
-            assertEquals("My note", viewModel.draft.name)
+            assertEquals("My note", viewModel.state.value.draft.name)
         }
 
     @Test
@@ -643,14 +643,14 @@ class EditorViewModelTest {
             viewModel.makeCopy()
             viewModel.delete()
 
-            assertNull(viewModel.exit)
-            assertEquals("Changed", viewModel.draft.name)
-            assertTrue(viewModel.isDirty)
+            assertNull(viewModel.state.value.exit)
+            assertEquals("Changed", viewModel.state.value.draft.name)
+            assertTrue(viewModel.state.value.dirty)
 
             failing.full = false
             viewModel.save()
 
-            assertEquals(EditorExit.Saved, viewModel.exit)
+            assertEquals(EditorExit.Saved, viewModel.state.value.exit)
             assertEquals("Changed", stored("my-note").title)
         }
 
@@ -664,7 +664,7 @@ class EditorViewModelTest {
 
             viewModel.restoreOriginal()
 
-            assertEquals("Changed", viewModel.draft.name)
+            assertEquals("Changed", viewModel.state.value.draft.name)
         }
 }
 

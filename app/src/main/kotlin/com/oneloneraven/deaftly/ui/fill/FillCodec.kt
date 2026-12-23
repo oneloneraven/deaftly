@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.fill
 
 import com.oneloneraven.deaftly.core.template.TemplateFill
+import com.oneloneraven.deaftly.ui.decodeSaved
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -15,11 +16,7 @@ internal object FillCodec {
     ): String = Json.encodeToString(serializer, keys.associateWith(fill::values).filterValues { it.isNotEmpty() })
 
     fun decode(encoded: String?): TemplateFill =
-        if (encoded == null) {
-            TemplateFill()
-        } else {
-            Json.decodeFromString(serializer, encoded).entries.fold(TemplateFill()) { fill, (key, values) ->
-                values.fold(fill) { acc, value -> acc.add(key, value) }
-            }
+        decodeSaved(serializer, encoded).orEmpty().entries.fold(TemplateFill()) { fill, (key, values) ->
+            values.fold(fill) { acc, value -> acc.add(key, value) }
         }
 }

@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.chat
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -37,7 +38,7 @@ class TemplatePickerScreenTest {
     @Before
     fun setUp() {
         composeRule.enableAccessibilityChecks()
-        val viewModel = HomeViewModel(FakeTemplateRepository(homeTemplates))
+        val viewModel = HomeViewModel(FakeTemplateRepository(homeTemplates), SavedStateHandle())
         composeRule.setContent {
             AppTheme { TemplatePickerScreen(viewModel, onFill = { filled += it }, onInsert = { inserted += it }, onBack = { backs++ }) }
         }

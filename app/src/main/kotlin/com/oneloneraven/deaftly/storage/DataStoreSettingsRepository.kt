@@ -75,8 +75,10 @@ class DataStoreSettingsRepository(
     override suspend fun setChatTextSize(size: ChatTextSize): Boolean =
         store.save(notices) { document -> document.copy(settings = document.settings.copy(chatTextSize = size.toDto())) }
 
-    override suspend fun setChatSidesSwapped(swapped: Boolean): Boolean =
-        store.save(notices) { document -> document.copy(settings = document.settings.copy(chatSidesSwapped = swapped)) }
+    override suspend fun updateChatSidesSwapped(change: (Boolean) -> Boolean): Boolean =
+        store.save(notices) { document ->
+            document.copy(settings = document.settings.copy(chatSidesSwapped = change(document.settings.chatSidesSwapped)))
+        }
 
     override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner): Boolean =
         store.save(notices) { document ->
