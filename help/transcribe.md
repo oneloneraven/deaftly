@@ -18,7 +18,7 @@ Transcribe is for when someone wants to talk to you. Deaftly turns what they say
 
 An underlined word is one Deaftly may have heard wrong. Tap the word to see what else it might be, then choose the right one or keep the word as it is.
 
-You can choose how many words are underlined, or turn underlining off, in [Settings](settings.md) under **Voice typing**.
+You can choose how many words are underlined, or turn underlining off, in [Settings](settings.md) under **Transcribe**.
 
 ## The message for the other person
 
@@ -28,11 +28,11 @@ The message at the top starts upside down, so it faces someone opposite you. Tap
 
 Tap the microphone button at the top to pause listening, and tap it again to listen again. Deaftly also stops listening when you leave the screen or switch to another app.
 
-If voice typing isn't available, the microphone button turns grey and the screen says why. You can still tap **Continue side by side** and type.
+If Transcribe isn't available, the microphone button turns grey and the screen says why. You can still tap **Continue side by side** and type.
 
 ## When you want to reply
 
-Tap **Continue side by side** and pass it to them. Everything they said comes with you as their messages, it stays their turn, and voice typing stays on. See [Side by side](side-by-side.md).
+Tap **Continue side by side** and pass it to them. Everything they said comes with you as their messages, it stays their turn, and Transcribe stays on. See [Side by side](side-by-side.md).
 
 ## Ending
 

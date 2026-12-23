@@ -135,6 +135,10 @@ class SpellingTest {
     }
 
     @Test
+    fun turningSpeechIntoTextIsAlwaysCalledTranscribe() =
+        listOf("en-rGB", "en-rUS", "en-rCA", "fr").forEach { assertNone(it, Regex("voice.typ", RegexOption.IGNORE_CASE)) }
+
+    @Test
     fun apostrophesAndQuoteMarksAreCurly() = listOf("en-rGB", "en-rUS", "en-rCA", "fr").forEach { assertNone(it, Regex("['\"]")) }
 
     @Test

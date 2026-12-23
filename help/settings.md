@@ -27,9 +27,9 @@ Under **The other person**, choose the colour they start with in new chats. You 
 
 The colours a message starts in when you [show it](show.md): black on white, white on black, or yellow on black.
 
-## Voice typing
+## Transcribe
 
-These settings are for [Transcribe](transcribe.md) and for voice typing in [Side by side](side-by-side.md).
+These settings are for [Transcribe](transcribe.md), both on its own and in [Side by side](side-by-side.md).
 
 Under **Transcription marking**, choose how many words Deaftly underlines because it may have heard them wrong. Move the **Fuzzy marking** slider:
 
@@ -38,7 +38,7 @@ Under **Transcription marking**, choose how many words Deaftly underlines becaus
 - **2, Very similar sounds**: also real words that sound like another word Deaftly nearly chose.
 - **3, Similar sounds too**: also words Deaftly was less sure about. You catch more mistakes, but more underlined words turn out to be fine.
 
-Tick **Keep the screen on** to stop the screen dimming or locking while voice typing is listening.
+Tick **Keep the screen on** to stop the screen dimming or locking while Transcribe is listening.
 
 Tick **Hide filler words** to leave out sounds like um and er.
 

@@ -107,7 +107,7 @@ class VoiceTyping(
         mutableState.update { it.copy(listening = true, hearing = false, live = "") }
         job =
             scope.launch {
-                tryRecognition("Voice typing") {
+                tryRecognition("Transcribe") {
                     // The microphone opens before the engine loads, so speech that starts at once is held, not lost.
                     val chunks =
                         capture(audio) {

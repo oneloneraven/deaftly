@@ -227,12 +227,12 @@ class ChatScreenEditTest {
     @Test
     fun theMicIsDisabledWhileEditing() {
         show(orderingConversation(ParticipantId.B))
-        composeRule.onNodeWithContentDescription("Start voice typing").performClick()
+        composeRule.onNodeWithContentDescription("Start Transcribe").performClick()
 
         message(theirMessage).performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithContentDescription("Start voice typing").assertIsNotEnabled()
+        composeRule.onNodeWithContentDescription("Start Transcribe").assertIsNotEnabled()
         assertEquals(false, viewModel.voice.state.value.on)
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
