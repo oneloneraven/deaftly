@@ -13,12 +13,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.oneloneraven.deaftly.navigation.AppNavigation
 import com.oneloneraven.deaftly.navigation.AppShortcut
 import com.oneloneraven.deaftly.ui.show.LocalVolumeKeys
 import com.oneloneraven.deaftly.ui.show.VolumeKeys
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private var shortcut by mutableStateOf<AppShortcut?>(null)
@@ -27,7 +30,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        AppShortcut.publish(this)
+        lifecycleScope.launch(Dispatchers.Default) { AppShortcut.publish(applicationContext) }
         shortcut = if (savedInstanceState == null) AppShortcut.from(intent) else AppShortcut.from(savedInstanceState)
         val container = (application as DeaftlyApplication).container
         container.startReadingChats()

@@ -1,11 +1,10 @@
 package com.oneloneraven.deaftly.core.template
 
-import java.text.Normalizer
+import com.oneloneraven.deaftly.core.text.withStraightApostrophes
+import com.oneloneraven.deaftly.core.text.withoutAccents
 import java.util.Locale
 
 public object TemplateSearch {
-    private val combiningMarks = Regex("\\p{Mn}+")
-
     public fun matches(
         template: Template,
         query: String,
@@ -16,9 +15,5 @@ public object TemplateSearch {
         return needle in fold(template.title) || needle in fold(text)
     }
 
-    public fun fold(text: String): String =
-        Normalizer
-            .normalize(text.trim(), Normalizer.Form.NFD)
-            .replace(combiningMarks, "")
-            .lowercase(Locale.ROOT)
+    public fun fold(text: String): String = withStraightApostrophes(withoutAccents(text.trim())).lowercase(Locale.ROOT)
 }

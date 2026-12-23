@@ -48,7 +48,8 @@ class TemplatesScreenTest {
 
     private val navigated = mutableListOf<Route>()
     private var closes = 0
-    private val repository = FakeTemplateRepository(homeTemplates)
+    private val repository =
+        FakeTemplateRepository(homeTemplates.map { if (it.id == "doctor") it.copy(builtIn = true) else it })
 
     @Before
     fun setUp() {
@@ -322,6 +323,20 @@ class TemplatesScreenTest {
 
         assertTrue(repository.snapshot.none { it.id == "explain-deaf" })
         composeRule.onNodeWithText("Explain I'm deaf").assertDoesNotExist()
+    }
+
+    @Test
+    fun deletingABuiltInTemplateSaysHowToBringItBackAndDeletingYourOwnSaysItCannotBeUndone() {
+        longClick("At the doctor's")
+        composeRule.onNodeWithContentDescription("Delete template").performClick()
+        composeRule
+            .onNodeWithText("“At the doctor's” will be hidden. You can bring it back with Restore built-in templates in Settings.")
+            .assertExists()
+        composeRule.onNodeWithText("Cancel").performClick()
+
+        longClick("Explain I'm deaf")
+        composeRule.onNodeWithContentDescription("Delete template").performClick()
+        composeRule.onNodeWithText("“Explain I'm deaf” will be deleted. This can’t be undone.").assertExists()
     }
 
     @Test

@@ -60,5 +60,5 @@ class VoiceTypingSettingsScreenshotTest {
     @Test
     @Config(fontScale = 2f)
     fun largeFontScaleWhileListening() =
-        capture(dark = false, scrollTo = "Stops the screen dimming or locking while voice typing is listening.")
+        capture(dark = false, scrollTo = "Stops the screen dimming or locking while Transcribe is listening.")
 }

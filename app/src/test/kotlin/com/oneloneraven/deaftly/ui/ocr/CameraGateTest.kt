@@ -56,7 +56,7 @@ class CameraGateTest {
     fun explainsWhyTheCameraIsNeededBeforeAsking() {
         show(CameraAccess.NotAsked)
 
-        composeRule.onNodeWithText("Deaftly uses the camera to read text. It doesn't store or send your pictures.").assertIsDisplayed()
+        composeRule.onNodeWithText("Deaftly uses the camera to read text. It doesn’t store or send your pictures.").assertIsDisplayed()
         composeRule.onNodeWithText("camera").assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
@@ -66,8 +66,8 @@ class CameraGateTest {
         show(CameraAccess.NotAsked)
 
         composeRule
-            .onNodeWithText("Deaftly uses the camera to read text. It doesn't store or send your pictures.")
-            .assert(hasContentDescription("Deftly uses the camera to read text. It doesn't store or send your pictures."))
+            .onNodeWithText("Deaftly uses the camera to read text. It doesn’t store or send your pictures.")
+            .assert(hasContentDescription("Deftly uses the camera to read text. It doesn’t store or send your pictures."))
     }
 
     @Test

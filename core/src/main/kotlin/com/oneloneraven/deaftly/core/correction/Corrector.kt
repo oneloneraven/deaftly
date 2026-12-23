@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.core.correction
 
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
+import com.oneloneraven.deaftly.core.text.withoutAccents
 import java.io.InputStream
 
 internal class Scored(
@@ -22,7 +23,7 @@ public class Corrector internal constructor(
         hypotheses: List<SpeechHypothesis>,
         marks: (MarkingLevel) -> List<IntRange>,
     ): String {
-        if (hypotheses.isEmpty() || folded(text).length != text.length) return text
+        if (hypotheses.isEmpty() || withoutAccents(text).length != text.length) return text
         val spans = FEATURE_LEVELS.associateWith { level -> marks(level).map { Span(it.first, it.last + 1) } }
         val message = message(text, hypotheses, spans, spelling)
         val chosen = chosen(scored(message))
@@ -31,7 +32,7 @@ public class Corrector internal constructor(
 
     internal fun scored(message: Message): List<Scored> =
         message.candidates
-            .filterKeys { edit -> !(message.words.subList(edit.start, edit.end) + edit.words).all { it in FILLERS } }
+            .filterKeys { edit -> !(message.words.subList(edit.start, edit.end) + edit.words).all { it in MODEL_FILLERS } }
             .map { (edit, evidence) ->
                 val f = featurer.features(message, edit, evidence)
                 Scored(edit, model.probability(DoubleArray(model.features.size) { f.getValue(model.features[it]) }))

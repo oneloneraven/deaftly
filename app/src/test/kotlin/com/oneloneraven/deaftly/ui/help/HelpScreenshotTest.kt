@@ -40,7 +40,7 @@ class HelpScreenshotTest {
     private fun topics(dark: Boolean) = capture(dark, "Quick start") { HelpTopicsScreen(repository, onOpen = {}, onClose = {}) }
 
     private fun page(dark: Boolean) =
-        capture(dark, "Using a template") { HelpPageScreen("templates", repository, onOpenTopic = {}, onBack = {}) }
+        capture(dark, "Using a template") { HelpPageScreen("templates", repository, onOpenTopic = {}, onReport = {}, onBack = {}) }
 
     @Test
     fun topicsLightTheme() = topics(dark = false)
