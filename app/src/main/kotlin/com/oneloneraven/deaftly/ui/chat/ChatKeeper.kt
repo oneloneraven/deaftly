@@ -14,6 +14,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlin.coroutines.cancellation.CancellationException
 
 private const val KEPT_ID_KEY = "keptChatId"
+private const val RESERVED_ID_KEY = "reservedChatId"
 
 class ChatKeeper(
     private val store: SavedChatStore,
@@ -25,7 +26,7 @@ class ChatKeeper(
     val keptId: StateFlow<String?> = savedState.getStateFlow(KEPT_ID_KEY, null)
 
     suspend fun keep(conversation: Conversation): Boolean {
-        val id = keptId.value ?: store.newId()
+        val id = keptId.value ?: reservedId()
         val saved = write(id, conversation).await()
         if (saved) savedState[KEPT_ID_KEY] = id
         return saved
@@ -36,6 +37,8 @@ class ChatKeeper(
     }
 
     suspend fun open(id: String): Conversation? = store.load(id)?.conversation?.also { savedState[KEPT_ID_KEY] = id }
+
+    private fun reservedId(): String = savedState[RESERVED_ID_KEY] ?: store.newId().also { savedState[RESERVED_ID_KEY] = it }
 
     private fun write(
         id: String,

@@ -13,6 +13,7 @@ import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.HangingAudio
 import com.oneloneraven.deaftly.ui.chat.Heard
+import com.oneloneraven.deaftly.ui.chat.SaveProgress
 import com.oneloneraven.deaftly.ui.chat.openChats
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import kotlinx.coroutines.Dispatchers
@@ -212,7 +213,9 @@ class TranscribeViewModelTest {
             val speech = listOf(SpeechEvent.Utterance("I can bouque a table"), SpeechEvent.Partial("We also have"))
             val viewModel = listening(speech, mark = bouque, store = store)
 
-            assertTrue(viewModel.save())
+            viewModel.save.start()
+
+            assertEquals(SaveProgress.Saved, viewModel.save.progress.value)
 
             val chat =
                 assertNotNull(

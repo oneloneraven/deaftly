@@ -90,6 +90,7 @@ class ChatEndTest {
         endChat()
 
         composeRule.onNodeWithText("Save chat").performClick()
+        composeRule.waitForIdle()
 
         assertEquals(1, store.saves)
         assertEquals(
