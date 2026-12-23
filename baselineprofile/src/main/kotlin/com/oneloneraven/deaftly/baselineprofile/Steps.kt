@@ -41,14 +41,17 @@ internal fun MacrobenchmarkScope.tapIcon(
     @StringRes id: Int,
 ) = waitFor(By.desc(label(id))).click()
 
-// A button can leave the screen between finding and tapping it; it's gone because an earlier tap worked.
 internal fun MacrobenchmarkScope.tapIfShown(
     @StringRes id: Int,
 ) {
+    val button = By.text(label(id))
     try {
-        device.findObject(By.text(label(id)))?.click()
+        device.findObject(button)?.click()
     } catch (_: StaleObjectException) {
+        // It left between finding and tapping it, because an earlier tap worked.
     }
+    // A second tap while it slides away can land on Android's Home button.
+    device.wait(Until.gone(button), WAIT_MILLIS)
 }
 
 internal fun MacrobenchmarkScope.openFromHub(
