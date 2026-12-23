@@ -3,6 +3,7 @@ package com.oneloneraven.deaftly.core.settings
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import kotlinx.coroutines.flow.Flow
 
+/** Every change returns false when it couldn't be saved. */
 public interface SettingsRepository {
     public val showScheme: Flow<ShowScheme?>
 
@@ -24,23 +25,23 @@ public interface SettingsRepository {
 
     public val voiceTyping: Flow<VoiceTypingSettings>
 
-    public suspend fun setShowScheme(scheme: ShowScheme)
+    public suspend fun setShowScheme(scheme: ShowScheme): Boolean
 
-    public suspend fun setShowTextSize(size: ShowTextSize)
+    public suspend fun setShowTextSize(size: ShowTextSize): Boolean
 
-    public suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile)
+    public suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile): Boolean
 
-    public suspend fun setFirstRunDone()
+    public suspend fun setFirstRunDone(): Boolean
 
-    public suspend fun setChatTextSize(size: ChatTextSize)
+    public suspend fun setChatTextSize(size: ChatTextSize): Boolean
 
-    public suspend fun setChatSidesSwapped(swapped: Boolean)
+    public suspend fun setChatSidesSwapped(swapped: Boolean): Boolean
 
-    public suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner)
+    public suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner): Boolean
 
-    public suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings)
+    public suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings): Boolean
 
-    public suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames)
+    public suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames): Boolean
 
-    public suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings)
+    public suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings): Boolean
 }

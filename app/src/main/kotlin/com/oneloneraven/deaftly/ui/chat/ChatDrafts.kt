@@ -1,6 +1,8 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import com.oneloneraven.deaftly.core.chat.Composition
+import com.oneloneraven.deaftly.core.chat.Draft
+import com.oneloneraven.deaftly.core.chat.Editing
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Message
 import com.oneloneraven.deaftly.core.chat.ParticipantId

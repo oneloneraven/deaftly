@@ -2,7 +2,7 @@
 
 Covers requirement N3 (WCAG 2.2 AA for contrast and touch targets, and support for the system font scale). See [requirements](requirements.md).
 
-This is a partial audit. The TalkBack, Switch Access and real-device passes in #53 still need a person with a phone; see [Not covered](#not-covered).
+This describes the app as it was on 9 November 2026, and #53 will replace it. It is a partial audit. The TalkBack, Switch Access and real-device passes in #53 still need a person with a phone; see [Not covered](#not-covered).
 
 ## Method
 

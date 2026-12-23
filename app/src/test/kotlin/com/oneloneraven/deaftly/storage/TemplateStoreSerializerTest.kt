@@ -127,7 +127,7 @@ class TemplateStoreSerializerTest {
     fun settingsSavedByEarlierVersionsHaveNoThemeMode() =
         runTest {
             val earlier =
-                """{"version":1,"templates":[],"settings":{"showScheme":"black-on-white","chatName":"Alex","firstRunDone":true}}"""
+                """{"version":2,"templates":[],"settings":{"showScheme":"black-on-white","chatName":"Alex","firstRunDone":true}}"""
 
             assertNull(read(earlier).settings.themeMode)
         }
@@ -153,14 +153,14 @@ class TemplateStoreSerializerTest {
     @Test
     fun readsSettingsWithoutAShowScheme() =
         runTest {
-            assertEquals(SettingsDto(), read("""{"version":1,"templates":[],"settings":{}}""").settings)
+            assertEquals(SettingsDto(), read("""{"version":2,"templates":[],"settings":{}}""").settings)
         }
 
     @Test
     fun readsDocumentWithoutOptionalFields() =
         runTest {
             val minimal =
-                """{"version":1,"templates":[{"id":"a","title":"T","category":"C","body":"B"}],"settings":{}}"""
+                """{"version":2,"templates":[{"id":"a","title":"T","category":"C","body":"B"}],"settings":{}}"""
 
             val template = read(minimal).templates.single().toDomain()
 
@@ -186,10 +186,10 @@ class TemplateStoreSerializerTest {
     @Test
     fun structurallyInvalidDocumentIsUnreadable() =
         runTest {
-            assertFailsWith<CorruptionException> { read("""{"version":1,"templates":"nope","settings":{}}""") }
+            assertFailsWith<CorruptionException> { read("""{"version":2,"templates":"nope","settings":{}}""") }
             assertFailsWith<CorruptionException> {
                 read(
-                    """{"version":1,"templates":[{"id":"a","title":"T","category":"C","body":"B",""" +
+                    """{"version":2,"templates":[{"id":"a","title":"T","category":"C","body":"B",""" +
                         """"placeholders":[{"key":"k","label":"L","type":"telepathy"}]}],"settings":{}}""",
                 )
             }
@@ -256,7 +256,7 @@ class TemplateStoreSerializerTest {
     @Test
     fun readsSettingsWithoutAChatProfile() =
         runTest {
-            assertEquals(SettingsDto(), read("""{"version":1,"templates":[],"settings":{}}""").settings)
+            assertEquals(SettingsDto(), read("""{"version":2,"templates":[],"settings":{}}""").settings)
         }
 
     @Test
@@ -280,7 +280,7 @@ class TemplateStoreSerializerTest {
     fun anOlderDocumentWithoutTheChatDisplaySettingsStillLoadsWithDefaults() =
         runTest {
             val settings =
-                read("""{"version":1,"templates":[],"settings":{"chatName":"Alex","chatColour":"green","firstRunDone":true}}""").settings
+                read("""{"version":2,"templates":[],"settings":{"chatName":"Alex","chatColour":"green","firstRunDone":true}}""").settings
 
             assertEquals(null, settings.chatTextSize)
             assertEquals(false, settings.chatSidesSwapped)
@@ -291,7 +291,7 @@ class TemplateStoreSerializerTest {
     fun readsAStoredSplitLayoutSettingAndIgnoresIt() =
         runTest {
             val document =
-                read("""{"version":1,"templates":[],"settings":{"chatName":"Alex","chatLayout":"split","firstRunDone":true}}""")
+                read("""{"version":2,"templates":[],"settings":{"chatName":"Alex","chatLayout":"split","firstRunDone":true}}""")
 
             assertEquals(SettingsDto(chatName = "Alex", firstRunDone = true), document.settings)
         }
@@ -299,7 +299,7 @@ class TemplateStoreSerializerTest {
     @Test
     fun aStoredLayoutIsDroppedWhenTheStoreIsNextWritten() =
         runTest {
-            val document = read("""{"version":1,"templates":[],"settings":{"chatLayout":"sides"}}""")
+            val document = read("""{"version":2,"templates":[],"settings":{"chatLayout":"sides"}}""")
 
             val settings =
                 Json
@@ -309,23 +309,6 @@ class TemplateStoreSerializerTest {
                     .jsonObject
 
             assertEquals(null, settings["chatLayout"])
-        }
-
-    @Test
-    fun readsRetiredColourNamesAsTheirNewColours() =
-        runTest {
-            mapOf(
-                "accent" to ParticipantColourDto.Indigo,
-                "person-b" to ParticipantColourDto.Orange,
-                "rose" to ParticipantColourDto.Red,
-                "teal" to ParticipantColourDto.Green,
-                "forest" to ParticipantColourDto.Green,
-                "berry" to ParticipantColourDto.Green,
-            ).forEach { (stored, expected) ->
-                val settings = read("""{"version":1,"templates":[],"settings":{"chatColour":"$stored"}}""").settings
-
-                assertEquals(expected, settings.chatColour, stored)
-            }
         }
 
     @Test

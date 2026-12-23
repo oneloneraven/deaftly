@@ -50,6 +50,7 @@ import com.oneloneraven.deaftly.ui.share.shareChooser
 import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowScreen
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
+import com.oneloneraven.deaftly.ui.storage.StorageNoticePrompt
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.transcribe.TranscribeScreen
 import com.oneloneraven.deaftly.ui.transcribe.TranscribeViewModel
@@ -69,6 +70,7 @@ fun AppNavigation(
         null -> Box(Modifier.fillMaxSize().background(Deaftly.colors.ground))
         else -> AppNavigationHost(container, if (done) Route.Home else Route.Welcome, shortcut, onShortcutHandled)
     }
+    StorageNoticePrompt(container.storageNotices)
 }
 
 internal fun NavBackStack<NavKey>.closeModule() {
