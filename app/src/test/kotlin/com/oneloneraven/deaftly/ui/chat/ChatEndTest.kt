@@ -13,6 +13,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.storage.OpenChats
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
@@ -21,6 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -32,6 +34,7 @@ class ChatEndTest {
     private var store = FakeSavedChatStore()
     private var ended = 0
     private lateinit var viewModel: ChatViewModel
+    private lateinit var open: OpenChats
 
     @Before
     fun enableChecks() {
@@ -42,12 +45,13 @@ class ChatEndTest {
         conversation: Conversation? = orderingConversation(),
         savedChatId: String? = null,
     ) {
+        open = openChats(conversation)
         viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
                 SavedStateHandle(),
                 ChatOpening(savedChatId = savedChatId),
-                stores = ChatStores(store, openChats(conversation), testWriteScope),
+                stores = ChatStores(store, open, testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
@@ -152,6 +156,7 @@ class ChatEndTest {
 
         composeRule.onNodeWithText("This chat couldn\u2019t be saved. Try again, or Delete to end without saving.").assertIsDisplayed()
         assertEquals(0, ended)
+        assertNotNull(open.unfinished.value)
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 

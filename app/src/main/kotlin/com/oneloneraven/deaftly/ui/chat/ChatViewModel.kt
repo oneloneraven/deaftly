@@ -78,7 +78,7 @@ class ChatViewModel(
     val display = ChatDisplay(settings, viewModelScope)
     val drafts = ChatDrafts(resumed?.drafts ?: savedState.drafts(), ::persist) { conversation.value?.turn }
     val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
-    val save = ChatSave(viewModelScope) { conversation.value?.let { keeper.keep(it) } == true }
+    val save = ChatSave(stores.writeScope, session::end) { conversation.value?.let { keeper.keep(it) } == true }
     val voice =
         VoiceTyping(
             savedState,

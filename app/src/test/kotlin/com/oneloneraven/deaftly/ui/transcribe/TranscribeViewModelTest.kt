@@ -33,6 +33,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -211,11 +212,13 @@ class TranscribeViewModelTest {
             val store = FakeSavedChatStore()
             settings.updateChatProfile { it.copy(name = "Amira") }
             val speech = listOf(SpeechEvent.Utterance("I can bouque a table"), SpeechEvent.Partial("We also have"))
-            val viewModel = listening(speech, mark = bouque, store = store)
+            val open = openChats()
+            val viewModel = listening(speech, mark = bouque, store = store, open = open)
 
             viewModel.save.start()
 
             assertEquals(SaveProgress.Saved, viewModel.save.progress.value)
+            assertNull(open.unfinished.value)
 
             val chat =
                 assertNotNull(

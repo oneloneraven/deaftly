@@ -68,7 +68,7 @@ class TranscribeViewModel(
     private val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
 
     // Saved chats are mostly opened to read or reply, so this one opens on the user's turn.
-    val save = ChatSave(viewModelScope) { keeper.keep(asChat().withTurn(ParticipantId.A)) }
+    val save = ChatSave(stores.writeScope, session::end) { keeper.keep(asChat().withTurn(ParticipantId.A)) }
     private val heard = transcript.map { chat -> chat.messages.map { Heard(it.plainText, it.marks) } }
 
     val voice =

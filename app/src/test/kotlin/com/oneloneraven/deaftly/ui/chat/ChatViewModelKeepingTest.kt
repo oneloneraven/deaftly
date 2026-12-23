@@ -24,6 +24,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -65,6 +66,21 @@ class ChatViewModelKeepingTest {
 
     private fun TestScope.collect(viewModel: ChatViewModel) =
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect {} }
+
+    @Test
+    fun savingEndsTheUnfinishedCopyWithoutWaitingForTheScreen() =
+        runTest {
+            val open = openChats()
+            val viewModel = viewModel(open = open)
+            viewModel.type("Hello")
+            viewModel.send()
+            assertNotNull(open.unfinished.value)
+
+            viewModel.save.start()
+
+            assertEquals(SaveProgress.Saved, viewModel.save.progress.value)
+            assertNull(open.unfinished.value)
+        }
 
     @Test
     fun everyChangeToAKeptChatIsSaved() =
