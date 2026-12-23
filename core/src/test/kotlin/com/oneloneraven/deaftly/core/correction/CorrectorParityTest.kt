@@ -8,7 +8,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-// The Python spike's output on every EdAcc development message (tools/research-448/export_489.py).
+// Made by tools/research-448/export_489.py.
 class CorrectorParityTest {
     private class Expected(
         val edit: Edit,

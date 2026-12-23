@@ -32,7 +32,6 @@ class LicenceText(
     val body: String = content.substringAfter('\n').trim('\n')
 }
 
-/** The Licences help page: Deaftly's own licence, everything else the app ships, then each licence and notice in full. */
 fun licencesPage(
     components: List<LicensedComponent>,
     texts: Map<String, LicenceText>,
@@ -67,7 +66,7 @@ private fun ownLicenceSection(licence: String): String =
             }
         }
 
-/** Rejoins hard-wrapped lines into paragraphs, so the text fits any screen, and escapes anything Markdown would act on. */
+// Licences are hard-wrapped, which would break lines mid-sentence on a narrow screen.
 fun plainTextAsMarkdown(text: String): String {
     val paragraphs = mutableListOf<StringBuilder>()
     var startNew = true
@@ -91,7 +90,7 @@ fun plainTextAsMarkdown(text: String): String {
     return paragraphs.joinToString("\n\n") { escapeMarkdown(it.toString()) }
 }
 
-/** Licences set their headings in capitals, straight above the text. */
+// Licences set their headings in capitals, straight above the text.
 private fun endsHeading(
     paragraph: CharSequence,
     nextLine: String,

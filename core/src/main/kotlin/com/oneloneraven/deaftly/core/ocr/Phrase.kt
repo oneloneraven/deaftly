@@ -5,10 +5,7 @@ public data class PhraseWord(
     val quad: Quad,
 )
 
-/**
- * A line of recognised text. [quad] and each word's quad are in viewport units: x and y run from
- * 0 to 1 across the part of the frame the user sees.
- */
+// Quads run from 0 to 1 across the part of the frame the user sees.
 public data class Phrase(
     val id: Long,
     val text: String,

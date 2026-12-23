@@ -9,22 +9,12 @@ private const val CHROMA_SUBSAMPLING = 2
 public enum class PixelFormat(
     internal val bytesPerPixel: Int,
 ) {
-    /** Bytes R, G, B, A: `Bitmap.Config.ARGB_8888` memory, CameraX `OUTPUT_IMAGE_FORMAT_RGBA_8888`. */
     RGBA_8888(RGBA_BYTES_PER_PIXEL),
 
-    /** Y plane, then interleaved V, U at half resolution: ML Kit `IMAGE_FORMAT_NV21`. */
     NV21(LUMA_BYTES_PER_PIXEL),
 }
 
-/**
- * A camera or bitmap frame handed to a [TextRecogniser].
- *
- * [pixels] is shared, not copied; implementations must only read it, using absolute
- * indexes or a `duplicate()`, and must not keep it after `recognise` returns.
- * [width] and [height] describe the buffer as stored; [rotationDegrees] is the clockwise
- * turn needed to display it upright. All coordinates in a [RecognitionResult] are in
- * that upright image, in pixels.
- */
+// The pixels are shared, not copied, so don't write to them or keep them after recognise returns.
 public class RecognitionFrame(
     public val width: Int,
     public val height: Int,

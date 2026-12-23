@@ -37,7 +37,6 @@
         <receiver
             android:name="androidx.profileinstaller.ProfileInstallReceiver"
             android:exported="${profileInstallExported}"
-            tools:ignore="MissingClass"
             tools:replace="android:exported" />
     </application>
 

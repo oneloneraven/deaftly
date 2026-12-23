@@ -7,8 +7,7 @@ private class Word(
     val last: Int,
 )
 
-// Applies token edits to the shown text. Words an edit does not touch keep their shown form; new words are written as the
-// engine's guess wrote them, in the user's spelling, lowercase except "I", and the message keeps its capital first letter.
+// Words an edit doesn't touch keep the form the user already saw.
 internal fun rendered(
     text: String,
     tokens: List<ScoringToken>,

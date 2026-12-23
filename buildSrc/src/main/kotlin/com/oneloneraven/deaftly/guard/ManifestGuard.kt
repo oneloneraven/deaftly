@@ -10,7 +10,6 @@ private const val MAIN_ACTIVITY = ".MainActivity"
 private val PERMISSION_TAGS = setOf("uses-permission", "uses-permission-sdk-23")
 private val COMPONENT_TAGS = setOf("activity", "activity-alias", "service", "receiver", "provider")
 
-/** The permissions in the allowlist file, skipping comments and blank lines, with {namespace} filled in. */
 fun allowedPermissions(
     allowlist: String,
     namespace: String,

@@ -9,12 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.nio.ByteBuffer
 
-/**
- * [detectionSide] is the longest side, in pixels, that the frame is scaled down to before text
- * detection. 960 is the default because it is the cheapest size that keeps most lines on the
- * fixture set (about 10% word-bag CER against about 6% at 1280, at about three quarters of the latency);
- * raise it for accuracy on dense or small text, lower it for speed on the live view.
- */
+// 960 is the cheapest detection side that keeps most lines: docs/spikes/25-paddleocr-ncnn/results.md.
 data class PaddleOcrConfig(
     val detectionSide: Int = DEFAULT_DETECTION_SIDE,
     val threads: Int = DEFAULT_THREADS,
@@ -24,8 +19,6 @@ data class PaddleOcrConfig(
         require(detectionSide in MIN_DETECTION_SIDE..MAX_DETECTION_SIDE) { "Detection side out of range" }
         require(threads in 1..MAX_THREADS) { "Thread count out of range" }
     }
-
-    val label: String get() = "PP-OCRv5 mobile latin rec, det ${detectionSide}px, $threads threads, fp16=$fp16"
 
     companion object {
         const val DEFAULT_DETECTION_SIDE = 960
@@ -38,23 +31,18 @@ data class PaddleOcrConfig(
 
 class PaddleOcrNcnnRecogniser(
     context: Context,
-    val config: PaddleOcrConfig = PaddleOcrConfig(),
+    config: PaddleOcrConfig = PaddleOcrConfig(),
 ) : TextRecogniser {
     private val native = NativePaddleOcr()
     private val handle: Long
     private val lock = Any()
-    private var stageTimings: Map<String, Double> = emptyMap()
     private var closed = false
 
     init {
         handle =
             native.create(
                 context.assets,
-                "ocr/ppocrv5_mobile_det.param",
-                "ocr/ppocrv5_mobile_det.bin",
-                "ocr/ppocrv5_latin_rec.param",
-                "ocr/ppocrv5_latin_rec.bin",
-                "ocr/ppocrv5_latin_dict.txt",
+                MODELS,
                 config.detectionSide,
                 config.threads,
                 config.fp16,
@@ -62,7 +50,17 @@ class PaddleOcrNcnnRecogniser(
         check(handle != 0L) { "Could not load the PP-OCRv5 models" }
     }
 
-    fun lastStageTimingsMs(): Map<String, Double> = synchronized(lock) { stageTimings }
+    fun lastStageTimingsMs(): Map<String, Double> =
+        synchronized(lock) {
+            check(!closed) { "Recogniser is closed" }
+            val timings = native.timings(handle)
+            mapOf(
+                "prepare" to timings[PREPARE],
+                "detect" to timings[DETECT],
+                "postprocess" to timings[POSTPROCESS],
+                "recognise" to timings[RECOGNISE],
+            )
+        }
 
     override suspend fun recognise(frame: RecognitionFrame): RecognitionResult {
         require(frame.format == PixelFormat.RGBA_8888) { "Only RGBA_8888 frames are supported" }
@@ -72,17 +70,9 @@ class PaddleOcrNcnnRecogniser(
     private fun recogniseBlocking(frame: RecognitionFrame): RecognitionResult {
         check(!closed) { "Recogniser is closed" }
         val pixels = directCopy(frame)
-        val count =
-            native.recognise(handle, pixels, frame.width, frame.height, frame.rowStrideBytes, frame.rotationDegrees)
+        val shape = intArrayOf(frame.width, frame.height, frame.rowStrideBytes, frame.rotationDegrees)
+        val count = native.recognise(handle, pixels, shape)
         check(count >= 0) { "Recognition failed" }
-        val timings = native.timings(handle)
-        stageTimings =
-            mapOf(
-                "prepare" to timings[PREPARE],
-                "detect" to timings[DETECT],
-                "postprocess" to timings[POSTPROCESS],
-                "recognise" to timings[RECOGNISE],
-            )
         return NativeResultDecoder.decode(native.geometry(handle), native.texts(handle), count)
     }
 
@@ -105,6 +95,7 @@ class PaddleOcrNcnnRecogniser(
     }
 
     private companion object {
+        const val MODELS = "ocr"
         const val PREPARE = 0
         const val DETECT = 1
         const val POSTPROCESS = 2

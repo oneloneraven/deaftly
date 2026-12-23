@@ -2,7 +2,7 @@ package com.oneloneraven.deaftly.licences
 
 const val LICENCE_LIST_PATH = "licences/components.txt"
 
-/** Something the app ships that someone else made. [modules] are Gradle's group:name for it, and empty for native code, models and data. */
+// Modules is empty for native code, models and data, which Gradle doesn't know about.
 data class LicensedComponent(
     val name: String,
     val licence: String,
@@ -14,7 +14,6 @@ data class LicensedComponent(
 private const val NAME_PREFIX = "# "
 private val KEYS = setOf("licence", "source", "notice", "module")
 
-/** Reads the licence list: a "# Name" line starts each component, then "key: value" lines. Lines starting "//" are comments. */
 fun parseLicenceList(text: String): List<LicensedComponent> {
     val blocks = mutableListOf<Pair<String, MutableList<Pair<String, String>>>>()
     text.lineSequence().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("//") }.forEach { line ->
