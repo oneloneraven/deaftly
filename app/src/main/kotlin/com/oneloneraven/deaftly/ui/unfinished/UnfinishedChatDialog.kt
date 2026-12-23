@@ -27,13 +27,12 @@ import com.oneloneraven.deaftly.storage.StoredChat
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-
-private val TargetSize = 48.dp
 
 private val ChatScreenKind.label: Int
     @StringRes get() =
@@ -123,7 +122,7 @@ private fun QuietButton(
     destructive: Boolean = false,
 ) {
     val c = Deaftly.colors
-    TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = TargetSize)) {
+    TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = TouchTarget)) {
         Text(text, color = if (destructive) c.error else c.ink, fontWeight = FontWeight.Bold)
     }
 }

@@ -46,13 +46,13 @@ import com.oneloneraven.deaftly.navigation.HighlightRange
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.AtkinsonHyperlegibleNext
 import com.oneloneraven.deaftly.ui.theme.ShowColours
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 import kotlinx.coroutines.launch
 
 private const val LARGEST_SCALE = 1.5f
 private const val LINE_HEIGHT_RATIO = 1.16f
 private const val FADE_SOLID_FROM = 0.5f
 private val FadeHeight = 96.dp
-private val MoreTarget = 48.dp
 
 @Composable
 private fun showStyle(
@@ -120,7 +120,7 @@ private fun MoreBelow(
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
-    val page = with(LocalDensity.current) { (viewportHeight - FadeHeight).coerceAtLeast(MoreTarget).toPx() }
+    val page = with(LocalDensity.current) { (viewportHeight - FadeHeight).coerceAtLeast(TouchTarget).toPx() }
     Box(
         modifier =
             modifier
@@ -132,7 +132,7 @@ private fun MoreBelow(
         Row(
             modifier =
                 Modifier
-                    .heightIn(min = MoreTarget)
+                    .heightIn(min = TouchTarget)
                     .background(colours.background)
                     .clickable(role = Role.Button) { scope.launch { scroll.animateScrollBy(page) } }
                     .padding(horizontal = 16.dp),

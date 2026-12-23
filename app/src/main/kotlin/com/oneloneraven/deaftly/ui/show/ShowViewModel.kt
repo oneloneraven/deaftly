@@ -5,14 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.oneloneraven.deaftly.core.settings.SettingsRepository
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
-import kotlinx.coroutines.flow.SharingStarted
+import com.oneloneraven.deaftly.ui.WhileShown
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 
 sealed interface ShowUiState {
     data object Loading : ShowUiState
@@ -28,7 +26,7 @@ class ShowViewModel(
 ) : ViewModel() {
     val state: StateFlow<ShowUiState> =
         combine(settings.showScheme, settings.showTextSize) { scheme, size -> ShowUiState.Ready(scheme, size) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ShowUiState.Loading)
+            .stateIn(viewModelScope, WhileShown, ShowUiState.Loading)
 
     fun cycle(current: ShowScheme) {
         viewModelScope.launch { settings.setShowScheme(current.next()) }

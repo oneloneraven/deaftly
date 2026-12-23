@@ -23,11 +23,11 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.rememberExternalLinks
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 internal const val PATREON_URL = "https://www.patreon.com/oneloneraven"
 private const val PATREON_DISPLAY = "patreon.com/oneloneraven"
 
-private val LinkMinHeight = 48.dp
 private val HeartSize = 22.dp
 
 @Composable
@@ -53,7 +53,7 @@ internal fun PatreonFooter() {
             color = Deaftly.colors.inkMuted,
             textAlign = TextAlign.Center,
         )
-        TextButton(onClick = { links.openUri(PATREON_URL) }, modifier = Modifier.heightIn(min = LinkMinHeight)) {
+        TextButton(onClick = { links.openUri(PATREON_URL) }, modifier = Modifier.heightIn(min = TouchTarget)) {
             Text(
                 text = PATREON_DISPLAY,
                 style = MaterialTheme.typography.labelLarge,

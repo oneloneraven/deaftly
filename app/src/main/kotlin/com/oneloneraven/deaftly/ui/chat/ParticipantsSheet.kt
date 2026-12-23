@@ -26,9 +26,9 @@ import com.oneloneraven.deaftly.ui.components.ActionLink
 import com.oneloneraven.deaftly.ui.components.DeaftlyBottomSheet
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.components.SecondaryButton
+import com.oneloneraven.deaftly.ui.conversation.ChatNameField
 import com.oneloneraven.deaftly.ui.conversation.ChatNameLabel
 import com.oneloneraven.deaftly.ui.conversation.ColourChoices
-import com.oneloneraven.deaftly.ui.conversation.NameField
 import com.oneloneraven.deaftly.ui.conversation.labelled
 import com.oneloneraven.deaftly.ui.conversation.limitChatName
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
@@ -116,7 +116,7 @@ private fun ParticipantSection(
             if (firstNameInChats != null) {
                 FirstNameInUse(firstNameInChats, onUseDifferentName)
             } else {
-                NameField(
+                ChatNameField(
                     value = text,
                     placeholder = fallback,
                     hint = nameHint,

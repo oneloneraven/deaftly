@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.ui.components.BottomDock
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
@@ -71,28 +72,26 @@ fun TypeShowContent(
                     )
                 },
             )
-            MessageField(field, focus, Modifier.weight(1f).padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8))
-            PrimaryButton(
-                text = stringResource(R.string.fill_show),
-                onClick = { onShow(message.trim()) },
-                enabled = message.isNotBlank(),
-                icon = DeaftlyIcons.Expand,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = Deaftly.spacing.space20,
-                            top = Deaftly.spacing.space14,
-                            end = Deaftly.spacing.space20,
-                            bottom = Deaftly.spacing.space24,
-                        ),
+            TypedMessageField(
+                field,
+                focus,
+                Modifier.weight(1f).padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
             )
+            BottomDock {
+                PrimaryButton(
+                    text = stringResource(R.string.fill_show),
+                    onClick = { onShow(message.trim()) },
+                    enabled = message.isNotBlank(),
+                    icon = DeaftlyIcons.Expand,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun MessageField(
+private fun TypedMessageField(
     field: TextFieldState,
     focus: FocusRequester,
     modifier: Modifier = Modifier,

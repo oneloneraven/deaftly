@@ -16,6 +16,7 @@ import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChat
+import com.oneloneraven.deaftly.ui.WhileShown
 import com.oneloneraven.deaftly.ui.conversation.ChatInsertions
 import com.oneloneraven.deaftly.ui.conversation.ChatKeeper
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
@@ -27,7 +28,6 @@ import com.oneloneraven.deaftly.ui.conversation.startingProfile
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -37,7 +37,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val DRAFT_A_KEY = "draft_a"
 private const val DRAFT_B_KEY = "draft_b"
 private const val LISTENING_STARTED_KEY = "listening_started"
@@ -121,7 +120,7 @@ class ChatViewModel(
                 val firstName = names.chatName?.takeIf { it == conversation.participantA.name }
                 ChatUiState.Ready(conversation, textSize, swapped, drafts, firstName, live.kept, live.voice, live.keepScreenOn)
             }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ChatUiState.Loading)
+        }.stateIn(viewModelScope, WhileShown, ChatUiState.Loading)
 
     init {
         addCloseable(voice)

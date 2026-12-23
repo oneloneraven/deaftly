@@ -29,13 +29,13 @@ import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.CameraColours
+import com.oneloneraven.deaftly.ui.theme.DISABLED_ALPHA
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
-private val ChromeButtonSize = 48.dp
 private val ChromeIconSize = 22.dp
 private val PillMinHeight = 40.dp
 private val PillDot = 8.dp
-private const val DISABLED_ALPHA = 0.5f
 
 data class ToggleControl(
     val on: Boolean,
@@ -112,7 +112,7 @@ private fun ChromeButton(
     Box(
         modifier =
             Modifier
-                .size(ChromeButtonSize)
+                .size(TouchTarget)
                 .clip(CircleShape)
                 .background(CameraColours.scrim)
                 .clickable(role = Role.Button, onClick = onClick)
@@ -135,7 +135,7 @@ private fun ChromeToggle(
     Box(
         modifier =
             Modifier
-                .size(ChromeButtonSize)
+                .size(TouchTarget)
                 .clip(CircleShape)
                 .background(container)
                 .toggleable(value = control.on, enabled = control.enabled, role = Role.Switch, onValueChange = { control.onToggle() })

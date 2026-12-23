@@ -16,10 +16,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
+import com.oneloneraven.deaftly.ui.components.fieldColours
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
@@ -79,6 +81,6 @@ private fun OptionField(
         textStyle = MaterialTheme.typography.bodyMedium,
         shape = Deaftly.shapes.control,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-        colors = editorFieldColors(),
+        colors = fieldColours(container = Color.Transparent),
     )
 }

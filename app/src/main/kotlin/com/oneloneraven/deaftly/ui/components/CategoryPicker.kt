@@ -115,6 +115,6 @@ private fun NewCategoryField(
         shape = Deaftly.shapes.control,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = onDone?.let { done -> KeyboardActions(onDone = { done() }) } ?: KeyboardActions.Default,
-        colors = dropDownFieldColors(container = Color.Transparent),
+        colors = fieldColours(container = Color.Transparent),
     )
 }

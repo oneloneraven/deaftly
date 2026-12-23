@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.ui.components.BottomDock
 import com.oneloneraven.deaftly.ui.components.CategoryField
 import com.oneloneraven.deaftly.ui.components.ConfirmDialog
 import com.oneloneraven.deaftly.ui.components.ConfirmSpec
@@ -119,20 +120,14 @@ fun EditorContent(
                 EditorFields(state, actions)
                 EditorLinks(state, actions, onAsk = { dialog = it })
             }
-            PrimaryButton(
-                text = stringResource(R.string.editor_save),
-                onClick = actions.onSave,
-                enabled = state.dirty,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = Deaftly.spacing.space20,
-                            top = Deaftly.spacing.space14,
-                            end = Deaftly.spacing.space20,
-                            bottom = Deaftly.spacing.space24,
-                        ),
-            )
+            BottomDock {
+                PrimaryButton(
+                    text = stringResource(R.string.editor_save),
+                    onClick = actions.onSave,
+                    enabled = state.dirty,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
     if (state.draft.selected != null) PlaceholderSheet(state.draft, state.names, actions.onEdit)
@@ -146,7 +141,7 @@ private fun EditorFields(
 ) {
     val draft = state.draft
     val errors = if (state.showErrors) draft.errors else emptySet()
-    LabelledTextField(
+    EditorTextField(
         label = stringResource(R.string.editor_name),
         value = draft.name,
         onValueChange = { value -> actions.onEdit { it.copy(name = value) } },
@@ -161,7 +156,7 @@ private fun EditorFields(
         )
         if (EditorError.CategoryBlank in errors) FieldError(stringResource(R.string.editor_error_category))
     }
-    MessageField(
+    TemplateMessageField(
         draft = draft,
         onChange = actions.onBodyChange,
         onAddPlaceholder = { actions.onEdit(EditorDraft::startPlaceholder) },

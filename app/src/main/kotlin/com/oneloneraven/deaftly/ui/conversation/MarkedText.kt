@@ -41,6 +41,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.chat.casedAt
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 private val WaveLength = 6.dp
 private val WaveHeight = 1.5.dp
@@ -50,7 +51,6 @@ private val DashOn = 4.dp
 private val DashOff = 3.dp
 private val UnderlineGap = 3.dp
 private val MenuBorder = 1.dp
-private val MinTarget = 48.dp
 
 internal data class MarkChoice(
     val replace: (start: Int, word: String) -> Unit,
@@ -91,7 +91,7 @@ internal fun MarkedText(
                     .pointerInput(marks) {
                         awaitEachGesture {
                             val down = awaitFirstDown()
-                            val mark = layout?.let { markAt(it, marks, down.position, MinTarget.toPx()) } ?: return@awaitEachGesture
+                            val mark = layout?.let { markAt(it, marks, down.position, TouchTarget.toPx()) } ?: return@awaitEachGesture
                             down.consume()
                             waitForUpOrCancellation()?.let { up ->
                                 up.consume()
@@ -182,7 +182,7 @@ private class LastShown {
     }
 }
 
-// Short words like "a" are too small to tap, so each mark answers taps in at least a MinTarget square around it.
+// Short words like "a" are too small to tap, so each mark answers taps in at least a TouchTarget square around it.
 private fun markAt(
     layout: TextLayoutResult,
     marks: List<WordMark>,

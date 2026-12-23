@@ -1,7 +1,5 @@
 package com.oneloneraven.deaftly.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -17,7 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -27,9 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
-
-private val BarTarget = 48.dp
-private const val DOCK_GRADIENT_SOLID_FROM = 0.3f
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 @Composable
 fun DeaftlyTopBar(
@@ -65,12 +60,12 @@ fun DeaftlyTopBar(
         }
         if (trailing != null) {
             Row(
-                modifier = Modifier.heightIn(min = BarTarget),
+                modifier = Modifier.heightIn(min = TouchTarget),
                 verticalAlignment = Alignment.CenterVertically,
                 content = trailing,
             )
         } else {
-            Box(Modifier.size(BarTarget))
+            Box(Modifier.size(TouchTarget))
         }
     }
 }
@@ -80,24 +75,16 @@ fun BottomDock(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val ground = Deaftly.colors.ground
     Column(
         modifier =
             modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        0f to ground.copy(alpha = 0f),
-                        DOCK_GRADIENT_SOLID_FROM to ground,
-                        1f to ground,
-                    ),
-                ).padding(
+                .padding(
                     start = Deaftly.spacing.space20,
                     top = Deaftly.spacing.space14,
                     end = Deaftly.spacing.space20,
                     bottom = Deaftly.spacing.space24,
                 ),
-        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
         content = content,
     )
 }

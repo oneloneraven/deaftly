@@ -9,14 +9,13 @@ import com.oneloneraven.deaftly.core.template.TemplateFill
 import com.oneloneraven.deaftly.core.template.TemplateRenderer
 import com.oneloneraven.deaftly.core.template.TemplateRepository
 import com.oneloneraven.deaftly.core.template.TemplateSearch
-import kotlinx.coroutines.flow.SharingStarted
+import com.oneloneraven.deaftly.ui.WhileShown
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-private const val STOP_TIMEOUT_MILLIS = 5_000L
 private const val QUERY_KEY = "query"
 private const val CATEGORY_KEY = "category"
 
@@ -47,7 +46,7 @@ class HomeViewModel(
 
     val state: StateFlow<HomeUiState> =
         combine(repository.templates, repository.pinnedOrder, query, selectedCategory, ::buildState)
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
+            .stateIn(viewModelScope, WhileShown, HomeUiState())
 
     fun onQueryChange(value: String) {
         savedState[QUERY_KEY] = value

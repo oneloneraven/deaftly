@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
-private val MinTarget = 48.dp
 private val IconSize = 20.dp
 
 @Composable
@@ -33,7 +33,7 @@ fun ContinueSideBySide(
     Row(
         modifier =
             modifier
-                .heightIn(min = MinTarget)
+                .heightIn(min = TouchTarget)
                 .clip(Deaftly.shapes.controlSmall)
                 .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = Deaftly.spacing.space12),

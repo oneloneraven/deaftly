@@ -15,7 +15,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -101,7 +100,7 @@ fun FieldFrame(
 }
 
 @Composable
-fun LabelledTextField(
+fun EditorTextField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -203,19 +202,3 @@ fun LinkButton(
         )
     }
 }
-
-@Composable
-fun editorFieldColors() =
-    Deaftly.colors.let { c ->
-        OutlinedTextFieldDefaults.colors(
-            focusedTextColor = c.ink,
-            unfocusedTextColor = c.ink,
-            focusedContainerColor = Color.Transparent,
-            unfocusedContainerColor = Color.Transparent,
-            focusedBorderColor = c.accent,
-            unfocusedBorderColor = c.outline,
-            focusedLabelColor = c.accentStrong,
-            unfocusedLabelColor = c.inkMuted,
-            cursorColor = c.accent,
-        )
-    }

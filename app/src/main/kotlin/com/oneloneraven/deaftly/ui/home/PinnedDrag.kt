@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -59,7 +60,7 @@ internal fun LazyItemScope.PinnedCard(
 private fun DragHandle(modifier: Modifier) {
     // Runs the touch target into the card's end padding, so the dots sit near the edge without a smaller target.
     Box(
-        modifier = Modifier.offset(x = Deaftly.spacing.space16).then(modifier).size(DragHandleTarget),
+        modifier = Modifier.offset(x = Deaftly.spacing.space16).then(modifier).size(TouchTarget),
         contentAlignment = Alignment.Center,
     ) {
         Icon(DeaftlyIcons.DragHandle, contentDescription = null, tint = Deaftly.colors.inkMuted)
@@ -97,5 +98,4 @@ internal fun rememberPinnedDrag(
     return remember(order, reorder) { PinnedDrag(order, reorder) }
 }
 
-private val DragHandleTarget = 48.dp
 private val DragElevation = 8.dp
