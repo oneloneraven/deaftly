@@ -91,7 +91,7 @@ fun WelcomeScreen(
     }
     val skipReady by remember { derivedStateOf { clock.value >= SkipBeat.endMillis } }
     val buttonReady by remember { derivedStateOf { clock.value >= ButtonBeat.endMillis } }
-    Splash(clock.value, WelcomeCopy, SplashActions(onGetStarted, onSkip, skipReady, buttonReady))
+    Splash({ clock.value }, WelcomeCopy, SplashActions(onGetStarted, onSkip, skipReady, buttonReady))
 }
 
 @Composable
@@ -105,12 +105,12 @@ fun AllSetScreen(onStart: () -> Unit) {
             onStart()
         }
     }
-    Splash(clock.value, AllSetCopy, SplashActions({ leaving = true }, onSkip = null, skipReady = false, buttonReady = !leaving))
+    Splash({ clock.value }, AllSetCopy, SplashActions({ leaving = true }, onSkip = null, skipReady = false, buttonReady = !leaving))
 }
 
 @Composable
 private fun Splash(
-    time: Float,
+    clock: () -> Float,
     copy: SplashCopy,
     actions: SplashActions,
 ) {
@@ -118,7 +118,7 @@ private fun Splash(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         OnPurple {
             BoxWithConstraints(modifier = Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-                val motion = WelcomeMotion(clock = { time }, travel = constraints.maxWidth.toFloat())
+                val motion = WelcomeMotion(clock = clock, travel = constraints.maxWidth.toFloat())
                 if (maxWidth > maxHeight) LandscapeSplash(motion, copy, actions) else PortraitSplash(motion, copy, actions)
             }
         }

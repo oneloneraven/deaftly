@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.core.template.TemplateRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 
@@ -17,15 +18,18 @@ class DataStoreTemplateRepository(
         require(builtIns().all { it.builtIn }) { "Built-in templates must be marked built-in" }
     }
 
-    private val documents = store.readable { StoreDocument.seeded(builtIns()) }
+    private val templateChanges =
+        store
+            .readable { StoreDocument.seeded(builtIns()) }
+            .distinctUntilChangedBy { Triple(it.templates, it.pinnedOrder, it.builtInsReceived) }
 
-    override val templates: Flow<List<Template>> = documents.map { document -> document.templates.map(TemplateDto::toDomain) }
+    override val templates: Flow<List<Template>> = templateChanges.map { document -> document.templates.map(TemplateDto::toDomain) }
 
-    override val pinnedOrder: Flow<List<String>> = documents.map(StoreDocument::effectivePinnedOrder)
+    override val pinnedOrder: Flow<List<String>> = templateChanges.map(StoreDocument::effectivePinnedOrder)
 
-    override val hiddenBuiltInCount: Flow<Int> = documents.map { document -> document.hiddenBuiltIns(builtIns()).size }
+    override val hiddenBuiltInCount: Flow<Int> = templateChanges.map { document -> document.hiddenBuiltIns(builtIns()).size }
 
-    override val editedBuiltInCount: Flow<Int> = documents.map { document -> document.editedBuiltIns(builtIns()).size }
+    override val editedBuiltInCount: Flow<Int> = templateChanges.map { document -> document.editedBuiltIns(builtIns()).size }
 
     override suspend fun add(template: Template): Boolean =
         store.editTemplates(notices, StorageNotice.TemplateNotSaved) { current ->
