@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly

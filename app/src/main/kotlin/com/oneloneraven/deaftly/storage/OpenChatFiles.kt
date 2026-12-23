@@ -1,11 +1,6 @@
 package com.oneloneraven.deaftly.storage
 
 import android.util.AtomicFile
-import com.oneloneraven.deaftly.core.chat.ParticipantId
-import com.oneloneraven.deaftly.ui.chat.ConversationDto
-import com.oneloneraven.deaftly.ui.chat.DraftDto
-import com.oneloneraven.deaftly.ui.chat.toDomain
-import com.oneloneraven.deaftly.ui.chat.toDto
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -13,17 +8,16 @@ import java.io.FileNotFoundException
 import java.io.IOException
 
 private const val SUFFIX = ".chat"
-private const val FORMAT_VERSION = 1
 private val json = Json { ignoreUnknownKeys = true }
 
 @Serializable
 private data class StoredChatDto(
     val version: Int,
-    val screen: ChatScreenKind,
+    val screen: ChatScreenDto,
     val startedAt: Long,
     val changedAt: Long,
     val conversation: ConversationDto,
-    val drafts: Map<ParticipantId, DraftDto>,
+    val drafts: Map<ChatSideDto, ChatDraftDto>,
 )
 
 internal fun encode(chat: StoredChat): ByteArray =
@@ -31,12 +25,13 @@ internal fun encode(chat: StoredChat): ByteArray =
         .encodeToString(
             StoredChatDto.serializer(),
             StoredChatDto(
-                FORMAT_VERSION,
-                chat.screen,
+                CHAT_FORMAT_VERSION,
+                chat.screen.toDto(),
                 chat.startedAt,
                 chat.changedAt,
                 chat.content.conversation.toDto(),
-                chat.content.drafts.mapValues { (_, draft) -> draft.toDto() },
+                chat.content.drafts.entries
+                    .associate { (owner, draft) -> owner.toSideDto() to draft.toDto() },
             ),
         ).toByteArray()
 
@@ -46,8 +41,9 @@ internal fun decodeStoredChat(
 ): StoredChat? =
     runCatching {
         val dto = json.decodeFromString(StoredChatDto.serializer(), bytes.decodeToString())
-        val drafts = dto.drafts.mapNotNull { (owner, draft) -> runCatching { owner to draft.toDomain() }.getOrNull() }.toMap()
-        StoredChat(id, dto.screen, dto.startedAt, dto.changedAt, OpenChat(dto.conversation.toDomain(), drafts), recovered = true)
+        requireKnownChatVersion(dto.version)
+        val drafts = dto.drafts.mapNotNull { (owner, draft) -> runCatching { owner.domain to draft.toDomain() }.getOrNull() }.toMap()
+        StoredChat(id, dto.screen.domain, dto.startedAt, dto.changedAt, OpenChat(dto.conversation.toDomain(), drafts), recovered = true)
     }.getOrNull()
 
 data class LoadedChat(
