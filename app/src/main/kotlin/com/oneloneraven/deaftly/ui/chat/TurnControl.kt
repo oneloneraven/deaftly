@@ -5,7 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -52,8 +51,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -67,6 +64,7 @@ import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.ui.components.focusRing
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
 import com.oneloneraven.deaftly.ui.theme.colours
@@ -173,15 +171,11 @@ private fun ThumbSwitch(
         modifier =
             Modifier
                 .size(TrackWidth, SwitchTarget)
-                .semantics(mergeDescendants = true) {
+                .focusRing(CircleShape)
+                .semantics {
                     contentDescription = label
                     stateDescription = turnText
-                    role = Role.Switch
                     liveRegion = LiveRegionMode.Polite
-                    onClick(label = switchLabel) {
-                        choose(active.opposite())
-                        true
-                    }
                 }.pointerInput(travelPx, activeOnRight) {
                     detectHorizontalDragGestures(
                         onHorizontalDrag = { change, delta ->
@@ -195,7 +189,12 @@ private fun ThumbSwitch(
                         },
                         onDragCancel = { scope.launch { position.animateTo(if (activeOnRight) 1f else 0f, tween(SLIDE_MILLIS)) } },
                     )
-                }.pointerInput(active) { detectTapGestures { choose(active.opposite()) } },
+                }.clickable(
+                    interactionSource = null,
+                    indication = null,
+                    onClickLabel = switchLabel,
+                    role = Role.Switch,
+                ) { choose(active.opposite()) },
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.size(TrackWidth, TrackHeight).recessedTrack(Deaftly.colors.surfaceSunken, LocalDarkTheme.current)) {
