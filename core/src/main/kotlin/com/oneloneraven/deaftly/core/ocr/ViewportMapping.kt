@@ -1,9 +1,5 @@
 package com.oneloneraven.deaftly.core.ocr
 
-/**
- * Maps points in the upright frame to viewport units, where the part of the frame that is visible
- * on screen (the preview's crop) spans 0 to 1 in both directions.
- */
 public class ViewportMapping(
     private val visible: BoundingBox,
 ) {

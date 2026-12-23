@@ -21,11 +21,7 @@ import java.io.File
 import java.nio.ByteBuffer
 import kotlin.test.assertTrue
 
-/**
- * Measures the live screen's per-frame analysis cost: a camera-shaped frame (960 by 720, rotated a quarter turn, as CameraX
- * delivers it for a portrait phone) goes through recognition, viewport mapping and tracking. The figures are for this device
- * only; requirement N2 (under 500 ms on the reference phone) needs a real mid-range phone (#54).
- */
+// 960 by 720 and a quarter turn is what CameraX delivers for a portrait phone.
 @RunWith(AndroidJUnit4::class)
 class LiveRecognitionLatencyTest {
     private fun cameraFrame(source: Bitmap): RecognitionFrame {

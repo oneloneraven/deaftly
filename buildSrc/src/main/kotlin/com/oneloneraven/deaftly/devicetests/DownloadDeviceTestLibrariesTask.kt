@@ -34,7 +34,6 @@ abstract class DownloadDeviceTestLibrariesTask : DefaultTask() {
     }
 }
 
-/** Registers a task that downloads the libraries [variant]'s device tests need, and the ones Android's test runner needs. */
 fun Project.registerDeviceTestLibraries(variant: String): TaskProvider<DownloadDeviceTestLibrariesTask> {
     val names = setOf("${variant}CompileClasspath", "${variant}RuntimeClasspath")
     val needed = configurations.matching { it.isCanBeResolved && (it.name in names || it.name.startsWith(TEST_PLATFORM_PREFIX)) }

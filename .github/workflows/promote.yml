@@ -1,8 +1,7 @@
 name: Promote
 run-name: Promote ${{ inputs.tag }}
 
-# Releases go to beta testers first; this sends one to everyone. It runs on the tag it promotes, because
-# the release environment only admits v* tags; Engage starts it the same way (docs/versioning.md).
+# Runs on the tag it promotes, because the release environment only admits v* tags (docs/versioning.md).
 on:
   workflow_dispatch:
     inputs:

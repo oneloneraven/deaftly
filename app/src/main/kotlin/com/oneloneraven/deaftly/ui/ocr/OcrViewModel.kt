@@ -71,7 +71,7 @@ class OcrViewModel(
         }
     }
 
-    /** Called on the camera's analysis thread, one frame at a time; blocks until the frame is done. */
+    // Blocks the camera's analysis thread on purpose, so frames are read one at a time.
     fun analyse(
         frame: RecognitionFrame,
         crop: BoundingBox?,

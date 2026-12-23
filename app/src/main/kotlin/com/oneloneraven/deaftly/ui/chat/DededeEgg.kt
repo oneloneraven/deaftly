@@ -40,12 +40,6 @@ private const val EXCEEDED_MILLIS = 2200L
 private const val BUZZ_MILLIS = 800L
 private const val BUZZ_GAP_MILLIS = 25L
 
-/**
- * An easter egg. An early build of voice typing once transcribed an endless "Dedededede…"
- * that filled the screen and pushed the controls out of reach, and it became a team in-joke.
- * Sending `^^dedede^^` in Side by side replays it as a show: nothing is recorded or saved,
- * the text stops growing once it fills the screen, and a tap or Back clears it.
- */
 class DededeCheat {
     private val running = MutableStateFlow(false)
     val active: StateFlow<Boolean> = running

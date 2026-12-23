@@ -71,7 +71,6 @@ class ButtonsScreenshotTest : ComponentScreenshotTest() {
     override val content: @Composable () -> Unit = {
         PrimaryButton("Show", onClick = {}, modifier = Modifier.fillMaxWidth(), icon = DeaftlyIcons.Send)
         SecondaryButton("Start chat", onClick = {}, modifier = Modifier.fillMaxWidth(), icon = DeaftlyIcons.Chat)
-        InkButton("Type & show", onClick = {}, modifier = Modifier.fillMaxWidth(), icon = DeaftlyIcons.Type)
         PrimaryButton("Disabled", onClick = {}, modifier = Modifier.fillMaxWidth(), enabled = false)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DeaftlyIconButton(DeaftlyIcons.Back, "Back", onClick = {})
@@ -178,7 +177,7 @@ class BarsScreenshotTest : ComponentScreenshotTest() {
             onNavigate = {},
             navigationIcon = DeaftlyIcons.Close,
             navigationLabel = "Cancel",
-            trailing = { InkButton("Save", onClick = {}) },
+            trailing = { PrimaryButton("Save", onClick = {}) },
         )
         BottomDock {
             SecondaryButton("Home", onClick = {}, modifier = Modifier.fillMaxWidth(), icon = DeaftlyIcons.Home)

@@ -1,3 +1,4 @@
+import com.oneloneraven.deaftly.guard.VerifyCommentsTask
 import io.gitlab.arturbosch.detekt.getSupportedKotlinVersion
 
 plugins {
@@ -45,6 +46,21 @@ configurations.matching { it.name == "detekt" }.configureEach {
     }
 }
 
+val verifyComments =
+    tasks.register<VerifyCommentsTask>("verifyComments") {
+        group = "verification"
+        description = "Fails on a comment longer than one line."
+        root.set(layout.projectDirectory)
+        sources.from(
+            fileTree(".") {
+                include("*/src/**/*.kt", "*/src/**/*.cpp", "*/src/**/*.h", "*/src/**/*.xml", "app/src/main/cpp/CMakeLists.txt")
+                include("*.kts", "*/*.kts", "*/*.pro", "gradle.properties", "config/**", ".github/**")
+                exclude("**/build/**", ".github/**/*.md", "**/src/test/resources/**")
+            },
+        )
+        report.set(layout.buildDirectory.file("reports/comments/long.txt"))
+    }
+
 tasks.named("check") {
-    dependsOn("spotlessCheck", "detekt")
+    dependsOn("spotlessCheck", "detekt", verifyComments)
 }

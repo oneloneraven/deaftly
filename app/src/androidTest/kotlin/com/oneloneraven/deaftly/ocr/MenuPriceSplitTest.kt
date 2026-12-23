@@ -22,7 +22,6 @@ import java.nio.ByteBuffer
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Checks the line-splitting thresholds against what the real recogniser reads, not hand-made geometry. */
 @RunWith(AndroidJUnit4::class)
 class MenuPriceSplitTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
