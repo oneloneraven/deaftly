@@ -1,10 +1,6 @@
 package com.oneloneraven.deaftly.core.ocr
 
-/**
- * Tells real text from the shapes and marks a detector outlines by mistake: a line is dropped when it
- * is blank, when fewer than [MIN_TEXT_RATIO] of its non-space characters are letters or digits, or
- * when the engine's confidence in it is below the minimum. A line without a confidence is kept.
- */
+// The detector also outlines shapes and marks that aren't text.
 public object TextLineFilter {
     public const val DEFAULT_MIN_CONFIDENCE: Float = 0.5f
     public const val MIN_TEXT_RATIO: Float = 0.5f

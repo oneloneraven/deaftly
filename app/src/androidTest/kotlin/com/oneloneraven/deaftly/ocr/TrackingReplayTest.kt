@@ -32,15 +32,7 @@ import kotlin.math.min
 import kotlin.random.Random
 import kotlin.test.assertTrue
 
-/**
- * Replays a hand-held camera over printed text through the live path (real engine, segmenter, filter and tracker) and
- * measures how the outlines behave: how many are shown against how many lines are detected, how many outlines overlap,
- * how many sit over nothing, how often a line gets a new identity, and how far outlines lag the text. Each tracker variant
- * sees the same detections, so the differences come from tracking alone. Diagnostic for #222.
- *
- * The recorded scene is 54 frames from a 10.8 s hand-held phone video of a cereal box nutrition table, taken at 5 fps and
- * cropped to the camera's 3:4 at 720 by 960.
- */
+// Every tracker variant sees the same detections, so any difference comes from tracking alone.
 @RunWith(AndroidJUnit4::class)
 class TrackingReplayTest {
     private class Scene(

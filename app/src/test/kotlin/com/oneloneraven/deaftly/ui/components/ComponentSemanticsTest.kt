@@ -61,10 +61,9 @@ class ComponentSemanticsTest {
         show {
             PrimaryButton("Show", onClick = { clicks++ })
             SecondaryButton("Start chat", onClick = { clicks++ })
-            InkButton("Type & show", onClick = { clicks++ })
         }
 
-        listOf("Show", "Start chat", "Type & show").forEach { label ->
+        listOf("Show", "Start chat").forEach { label ->
             composeRule
                 .onNodeWithText(label)
                 .assert(hasRole(Role.Button))
@@ -73,7 +72,7 @@ class ComponentSemanticsTest {
                 .assertTouchTarget()
                 .performClick()
         }
-        assertEquals(3, clicks)
+        assertEquals(2, clicks)
     }
 
     @Test

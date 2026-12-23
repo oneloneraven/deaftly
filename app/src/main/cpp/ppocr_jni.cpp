@@ -21,14 +21,14 @@ ppocr::Engine* engine(jlong handle) { return reinterpret_cast<ppocr::Engine*>(ha
 extern "C" {
 
 JNIEXPORT jlong JNICALL Java_com_oneloneraven_deaftly_ocr_paddle_NativePaddleOcr_create(
-    JNIEnv* env, jobject, jobject assetManager, jstring detParam, jstring detBin, jstring recParam, jstring recBin,
-    jstring dict, jint detSide, jint threads, jboolean fp16) {
+    JNIEnv* env, jobject, jobject assetManager, jstring modelDirectory, jint detSide, jint threads, jboolean fp16) {
+    const std::string models = toUtf8(env, modelDirectory) + "/";
     ppocr::Config config;
-    config.detParam = toUtf8(env, detParam);
-    config.detBin = toUtf8(env, detBin);
-    config.recParam = toUtf8(env, recParam);
-    config.recBin = toUtf8(env, recBin);
-    config.dictPath = toUtf8(env, dict);
+    config.detParam = models + "ppocrv5_mobile_det.param";
+    config.detBin = models + "ppocrv5_mobile_det.bin";
+    config.recParam = models + "ppocrv5_latin_rec.param";
+    config.recBin = models + "ppocrv5_latin_rec.bin";
+    config.dictPath = models + "ppocrv5_latin_dict.txt";
     config.detSide = detSide;
     config.threads = threads;
     config.fp16 = fp16;
@@ -42,8 +42,11 @@ JNIEXPORT void JNICALL Java_com_oneloneraven_deaftly_ocr_paddle_NativePaddleOcr_
 }
 
 JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_ocr_paddle_NativePaddleOcr_recognise(
-    JNIEnv* env, jobject, jlong handle, jobject pixels, jint width, jint height, jint strideBytes, jint rotation) {
-    if (handle == 0 || pixels == nullptr) return kInvalid;
+    JNIEnv* env, jobject, jlong handle, jobject pixels, jintArray shape) {
+    if (handle == 0 || pixels == nullptr || shape == nullptr || env->GetArrayLength(shape) != 4) return kInvalid;
+    jint values[4];
+    env->GetIntArrayRegion(shape, 0, 4, values);
+    const auto [width, height, strideBytes, rotation] = values;
     const auto* data = static_cast<const uint8_t*>(env->GetDirectBufferAddress(pixels));
     if (!data) return kInvalid;
     const int64_t capacity = env->GetDirectBufferCapacity(pixels);

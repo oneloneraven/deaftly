@@ -8,8 +8,7 @@ permissions:
   contents: read
   pull-requests: read
 
-# No concurrency group: a cancelled run would be the check's newest result and block the merge,
-# even with a passing run beside it. Every run reads the live labels, so the newest one is right.
+# No concurrency group: a cancelled run would be the check's newest result and block the merge.
 jobs:
   check-label:
     # GitHub counts a skipped job as passing, so a draft skips the steps and reports under another name.

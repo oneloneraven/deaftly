@@ -31,7 +31,6 @@ private val ChatScreenKind.route: Route
             ChatScreenKind.Transcribe -> Route.Transcribe
         }
 
-/** Keeps to one unfinished chat at a time: opening another waits until the user says what to do with the first. */
 internal class UnfinishedChats(
     val chats: OpenChats,
     private val backStack: NavBackStack<NavKey>,

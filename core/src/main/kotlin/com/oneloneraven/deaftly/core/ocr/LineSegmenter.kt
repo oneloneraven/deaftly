@@ -2,14 +2,7 @@ package com.oneloneraven.deaftly.core.ocr
 
 import kotlin.math.hypot
 
-/**
- * Splits a recognised line into the parts a reader takes as separate, such as a menu item and its
- * price. A run of leader words is dropped and splits the line when it holds at least
- * [MIN_LEADER_DOTS] dots, or when it is made of dots and the gap across it is wider than
- * [LEADER_GAP_RATIO] times the line's height; a gap with no leaders splits when wider than
- * [MAX_GAP_RATIO]. The recogniser often reads the space before a price as a few dots, which is why
- * short runs count. Works in frame pixels, before viewport mapping, so gaps and height share units.
- */
+// The recogniser often reads the space before a price as a few dots, so short runs of dots count.
 internal object LineSegmenter {
     const val MAX_GAP_RATIO: Float = 1.0f
     const val LEADER_GAP_RATIO: Float = 0.75f

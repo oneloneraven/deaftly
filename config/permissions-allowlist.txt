@@ -1,8 +1,4 @@
-# Permissions the release build may request (ADR-0011).
-# verifyReleaseManifest fails the build if the merged manifest asks for anything else,
-# so a dependency can't add a permission without someone noticing.
-# To add one, change this file in the same PR as the feature that needs it, with its
-# threat model and privacy updates. {namespace} is the app's package name.
+# To add a permission, change this file in the same PR as its feature, threat model and privacy updates (ADR-0011).
 
 # Reading text with the camera.
 android.permission.CAMERA

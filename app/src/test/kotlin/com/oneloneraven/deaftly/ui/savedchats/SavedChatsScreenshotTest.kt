@@ -58,8 +58,8 @@ class SavedChatsScreenshotTest {
         vararg lines: String,
     ): SavedChat {
         val conversation =
-            lines.fold(Conversation(Participant.defaultA(), Participant(ParticipantId.B, colour, other))) { c, line ->
-                c.append(RichText.spans(line)).switchTurn()
+            lines.foldIndexed(Conversation(Participant.defaultA(), Participant(ParticipantId.B, colour, other))) { index, c, line ->
+                c.append(RichText.spans(line)).withTurn(if (index % 2 == 0) ParticipantId.B else ParticipantId.A)
             }
         return SavedChat(id, conversation, NOON_17_NOV_2026 - daysAgo * DAY)
     }

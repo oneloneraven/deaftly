@@ -1,6 +1,5 @@
 version: 2
 updates:
-  # Covers the version catalog and the Gradle wrapper.
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:

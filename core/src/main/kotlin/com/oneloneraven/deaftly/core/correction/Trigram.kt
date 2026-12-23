@@ -15,10 +15,9 @@ private const val ID_BITS = 20
 private const val ORDER_SHIFT = 60
 private const val START = "<s>"
 
-// Word ids packed into one Long, last word in the lowest bits.
 private fun pack(ids: IntArray): Long = ids.fold(0L) { key, id -> (key shl ID_BITS) or id.toLong() }
 
-// Sorted keys with their values, looked up by binary search, so the counts take little memory.
+// Sorted arrays with binary search take far less memory than a map.
 private class Table(
     entries: Map<Long, Int>,
 ) {
@@ -30,7 +29,6 @@ private class Table(
     operator fun get(key: Long): Int = index(key).let { if (it >= 0) values[it] else 0 }
 }
 
-// For each context: the total count after it, and how many words follow it once, twice and three times or more.
 private class Histories(
     counts: Table,
 ) {
@@ -58,7 +56,7 @@ private class Histories(
     ): Int = table.index(context).let { if (it >= 0) buckets[it][k] else 0 }
 }
 
-// Interpolated modified Kneser-Ney over trigram counts, as tools/research-448/kn.py computes it, in log10.
+// Must match tools/research-448/kn.py, which the correction model was trained with.
 internal class Trigram(
     private val ids: Map<String, Int>,
     trigrams: Map<Long, Int>,
@@ -138,7 +136,6 @@ internal class Trigram(
     }
 }
 
-// How many distinct words precede each shorter n-gram: the lower orders' continuation counts.
 private fun continuation(
     keys: Collection<Long>,
     order: Int,
