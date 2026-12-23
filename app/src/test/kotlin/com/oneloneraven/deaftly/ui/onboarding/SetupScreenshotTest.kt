@@ -26,12 +26,13 @@ class SetupScreenshotTest {
     private fun capture(
         step: SetupStep,
         dark: Boolean = false,
+        chatName: String? = "Amara",
     ) {
         val state =
             SetupState.Ready(
                 step = step,
                 names = PersonalNames(firstName = "Amara", lastName = "Okafor", legalNameDiffers = step == SetupStep.AboutYou),
-                profile = ChatProfile("Amara", ColourRole.Indigo, ColourRole.Orange),
+                profile = ChatProfile(chatName, ColourRole.Indigo, ColourRole.Orange),
                 sidesSwapped = false,
             )
         composeRule.setContent { AppTheme(darkTheme = dark) { SetupContent(state, actions) } }
@@ -58,6 +59,9 @@ class SetupScreenshotTest {
     @Test
     @Config(fontScale = 2f)
     fun chatsLargeFontScale() = capture(SetupStep.Chats)
+
+    @Test
+    fun chatsWithNoNameYet() = capture(SetupStep.Chats, chatName = null)
 
     @Test
     @Config(qualifiers = "en-rGB-w360dp-h640dp")

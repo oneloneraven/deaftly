@@ -50,7 +50,7 @@ class HintedFieldDecoratorTest {
                         modifier = Modifier.focusRequester(focus),
                         textStyle = style,
                         cursorBrush = SolidColor(caret),
-                        decorator = hintedFieldDecorator(true, hint, style, Color.Gray, 48.dp),
+                        decorator = hintedFieldDecorator(true, hint, style, Color.DarkGray, 48.dp),
                     )
                 }
             }

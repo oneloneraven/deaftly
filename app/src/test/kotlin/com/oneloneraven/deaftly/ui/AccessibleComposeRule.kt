@@ -4,10 +4,10 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.rules.ActivityScenarioRule
+import com.oneloneraven.deaftly.ui.accessibility.ScreenChecks
 import org.junit.runner.Description
 import org.junit.runners.model.Statement
 
@@ -28,7 +28,7 @@ class AccessibleComposeRule<A : ComponentActivity>(
         private val base: Statement,
     ) : Statement() {
         override fun evaluate() {
-            rule.enableAccessibilityChecks()
+            rule.setComposeAccessibilityValidator(ScreenChecks)
             base.evaluate()
             val roots = rule.onAllNodes(isRoot())
             roots.fetchSemanticsNodes(atLeastOneRootRequired = false).indices.forEach { roots[it].tryPerformAccessibilityChecks() }
