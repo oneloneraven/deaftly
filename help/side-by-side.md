@@ -36,6 +36,12 @@ Voice typing is for the other person, so the microphone button only shows on the
 
 To fix a mistake in a voice-typed message, they tap it on their turn. Voice typing stops while they edit, and the message stays in the chat. See Copying, quoting, editing and deleting below.
 
+## Underlined words
+
+An underlined word is one Deaftly may have heard wrong. It isn't a spelling mistake by either of you. Tap the word to see what else it might be, then choose the right one or keep the word as it is.
+
+You can choose how many words are underlined, or turn underlining off, in [Settings](settings.md) under **Voice typing**.
+
 ## Copying, quoting, editing and deleting
 
 Long-press a message to **Edit**, **Copy**, **Quote** or **Delete** it. A quoted message appears above your reply.

@@ -110,6 +110,15 @@ class HelpScreenTest {
     }
 
     @Test
+    fun aPageThatDoesNotExistSaysSoAndOffersAWayBack() {
+        var backs = 0
+        showPage("no-such-page", "This help page can’t be found. Go back to see all the help pages.") { backs++ }
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        assertEquals(1, backs)
+    }
+
+    @Test
     fun theTopicsAreListedInOrderUnderAHelpHeading() {
         showTopics()
 

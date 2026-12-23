@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -31,7 +33,8 @@ fun HelpPageScreen(
     onOpenTopic: (slug: String) -> Unit,
     onBack: () -> Unit,
 ) {
-    val topic = rememberHelpTopics(repository)?.firstOrNull { it.slug == slug }
+    val topics = rememberHelpTopics(repository)
+    val topic = topics?.firstOrNull { it.slug == slug }
     val external = rememberExternalLinks()
     val links = remember(external, onOpenTopic) { HelpLinkHandler(external, onOpenTopic) }
     Surface(modifier = Modifier.fillMaxSize()) {
@@ -68,6 +71,13 @@ fun HelpPageScreen(
                         },
                     )
                 }
+            } else if (topics != null) {
+                Text(
+                    text = stringResource(R.string.help_page_missing),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Deaftly.colors.ink,
+                    modifier = Modifier.padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+                )
             }
         }
     }

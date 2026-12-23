@@ -135,6 +135,9 @@ class SpellingTest {
     }
 
     @Test
+    fun apostrophesAndQuoteMarksAreCurly() = listOf("en-rGB", "en-rUS", "en-rCA", "fr").forEach { assertNone(it, Regex("['\"]")) }
+
+    @Test
     fun britishEnglishHasNoAmericanSpellings() = assertNone("en-rGB", usSpellings)
 
     @Test

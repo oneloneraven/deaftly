@@ -312,6 +312,7 @@ Don't use an arrow on an action link, or a text chevron (">") on either.
 
 - **British English.** For example colour, organise, centre.
 - **No en dashes or em dashes** in anything a user reads. Rewrite the sentence, or use a full stop, comma, colon or brackets.
+- **Curly apostrophes and quote marks** (’ ‘ ’ “ ”) in the app's text, never straight ones.
 - **Titles** separate parts with " | ", page first, as in "Privacy | Deaftly".
 - **Sentence case** for headings, buttons and labels.
 - **Say "free" plainly.** Deaftly is free on principle.

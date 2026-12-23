@@ -14,6 +14,12 @@ Transcribe is for when someone wants to talk to you. Deaftly turns what they say
 3. Show the other person the message at the top: "Please speak clearly and I'll read what you say above." When you turn it to face you, it says "below" instead.
 4. Their words appear as they speak. A pause starts a new line.
 
+## Underlined words
+
+An underlined word is one Deaftly may have heard wrong. It isn't a spelling mistake by either of you. Tap the word to see what else it might be, then choose the right one or keep the word as it is.
+
+You can choose how many words are underlined, or turn underlining off, in [Settings](settings.md) under **Voice typing**.
+
 ## The message for the other person
 
 The message at the top starts upside down, so it faces someone opposite you. Tap the turn button to turn it the right way up, for when you hold the device up to show them. Deaftly remembers which way you chose.

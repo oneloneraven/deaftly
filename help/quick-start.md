@@ -9,7 +9,9 @@ Deaftly helps you talk with people who can hear, by text. You type or pick a mes
 
 ## The first time you open it
 
-Deaftly asks for your name and a colour. Both are optional. Your name and colour are used for your side of a chat, and you can change them later in [Settings](settings.md).
+A short tour shows what each part of Deaftly is for. Tap **Skip** if you'd rather not see it. You can take it again from **Help**.
+
+Then there are two steps to set up, **About you** and **Chats**, for your name and your chat colours. Both are optional, and you can change everything later in [Settings](settings.md).
 
 ## The home screen
 

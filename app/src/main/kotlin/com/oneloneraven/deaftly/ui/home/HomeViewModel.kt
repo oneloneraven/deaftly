@@ -24,6 +24,7 @@ data class HomeTemplate(
     val category: String,
     val pinned: Boolean,
     val preview: List<RenderedPart>,
+    val builtIn: Boolean = false,
 )
 
 data class HomeUiState(
@@ -128,5 +129,6 @@ class HomeViewModel(
             template.category,
             template.pinned,
             TemplateRenderer.render(template, TemplateFill()).parts,
+            template.builtIn,
         )
 }

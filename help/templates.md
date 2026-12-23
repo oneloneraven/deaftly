@@ -15,7 +15,7 @@ Templates are messages you use often, such as checking in or ordering food. You 
    - pick from a list of choices
    - tap **Something else…** to type your own
    - tap **Type it**
-   - read it with the camera, for example **Scan the menu**. See [Reading text with the camera](camera.md).
+   - read it with the camera: tap **Use the camera**. See [Reading text with the camera](camera.md).
 4. Where you see **+ add more**, you can add more than one, such as two dishes. They're joined with "and" or "or", as the template's author chose, such as "write it down or type here".
 5. Tap **Show** to show it full screen, or **Insert into chat** when you're in a chat.
 

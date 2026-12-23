@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.core.correction
 
+import com.oneloneraven.deaftly.core.text.withoutAccents
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
 
@@ -102,7 +103,7 @@ private fun written(
     val endsWord = from == to || to == tokens.size || tokens[to].start != tokens[to - 1].start
     return when {
         from == to -> emptyList()
-        !startsWord || !endsWord || folded(text).length != text.length -> null
+        !startsWord || !endsWord || withoutAccents(text).length != text.length -> null
         else -> text.substring(tokens[from].start, tokens[to - 1].end).split(' ').filter(String::isNotEmpty)
     }
 }
@@ -133,8 +134,8 @@ internal class Featurer(
         f["dele"] = flag(rep.isEmpty())
         f["mark_max"] = (i1 until i2).maxOfOrNull { message.level[it] }?.toDouble() ?: 0.0
         f["mark_near"] = (maxOf(i1 - 1, 0) until minOf(i2 + 1, words.size)).maxOfOrNull { message.level[it] }?.toDouble() ?: 0.0
-        f["filler_old"] = old.count { it in FILLERS }.toDouble()
-        f["filler_new"] = rep.count { it in FILLERS }.toDouble()
+        f["filler_old"] = old.count { it in MODEL_FILLERS }.toDouble()
+        f["filler_new"] = rep.count { it in MODEL_FILLERS }.toDouble()
         f["repeat_old"] = flag(old.isNotEmpty() && (before(words, i1) == old.first() || after(words, i2) == old.last()))
         f["repeat_new"] = flag(rep.isNotEmpty() && (before(words, i1) == rep.first() || after(words, i2) == rep.last()))
         f["ami_old"] = logp(words, maxOf(i1 - WORDS_BEFORE, 0), i2 + WORDS_AFTER)

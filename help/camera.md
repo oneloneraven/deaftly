@@ -9,7 +9,7 @@ The camera can read text from a menu, sign, label, timetable or letter, and add 
 
 ## Using it
 
-1. In a template, tap a part that's filled by the camera, such as **Scan the menu**.
+1. In a template, tap a part that can be read with the camera, then **Use the camera**.
 2. The first time, Deaftly asks to use the camera. Tap **Allow camera**.
 3. Point the camera at the text. Tap lines, or drag across words, to pick what you want.
 4. Tap **Add to message**.
