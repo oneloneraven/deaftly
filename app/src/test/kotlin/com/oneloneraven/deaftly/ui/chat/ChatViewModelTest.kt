@@ -5,6 +5,7 @@ import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId

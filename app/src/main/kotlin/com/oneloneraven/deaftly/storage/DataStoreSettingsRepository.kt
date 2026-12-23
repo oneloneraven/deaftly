@@ -17,28 +17,34 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
+// Someone whose settings can't be read isn't new, so they shouldn't get the welcome again.
+private val UnreadableStore = StoreDocument(STORE_VERSION, emptyList(), SettingsDto(firstRunDone = true))
+
 class DataStoreSettingsRepository(
     private val store: DataStore<StoreDocument>,
+    private val notices: StorageNotices = StorageNotices(),
 ) : SettingsRepository {
-    override val showScheme: Flow<ShowScheme?> = store.data.map { it.settings.showScheme?.toDomain() }.distinctUntilChanged()
+    private val documents = store.readable { UnreadableStore }
+
+    override val showScheme: Flow<ShowScheme?> = documents.map { it.settings.showScheme?.toDomain() }.distinctUntilChanged()
 
     override val chatProfile: Flow<ChatProfile> =
-        store.data
+        documents
             .map { it.settings.chatProfile() }
             .distinctUntilChanged()
 
-    override val firstRunDone: Flow<Boolean> = store.data.map { it.settings.firstRunDone }.distinctUntilChanged()
+    override val firstRunDone: Flow<Boolean> = documents.map { it.settings.firstRunDone }.distinctUntilChanged()
 
     override val showTextSize: Flow<ShowTextSize> =
-        store.data.map { it.settings.showTextSize?.toDomain() ?: ShowTextSize.Default }.distinctUntilChanged()
+        documents.map { it.settings.showTextSize?.toDomain() ?: ShowTextSize.Default }.distinctUntilChanged()
 
     override val chatTextSize: Flow<ChatTextSize> =
-        store.data.map { it.settings.chatTextSize?.toDomain() ?: ChatTextSize.Default }.distinctUntilChanged()
+        documents.map { it.settings.chatTextSize?.toDomain() ?: ChatTextSize.Default }.distinctUntilChanged()
 
-    override val chatSidesSwapped: Flow<Boolean> = store.data.map { it.settings.chatSidesSwapped }.distinctUntilChanged()
+    override val chatSidesSwapped: Flow<Boolean> = documents.map { it.settings.chatSidesSwapped }.distinctUntilChanged()
 
     override val transcribeBanner: Flow<TranscribeBanner> =
-        store.data
+        documents
             .map {
                 TranscribeBanner(
                     it.settings.transcribeBannerFacesThem,
@@ -46,48 +52,42 @@ class DataStoreSettingsRepository(
                 )
             }.distinctUntilChanged()
 
-    override val appearance: Flow<AppearanceSettings> = store.data.map { it.settings.appearance() }.distinctUntilChanged()
+    override val appearance: Flow<AppearanceSettings> = documents.map { it.settings.appearance() }.distinctUntilChanged()
 
     override val personalNames: Flow<PersonalNames> =
-        store.data
+        documents
             .map {
                 it.settings.personalNames()
             }.distinctUntilChanged()
 
     override val voiceTyping: Flow<VoiceTypingSettings> =
-        store.data.map { it.settings.voiceTyping() }.distinctUntilChanged()
+        documents.map { it.settings.voiceTyping() }.distinctUntilChanged()
 
-    override suspend fun setShowScheme(scheme: ShowScheme) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(showScheme = scheme.toDto())) }
-    }
+    override suspend fun setShowScheme(scheme: ShowScheme): Boolean =
+        store.save(notices) { document -> document.copy(settings = document.settings.copy(showScheme = scheme.toDto())) }
 
-    override suspend fun setFirstRunDone() {
-        store.updateData { document -> document.copy(settings = document.settings.copy(firstRunDone = true)) }
-    }
+    override suspend fun setFirstRunDone(): Boolean =
+        store.saveQuietly { document -> document.copy(settings = document.settings.copy(firstRunDone = true)) }
 
-    override suspend fun setShowTextSize(size: ShowTextSize) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(showTextSize = size.toDto())) }
-    }
+    override suspend fun setShowTextSize(size: ShowTextSize): Boolean =
+        store.save(notices) { document -> document.copy(settings = document.settings.copy(showTextSize = size.toDto())) }
 
-    override suspend fun setChatTextSize(size: ChatTextSize) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(chatTextSize = size.toDto())) }
-    }
+    override suspend fun setChatTextSize(size: ChatTextSize): Boolean =
+        store.save(notices) { document -> document.copy(settings = document.settings.copy(chatTextSize = size.toDto())) }
 
-    override suspend fun setChatSidesSwapped(swapped: Boolean) {
-        store.updateData { document -> document.copy(settings = document.settings.copy(chatSidesSwapped = swapped)) }
-    }
+    override suspend fun setChatSidesSwapped(swapped: Boolean): Boolean =
+        store.save(notices) { document -> document.copy(settings = document.settings.copy(chatSidesSwapped = swapped)) }
 
-    override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner) {
-        store.updateData { document ->
+    override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner): Boolean =
+        store.save(notices) { document ->
             val changed = change(TranscribeBanner(document.settings.transcribeBannerFacesThem, document.settings.transcribeBannerHidden))
             document.copy(
                 settings = document.settings.copy(transcribeBannerFacesThem = changed.facesThem, transcribeBannerHidden = changed.hidden),
             )
         }
-    }
 
-    override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {
-        store.updateData { document ->
+    override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings): Boolean =
+        store.save(notices) { document ->
             val changed = change(document.settings.appearance())
             document.copy(
                 settings =
@@ -99,10 +99,9 @@ class DataStoreSettingsRepository(
                     ),
             )
         }
-    }
 
-    override suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames) {
-        store.updateData { document ->
+    override suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames): Boolean =
+        store.save(notices) { document ->
             val settings = document.settings
             val names = change(settings.personalNames())
             document.copy(
@@ -116,10 +115,9 @@ class DataStoreSettingsRepository(
                     ),
             )
         }
-    }
 
-    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings) {
-        store.updateData { document ->
+    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings): Boolean =
+        store.save(notices) { document ->
             val changed = change(document.settings.voiceTyping())
             document.copy(
                 settings =
@@ -130,10 +128,9 @@ class DataStoreSettingsRepository(
                     ),
             )
         }
-    }
 
-    override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile) {
-        store.updateData { document ->
+    override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile): Boolean =
+        store.save(notices) { document ->
             val profile = change(document.settings.chatProfile())
             document.copy(
                 settings =
@@ -144,7 +141,6 @@ class DataStoreSettingsRepository(
                     ),
             )
         }
-    }
 }
 
 private fun SettingsDto.chatProfile() =

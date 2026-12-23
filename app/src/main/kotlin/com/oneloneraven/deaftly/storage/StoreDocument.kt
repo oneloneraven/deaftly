@@ -5,10 +5,8 @@ import com.oneloneraven.deaftly.core.template.PersonalField
 import com.oneloneraven.deaftly.core.template.Placeholder
 import com.oneloneraven.deaftly.core.template.PlaceholderType
 import com.oneloneraven.deaftly.core.template.Template
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonNames
 
 const val STORE_VERSION = 2
 
@@ -103,29 +101,24 @@ enum class ShowSchemeDto {
     YellowOnBlack,
 }
 
-@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 enum class ParticipantColourDto {
     @SerialName("red")
-    @JsonNames("rose")
     Red,
 
     @SerialName("orange")
-    @JsonNames("person-b")
     Orange,
 
     @SerialName("gold")
     Gold,
 
     @SerialName("green")
-    @JsonNames("teal", "forest", "berry")
     Green,
 
     @SerialName("blue")
     Blue,
 
     @SerialName("indigo")
-    @JsonNames("accent")
     Indigo,
 }
 

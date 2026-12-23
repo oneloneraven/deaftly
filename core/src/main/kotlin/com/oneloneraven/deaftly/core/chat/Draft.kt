@@ -1,9 +1,6 @@
-package com.oneloneraven.deaftly.ui.chat
+package com.oneloneraven.deaftly.core.chat
 
-import com.oneloneraven.deaftly.core.chat.Composition
-import com.oneloneraven.deaftly.core.chat.Quote
-
-data class Draft(
+public data class Draft(
     val composition: Composition = Composition(),
     val quote: Quote? = null,
     val editing: Editing? = null,
@@ -11,7 +8,7 @@ data class Draft(
     val text: String get() = composition.text
 }
 
-data class Editing(
+public data class Editing(
     val messageId: Int,
     val resume: Draft,
 )

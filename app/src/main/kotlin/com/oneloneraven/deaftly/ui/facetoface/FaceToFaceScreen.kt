@@ -44,12 +44,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.Composition
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.ui.chat.Composer
 import com.oneloneraven.deaftly.ui.chat.ComposerActions
-import com.oneloneraven.deaftly.ui.chat.Draft
 import com.oneloneraven.deaftly.ui.chat.EntryLayout
 import com.oneloneraven.deaftly.ui.chat.rememberChatFormatting
 import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
