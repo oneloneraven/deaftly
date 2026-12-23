@@ -9,7 +9,11 @@ private const val OPEN_CHAT_TAG = "OpenChat"
 fun describeFailure(failure: Throwable): String = generateSequence(failure) { it.cause }.joinToString(" <- ") { it.javaClass.simpleName }
 
 fun logCorruption(failure: Throwable) {
-    Log.w(TAG, "Template store unreadable, restored built-in templates: ${describeFailure(failure)}")
+    Log.w(TAG, "Template store damaged, restored built-in templates: ${describeFailure(failure)}")
+}
+
+fun logStoreFailure(failure: Throwable) {
+    Log.w(TAG, "Template store read or write failed: ${describeFailure(failure)}")
 }
 
 fun logKeptChatSaveFailure(failure: Throwable) {

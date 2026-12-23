@@ -62,6 +62,11 @@ class StoreMigratorTest {
     }
 
     @Test
+    fun aVersionWithNoMigrationIsUnreadable() {
+        assertFailsWith<UnreadableStoreException> { StoreMigrator().migrate(document(STORE_VERSION - 1)) }
+    }
+
+    @Test
     fun missingOrNonPositiveVersionIsUnreadable() {
         assertFailsWith<UnreadableStoreException> { StoreMigrator().migrate(document(null)) }
         assertFailsWith<UnreadableStoreException> { StoreMigrator().migrate(document(0)) }

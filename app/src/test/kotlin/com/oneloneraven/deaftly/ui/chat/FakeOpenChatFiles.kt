@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.LoadedChat

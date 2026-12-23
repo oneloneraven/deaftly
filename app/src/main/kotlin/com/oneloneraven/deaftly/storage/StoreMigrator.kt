@@ -4,6 +4,8 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
 
+val storeMigrations: List<StoreMigration> = emptyList()
+
 class UnreadableStoreException(
     message: String,
 ) : IllegalArgumentException(message)

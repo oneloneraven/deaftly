@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.core.chat.Draft
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
@@ -12,7 +13,6 @@ import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.OpenChat
 import com.oneloneraven.deaftly.storage.OpenChats
 import com.oneloneraven.deaftly.ui.chat.ChatInsertions
-import com.oneloneraven.deaftly.ui.chat.Draft
 import com.oneloneraven.deaftly.ui.chat.startedWith
 import com.oneloneraven.deaftly.ui.chat.startingProfile
 import kotlinx.coroutines.flow.MutableStateFlow

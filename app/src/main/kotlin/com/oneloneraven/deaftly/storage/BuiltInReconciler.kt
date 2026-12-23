@@ -47,9 +47,8 @@ fun StoreDocument.restoring(defaults: List<Template>): StoreDocument {
     )
 }
 
-suspend fun DataStore<StoreDocument>.refreshBuiltIns(builtIns: List<Template>) {
-    updateData { document -> document.reconcileBuiltIns(builtIns) }
-}
+suspend fun DataStore<StoreDocument>.refreshBuiltIns(builtIns: List<Template>): Boolean =
+    saveQuietly { document -> document.reconcileBuiltIns(builtIns) }
 
 class BuiltInReconciliation(
     private val builtIns: List<Template>,

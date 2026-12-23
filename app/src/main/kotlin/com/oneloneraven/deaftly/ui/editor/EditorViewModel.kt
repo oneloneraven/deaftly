@@ -86,8 +86,8 @@ class EditorViewModel(
     fun save() {
         launchGuarded {
             val saved = buildTemplate() ?: return@launchGuarded
-            if (templateId == null) repository.add(saved) else repository.update(saved)
-            exit = EditorExit.Saved
+            val kept = if (templateId == null) repository.add(saved) else repository.update(saved)
+            if (kept) exit = EditorExit.Saved
         }
     }
 
@@ -95,8 +95,7 @@ class EditorViewModel(
         launchGuarded {
             val copyId = newId()
             val copy = buildTemplate(copyId)?.copy(title = strings.copyTitle(draft.name.trim())) ?: return@launchGuarded
-            repository.add(copy.copy(pinned = false, builtIn = false))
-            exit = EditorExit.Copied(copyId)
+            if (repository.add(copy.copy(pinned = false, builtIn = false))) exit = EditorExit.Copied(copyId)
         }
     }
 
@@ -104,8 +103,7 @@ class EditorViewModel(
         val id = templateId
         if (id == null) return
         launchGuarded {
-            repository.delete(id)
-            exit = EditorExit.Deleted
+            if (repository.delete(id)) exit = EditorExit.Deleted
         }
     }
 
@@ -113,7 +111,7 @@ class EditorViewModel(
         val id = templateId
         if (id == null || !builtIn) return
         launchGuarded {
-            repository.restoreBuiltIn(id)
+            if (!repository.restoreBuiltIn(id)) return@launchGuarded
             repository.templates
                 .first()
                 .firstOrNull { it.id == id }
