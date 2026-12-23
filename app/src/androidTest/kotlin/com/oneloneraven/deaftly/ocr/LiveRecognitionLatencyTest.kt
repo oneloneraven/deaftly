@@ -67,7 +67,8 @@ class LiveRecognitionLatencyTest {
         Log.i(TAG, summary)
         File(OcrBenchmark.outputDirectory().also { it.mkdirs() }, "live-latency.txt").writeText(summary + "\n")
         assertTrue(phraseCount > 0, "The last frame produced no phrases")
-        assertTrue(p95 < MAX_P95_MILLIS, "p95 $p95 ms is far beyond what the live screen can use")
+        assertTrue(median < MAX_MEDIAN_MILLIS, "The median is clearly slower than usual. $summary")
+        assertTrue(p95 < MAX_P95_MILLIS, "The slowest frames are clearly slower than usual. $summary")
     }
 
     private companion object {
@@ -80,6 +81,9 @@ class LiveRecognitionLatencyTest {
         const val TIMED_RUNS = 3
         const val NANOS_PER_MILLI = 1_000_000.0
         const val P95 = 0.95
-        const val MAX_P95_MILLIS = 5_000.0
+
+        // CI emulator runs in December 2026 reached a median of 472 ms and a p95 of 979 ms; the phone's target is N2.
+        const val MAX_MEDIAN_MILLIS = 700.0
+        const val MAX_P95_MILLIS = 1_500.0
     }
 }

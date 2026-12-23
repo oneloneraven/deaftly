@@ -13,6 +13,7 @@ export const DEVICE_PATHS = [
   ".github/workflows/device-tests.yml",
   ".github/actions/set-up-device-tests/",
   ".github/scripts/gradle.mjs",
+  ".github/scripts/check-startup.mjs",
 ];
 
 export function needsDevices(changed) {
