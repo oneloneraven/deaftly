@@ -29,10 +29,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.HighlightRange
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.theme.AppTheme
-import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

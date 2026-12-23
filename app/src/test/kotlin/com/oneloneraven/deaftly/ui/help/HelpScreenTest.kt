@@ -29,8 +29,8 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.feedback.FeedbackKind
 import com.oneloneraven.deaftly.help.HelpRepository
-import com.oneloneraven.deaftly.ui.theme.AppTheme
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
+import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

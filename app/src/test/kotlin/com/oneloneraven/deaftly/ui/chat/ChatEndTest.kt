@@ -11,8 +11,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChats
-import kotlinx.coroutines.runBlocking
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

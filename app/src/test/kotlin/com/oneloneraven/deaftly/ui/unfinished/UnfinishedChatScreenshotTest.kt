@@ -12,9 +12,9 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.StoredChat
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.storedChat
 import com.oneloneraven.deaftly.ui.theme.AppTheme
-import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule

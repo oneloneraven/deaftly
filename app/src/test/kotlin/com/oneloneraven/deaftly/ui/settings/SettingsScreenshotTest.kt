@@ -13,11 +13,11 @@ import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ThemeMode
 import com.oneloneraven.deaftly.core.template.Template
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import com.oneloneraven.deaftly.ui.theme.Deaftly
-import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

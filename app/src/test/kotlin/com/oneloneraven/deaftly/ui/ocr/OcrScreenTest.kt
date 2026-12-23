@@ -43,8 +43,8 @@ import com.oneloneraven.deaftly.core.ocr.OcrSelection
 import com.oneloneraven.deaftly.core.ocr.PhraseSelection
 import com.oneloneraven.deaftly.core.ocr.TextSelection
 import com.oneloneraven.deaftly.core.ocr.WordRef
-import com.oneloneraven.deaftly.ui.theme.AppTheme
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
+import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

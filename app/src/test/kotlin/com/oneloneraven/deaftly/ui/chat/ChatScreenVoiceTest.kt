@@ -35,11 +35,11 @@ import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
 import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.Dispatchers
-import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

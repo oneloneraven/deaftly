@@ -32,9 +32,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.template.Join
 import com.oneloneraven.deaftly.core.template.PersonalField
 import com.oneloneraven.deaftly.core.template.PlaceholderType
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.flow.flowOf
-import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

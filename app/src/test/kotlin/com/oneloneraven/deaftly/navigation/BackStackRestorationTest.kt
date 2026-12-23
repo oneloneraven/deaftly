@@ -9,8 +9,8 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.MainActivity
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.ui.chat.isParticipantNameField
 import com.oneloneraven.deaftly.ui.accessibleComposeRuleFor
+import com.oneloneraven.deaftly.ui.chat.isParticipantNameField
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

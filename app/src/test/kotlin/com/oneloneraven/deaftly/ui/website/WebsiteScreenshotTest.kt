@@ -37,6 +37,7 @@ import com.oneloneraven.deaftly.core.template.TemplateRenderer
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.templates.builtInTemplates
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.ChatSave
 import com.oneloneraven.deaftly.ui.chat.ChatScreen
 import com.oneloneraven.deaftly.ui.chat.ChatViewModel
@@ -68,7 +69,6 @@ import com.oneloneraven.deaftly.ui.transcribe.TranscribeUiState
 import com.oneloneraven.deaftly.ui.typeshow.TypeShowContent
 import org.json.JSONArray
 import org.json.JSONObject
-import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestName

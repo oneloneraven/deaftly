@@ -20,13 +20,13 @@ import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.OpenChats
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.FakeOpenChatFiles
 import com.oneloneraven.deaftly.ui.chat.storedChat
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
-import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -15,6 +15,6 @@ class ComposeRulesTest {
 
         val plain = tests.filter { plainRules.containsMatchIn(it.readText()) }.map { it.name }.sorted()
 
-        assertEquals(listOf("AccessibleComposeRule.kt", "ComposeRulesTest.kt", "MainActivityShortcutTest.kt"), plain)
+        assertEquals(listOf("AccessibleComposeRule.kt", "MainActivityShortcutTest.kt"), plain)
     }
 }
