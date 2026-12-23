@@ -89,6 +89,8 @@ jobs:
           -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
           -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR
           -Pandroid.enableAdditionalTestOutput=true
+      - name: Check that cold start is within its limit
+        run: node .github/scripts/check-startup.mjs baselineprofile/build/outputs/managed_device_android_test_additional_output
       - name: Upload the startup benchmark results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -8,6 +8,8 @@ import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.Span
 import com.oneloneraven.deaftly.core.chat.SpanStyle
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.async
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -232,12 +234,13 @@ class SavedChatStoreTest {
         runBlocking {
             val slow = AtomicBoolean(false)
             val saving = CountDownLatch(1)
+            val finishSaving = CountDownLatch(1)
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             val store =
-                FileSavedChatStore(dir, Dispatchers.IO, scope, clock = {
+                FileSavedChatStore(dir, Dispatchers.Unconfined, scope, clock = {
                     if (slow.get()) {
                         saving.countDown()
-                        Thread.sleep(SLOW_WRITE_MILLIS)
+                        finishSaving.await()
                     }
                     now
                 })
@@ -246,7 +249,11 @@ class SavedChatStoreTest {
             val pending = scope.launch { store.save(VALID_ID, conversation(lines = listOf("New"))) }
             saving.await()
 
-            assertEquals(conversation(lines = listOf("New")), store.load(VALID_ID)?.conversation)
+            val reopened = async(start = CoroutineStart.UNDISPATCHED) { store.load(VALID_ID) }
+            assertFalse(reopened.isCompleted, "The chat was read before the save finished")
+            finishSaving.countDown()
+
+            assertEquals(conversation(lines = listOf("New")), reopened.await()?.conversation)
             pending.join()
             scope.cancel()
         }
@@ -301,5 +308,4 @@ class SavedChatStoreTest {
         }
 }
 
-private const val SLOW_WRITE_MILLIS = 300L
 private const val INTERLEAVED_OPERATIONS = 60

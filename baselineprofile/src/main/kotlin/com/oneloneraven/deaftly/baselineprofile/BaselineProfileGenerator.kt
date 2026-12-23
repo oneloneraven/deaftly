@@ -18,6 +18,7 @@ class BaselineProfileGenerator {
             openHome()
             openTemplateAndShow()
             openFaceToFace()
+            openTranscribe()
             openChat()
         }
     }

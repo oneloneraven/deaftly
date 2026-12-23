@@ -17,6 +17,9 @@ android {
 
     targetProjectPath = ":app"
 
+    // The journeys find controls by the app's own text, so renaming a label can't break them.
+    sourceSets.named("main") { res.srcDir(rootProject.layout.projectDirectory.dir("app/src/main/res")) }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
