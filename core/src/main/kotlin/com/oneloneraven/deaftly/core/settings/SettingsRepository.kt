@@ -23,7 +23,7 @@ public interface SettingsRepository {
 
     public val personalNames: Flow<PersonalNames>
 
-    public val voiceTyping: Flow<VoiceTypingSettings>
+    public val transcribeSettings: Flow<TranscribeSettings>
 
     public suspend fun setShowScheme(scheme: ShowScheme): Boolean
 
@@ -43,5 +43,5 @@ public interface SettingsRepository {
 
     public suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames): Boolean
 
-    public suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings): Boolean
+    public suspend fun updateTranscribeSettings(change: (TranscribeSettings) -> TranscribeSettings): Boolean
 }

@@ -209,30 +209,30 @@ class ConversationTest {
     }
 
     @Test
-    fun appendVoiceTypedIsAuthoredByBWhateverTheTurn() {
-        val conversation = conversation().appendVoiceTyped("  Tuesday ")
+    fun appendTranscribedIsAuthoredByBWhateverTheTurn() {
+        val conversation = conversation().appendTranscribed("  Tuesday ")
         val message = conversation.messages.single()
         assertEquals(ParticipantId.B, message.author)
         assertEquals("Tuesday", message.plainText)
-        assertTrue(message.voiceTyped)
+        assertTrue(message.transcribed)
         assertEquals(ParticipantId.A, conversation.turn)
     }
 
     @Test
-    fun appendVoiceTypedRefusesBlankText() {
-        assertFailsWith<IllegalArgumentException> { conversation().appendVoiceTyped("  ") }
+    fun appendTranscribedRefusesBlankText() {
+        assertFailsWith<IllegalArgumentException> { conversation().appendTranscribed("  ") }
     }
 
     @Test
-    fun deletingKeepsVoiceTypedFlags() {
+    fun deletingKeepsTranscribedFlags() {
         val conversation =
             conversation()
                 .append(text("typed"))
-                .appendVoiceTyped("one")
-                .appendVoiceTyped("two")
+                .appendTranscribed("one")
+                .appendTranscribed("two")
                 .deleteMessage(0)
         assertEquals(listOf(0, 1), conversation.messages.map { it.id })
-        assertTrue(conversation.messages.all { it.voiceTyped })
+        assertTrue(conversation.messages.all { it.transcribed })
     }
 
     private fun edited() =
@@ -244,7 +244,7 @@ class ConversationTest {
 
     @Test
     fun replaceMessageKeepsPlaceAuthorAndMarksEdited() {
-        val before = edited().appendVoiceTyped("spoken")
+        val before = edited().appendTranscribed("spoken")
         val replaced = before.replaceMessage(1, text("second"), Quote(0, "one"))
 
         assertEquals(before.messages.size, replaced.messages.size)
@@ -257,7 +257,7 @@ class ConversationTest {
         assertEquals(before.messages[0], replaced.messages[0])
         assertEquals(before.messages[2], replaced.messages[2])
         assertEquals(before.turn, replaced.turn)
-        assertTrue(before.replaceMessage(3, text("changed"), null).messages[3].voiceTyped)
+        assertTrue(before.replaceMessage(3, text("changed"), null).messages[3].transcribed)
     }
 
     @Test

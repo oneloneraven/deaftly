@@ -103,7 +103,7 @@ fun Composer(
     actions: ComposerActions,
     layout: EntryLayout,
     modifier: Modifier = Modifier,
-    voice: VoiceTypingState? = null,
+    voice: TranscriberState? = null,
     voicePermission: VoicePermissionPrompt? = null,
 ) {
     val colours = participant.colour.colours()
@@ -199,7 +199,7 @@ internal fun LiveText(
 
 @Composable
 private fun ComposerMic(
-    voice: VoiceTypingState,
+    voice: TranscriberState,
     draft: Draft,
     actions: ComposerActions,
     colours: ParticipantColours,

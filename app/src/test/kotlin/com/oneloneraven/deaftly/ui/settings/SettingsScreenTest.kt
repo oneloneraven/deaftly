@@ -317,7 +317,7 @@ class SettingsScreenTest {
         composeRule.onNodeWithText("Appearance").performClick()
         composeRule.onNodeWithText("Transcribe").performClick()
 
-        assertEquals(listOf(SettingsSection.Appearance, SettingsSection.VoiceTyping), opened)
+        assertEquals(listOf(SettingsSection.Appearance, SettingsSection.Transcribe), opened)
     }
 
     @Test

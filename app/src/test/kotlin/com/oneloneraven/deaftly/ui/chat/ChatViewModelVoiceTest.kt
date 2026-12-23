@@ -99,14 +99,14 @@ class ChatViewModelVoiceTest {
         }
 
     @Test
-    fun utterancesAreAppendedAsVoiceTypedFromB() =
+    fun utterancesAreAppendedAsTranscribedFromB() =
         runTest {
             val viewModel = listening(listOf(SpeechEvent.Utterance("Tuesday works")), HangingAudio(1))
 
             val message = viewModel.conversation().messages.single()
             assertEquals(ParticipantId.B, message.author)
             assertEquals("Tuesday works", message.plainText)
-            assertTrue(message.voiceTyped)
+            assertTrue(message.transcribed)
         }
 
     @Test
@@ -159,7 +159,7 @@ class ChatViewModelVoiceTest {
         }
 
     @Test
-    fun whatTheySaidInTranscribeOpensAsTheirVoiceTypedMessagesOnTheirTurn() =
+    fun whatTheySaidInTranscribeOpensAsTheirTranscribedMessagesOnTheirTurn() =
         runTest {
             val audio = HangingAudio(0)
             val said =
@@ -182,7 +182,7 @@ class ChatViewModelVoiceTest {
 
             val conversation = viewModel.conversation()
             assertEquals(listOf("Any allergies?", "We also have a vegan menu"), conversation.messages.map { it.plainText })
-            assertTrue(conversation.messages.all { it.author == ParticipantId.B && it.voiceTyped })
+            assertTrue(conversation.messages.all { it.author == ParticipantId.B && it.transcribed })
             assertEquals(listOf(WordMark(15, 20, listOf("vegetarian"))), conversation.messages[1].marks)
             assertEquals(ParticipantId.B, conversation.turn)
             assertTrue(assertIs<ChatUiState.Ready>(viewModel.state.value).voice.on)

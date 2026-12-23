@@ -25,20 +25,20 @@ import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
-class VoiceTypingTest {
+class TranscriberTest {
     private val utterances = mutableListOf<String>()
     private val heard = mutableListOf<Heard>()
     private val created = mutableListOf<FakeSpeechRecogniser>()
 
-    private fun TestScope.voiceTyping(
+    private fun TestScope.transcriber(
         script: List<SpeechEvent?> = emptyList(),
         audio: com.oneloneraven.deaftly.core.speech.AudioSource = HangingAudio(script.size),
         savedState: SavedStateHandle = SavedStateHandle(),
         create: () -> SpeechRecogniser = { FakeSpeechRecogniser(script).also(created::add) },
         mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
-    ): VoiceTyping {
+    ): Transcriber {
         val dispatcher = StandardTestDispatcher(testScheduler)
-        return VoiceTyping(savedState, CoroutineScope(dispatcher), dispatcher, create, audio, mark) {
+        return Transcriber(savedState, CoroutineScope(dispatcher), dispatcher, create, audio, mark) {
             utterances += it.text
             heard += it
         }
@@ -48,7 +48,7 @@ class VoiceTypingTest {
     fun utterancesCarryTheirMarks() =
         runTest {
             val utterance = SpeechEvent.Utterance("I can bouque", listOf(SpeechHypothesis("i can bouque", -1f)))
-            val voice = voiceTyping(listOf(utterance), mark = { listOf(WordMark(6, 12, listOf(it.hypotheses.size.toString()))) })
+            val voice = transcriber(listOf(utterance), mark = { listOf(WordMark(6, 12, listOf(it.hypotheses.size.toString()))) })
 
             voice.turnOn()
             voice.update(true)
@@ -60,7 +60,7 @@ class VoiceTypingTest {
     @Test
     fun anUtteranceStillArrivesWhenMarkingFails() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Utterance("I can bouque")), mark = { error("No word list") })
+            val voice = transcriber(listOf(SpeechEvent.Utterance("I can bouque")), mark = { error("No word list") })
 
             voice.turnOn()
             voice.update(true)
@@ -73,7 +73,7 @@ class VoiceTypingTest {
     @Test
     fun pauseSendsAnUtterance() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Partial("yeah"), SpeechEvent.Utterance("Yeah")))
+            val voice = transcriber(listOf(SpeechEvent.Partial("yeah"), SpeechEvent.Utterance("Yeah")))
 
             voice.turnOn()
             voice.update(true)
@@ -86,7 +86,7 @@ class VoiceTypingTest {
     @Test
     fun partialsShowAsLiveText() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Partial("yeah")))
+            val voice = transcriber(listOf(SpeechEvent.Partial("yeah")))
 
             voice.turnOn()
             voice.update(true)
@@ -99,7 +99,7 @@ class VoiceTypingTest {
     @Test
     fun shortUtterancesAreKept() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Utterance("Tuesday")))
+            val voice = transcriber(listOf(SpeechEvent.Utterance("Tuesday")))
 
             voice.turnOn()
             voice.update(true)
@@ -111,7 +111,7 @@ class VoiceTypingTest {
     @Test
     fun blankUtterancesAreDropped() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Utterance("  ")))
+            val voice = transcriber(listOf(SpeechEvent.Utterance("  ")))
 
             voice.turnOn()
             voice.update(true)
@@ -124,7 +124,7 @@ class VoiceTypingTest {
     fun turnAwayMidUtteranceCommitsAsB() =
         runTest {
             val audio = HangingAudio(1)
-            val voice = voiceTyping(listOf(SpeechEvent.Partial("I was going to")), audio)
+            val voice = transcriber(listOf(SpeechEvent.Partial("I was going to")), audio)
             voice.turnOn()
             voice.update(true)
             runCurrent()
@@ -143,7 +143,7 @@ class VoiceTypingTest {
     fun stopBeforeEndCommitsLiveText() =
         runTest {
             val audio = HangingAudio(1)
-            val voice = voiceTyping(listOf(SpeechEvent.Partial("Could I just")), audio)
+            val voice = transcriber(listOf(SpeechEvent.Partial("Could I just")), audio)
             voice.turnOn()
             voice.update(true)
             runCurrent()
@@ -159,7 +159,7 @@ class VoiceTypingTest {
     @Test
     fun stoppingTwiceSendsTheLiveTextOnce() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Partial("Could I just")))
+            val voice = transcriber(listOf(SpeechEvent.Partial("Could I just")))
             voice.turnOn()
             voice.update(true)
             runCurrent()
@@ -175,7 +175,7 @@ class VoiceTypingTest {
     @Test
     fun turningOffClosesTheEngine() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Partial("a")))
+            val voice = transcriber(listOf(SpeechEvent.Partial("a")))
             voice.turnOn()
             voice.update(true)
             runCurrent()
@@ -196,7 +196,7 @@ class VoiceTypingTest {
     @Test
     fun failedStartTurnsOffAndFlagsFailure() =
         runTest {
-            val voice = voiceTyping(audio = FakeAudioSource(failWith = AudioUnavailableException()))
+            val voice = transcriber(audio = FakeAudioSource(failWith = AudioUnavailableException()))
 
             voice.turnOn()
             voice.update(true)
@@ -211,7 +211,7 @@ class VoiceTypingTest {
     @Test
     fun aRecogniserThatFailsToLoadTurnsOffAndFlagsFailure() =
         runTest {
-            val voice = voiceTyping(create = { error("model missing") })
+            val voice = transcriber(create = { error("model missing") })
 
             voice.turnOn()
             voice.update(true)
@@ -224,7 +224,7 @@ class VoiceTypingTest {
     @Test
     fun turningOnAgainClearsTheFailure() =
         runTest {
-            val voice = voiceTyping(create = { error("model missing") })
+            val voice = transcriber(create = { error("model missing") })
             voice.turnOn()
             voice.update(true)
             runCurrent()
@@ -238,7 +238,7 @@ class VoiceTypingTest {
     @Test
     fun theFailureClearsWhenListeningCanStartAgain() =
         runTest {
-            val voice = voiceTyping(create = { error("model missing") })
+            val voice = transcriber(create = { error("model missing") })
             voice.turnOn()
             voice.update(true)
             runCurrent()
@@ -255,7 +255,7 @@ class VoiceTypingTest {
     fun restoredOnStateWaitsForResume() =
         runTest {
             val audio = HangingAudio(0)
-            val voice = voiceTyping(audio = audio, savedState = SavedStateHandle(mapOf("voice_typing" to true)))
+            val voice = transcriber(audio = audio, savedState = SavedStateHandle(mapOf("transcribing" to true)))
             runCurrent()
 
             assertTrue(voice.state.value.on)
@@ -273,7 +273,7 @@ class VoiceTypingTest {
     fun notListeningWhileOff() =
         runTest {
             val audio = HangingAudio(0)
-            val voice = voiceTyping(audio = audio)
+            val voice = transcriber(audio = audio)
 
             voice.update(true)
             runCurrent()
@@ -286,19 +286,19 @@ class VoiceTypingTest {
     fun onIsSavedAndNothingElse() =
         runTest {
             val saved = SavedStateHandle()
-            val voice = voiceTyping(savedState = saved)
+            val voice = transcriber(savedState = saved)
 
             voice.turnOn()
             voice.update(true)
 
-            assertEquals(setOf("voice_typing"), saved.keys())
-            assertEquals(true, saved.get<Boolean>("voice_typing"))
+            assertEquals(setOf("transcribing"), saved.keys())
+            assertEquals(true, saved.get<Boolean>("transcribing"))
         }
 
     @Test
     fun aPartialDoesNotReappearAfterStopping() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Partial("one"), SpeechEvent.Partial("one two")), HangingAudio(2))
+            val voice = transcriber(listOf(SpeechEvent.Partial("one"), SpeechEvent.Partial("one two")), HangingAudio(2))
             voice.turnOn()
             voice.update(true)
             voice.stop()
@@ -314,7 +314,7 @@ class VoiceTypingTest {
             val audio = HangingAudio(2)
             var openWhenLoading: Boolean? = null
             val voice =
-                voiceTyping(
+                transcriber(
                     script = listOf(SpeechEvent.Partial("hello"), SpeechEvent.Utterance("Hello")),
                     audio = audio,
                     create = {
@@ -334,7 +334,7 @@ class VoiceTypingTest {
     @Test
     fun hearingStartsWithTheFirstAudioAndEndsWhenListeningStops() =
         runTest {
-            val voice = voiceTyping(audio = HangingAudio(1))
+            val voice = transcriber(audio = HangingAudio(1))
 
             voice.turnOn()
             voice.update(true)
@@ -351,9 +351,9 @@ class VoiceTypingTest {
     @Test
     fun theEngineIsNeverClosedOnTheCallersThread() =
         runTest {
-            val endings = listOf<VoiceTyping.() -> Unit>({ turnOff() }, { stop() }, { close() })
+            val endings = listOf<Transcriber.() -> Unit>({ turnOff() }, { stop() }, { close() })
             endings.forEach { end ->
-                val voice = voiceTyping(listOf(SpeechEvent.Partial("a")))
+                val voice = transcriber(listOf(SpeechEvent.Partial("a")))
                 voice.turnOn()
                 voice.update(true)
                 runCurrent()
@@ -369,7 +369,7 @@ class VoiceTypingTest {
     @Test
     fun aFailureLogsItsTypeAndNothingThatWasSaid() =
         runTest {
-            val voice = voiceTyping(listOf(SpeechEvent.Utterance("Private words")), mark = { error("Private words") })
+            val voice = transcriber(listOf(SpeechEvent.Utterance("Private words")), mark = { error("Private words") })
 
             voice.turnOn()
             voice.update(true)

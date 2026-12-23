@@ -5,7 +5,7 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
-import com.oneloneraven.deaftly.ui.conversation.VoiceTyping
+import com.oneloneraven.deaftly.ui.conversation.Transcriber
 import com.oneloneraven.deaftly.ui.conversation.WordChecks
 import com.oneloneraven.deaftly.ui.conversation.toggle
 import kotlinx.coroutines.CoroutineScope
@@ -18,7 +18,7 @@ class CorrectionTraceTest {
     private val notes = mutableListOf<Pair<String, Map<String, Any>>>()
     private var chat =
         Conversation(Participant.defaultA(), Participant.defaultB())
-            .appendVoiceTyped("I can bouque a table", listOf(WordMark(6, 12, listOf("book", "bike"))))
+            .appendTranscribed("I can bouque a table", listOf(WordMark(6, 12, listOf("book", "bike"))))
     private val words = WordChecks({ chat = it(chat) }, { chat }) { event, details -> notes += event to details }
 
     @Test
@@ -56,7 +56,7 @@ class CorrectionTraceTest {
             val dispatcher = StandardTestDispatcher(testScheduler)
             val events = mutableListOf<String>()
             val voice =
-                VoiceTyping(
+                Transcriber(
                     SavedStateHandle(),
                     CoroutineScope(dispatcher),
                     dispatcher,

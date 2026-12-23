@@ -20,8 +20,8 @@ import com.oneloneraven.deaftly.ui.WhileShown
 import com.oneloneraven.deaftly.ui.conversation.ChatInsertions
 import com.oneloneraven.deaftly.ui.conversation.ChatKeeper
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
-import com.oneloneraven.deaftly.ui.conversation.VoiceTyping
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.Transcriber
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.conversation.WordChecks
 import com.oneloneraven.deaftly.ui.conversation.startedWith
 import com.oneloneraven.deaftly.ui.conversation.startingProfile
@@ -57,7 +57,7 @@ sealed interface ChatUiState {
         val drafts: Map<ParticipantId, Draft>,
         val firstNameInChats: String? = null,
         val kept: Boolean = false,
-        val voice: VoiceTypingState = VoiceTypingState(),
+        val voice: TranscriberState = TranscriberState(),
         val keepScreenOn: Boolean = false,
     ) : ChatUiState {
         val draft: Draft get() = drafts[conversation.turn] ?: Draft()
@@ -85,7 +85,7 @@ class ChatViewModel(
     val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
     val save = ChatSave(stores.writeScope, session::end) { conversation.value?.let { keeper.keep(it) } == true }
     val voice =
-        VoiceTyping(
+        Transcriber(
             savedState,
             viewModelScope,
             speechWork,
@@ -94,7 +94,7 @@ class ChatViewModel(
             markTranscript,
             { trace(it, emptyMap()) },
         ) { heard ->
-            change { it.appendVoiceTyped(heard.text, heard.marks) }
+            change { it.appendTranscribed(heard.text, heard.marks) }
         }
     val people = ChatPeople(settings, viewModelScope, ::change) { conversation.value }
     val words = WordChecks(::change, { conversation.value }, trace)
@@ -105,8 +105,8 @@ class ChatViewModel(
 
     val state: StateFlow<ChatUiState> =
         combine(
-            combine(conversation, keeper.keptId, voice.state, settings.voiceTyping) { chat, id, speech, voiceTyping ->
-                Live(chat, id != null, speech, speech.listening && voiceTyping.keepScreenOn)
+            combine(conversation, keeper.keptId, voice.state, settings.transcribeSettings) { chat, id, speech, transcribeSettings ->
+                Live(chat, id != null, speech, speech.listening && transcribeSettings.keepScreenOn)
             },
             display.textSize,
             display.sidesSwapped,
@@ -235,6 +235,6 @@ private fun SavedStateHandle.saveDrafts(drafts: Map<ParticipantId, Draft>) {
 private data class Live(
     val conversation: Conversation?,
     val kept: Boolean,
-    val voice: VoiceTypingState,
+    val voice: TranscriberState,
     val keepScreenOn: Boolean,
 )

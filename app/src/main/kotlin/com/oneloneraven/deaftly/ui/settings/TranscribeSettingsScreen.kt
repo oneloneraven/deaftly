@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.marking.MarkingLevel
-import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
+import com.oneloneraven.deaftly.core.settings.TranscribeSettings
 import com.oneloneraven.deaftly.ui.components.CheckRow
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
 import com.oneloneraven.deaftly.ui.components.PageTitle
@@ -42,22 +42,22 @@ import kotlin.math.roundToInt
 private val ExplanationBorder = 1.5.dp
 
 @Composable
-fun VoiceTypingSettingsScreen(
-    viewModel: VoiceTypingSettingsViewModel,
+fun TranscribeSettingsScreen(
+    viewModel: TranscribeSettingsViewModel,
     onBack: () -> Unit,
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             DeaftlyTopBar(title = null, onNavigate = onBack)
-            settings?.let { VoiceTypingSettingsContent(it, viewModel::setLevel, viewModel::setKeepScreenOn, viewModel::setHideFillerWords) }
+            settings?.let { TranscribeSettingsContent(it, viewModel::setLevel, viewModel::setKeepScreenOn, viewModel::setHideFillerWords) }
         }
     }
 }
 
 @Composable
-fun VoiceTypingSettingsContent(
-    settings: VoiceTypingSettings,
+fun TranscribeSettingsContent(
+    settings: TranscribeSettings,
     onLevel: (MarkingLevel) -> Unit,
     onKeepScreenOn: (Boolean) -> Unit,
     onHideFillerWords: (Boolean) -> Unit,
@@ -69,7 +69,7 @@ fun VoiceTypingSettingsContent(
                 .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
         verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space24),
     ) {
-        PageTitle(stringResource(R.string.voice_typing_title))
+        PageTitle(stringResource(R.string.transcribe_settings_title))
         Section(stringResource(R.string.marking_heading)) {
             val intro = stringResource(R.string.marking_intro)
             Text(intro, style = MaterialTheme.typography.bodyLarge, color = Deaftly.colors.ink, modifier = Modifier.spoken(intro))

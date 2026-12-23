@@ -12,8 +12,8 @@ import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.Heard
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.conversation.VoicePermissionPrompt
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +41,7 @@ class TranscribeScreenshotTest {
             Heard("Lovely. We have a table by the window if you'd like it."),
         )
 
-    private val listening = VoiceTypingState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while")
+    private val listening = TranscriberState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while")
 
     private fun capture(
         dark: Boolean = false,
@@ -114,13 +114,13 @@ class TranscribeScreenshotTest {
     fun smallTextLightTheme() = capture(state = TranscribeUiState(heard, listening, ChatTextSize.Small))
 
     @Test
-    fun waitingLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(on = true, listening = true, hearing = true)))
+    fun waitingLightTheme() = capture(state = TranscribeUiState(voice = TranscriberState(on = true, listening = true, hearing = true)))
 
     @Test
-    fun startingLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(on = true, listening = true)))
+    fun startingLightTheme() = capture(state = TranscribeUiState(voice = TranscriberState(on = true, listening = true)))
 
     @Test
-    fun pausedDarkTheme() = capture(dark = true, state = TranscribeUiState(heard, VoiceTypingState(on = false)))
+    fun pausedDarkTheme() = capture(dark = true, state = TranscribeUiState(heard, TranscriberState(on = false)))
 
     private val marked =
         listOf(
@@ -135,7 +135,7 @@ class TranscribeScreenshotTest {
     fun marksDarkTheme() = capture(dark = true, state = TranscribeUiState(marked, listening))
 
     @Test
-    fun unavailableLightTheme() = capture(state = TranscribeUiState(voice = VoiceTypingState(unavailable = true)))
+    fun unavailableLightTheme() = capture(state = TranscribeUiState(voice = TranscriberState(unavailable = true)))
 
     @Test
     fun permissionLightTheme() = capture(state = TranscribeUiState(), prompt = VoicePermissionPrompt(blocked = false, {}, {}))

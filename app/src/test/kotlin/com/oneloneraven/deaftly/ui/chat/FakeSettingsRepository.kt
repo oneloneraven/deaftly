@@ -10,7 +10,7 @@ import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
 import com.oneloneraven.deaftly.core.settings.TranscribeBanner
-import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
+import com.oneloneraven.deaftly.core.settings.TranscribeSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -39,7 +39,7 @@ class FakeSettingsRepository(
     private val look = MutableStateFlow(AppearanceSettings(theme, welcomeHidden, highContrast))
     private val personal = MutableStateFlow(names)
     private val banner = MutableStateFlow(TranscribeBanner(facesThem = bannerFacesThem))
-    private val voice = MutableStateFlow(VoiceTypingSettings(marking, keepScreenOn))
+    private val voice = MutableStateFlow(TranscribeSettings(marking, keepScreenOn))
 
     override val chatProfile: Flow<ChatProfile> = profile
 
@@ -59,7 +59,7 @@ class FakeSettingsRepository(
 
     override val personalNames: Flow<PersonalNames> = personal
 
-    override val voiceTyping: Flow<VoiceTypingSettings> = voice
+    override val transcribeSettings: Flow<TranscribeSettings> = voice
 
     val saved: ChatProfile get() = profile.value
 
@@ -110,7 +110,7 @@ class FakeSettingsRepository(
         return true
     }
 
-    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings): Boolean {
+    override suspend fun updateTranscribeSettings(change: (TranscribeSettings) -> TranscribeSettings): Boolean {
         voice.update(change)
         return true
     }

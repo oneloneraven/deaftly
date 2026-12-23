@@ -31,7 +31,7 @@ class ChatFormatTest {
     fun roundTripsWordMarksAndCorrections() {
         val conversation =
             Conversation(Participant.defaultA(), Participant.defaultB())
-                .appendVoiceTyped("I can bouque a nite table", listOf(WordMark(6, 12, listOf("book")), WordMark(15, 19, listOf("night"))))
+                .appendTranscribed("I can bouque a nite table", listOf(WordMark(6, 12, listOf("book")), WordMark(15, 19, listOf("night"))))
                 .correctWord(0, 6, "book")
 
         assertEquals(conversation, decode(encode(conversation)))
@@ -40,7 +40,7 @@ class ChatFormatTest {
     @Test
     fun marksOutsideTheTextAreDroppedRatherThanLosingTheChat() {
         val encoded =
-            encode(Conversation(Participant.defaultA(), Participant.defaultB()).appendVoiceTyped("Hello"))
+            encode(Conversation(Participant.defaultA(), Participant.defaultB()).appendTranscribed("Hello"))
                 .replace("\"voiceTyped\":true", "\"voiceTyped\":true,\"marks\":[{\"start\":2,\"end\":40},{\"start\":0,\"end\":5}]")
 
         assertEquals(
@@ -68,8 +68,8 @@ class ChatFormatTest {
     }
 
     @Test
-    fun voiceTypedSurvivesARoundTrip() {
-        val conversation = Conversation(Participant.defaultA(), Participant.defaultB()).appendVoiceTyped("Tuesday")
+    fun transcribedSurvivesARoundTrip() {
+        val conversation = Conversation(Participant.defaultA(), Participant.defaultB()).appendTranscribed("Tuesday")
 
         assertEquals(conversation, decode(encode(conversation)))
     }
@@ -84,7 +84,7 @@ class ChatFormatTest {
             decode(encoded)
                 .messages
                 .single()
-                .voiceTyped,
+                .transcribed,
         )
     }
 
@@ -145,7 +145,7 @@ class ChatFormatTest {
                             author = ParticipantId.B,
                             spans = listOf(Span("I can bouque a table")),
                             quote = Quote(0, "to nuts"),
-                            voiceTyped = true,
+                            transcribed = true,
                             marks = listOf(WordMark(6, 12, listOf("book", "back"))),
                         ),
                     ),

@@ -159,7 +159,7 @@ class ChatScreenshotTest {
         access: PermissionAccess = PermissionAccess.Granted,
         tapMic: Boolean = false,
     ) {
-        val saved = SavedStateHandle(mapOf("voice_typing" to on))
+        val saved = SavedStateHandle(mapOf("transcribing" to on))
         val open = openChats(orderingConversation(ParticipantId.B))
         val viewModel =
             ChatViewModel(

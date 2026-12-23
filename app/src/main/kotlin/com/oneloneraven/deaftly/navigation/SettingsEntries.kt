@@ -10,8 +10,8 @@ import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
-import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsScreen
-import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsViewModel
+import com.oneloneraven.deaftly.ui.settings.TranscribeSettingsScreen
+import com.oneloneraven.deaftly.ui.settings.TranscribeSettingsViewModel
 
 internal fun EntryProviderScope<NavKey>.settingsEntries(
     container: AppContainer,
@@ -30,13 +30,13 @@ internal fun EntryProviderScope<NavKey>.settingsEntries(
         val viewModel = viewModel<SettingsViewModel>(factory = container.settingsViewModelFactory)
         SettingsPageScreen(page.section, viewModel, onBack = { backStack.removeLastOrNull() })
     }
-    entry<Route.VoiceTyping> {
-        val viewModel = viewModel<VoiceTypingSettingsViewModel>(factory = container.voiceTypingSettingsViewModelFactory)
-        VoiceTypingSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
+    entry<Route.TranscribeSettings> {
+        val viewModel = viewModel<TranscribeSettingsViewModel>(factory = container.transcribeSettingsViewModelFactory)
+        TranscribeSettingsScreen(viewModel, onBack = { backStack.removeLastOrNull() })
     }
     entry<Route.DeveloperSettings> {
         developerSettingsPage?.Screen(onBack = { backStack.removeLastOrNull() })
     }
 }
 
-private fun SettingsSection.route(): Route = if (this == SettingsSection.VoiceTyping) Route.VoiceTyping else Route.SettingsPage(this)
+private fun SettingsSection.route(): Route = if (this == SettingsSection.Transcribe) Route.TranscribeSettings else Route.SettingsPage(this)

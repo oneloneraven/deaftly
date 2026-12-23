@@ -45,7 +45,7 @@ class MarkedMessageScreenshotTest {
     private val conversation =
         Conversation(Participant(ParticipantId.A, ColourRole.Green, "Amira"), Participant(ParticipantId.B, ColourRole.Blue, "Kwame"))
             .append(RichText.spans("Hi, can I book a table for Saturday?"))
-            .appendVoiceTyped(
+            .appendTranscribed(
                 "Bouque for how many? We have a nite table at seven",
                 listOf(WordMark(0, 6, listOf("book", "back", "bug")), WordMark(31, 35, listOf("night", "nice"))),
             ).correctWord(1, 31, "night")

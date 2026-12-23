@@ -95,7 +95,7 @@ fun TranscribeScreen(
     viewModel: TranscribeViewModel,
     onEnd: () -> Unit,
     onContinue: () -> Unit,
-    onOpenVoiceTyping: () -> Unit = {},
+    onOpenTranscribeSettings: () -> Unit = {},
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -136,7 +136,7 @@ fun TranscribeScreen(
                 isEmpty = { viewModel.isEmpty },
                 onCorrectWord = viewModel::correctWord,
                 onKeepWord = viewModel::keepWord,
-                onOpenVoiceTyping = onOpenVoiceTyping,
+                onOpenTranscribeSettings = onOpenTranscribeSettings,
             ),
     )
 }
@@ -149,7 +149,7 @@ class TranscribeActions(
     val isEmpty: () -> Boolean,
     val onCorrectWord: (messageId: Int, start: Int, word: String) -> Unit = { _, _, _ -> },
     val onKeepWord: (messageId: Int, start: Int) -> Unit = { _, _ -> },
-    val onOpenVoiceTyping: () -> Unit = {},
+    val onOpenTranscribeSettings: () -> Unit = {},
     val onToggleBanner: () -> Unit = {},
 )
 
@@ -300,7 +300,7 @@ private fun TopBar(
                 actions.onFlip,
                 Modifier.rotate(QUARTER_ROTATION),
             )
-            DeaftlyIconButton(DeaftlyIcons.Settings, stringResource(R.string.voice_typing_settings), actions.onOpenVoiceTyping)
+            DeaftlyIconButton(DeaftlyIcons.Settings, stringResource(R.string.transcribe_settings), actions.onOpenTranscribeSettings)
         }
     }
 }

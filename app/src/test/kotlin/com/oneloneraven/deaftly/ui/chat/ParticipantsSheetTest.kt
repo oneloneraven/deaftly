@@ -68,7 +68,7 @@ class ParticipantsSheetTest {
                                 firstName = null
                                 conversation = conversation.withParticipant(conversation.participantA.copy(name = "Mira"))
                             },
-                            onOpenVoiceTyping = { markingOpened++ },
+                            onOpenTranscribeSettings = { markingOpened++ },
                         )
                     }
                 }
@@ -196,7 +196,7 @@ class ParticipantsSheetTest {
     }
 
     @Test
-    fun opensVoiceTypingSettings() {
+    fun opensTranscribeSettings() {
         show()
 
         composeRule.onNodeWithText("Transcribe settings").performScrollTo().performClick()
