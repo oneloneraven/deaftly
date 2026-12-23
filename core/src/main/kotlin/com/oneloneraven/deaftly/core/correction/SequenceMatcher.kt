@@ -21,7 +21,7 @@ private data class Match(
     val size: Int,
 )
 
-// Python's difflib.SequenceMatcher(a, b, autojunk=False).get_opcodes(), ported exactly so candidates match the spike.
+// Matches Python's difflib.SequenceMatcher(autojunk=False), which made the model's training data.
 internal class SequenceMatcher(
     private val a: List<String>,
     private val b: List<String>,

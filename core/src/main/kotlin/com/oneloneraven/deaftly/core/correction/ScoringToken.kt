@@ -73,7 +73,7 @@ internal val FILLERS = setOf("um", "uh", "ah", "er", "erm", "hmm", "mm", "mhm", 
 
 internal fun folded(text: String): String = COMBINING.replace(Normalizer.normalize(text, Normalizer.Form.NFKD), "")
 
-// The research scoring tokens (#466): lowercased, contractions expanded, British spelling; spans point into the folded text.
+// Must match how the model's training text was prepared.
 internal fun scoringTokens(
     text: String,
     spelling: (String) -> String,

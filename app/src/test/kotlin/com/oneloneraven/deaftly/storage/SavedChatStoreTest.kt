@@ -62,7 +62,7 @@ class SavedChatStoreTest {
         return lines.foldIndexed(base) { index, chat, line ->
             val styles = if (index == 0) setOf(SpanStyle.Bold) else emptySet()
             val quote = if (index == 1) chat.quote(0) else null
-            chat.append(listOf(Span(line, styles)), quote).switchTurn()
+            chat.append(listOf(Span(line, styles)), quote).withTurn(if (index % 2 == 0) ParticipantId.B else ParticipantId.A)
         }
     }
 

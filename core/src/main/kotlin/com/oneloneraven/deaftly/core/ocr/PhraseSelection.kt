@@ -7,7 +7,6 @@ public data class WordRef(
     val word: Int,
 )
 
-/** A run of words the user has picked, from [anchor] to [focus] in either direction. */
 public data class TextSelection(
     val anchor: WordRef,
     val focus: WordRef,
@@ -20,10 +19,8 @@ public class SelectedRun(
 ) {
     public val coversPhrase: Boolean get() = firstWord == 0 && lastWord == phrase.words.lastIndex
 
-    /** Where the start handle sits: the top-left of the first selected word. */
     public val start: Point get() = phrase.words[firstWord].quad.points[TOP_LEFT]
 
-    /** Where the end handle sits: the bottom-right of the last selected word. */
     public val end: Point get() = phrase.words[lastWord].quad.points[BOTTOM_RIGHT]
 
     private companion object {
@@ -32,7 +29,7 @@ public class SelectedRun(
     }
 }
 
-/** Reading order is the order of the phrases list, which is the recogniser's line order. */
+// Reading order is the recogniser's line order.
 public object PhraseSelection {
     public fun wholePhrase(phrase: Phrase): TextSelection = TextSelection(WordRef(phrase.id, 0), WordRef(phrase.id, phrase.words.lastIndex))
 
@@ -81,10 +78,6 @@ public object PhraseSelection {
 }
 
 public object PhraseHitTest {
-    /**
-     * The phrase nearest to the [touch] in a view of [width] by [height] pixels, if
-     * the touch is inside it or within [slop] pixels of it. Inside beats near; of two near, the closer wins.
-     */
     public fun phraseAt(
         phrases: List<Phrase>,
         touch: Point,

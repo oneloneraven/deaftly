@@ -11,6 +11,8 @@ import com.oneloneraven.deaftly.core.ocr.PhraseSelection
 import com.oneloneraven.deaftly.core.ocr.RecognitionFrame
 import com.oneloneraven.deaftly.core.ocr.TextRecogniser
 import com.oneloneraven.deaftly.core.ocr.TextSelection
+import com.oneloneraven.deaftly.ui.tryRecognition
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +22,7 @@ import kotlinx.coroutines.runBlocking
 
 data class OcrUiState(
     val ready: Boolean = false,
+    val unavailable: Boolean = false,
     val phrases: List<Phrase> = emptyList(),
     val selection: OcrSelection = OcrSelection(),
     val fieldText: String = "",
@@ -39,6 +42,8 @@ class OcrViewModel(
     private val lock = Any()
     private var recogniser: TextRecogniser? = null
     private var live: LiveRecognition? = null
+
+    @Volatile
     private var cleared = false
     private val mutableState = MutableStateFlow(OcrUiState())
 
@@ -46,26 +51,32 @@ class OcrViewModel(
 
     init {
         viewModelScope.launch { mutableState.update { it.copy(fieldLabel = loadFieldLabel()) } }
-        viewModelScope.launch(Dispatchers.Default) {
-            val created = createRecogniser()
-            synchronized(lock) {
-                if (cleared) {
-                    created.close()
-                } else {
-                    recogniser = created
-                    live = LiveRecognition(created)
-                    mutableState.update { it.copy(ready = true) }
-                }
+        viewModelScope.launch(Dispatchers.Default) { load() }
+    }
+
+    private fun load() {
+        val created =
+            tryRecognition("Loading the text recogniser", createRecogniser).getOrElse {
+                mutableState.update { it.copy(unavailable = true) }
+                return
+            }
+        synchronized(lock) {
+            if (cleared) {
+                created.close()
+            } else {
+                recogniser = created
+                live = LiveRecognition(created)
+                mutableState.update { it.copy(ready = true) }
             }
         }
     }
 
-    /** Called on the camera's analysis thread, one frame at a time; blocks until the frame is done. */
+    // Blocks the camera's analysis thread on purpose, so frames are read one at a time.
     fun analyse(
         frame: RecognitionFrame,
         crop: BoundingBox?,
     ) {
-        if (mutableState.value.frozen) return
+        if (cleared || mutableState.value.frozen) return
         val phrases = synchronized(lock) { live?.let { process(it, frame, crop) } } ?: return
         val snapshot = if (mutableState.value.freezeRequested) captureFrame(frame, crop) else null
         mutableState.update { state ->
@@ -94,19 +105,6 @@ class OcrViewModel(
         mutableState.update { it.copy(torchAvailable = available, torchOn = it.torchOn && available) }
     }
 
-    private fun process(
-        current: LiveRecognition,
-        frame: RecognitionFrame,
-        crop: BoundingBox?,
-    ): List<Phrase>? =
-        try {
-            runBlocking { current.process(frame, crop) }
-        } catch (_: IllegalStateException) {
-            null
-        } catch (_: IllegalArgumentException) {
-            null
-        }
-
     fun togglePhrase(id: Long) {
         mutableState.update { state ->
             val phrase = state.phrases.firstOrNull { it.id == id }
@@ -134,11 +132,20 @@ class OcrViewModel(
     }
 
     override fun onCleared() {
-        synchronized(lock) {
-            cleared = true
-            live = null
-            recogniser?.close()
-            recogniser = null
+        cleared = true
+        // Closing waits for the frame being read, and has to happen after this screen's own scope has ended.
+        CoroutineScope(Dispatchers.Default).launch {
+            synchronized(lock) {
+                live = null
+                recogniser?.close()
+                recogniser = null
+            }
         }
     }
 }
+
+private fun process(
+    live: LiveRecognition,
+    frame: RecognitionFrame,
+    crop: BoundingBox?,
+): List<Phrase>? = tryRecognition("Reading a camera frame") { runBlocking { live.process(frame, crop) } }.getOrNull()

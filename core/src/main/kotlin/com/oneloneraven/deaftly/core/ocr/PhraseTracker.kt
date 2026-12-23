@@ -3,12 +3,6 @@ package com.oneloneraven.deaftly.core.ocr
 import kotlin.math.max
 import kotlin.math.min
 
-/**
- * Keeps phrase identities and positions steady from one frame to the next: a detection that overlaps
- * a known phrase by at least [minOverlap] (intersection over union of the bounding boxes) is the same
- * phrase, its corners move [smoothing] of the way to the new position, and a phrase missed for more
- * than [maxMisses] consecutive frames is dropped.
- */
 public class PhraseTracker(
     private val minOverlap: Float = DEFAULT_MIN_OVERLAP,
     private val smoothing: Float = DEFAULT_SMOOTHING,

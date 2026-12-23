@@ -16,19 +16,17 @@ const DOWNLOAD_FAILURES = [
   /Received status code (?:408|429|5\d\d) from server/,
 ];
 
-/** Whether a failed Gradle run's output shows a dependency or plugin download failure, rather than a real build failure. */
 export function isDownloadFailure(output) {
   return DOWNLOAD_FAILURES.some(pattern => pattern.test(output));
 }
 
-/** How long to wait before retrying: a rate limit needs longer to clear than a dropped connection. */
+// A rate limit needs longer to clear than a dropped connection.
 export function retryWaitSeconds(output) {
   return /Received status code 429 from server/.test(output) ? RATE_LIMITED_WAIT_SECONDS : DOWNLOAD_FAILURE_WAIT_SECONDS;
 }
 
 const sleep = seconds => new Promise(resolve => setTimeout(resolve, seconds * 1000));
 
-/** Runs Gradle with the given arguments, echoing its output, and resolves to its exit code and the tail of its output. */
 function run(args) {
   return new Promise(resolve => {
     const child = spawn("./gradlew", args, { stdio: ["inherit", "pipe", "pipe"] });
@@ -48,7 +46,6 @@ function run(args) {
   });
 }
 
-/** Runs Gradle once more, after a wait and with --stacktrace, if the first run failed only because a download failed. */
 export async function gradleWithRetry(args, runner = run, log = console.log, wait = sleep) {
   const first = await runner(args);
   if (first.code === 0 || !isDownloadFailure(first.output)) return first.code;

@@ -5,6 +5,7 @@ import com.oneloneraven.deaftly.help.CopyHelpTask
 import com.oneloneraven.deaftly.licences.UpdateLicencesPageTask
 import com.oneloneraven.deaftly.licences.VerifyLicencesTask
 import com.oneloneraven.deaftly.nativelibs.FetchArchiveTask
+import com.oneloneraven.deaftly.nativelibs.RunNativeTestsTask
 import com.oneloneraven.deaftly.wordlist.BuildWordListsTask
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
@@ -244,7 +245,7 @@ android {
         disable += "ChromeOsAbiSupport"
         // English variants are overrides of values/, so most keys are missing from them by design; SpellingTest checks what matters.
         disable += "MissingTranslation"
-        // D257 (#536): portrait is only the default; "Rotate with my phone" turns rotation back on, as WCAG 2.2 1.3.4 needs.
+        // Portrait is only the default: "Rotate with my phone" turns rotation back on, as WCAG 2.2 1.3.4 needs.
         disable += "SourceLockedOrientationActivity"
     }
 }
@@ -293,6 +294,7 @@ dependencies {
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(testFixtures(project(":core")))
 
+    testImplementation(testFixtures(project(":core")))
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
@@ -422,10 +424,22 @@ registerCapture(
     "$websitePackage.PlayScreenshotTest",
 )
 
+val runNativeTests =
+    tasks.register<RunNativeTestsTask>("runNativeTests") {
+        group = "verification"
+        description = "Tests the parts of our C++ that need no model."
+        sources.from("src/main/cpp/line_text.cpp", "src/main/cpp/text_boxes.cpp", fileTree("src/test/cpp") { include("*.cpp") })
+        headers.from("src/main/cpp/line_text.h", "src/main/cpp/text_boxes.h")
+        // Configuring CMake is what installs the NDK on a machine that doesn't have it.
+        dependsOn(tasks.named { it.startsWith("configureCMakeRelWithDebInfo") })
+        ndk.set(androidComponents.sdkComponents.ndkDirectory)
+        report.set(layout.buildDirectory.file("reports/nativeTests/result.txt"))
+    }
+
 val downloadDeviceTestLibraries = registerDeviceTestLibraries("debugAndroidTest")
 
 tasks.named("check") {
-    dependsOn("verifyRoborazziDebug", "assembleRelease", downloadDeviceTestLibraries)
+    dependsOn("verifyRoborazziDebug", "assembleRelease", runNativeTests, downloadDeviceTestLibraries)
 }
 
 tasks

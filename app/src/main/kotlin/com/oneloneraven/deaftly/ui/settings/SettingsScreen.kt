@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
@@ -155,7 +154,6 @@ private fun SectionContent(
             AppearanceSection(state, viewModel)
         }
 
-        // Voice typing has its own screen and view model, reached through Route.VoiceTyping.
         SettingsSection.VoiceTyping -> {}
     }
 }

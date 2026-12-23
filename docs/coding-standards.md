@@ -87,7 +87,8 @@ and dark themes and at the largest font size.
 - Code documents itself. The default is no comment.
 - A comment is one line, for a "why" the code can't express: a platform
   workaround, a subtle invariant, a surprising behaviour. Never what the code
-  does, and never how it got here.
+  does, and never how it got here. `./gradlew check` fails on a comment
+  longer than one line.
 - Anything longer goes in `docs/` or an ADR; history goes in commits and PRs.
 - No sidecar notes files.
 - A comment that no longer matches the code is a bug: fix or delete it in

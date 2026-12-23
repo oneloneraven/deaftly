@@ -56,30 +56,6 @@ fun PrimaryButton(
 }
 
 @Composable
-fun InkButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-    enabled: Boolean = true,
-) {
-    Button(
-        onClick = onClick,
-        modifier = modifier.heightIn(min = ButtonMinHeight),
-        enabled = enabled,
-        shape = Deaftly.shapes.button,
-        contentPadding = ButtonPadding,
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor = Deaftly.colors.ink,
-                contentColor = Deaftly.colors.ground,
-            ),
-    ) {
-        ButtonContent(text, icon)
-    }
-}
-
-@Composable
 fun SecondaryButton(
     text: String,
     onClick: () -> Unit,

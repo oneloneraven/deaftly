@@ -47,10 +47,10 @@ class ConversationTest {
         val conversation =
             conversation()
                 .append(text("one"))
-                .switchTurn()
+                .withTurn(ParticipantId.B)
                 .append(text("two"))
                 .append(text("three"))
-                .switchTurn()
+                .withTurn(ParticipantId.A)
                 .append(text("four"))
         assertEquals(listOf("one", "two", "three", "four"), conversation.messages.map { it.plainText })
         assertEquals(
@@ -58,13 +58,6 @@ class ConversationTest {
             conversation.messages.map { it.author },
         )
         assertEquals(listOf(0, 1, 2, 3), conversation.messages.map { it.id })
-    }
-
-    @Test
-    fun switchTurnAlternatesAndIsReversible() {
-        val conversation = conversation()
-        assertEquals(ParticipantId.B, conversation.switchTurn().turn)
-        assertEquals(ParticipantId.A, conversation.switchTurn().switchTurn().turn)
     }
 
     @Test
@@ -79,7 +72,7 @@ class ConversationTest {
     fun operationsReturnNewConversationsAndLeaveTheOriginalUntouched() {
         val original = conversation()
         original.append(text("Hello"))
-        original.switchTurn()
+        original.withTurn(ParticipantId.B)
         assertTrue(original.messages.isEmpty())
         assertEquals(ParticipantId.A, original.turn)
     }
@@ -90,7 +83,7 @@ class ConversationTest {
         val conversation =
             conversation()
                 .append(styled)
-                .switchTurn()
+                .withTurn(ParticipantId.B)
                 .let { it.append(text("What?"), it.quote(0)) }
         val quote = conversation.messages.last().quote
         assertEquals(Quote(messageId = 0, text = "Hello brave world"), quote)
@@ -173,9 +166,9 @@ class ConversationTest {
     private fun threeMessages() =
         conversation()
             .append(text("one"))
-            .switchTurn()
+            .withTurn(ParticipantId.B)
             .append(text("two"))
-            .switchTurn()
+            .withTurn(ParticipantId.A)
             .append(text("three"), quote = Quote(1, "two"))
 
     @Test

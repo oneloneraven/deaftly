@@ -1,14 +1,10 @@
 package com.oneloneraven.deaftly.core.ocr
 
-/**
- * Turns camera frames into steady phrases in viewport units. Not thread safe: feed it one frame at
- * a time, as a single analysis thread does.
- */
+// Not thread safe: feed it one frame at a time.
 public class LiveRecognition(
     private val recogniser: TextRecogniser,
     private val tracker: PhraseTracker = PhraseTracker(),
 ) {
-    /** [crop] is the visible region of the frame as stored, such as CameraX's `cropRect`. */
     public suspend fun process(
         frame: RecognitionFrame,
         crop: BoundingBox? = null,
