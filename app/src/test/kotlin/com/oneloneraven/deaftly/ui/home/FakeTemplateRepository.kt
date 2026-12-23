@@ -30,16 +30,19 @@ class FakeTemplateRepository(
 
     val snapshot: List<Template> get() = current.value
 
-    override suspend fun add(template: Template) {
+    override suspend fun add(template: Template): Boolean {
         current.value += template
+        return true
     }
 
-    override suspend fun update(template: Template) {
+    override suspend fun update(template: Template): Boolean {
         current.value = current.value.changing(template.id) { template }
+        return true
     }
 
-    override suspend fun delete(id: String) {
+    override suspend fun delete(id: String): Boolean {
         current.value = current.value.filterNot { it.id == id }
+        return true
     }
 
     override suspend fun duplicate(
@@ -50,28 +53,32 @@ class FakeTemplateRepository(
     override suspend fun setPinned(
         id: String,
         pinned: Boolean,
-    ) {
+    ): Boolean {
         current.value = current.value.changing(id) { it.copy(pinned = pinned) }
         order.value = if (pinned) order.value - id + id else order.value - id
+        return true
     }
 
-    override suspend fun setPinnedOrder(ids: List<String>) {
+    override suspend fun setPinnedOrder(ids: List<String>): Boolean {
         order.value = ids
+        return true
     }
 
     override suspend fun setCategory(
         id: String,
         category: String,
-    ) {
+    ): Boolean {
         current.value = current.value.changing(id) { it.copy(category = category) }
+        return true
     }
 
-    override suspend fun restoreBuiltIn(id: String) = Unit
+    override suspend fun restoreBuiltIn(id: String): Boolean = true
 
-    override suspend fun restoreBuiltIns(includeEdited: Boolean) {
+    override suspend fun restoreBuiltIns(includeEdited: Boolean): Boolean {
         val shipped = builtIns.associateBy { it.id }
         val kept = if (includeEdited) current.value.map { shipped[it.id] ?: it } else current.value
         current.value = kept + builtIns.filter { builtIn -> current.value.none { it.id == builtIn.id } }
+        return true
     }
 }
 

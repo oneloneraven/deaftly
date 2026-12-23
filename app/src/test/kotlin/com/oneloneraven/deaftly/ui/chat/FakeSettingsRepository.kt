@@ -65,43 +65,53 @@ class FakeSettingsRepository(
 
     val savedNames: PersonalNames get() = personal.value
 
-    override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile) {
+    override suspend fun updateChatProfile(change: (ChatProfile) -> ChatProfile): Boolean {
         profile.value = change(profile.value)
+        return true
     }
 
-    override suspend fun setFirstRunDone() {
+    override suspend fun setFirstRunDone(): Boolean {
         firstRun.value = true
+        return true
     }
 
-    override suspend fun setShowScheme(scheme: ShowScheme) {
+    override suspend fun setShowScheme(scheme: ShowScheme): Boolean {
         this.scheme.value = scheme
+        return true
     }
 
-    override suspend fun setShowTextSize(size: ShowTextSize) {
+    override suspend fun setShowTextSize(size: ShowTextSize): Boolean {
         showSize.value = size
+        return true
     }
 
-    override suspend fun setChatTextSize(size: ChatTextSize) {
+    override suspend fun setChatTextSize(size: ChatTextSize): Boolean {
         this.size.value = size
+        return true
     }
 
-    override suspend fun setChatSidesSwapped(swapped: Boolean) {
+    override suspend fun setChatSidesSwapped(swapped: Boolean): Boolean {
         this.swapped.value = swapped
+        return true
     }
 
-    override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner) {
+    override suspend fun updateTranscribeBanner(change: (TranscribeBanner) -> TranscribeBanner): Boolean {
         banner.value = change(banner.value)
+        return true
     }
 
-    override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings) {
+    override suspend fun updateAppearance(change: (AppearanceSettings) -> AppearanceSettings): Boolean {
         look.update(change)
+        return true
     }
 
-    override suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames) {
+    override suspend fun updatePersonalNames(change: (PersonalNames) -> PersonalNames): Boolean {
         personal.update(change)
+        return true
     }
 
-    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings) {
+    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings): Boolean {
         voice.update(change)
+        return true
     }
 }

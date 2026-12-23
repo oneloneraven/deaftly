@@ -39,6 +39,7 @@ import com.oneloneraven.deaftly.storage.FileSavedChatStore
 import com.oneloneraven.deaftly.storage.KeystoreChatCipher
 import com.oneloneraven.deaftly.storage.OpenChats
 import com.oneloneraven.deaftly.storage.SavedChatStore
+import com.oneloneraven.deaftly.storage.StorageNotices
 import com.oneloneraven.deaftly.storage.createTemplateStore
 import com.oneloneraven.deaftly.storage.refreshBuiltIns
 import com.oneloneraven.deaftly.templates.builtInTemplates
@@ -72,13 +73,17 @@ class AppContainer(
     private val context: Context,
     private val chatCipher: ChatCipher = KeystoreChatCipher(),
 ) {
-    private val store by lazy { createTemplateStore(context, builtInTemplates(context.resources)) }
+    val storageNotices = StorageNotices()
 
-    val templateRepository: TemplateRepository by lazy { DataStoreTemplateRepository(store, { builtInTemplates(context.resources) }) }
+    private val store by lazy { createTemplateStore(context, builtInTemplates(context.resources), storageNotices) }
+
+    val templateRepository: TemplateRepository by lazy {
+        DataStoreTemplateRepository(store, { builtInTemplates(context.resources) }, storageNotices)
+    }
 
     suspend fun refreshBuiltInTemplates() = store.refreshBuiltIns(builtInTemplates(context.resources))
 
-    val settingsRepository: SettingsRepository by lazy { DataStoreSettingsRepository(store) }
+    val settingsRepository: SettingsRepository by lazy { DataStoreSettingsRepository(store, storageNotices) }
 
     private val appScope = appScope()
 

@@ -8,6 +8,8 @@ import com.oneloneraven.deaftly.core.template.Join
 import com.oneloneraven.deaftly.core.template.PersonalField
 import com.oneloneraven.deaftly.core.template.Placeholder
 import com.oneloneraven.deaftly.core.template.PlaceholderType
+import com.oneloneraven.deaftly.core.template.Template
+import com.oneloneraven.deaftly.core.template.TemplateRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
@@ -629,4 +631,52 @@ class EditorViewModelTest {
 
             assertEquals("My note", viewModel.draft.name)
         }
+
+    @Test
+    fun aFailedSaveKeepsTheEditOpenToTryAgain() =
+        runTest {
+            val failing = FailingTemplateRepository(repository)
+            val viewModel = EditorViewModel("my-note", failing, SavedStateHandle(), flowOf(PersonalNames()), editorStrings, { "new-id" })
+            viewModel.edit { it.copy(name = "Changed") }
+
+            viewModel.save()
+            viewModel.makeCopy()
+            viewModel.delete()
+
+            assertNull(viewModel.exit)
+            assertEquals("Changed", viewModel.draft.name)
+            assertTrue(viewModel.isDirty)
+
+            failing.full = false
+            viewModel.save()
+
+            assertEquals(EditorExit.Saved, viewModel.exit)
+            assertEquals("Changed", stored("my-note").title)
+        }
+
+    @Test
+    fun aFailedRestoreKeepsTheEdit() =
+        runTest {
+            val failing = FailingTemplateRepository(repository)
+            val viewModel =
+                EditorViewModel(builtInOrderFood.id, failing, SavedStateHandle(), flowOf(PersonalNames()), editorStrings, { "new-id" })
+            viewModel.edit { it.copy(name = "Changed") }
+
+            viewModel.restoreOriginal()
+
+            assertEquals("Changed", viewModel.draft.name)
+        }
+}
+
+private class FailingTemplateRepository(
+    private val inner: TemplateRepository,
+    var full: Boolean = true,
+) : TemplateRepository by inner {
+    override suspend fun add(template: Template): Boolean = !full && inner.add(template)
+
+    override suspend fun update(template: Template): Boolean = !full && inner.update(template)
+
+    override suspend fun delete(id: String): Boolean = !full && inner.delete(id)
+
+    override suspend fun restoreBuiltIn(id: String): Boolean = !full && inner.restoreBuiltIn(id)
 }
