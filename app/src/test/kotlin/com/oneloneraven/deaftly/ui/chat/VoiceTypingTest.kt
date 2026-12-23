@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.AudioUnavailableException
 import com.oneloneraven.deaftly.core.speech.FakeAudioSource
@@ -14,12 +15,15 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import org.junit.runner.RunWith
+import org.robolectric.shadows.ShadowLog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(AndroidJUnit4::class)
 class VoiceTypingTest {
     private val utterances = mutableListOf<String>()
     private val heard = mutableListOf<Heard>()
@@ -341,5 +345,36 @@ class VoiceTypingTest {
 
             voice.update(false)
             assertFalse(voice.state.value.hearing)
+        }
+
+    @Test
+    fun theEngineIsNeverClosedOnTheCallersThread() =
+        runTest {
+            val endings = listOf<VoiceTyping.() -> Unit>({ turnOff() }, { stop() }, { close() })
+            endings.forEach { end ->
+                val voice = voiceTyping(listOf(SpeechEvent.Partial("a")))
+                voice.turnOn()
+                voice.update(true)
+                runCurrent()
+
+                voice.end()
+                assertFalse(created.last().isClosed)
+
+                runCurrent()
+                assertTrue(created.last().isClosed)
+            }
+        }
+
+    @Test
+    fun aFailureLogsItsTypeAndNothingThatWasSaid() =
+        runTest {
+            val voice = voiceTyping(listOf(SpeechEvent.Utterance("Private words")), mark = { error("Private words") })
+
+            voice.turnOn()
+            voice.update(true)
+            runCurrent()
+
+            val logged = ShadowLog.getLogsForTag("Recognition").map { it.msg }
+            assertEquals(listOf("Marking words failed: IllegalStateException"), logged)
         }
 }
