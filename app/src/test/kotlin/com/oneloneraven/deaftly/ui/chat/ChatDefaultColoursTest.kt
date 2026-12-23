@@ -5,6 +5,7 @@ import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.ui.conversation.ChatInsertions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

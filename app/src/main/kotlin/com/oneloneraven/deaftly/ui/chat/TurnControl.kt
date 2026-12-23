@@ -65,6 +65,7 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.ui.components.focusRing
+import com.oneloneraven.deaftly.ui.conversation.labelled
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
 import com.oneloneraven.deaftly.ui.theme.colours

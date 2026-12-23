@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.sp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.ui.components.MenuIcon
+import com.oneloneraven.deaftly.ui.conversation.chatTextStyle
+import com.oneloneraven.deaftly.ui.conversation.label
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 

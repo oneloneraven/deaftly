@@ -13,12 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,11 +38,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.oneloneraven.deaftly.ui.components.spoken
+import com.oneloneraven.deaftly.ui.components.LabelledTextField
 import com.oneloneraven.deaftly.ui.theme.Deaftly
+import com.oneloneraven.deaftly.ui.theme.TouchTarget
 
 private val FieldMinHeight = 52.dp
-private val TargetSize = 48.dp
 private val FocusedBorder = 2.dp
 private val RestingBorder = 1.dp
 private val ToolBorder = 1.5.dp
@@ -162,7 +160,7 @@ fun ToolButton(
     Row(
         modifier =
             modifier
-                .heightIn(min = TargetSize)
+                .heightIn(min = TouchTarget)
                 .clip(shape)
                 .background(c.surface, shape)
                 .border(ToolBorder, c.outline, shape)
@@ -190,7 +188,7 @@ fun LinkButton(
     Box(
         modifier =
             modifier
-                .heightIn(min = TargetSize)
+                .heightIn(min = TouchTarget)
                 .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = Deaftly.spacing.space4),
         contentAlignment = Alignment.CenterStart,
@@ -205,42 +203,6 @@ fun LinkButton(
             color = color,
         )
     }
-}
-
-data class ConfirmSpec(
-    val title: String,
-    val text: String,
-    val confirm: String,
-    val dismiss: String,
-    val destructive: Boolean = false,
-)
-
-@Composable
-fun ConfirmDialog(
-    spec: ConfirmSpec,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-    onCancel: () -> Unit = onDismiss,
-) {
-    val c = Deaftly.colors
-    AlertDialog(
-        onDismissRequest = onCancel,
-        containerColor = c.surface,
-        titleContentColor = c.ink,
-        textContentColor = c.inkSecondary,
-        title = { Text(spec.title) },
-        text = { Text(spec.text, modifier = Modifier.spoken(spec.text)) },
-        confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.heightIn(min = TargetSize)) {
-                Text(spec.confirm, color = if (spec.destructive) c.error else c.accentStrong, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = TargetSize)) {
-                Text(spec.dismiss, color = c.ink)
-            }
-        },
-    )
 }
 
 @Composable

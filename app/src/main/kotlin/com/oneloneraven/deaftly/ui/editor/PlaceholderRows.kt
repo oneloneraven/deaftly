@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.template.PlaceholderType
+import com.oneloneraven.deaftly.ui.components.labelRes
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 

@@ -12,10 +12,10 @@ import com.oneloneraven.deaftly.storage.SavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.HangingAudio
-import com.oneloneraven.deaftly.ui.chat.Heard
-import com.oneloneraven.deaftly.ui.chat.SaveProgress
 import com.oneloneraven.deaftly.ui.chat.openChats
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
+import com.oneloneraven.deaftly.ui.conversation.Heard
+import com.oneloneraven.deaftly.ui.conversation.SaveProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first

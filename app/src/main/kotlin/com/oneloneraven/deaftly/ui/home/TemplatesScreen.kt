@@ -29,10 +29,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.components.ConfirmDialog
+import com.oneloneraven.deaftly.ui.components.ConfirmSpec
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
-import com.oneloneraven.deaftly.ui.editor.ConfirmDialog
-import com.oneloneraven.deaftly.ui.editor.ConfirmSpec
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 

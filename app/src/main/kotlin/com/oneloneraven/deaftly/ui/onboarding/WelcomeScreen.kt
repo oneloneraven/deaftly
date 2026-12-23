@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.ui.chat.reducedMotion
+import com.oneloneraven.deaftly.ui.components.reducedMotion
 import com.oneloneraven.deaftly.ui.theme.BrandMist
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 import kotlin.math.min

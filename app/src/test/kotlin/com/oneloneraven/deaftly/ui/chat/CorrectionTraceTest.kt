@@ -5,6 +5,9 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
+import com.oneloneraven.deaftly.ui.conversation.VoiceTyping
+import com.oneloneraven.deaftly.ui.conversation.WordChecks
+import com.oneloneraven.deaftly.ui.conversation.toggle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest

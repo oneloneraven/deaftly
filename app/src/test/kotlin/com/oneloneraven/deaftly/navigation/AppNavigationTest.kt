@@ -28,9 +28,9 @@ import com.oneloneraven.deaftly.DeaftlyApplication
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.template.Template
+import com.oneloneraven.deaftly.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.isMessageField
-import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.onboarding.TourCard
 import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.theme.AppTheme

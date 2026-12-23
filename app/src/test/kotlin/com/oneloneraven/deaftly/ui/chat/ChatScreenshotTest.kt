@@ -36,6 +36,7 @@ import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.components.SheetBody
 import com.oneloneraven.deaftly.ui.components.SheetHandle
+import com.oneloneraven.deaftly.ui.conversation.EndChatDialog
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.theme.AppTheme

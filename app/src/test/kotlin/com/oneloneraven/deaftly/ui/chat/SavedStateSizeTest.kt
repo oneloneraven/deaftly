@@ -10,6 +10,8 @@ import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChats
+import com.oneloneraven.deaftly.ui.conversation.Heard
+import com.oneloneraven.deaftly.ui.conversation.startedWith
 import com.oneloneraven.deaftly.ui.transcribe.TranscribeViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

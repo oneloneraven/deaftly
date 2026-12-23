@@ -47,6 +47,7 @@ import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.navigation.HighlightRange
 import com.oneloneraven.deaftly.ui.components.ContinueSideBySide
+import com.oneloneraven.deaftly.ui.components.labelRes
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.LocalDarkTheme
 import com.oneloneraven.deaftly.ui.theme.colours
@@ -146,13 +147,6 @@ private fun TextSizeAnnouncement(textSize: ShowTextSize) {
             },
     )
 }
-
-private fun ShowTextSize.labelRes(): Int =
-    when (this) {
-        ShowTextSize.Small -> R.string.show_text_size_small
-        ShowTextSize.Medium -> R.string.show_text_size_medium
-        ShowTextSize.Large -> R.string.show_text_size_large
-    }
 
 @Composable
 private fun ShowHeader(
@@ -258,9 +252,9 @@ private tailrec fun Context.findActivity(): Activity? =
         else -> null
     }
 
-internal fun ShowScheme.labelRes(): Int =
+private fun ShowTextSize.labelRes(): Int =
     when (this) {
-        ShowScheme.BlackOnWhite -> R.string.show_scheme_black_on_white
-        ShowScheme.WhiteOnBlack -> R.string.show_scheme_white_on_black
-        ShowScheme.YellowOnBlack -> R.string.show_scheme_yellow_on_black
+        ShowTextSize.Small -> R.string.show_text_size_small
+        ShowTextSize.Medium -> R.string.show_text_size_medium
+        ShowTextSize.Large -> R.string.show_text_size_large
     }
