@@ -23,6 +23,7 @@ jobs:
       pull-requests: read
     outputs:
       run: ${{ steps.scope.outputs.run || 'true' }}
+      profile: ${{ steps.scope.outputs.profile || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
@@ -34,10 +35,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+        # Read now, because a label can be added after the event that started this run.
         run: |
+          PR_LABELS=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name]')
+          export PR_LABELS
           gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --name-only \
             | node .github/scripts/device-scope.mjs | tee scope.txt
-          grep '^run=' scope.txt >> "$GITHUB_OUTPUT"
+          grep -E '^(run|profile)=' scope.txt >> "$GITHUB_OUTPUT"
 
   instrumented:
     needs: scope
@@ -109,9 +113,47 @@ jobs:
             baselineprofile/build/reports/androidTests/
           retention-days: 7
 
+  baseline-profile:
+    needs: scope
+    if: needs.scope.outputs.profile == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/set-up-device-tests
+      - name: Walk the main journeys and generate the start-up profile
+        run: >-
+          node .github/scripts/gradle.mjs :app:generateReleaseBaselineProfile
+          -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
+      - name: Upload the generated profile
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: baseline-profile
+          path: app/src/release/generated/baselineProfiles/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check that the committed profile is up to date
+        run: |
+          profile=app/src/release/generated/baselineProfiles/baseline-prof.txt
+          git show "HEAD:$profile" > "$RUNNER_TEMP/committed.txt"
+          node .github/scripts/check-profile.mjs "$RUNNER_TEMP/committed.txt" "$profile"
+      - name: Upload the reports and device logs when the generator fails
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: baseline-profile-reports
+          path: |
+            baselineprofile/build/outputs/androidTest-results/
+            baselineprofile/build/reports/androidTests/
+          retention-days: 7
+
   # The one required check: passes when every device job passed or was skipped as out of scope.
   device-tests:
-    needs: [scope, instrumented, startup-benchmark]
+    needs: [scope, instrumented, startup-benchmark, baseline-profile]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 10

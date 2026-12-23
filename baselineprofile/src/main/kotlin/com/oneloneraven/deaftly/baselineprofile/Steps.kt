@@ -64,12 +64,3 @@ internal fun MacrobenchmarkScope.openFromHub(
 }
 
 internal fun MacrobenchmarkScope.waitForHub() = waitForText(R.string.hub_side_by_side)
-
-internal fun MacrobenchmarkScope.returnToHub() {
-    val deadline = System.currentTimeMillis() + ONBOARDING_WAIT_MILLIS
-    while (System.currentTimeMillis() < deadline && !device.hasObject(By.text(label(R.string.hub_side_by_side)))) {
-        device.pressBack()
-        device.wait(Until.hasObject(By.text(label(R.string.hub_side_by_side))), CONFIRMATION_WAIT_MILLIS)
-    }
-    waitForHub()
-}

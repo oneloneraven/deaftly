@@ -18,7 +18,7 @@ fun MacrobenchmarkScope.openTemplateAndShow() {
     device.wait(Until.findObject(By.text(IMMERSIVE_CONFIRMATION)), CONFIRMATION_WAIT_MILLIS)?.click()
     waitForText(R.string.show_hint)
     tapIcon(R.string.close)
-    returnToHub()
+    waitForHub()
 }
 
 fun MacrobenchmarkScope.openTranscribe() {
@@ -37,7 +37,8 @@ fun MacrobenchmarkScope.openChat() {
 fun MacrobenchmarkScope.openFaceToFace() {
     openFromHub(R.string.hub_face_to_face)
     waitForText(R.string.chat_composer_hint)
-    returnToHub()
+    tapIcon(R.string.f2f_close)
+    waitForHub()
 }
 
 fun MacrobenchmarkScope.sendMessage(message: String) {
