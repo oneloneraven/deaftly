@@ -2,6 +2,7 @@ package com.oneloneraven.deaftly.core.template
 
 import kotlinx.coroutines.flow.Flow
 
+/** Every change returns false when it couldn't be saved. */
 public interface TemplateRepository {
     public val templates: Flow<List<Template>>
 
@@ -11,11 +12,11 @@ public interface TemplateRepository {
 
     public val editedBuiltInCount: Flow<Int>
 
-    public suspend fun add(template: Template)
+    public suspend fun add(template: Template): Boolean
 
-    public suspend fun update(template: Template)
+    public suspend fun update(template: Template): Boolean
 
-    public suspend fun delete(id: String)
+    public suspend fun delete(id: String): Boolean
 
     public suspend fun duplicate(
         id: String,
@@ -25,16 +26,16 @@ public interface TemplateRepository {
     public suspend fun setPinned(
         id: String,
         pinned: Boolean,
-    )
+    ): Boolean
 
-    public suspend fun setPinnedOrder(ids: List<String>)
+    public suspend fun setPinnedOrder(ids: List<String>): Boolean
 
     public suspend fun setCategory(
         id: String,
         category: String,
-    )
+    ): Boolean
 
-    public suspend fun restoreBuiltIn(id: String)
+    public suspend fun restoreBuiltIn(id: String): Boolean
 
-    public suspend fun restoreBuiltIns(includeEdited: Boolean)
+    public suspend fun restoreBuiltIns(includeEdited: Boolean): Boolean
 }

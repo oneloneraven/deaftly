@@ -315,6 +315,10 @@
     <string name="chat_keep_confirm">Save chat</string>
     <string name="chat_keep_delete">Delete</string>
     <string name="chat_keep_failed">This chat couldn\u2019t be saved. Try again, or Delete to end without saving.</string>
+    <string name="storage_template_not_saved">Your template couldn\u2019t be saved. Your device may be out of space. Your changes are still here, so you can try again.</string>
+    <string name="storage_change_not_saved">That change couldn\u2019t be saved. Your device may be out of space.</string>
+    <string name="storage_damaged">Your templates and settings couldn\u2019t be read, so Deaftly has gone back to the original ones. The damaged file has been kept on this device.</string>
+    <string name="storage_ok">OK</string>
     <string name="unfinished_title">Carry on where you left off?</string>
     <string name="unfinished_closed">Deaftly closed before you finished in %1$s, %2$s.</string>
     <string name="unfinished_still_open">You haven\u2019t finished in %1$s, started %2$s.</string>
