@@ -44,12 +44,13 @@ object OcrBenchmark {
         val runs =
             candidate.create().use { recogniser ->
                 fixtures.map { fixture ->
+                    val frame = fixture.frame()
                     var result = RecognitionResult.EMPTY
-                    repeat(WARM_UPS) { result = runBlocking { recogniser.recognise(fixture.frame) } }
+                    repeat(WARM_UPS) { result = runBlocking { recogniser.recognise(frame) } }
                     val latencies =
                         List(TIMED_RUNS) {
                             val start = System.nanoTime()
-                            result = runBlocking { recogniser.recognise(fixture.frame) }
+                            result = runBlocking { recogniser.recognise(frame) }
                             (System.nanoTime() - start) / NANOS_PER_MILLI
                         }
                     candidate.stageTimings(recogniser).forEach { (stage, ms) -> stageSamples.getOrPut(stage) { mutableListOf() }.add(ms) }
