@@ -43,4 +43,14 @@ class ShippedHelpTest {
             }
         }
     }
+
+    @Test
+    fun turningSpeechIntoTextIsAlwaysCalledTranscribe() {
+        topics.forEach { assertTrue(!it.body.contains(Regex("voice.typ", RegexOption.IGNORE_CASE)), it.slug) }
+    }
+
+    @Test
+    fun apostrophesAndQuoteMarksAreCurlyExceptInLicences() {
+        topics.filterNot { it.slug == "licences" }.forEach { assertTrue(!it.body.contains(Regex("['\"]")), it.slug) }
+    }
 }

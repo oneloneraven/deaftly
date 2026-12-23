@@ -164,7 +164,7 @@ private fun CameraChoice(
     var typing by rememberSaveable(typeInstead) { mutableStateOf(typeInstead) }
     Row(modifier = Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12)) {
         ActionTile(
-            stringResource(R.string.fill_scan_menu),
+            stringResource(R.string.fill_use_camera),
             DeaftlyIcons.Scan,
             dark = true,
             onClick = onScan,

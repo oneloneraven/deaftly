@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.core.correction
 
-import java.text.Normalizer
+import com.oneloneraven.deaftly.core.text.withStraightApostrophes
+import com.oneloneraven.deaftly.core.text.withoutAccents
 
 internal data class ScoringToken(
     val word: String,
@@ -9,7 +10,6 @@ internal data class ScoringToken(
 )
 
 private val TOKEN = Regex("[a-z0-9']+")
-private val COMBINING = Regex("\\p{Mn}+")
 
 private val SAME = mapOf("ok" to "okay", "alright" to "all right")
 
@@ -69,16 +69,15 @@ private val CONTRACTIONS =
         "cos" to "because",
     )
 
-internal val FILLERS = setOf("um", "uh", "ah", "er", "erm", "hmm", "mm", "mhm", "eh", "uhm", "hm")
-
-internal fun folded(text: String): String = COMBINING.replace(Normalizer.normalize(text, Normalizer.Form.NFKD), "")
+// What the correction model was trained to count, so changing it means training the model again.
+internal val MODEL_FILLERS = setOf("um", "uh", "ah", "er", "erm", "hmm", "mm", "mhm", "eh", "uhm", "hm")
 
 // Must match how the model's training text was prepared.
 internal fun scoringTokens(
     text: String,
     spelling: (String) -> String,
 ): List<ScoringToken> {
-    val lower = folded(text).lowercase().replace('’', '\'')
+    val lower = withStraightApostrophes(withoutAccents(text).lowercase())
     return TOKEN
         .findAll(lower)
         .flatMap { match ->

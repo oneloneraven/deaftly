@@ -36,6 +36,19 @@ class FeedbackViewModelTest {
     ) = FeedbackViewModel(kind, sender, savedState)
 
     @Test
+    fun aStartingMessageIsFilledInButNotSentAndNeverReplacesAnEdit() {
+        val savedState = SavedStateHandle()
+        val viewModel = FeedbackViewModel(FeedbackKind.Issue, sender, savedState, "A page can’t be found.")
+        assertEquals("A page can’t be found.", viewModel.state.value.message)
+        assertTrue(sent.isEmpty())
+
+        viewModel.setMessage("")
+
+        val restored = FeedbackViewModel(FeedbackKind.Issue, sender, savedState, "A page can’t be found.")
+        assertEquals("", restored.state.value.message)
+    }
+
+    @Test
     fun anEmptyMessageIsNotSent() {
         val viewModel = viewModel()
         viewModel.setMessage("   ")

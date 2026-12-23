@@ -211,14 +211,14 @@ class FillScreenTest {
 
         chip("menu item").performClick()
 
-        composeRule.onNodeWithText("Scan the menu").assertExists()
+        composeRule.onNodeWithText("Use the camera").assertExists()
         composeRule.onNodeWithText("Type it").assertExists()
         composeRule.onNode(hasSetTextAction()).assertDoesNotExist()
         composeRule.onRoot().tryPerformAccessibilityChecks()
     }
 
     private fun sourceButtonHeights() =
-        listOf("Scan the menu", "Type it").map {
+        listOf("Use the camera", "Type it").map {
             composeRule
                 .onNodeWithText(it)
                 .fetchSemanticsNode()
@@ -247,7 +247,7 @@ class FillScreenTest {
         show("order-food")
         chip("menu item").performClick()
 
-        composeRule.onNodeWithText("Scan the menu").performClick()
+        composeRule.onNodeWithText("Use the camera").performClick()
 
         assertEquals(listOf<Route>(Route.Ocr("order-food", "menu item")), navigated)
     }
@@ -258,10 +258,10 @@ class FillScreenTest {
         chip("menu item").performClick()
 
         composeRule.runOnIdle { entry.registry.currentState = Lifecycle.State.STARTED }
-        composeRule.onNodeWithText("Scan the menu").assertDoesNotExist()
+        composeRule.onNodeWithText("Use the camera").assertDoesNotExist()
 
         composeRule.runOnIdle { entry.registry.currentState = Lifecycle.State.RESUMED }
-        composeRule.onNodeWithText("Scan the menu").assertExists()
+        composeRule.onNodeWithText("Use the camera").assertExists()
     }
 
     @Test

@@ -205,7 +205,7 @@ class ParticipantsSheetTest {
     fun opensVoiceTypingSettings() {
         show()
 
-        composeRule.onNodeWithText("Voice typing settings").performScrollTo().performClick()
+        composeRule.onNodeWithText("Transcribe settings").performScrollTo().performClick()
 
         assertEquals(1, markingOpened)
     }

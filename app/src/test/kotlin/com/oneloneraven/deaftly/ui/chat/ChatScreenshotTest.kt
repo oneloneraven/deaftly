@@ -179,7 +179,7 @@ class ChatScreenshotTest {
         }
         composeRule.waitForIdle()
         if (tapMic) {
-            composeRule.onNodeWithContentDescription("Start voice typing").performClick()
+            composeRule.onNodeWithContentDescription("Start Transcribe").performClick()
             composeRule.waitForIdle()
         }
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$PACKAGE.${this::class.simpleName}.${testName.methodName}.png")

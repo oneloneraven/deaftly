@@ -41,12 +41,13 @@ class FeedbackViewModel(
     kind: FeedbackKind,
     private val sender: FeedbackSender,
     private val savedState: SavedStateHandle,
+    startingMessage: String = "",
 ) : ViewModel() {
     private val mutable =
         MutableStateFlow(
             FeedbackUiState(
                 kind = kind,
-                message = savedState[MESSAGE_KEY] ?: "",
+                message = savedState[MESSAGE_KEY] ?: startingMessage,
                 email = savedState[EMAIL_KEY] ?: "",
                 quoteConsent = savedState[CONSENT_KEY] ?: false,
                 credit = savedState.get<String>(CREDIT_KEY)?.let(Credit::valueOf) ?: Credit.Anonymous,

@@ -149,7 +149,11 @@ private fun DeleteTemplateDialog(
         spec =
             ConfirmSpec(
                 title = stringResource(R.string.editor_delete_title),
-                text = stringResource(R.string.editor_delete_text, template.title),
+                text =
+                    stringResource(
+                        if (template.builtIn) R.string.editor_delete_builtin_text else R.string.editor_delete_text,
+                        template.title,
+                    ),
                 confirm = stringResource(R.string.editor_delete_confirm),
                 dismiss = stringResource(R.string.editor_dialog_cancel),
                 destructive = true,

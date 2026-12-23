@@ -1,10 +1,11 @@
 package com.oneloneraven.deaftly.core.speech
 
-private val FILLERS = setOf("um", "uh", "er", "erm", "hmm", "mm")
+// "Mhm" can mean yes, and "ah" and "eh" can carry meaning, so they stay.
+private val HIDDEN_FILLERS = setOf("um", "uhm", "uh", "er", "erm", "hm", "hmm", "mm")
 
 public fun withoutFillers(text: String): String {
     val words = text.split(' ').filter(String::isNotEmpty)
-    val kept = words.filterNot { it.lowercase() in FILLERS }.joinToString(" ")
+    val kept = words.filterNot { it.lowercase() in HIDDEN_FILLERS }.joinToString(" ")
     val capitalised = words.firstOrNull()?.first()?.isUpperCase() == true
     return if (capitalised) kept.replaceFirstChar(Char::uppercaseChar) else kept
 }

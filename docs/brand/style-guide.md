@@ -176,7 +176,7 @@ Each kind of title has one style, so people can tell what level they're reading:
 
 | Role | Style | Example |
 |---|---|---|
-| Page title | `headlineMedium` in `accent` | "Voice typing" at the top of its page |
+| Page title | `headlineMedium` in `accent` | "Transcribe" at the top of its page |
 | Sheet or dialog title | `headlineSmall` in `ink` | "Who is chatting?" on Side by side's sheet |
 | Section heading | `titleLarge` in `ink`, marked as a heading | "Show" and "Chat" on the hub |
 | Card title | `titleMedium` in `ink` | "Start typing" on its hub card |
@@ -216,7 +216,7 @@ Vertical space shows what belongs together: the closer two things are, the more 
 
 ## Page layout
 
-These rules apply to Settings (every page, including Voice typing), Templates, the template editor, Saved chats, Help's topic list, the voice typing and Transcribe permission prompts, the camera notice and tray, and setup where it reuses Settings' parts. The home hub is the reference they follow.
+These rules apply to Settings (every page, including Transcribe), Templates, the template editor, Saved chats, Help's topic list, the Transcribe permission prompts, the camera notice and tray, and setup where it reuses Settings' parts. The home hub is the reference they follow.
 
 The camera notice, shown before the camera opens, is the one centred page: its icon, title and text sit together in the middle of the screen, so everything on it shares one alignment. Its title uses the page title style, and the top bar keeps only its back button.
 
@@ -303,7 +303,7 @@ Text links are for secondary actions that shouldn't compete with the main button
 
 | Kind | Icon | Use it when | Example |
 |---|---|---|---|
-| Navigation link | Trailing arrow | It takes you to a deeper screen inside the app | Voice typing's "More settings" |
+| Navigation link | Trailing arrow | It takes you to a deeper screen inside the app | Transcribe's "More settings" |
 | Action link | Leading icon for the action, no arrow | It does something rather than going somewhere, sometimes outside the app | "Add to home screen" in a hub option's info |
 
 Don't use an arrow on an action link, or a text chevron (">") on either.
@@ -312,6 +312,7 @@ Don't use an arrow on an action link, or a text chevron (">") on either.
 
 - **British English.** For example colour, organise, centre.
 - **No en dashes or em dashes** in anything a user reads. Rewrite the sentence, or use a full stop, comma, colon or brackets.
+- **Curly apostrophes and quote marks** (’ ‘ ’ “ ”) in the app's text and its help pages, never straight ones. The Licences page keeps other people's text as they wrote it.
 - **Titles** separate parts with " | ", page first, as in "Privacy | Deaftly".
 - **Sentence case** for headings, buttons and labels.
 - **Say "free" plainly.** Deaftly is free on principle.
