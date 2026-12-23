@@ -21,6 +21,8 @@ private val Route.chatScreen: ChatScreenKind?
             else -> null
         }
 
+private val Route.bringsMessages: Boolean get() = this is Route.Chat && messages.isNotEmpty()
+
 private val ChatScreenKind.route: Route
     get() =
         when (this) {
@@ -43,7 +45,8 @@ internal class UnfinishedChats(
         val opening = route.chatScreen
         when {
             unfinished == null || opening == null -> backStack.add(route)
-            opening != unfinished || !isShowing(unfinished) -> waiting = route
+            opening == unfinished && isOpen(unfinished) && !route.bringsMessages -> carryOn()
+            else -> waiting = route
         }
     }
 
@@ -64,10 +67,10 @@ internal class UnfinishedChats(
         waiting = null
         backStack.closeModule()
         chats.discard()
-        next?.let(backStack::add)
+        next?.let { backStack.add(if (it is Route.Chat) it.asNewVisit() else it) }
     }
 
-    private fun isShowing(screen: ChatScreenKind) = (backStack.lastOrNull() as? Route)?.chatScreen == screen
+    private fun isOpen(screen: ChatScreenKind) = backStack.any { (it as? Route)?.chatScreen == screen }
 }
 
 @Composable

@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.NavKey
 import com.oneloneraven.deaftly.feedback.FeedbackKind
 import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import kotlinx.serialization.Serializable
+import java.util.UUID
 
 @Serializable
 sealed interface Route : NavKey {
@@ -36,7 +37,11 @@ sealed interface Route : NavKey {
         val messages: List<StyledText> = emptyList(),
         val savedChatId: String? = null,
         val listening: Boolean = false,
-    ) : Route
+        val visit: String? = null,
+    ) : Route {
+        // Equal routes share a view model, so a chat that must not pick up another's needs a route of its own.
+        fun asNewVisit() = copy(visit = UUID.randomUUID().toString())
+    }
 
     @Serializable
     data object FaceToFace : Route

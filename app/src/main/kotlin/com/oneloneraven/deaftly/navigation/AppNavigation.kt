@@ -228,7 +228,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
         FaceToFaceScreen(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
-            onContinue = { backStack[backStack.lastIndex] = Route.Chat() },
+            onContinue = { backStack[backStack.lastIndex] = Route.Chat().asNewVisit() },
             onInsertTemplate = { backStack.add(Route.TemplatePicker) },
         )
     }
@@ -237,7 +237,7 @@ private fun EntryProviderScope<NavKey>.conversationEntries(
         TranscribeScreen(
             viewModel,
             onEnd = { backStack.removeLastOrNull() },
-            onContinue = { backStack[backStack.lastIndex] = Route.Chat(listening = true) },
+            onContinue = { backStack[backStack.lastIndex] = Route.Chat(listening = true).asNewVisit() },
             onOpenVoiceTyping = { backStack.add(Route.VoiceTyping) },
         )
     }

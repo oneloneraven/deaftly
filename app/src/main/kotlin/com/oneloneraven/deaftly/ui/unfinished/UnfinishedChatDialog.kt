@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -102,7 +104,10 @@ private fun StackedDialog(
         textContentColor = c.inkSecondary,
         title = { Text(title) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space10),
+            ) {
                 Text(text, modifier = Modifier.spoken(text))
                 buttons()
             }

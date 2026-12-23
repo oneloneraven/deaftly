@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -92,6 +93,14 @@ class UnfinishedChatScreenshotTest {
     fun largeFontScale() {
         show()
         shoot()
+    }
+
+    @Test
+    @Config(qualifiers = "en-rGB-w640dp-h320dp-land", fontScale = 2f)
+    fun everyButtonIsReachableOnAShortScreenWithLargeText() {
+        show()
+        composeRule.onNodeWithText("Delete").performScrollTo().performClick()
+        composeRule.onNodeWithText("Cancel").performScrollTo().assertIsDisplayed()
     }
 
     @Test

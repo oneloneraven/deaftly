@@ -35,6 +35,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -104,7 +106,8 @@ class UnfinishedChatsTest {
         unfinished.delete()
 
         assertNull(chats.unfinished.value)
-        assertEquals(listOf(Route.Home, waiting), stack.toList())
+        assertEquals(waiting.messages, assertIs<Route.Chat>(stack.last()).messages)
+        assertEquals(2, stack.size)
         assertFalse(unfinished.mustAnswer)
     }
 
@@ -128,6 +131,30 @@ class UnfinishedChatsTest {
 
         assertEquals(2, stack.size)
         assertFalse(unfinished.mustAnswer)
+    }
+
+    @Test
+    fun openingAChatThatIsCoveredByAnotherScreenReturnsToIt() {
+        val stack = stack(Route.Home, Route.FaceToFace, Route.TemplatePicker)
+        val unfinished = UnfinishedChats(chats(ChatScreenKind.FaceToFace), stack)
+
+        unfinished.open(Route.FaceToFace)
+
+        assertEquals(listOf(Route.Home, Route.FaceToFace), stack.toList())
+        assertFalse(unfinished.mustAnswer)
+    }
+
+    @Test
+    fun aChatThatReplacesADeletedOneNeverSharesItsRoute() {
+        val same = Route.Chat(listOf(StyledText("Hi")))
+        val stack = stack(Route.Home, same, Route.TypeShow)
+        val unfinished = UnfinishedChats(chats(ChatScreenKind.SideBySide), stack)
+
+        unfinished.open(same)
+        assertTrue(unfinished.mustAnswer)
+        unfinished.delete()
+
+        assertNotEquals(same, stack.last())
     }
 
     @Test
@@ -169,12 +196,30 @@ class UnfinishedChatsTest {
     }
 
     @Test
+    fun continuingOverAnEmptyChatStillShowsTheMessage() {
+        val container = (composeRule.activity.application as DeaftlyApplication).container
+        runBlocking { container.settingsRepository.setFirstRunDone() }
+        var shortcut by mutableStateOf<Route?>(null)
+        composeRule.setContent { AppTheme { AppNavigation(container, shortcut) { shortcut = null } } }
+        waitFor(R.string.hub_side_by_side)
+        tap(R.string.hub_side_by_side)
+        waitFor(R.string.chat_empty)
+        shortcut = Route.FaceToFace
+        continueATypedMessage()
+    }
+
+    @Test
     fun continuingFaceToFaceSideBySideKeepsTheMessageInTheApp() {
         val container = (composeRule.activity.application as DeaftlyApplication).container
         runBlocking { container.settingsRepository.setFirstRunDone() }
         composeRule.setContent { AppTheme { AppNavigation(container) } }
         waitFor(R.string.hub_face_to_face)
         tap(R.string.hub_face_to_face)
+        continueATypedMessage()
+        assertEquals(ChatScreenKind.SideBySide, assertNotNull(container.openChats.unfinished.value).screen)
+    }
+
+    private fun continueATypedMessage() {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithContentDescription(text(R.string.f2f_close)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -185,6 +230,5 @@ class UnfinishedChatsTest {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithContentDescription("Me: Table for two").fetchSemanticsNodes().isNotEmpty()
         }
-        assertEquals(ChatScreenKind.SideBySide, assertNotNull(container.openChats.unfinished.value).screen)
     }
 }
