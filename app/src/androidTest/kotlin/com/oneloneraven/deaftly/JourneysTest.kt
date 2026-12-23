@@ -115,6 +115,6 @@ class JourneysTest {
         openFromHub(R.string.hub_saved_chats)
         tap(hasText(MESSAGE, substring = true) and hasClickAction())
         waitFor(hasContentDescription(MESSAGE, substring = true) and !hasScrollAction())
-        tapIcon(R.string.chat_end)
+        tapIcon(R.string.back)
     }
 }

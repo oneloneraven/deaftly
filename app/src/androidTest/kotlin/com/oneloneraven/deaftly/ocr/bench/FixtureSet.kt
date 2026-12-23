@@ -12,11 +12,12 @@ class Fixture(
     val truth: GroundTruth,
     val bitmap: Bitmap,
 ) {
-    val frame: RecognitionFrame by lazy {
+    // A new copy each time, because keeping one for every picture runs the test app out of memory.
+    fun frame(): RecognitionFrame {
         val buffer = ByteBuffer.allocateDirect(bitmap.byteCount)
         bitmap.copyPixelsToBuffer(buffer)
         buffer.rewind()
-        RecognitionFrame(bitmap.width, bitmap.height, 0, PixelFormat.RGBA_8888, buffer, bitmap.rowBytes)
+        return RecognitionFrame(bitmap.width, bitmap.height, 0, PixelFormat.RGBA_8888, buffer, bitmap.rowBytes)
     }
 }
 
