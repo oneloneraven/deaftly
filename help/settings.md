@@ -13,8 +13,6 @@ The version of Deaftly you have installed is shown at the bottom of Settings. It
 
 **First name** and **Last name** are used to fill in your name on templates such as Check in, so you don't have to type it each time. You can still change it on any message, and that only affects that message. Tick **My legal name is different** if the name on your documents isn't your first name and last name, then type your **Full legal name**. Leave them all blank and the name gaps start empty.
 
-Your names stay on this device.
-
 **Restore built-in templates** brings back any built-in templates you've deleted. If you've edited any built-in templates, it asks whether to restore those too: **Restore all** replaces your changes with the version that came with Deaftly, and **Keep my changes** leaves them as they are. This only appears when you've deleted or edited a built-in template.
 
 ## Chat

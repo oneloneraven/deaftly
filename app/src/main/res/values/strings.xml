@@ -20,7 +20,7 @@
     <string name="settings_display_heading">Display</string>
     <string name="settings_your_name_heading">Your name</string>
     <string name="settings_hint_prefix">Hint:</string>
-    <string name="settings_names_hint">Used to fill in your name on templates. Stays on this device.</string>
+    <string name="settings_names_hint">Used to fill in your name on templates.</string>
     <string name="settings_first_name_label">First name</string>
     <string name="settings_last_name_label">Last name</string>
     <string name="settings_legal_name_differs">My legal name is different</string>

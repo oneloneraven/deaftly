@@ -56,7 +56,7 @@ class SetupScreenTest {
     fun aboutYouAsksForTheNamesSettingsUses() {
         composeRule.onNodeWithText("Step 1 of 2").assertExists()
         composeRule.onNodeWithText("About you").assertExists()
-        composeRule.onNodeWithText("Used to fill in your name on templates. Stays on this device.").assertExists()
+        composeRule.onNodeWithText("Used to fill in your name on templates.").assertExists()
         composeRule.onNode(hasSetTextAction() and hasText("Full legal name")).assertDoesNotExist()
 
         composeRule.onNodeWithText("My legal name is different").performClick()
