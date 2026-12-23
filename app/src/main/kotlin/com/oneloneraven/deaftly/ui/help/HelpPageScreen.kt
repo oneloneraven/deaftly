@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.help
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +24,7 @@ import com.mikepenz.markdown.model.markdownPadding
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.ui.components.DeaftlyTopBar
+import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.components.rememberExternalLinks
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 
@@ -31,6 +33,7 @@ fun HelpPageScreen(
     slug: String,
     repository: HelpRepository,
     onOpenTopic: (slug: String) -> Unit,
+    onReport: (message: String) -> Unit,
     onBack: () -> Unit,
 ) {
     val topics = rememberHelpTopics(repository)
@@ -72,13 +75,27 @@ fun HelpPageScreen(
                     )
                 }
             } else if (topics != null) {
-                Text(
-                    text = stringResource(R.string.help_page_missing),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = Deaftly.colors.ink,
-                    modifier = Modifier.padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
-                )
+                MissingPage(slug, onReport)
             }
         }
+    }
+}
+
+@Composable
+private fun MissingPage(
+    slug: String,
+    onReport: (message: String) -> Unit,
+) {
+    val report = stringResource(R.string.help_page_missing_report, slug)
+    Column(
+        modifier = Modifier.padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+        verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space16),
+    ) {
+        Text(
+            text = stringResource(R.string.help_page_missing),
+            style = MaterialTheme.typography.bodyLarge,
+            color = Deaftly.colors.ink,
+        )
+        PrimaryButton(text = stringResource(R.string.feedback_issue_title), onClick = { onReport(report) })
     }
 }

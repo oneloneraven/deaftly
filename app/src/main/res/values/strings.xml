@@ -71,6 +71,7 @@
     <string name="tour_transcribe_body">When someone wants to talk to you, Deaftly turns what they say into text so you can read along.</string>
     <string name="tour_transcribe_example">Your prescription will be ready in about twenty minutes.</string>
     <string name="help_page_missing">This help page can’t be found. Go back to see all the help pages.</string>
+    <string name="help_page_missing_report">The help page “%1$s” can’t be found.</string>
     <string name="help_take_tour">Take the tour</string>
     <string name="chat_preview_yours">Hi! I’m deaf, so I’ll type.</string>
     <string name="chat_preview_theirs">No problem. How can I help?</string>
