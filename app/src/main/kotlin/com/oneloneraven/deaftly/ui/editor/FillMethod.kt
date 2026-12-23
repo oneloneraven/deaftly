@@ -3,7 +3,6 @@ package com.oneloneraven.deaftly.ui.editor
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.template.PersonalField
 import com.oneloneraven.deaftly.core.template.PlaceholderType
-import com.oneloneraven.deaftly.ui.components.labelRes
 
 enum class FillMethod(
     val type: PlaceholderType,

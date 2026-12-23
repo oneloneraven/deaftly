@@ -28,16 +28,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.settings.PersonalNames
-import com.oneloneraven.deaftly.core.settings.withChatName
-import com.oneloneraven.deaftly.ui.components.CheckRow
 import com.oneloneraven.deaftly.ui.components.NameFields
-import com.oneloneraven.deaftly.ui.components.Section
-import com.oneloneraven.deaftly.ui.conversation.ChatNameLabel
-import com.oneloneraven.deaftly.ui.conversation.ChatPreview
 import com.oneloneraven.deaftly.ui.conversation.ChatSettings
-import com.oneloneraven.deaftly.ui.conversation.ColourChoices
-import com.oneloneraven.deaftly.ui.conversation.NameField
-import com.oneloneraven.deaftly.ui.conversation.PARTICIPANT_NAME_MAX_LENGTH
 import com.oneloneraven.deaftly.ui.theme.BrandMist
 import com.oneloneraven.deaftly.ui.theme.BrandWhite
 import com.oneloneraven.deaftly.ui.theme.Deaftly

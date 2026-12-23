@@ -23,11 +23,9 @@ import com.oneloneraven.deaftly.ui.components.DeaftlyBottomSheet
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.DropDown
 import com.oneloneraven.deaftly.ui.components.DropDownItem
-import com.oneloneraven.deaftly.ui.components.LabelledTextField
 import com.oneloneraven.deaftly.ui.components.PrimaryButton
 import com.oneloneraven.deaftly.ui.components.RadioChoice
 import com.oneloneraven.deaftly.ui.components.RadioList
-import com.oneloneraven.deaftly.ui.components.labelRes
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
 

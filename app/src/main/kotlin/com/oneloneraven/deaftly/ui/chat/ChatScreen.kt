@@ -25,8 +25,6 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.ParticipantId
-import com.oneloneraven.deaftly.ui.components.ConfirmDialog
-import com.oneloneraven.deaftly.ui.components.ConfirmSpec
 import com.oneloneraven.deaftly.ui.components.KeepScreenOn
 import com.oneloneraven.deaftly.ui.conversation.ChatNotice
 import com.oneloneraven.deaftly.ui.conversation.Composer
