@@ -38,7 +38,7 @@ To fix a mistake in a voice-typed message, they tap it on their turn. Voice typi
 
 ## Underlined words
 
-An underlined word is one Deaftly may have heard wrong. It isn't a spelling mistake by either of you. Tap the word to see what else it might be, then choose the right one or keep the word as it is.
+An underlined word is one Deaftly may have heard wrong. Tap the word to see what else it might be, then choose the right one or keep the word as it is.
 
 You can choose how many words are underlined, or turn underlining off, in [Settings](settings.md) under **Voice typing**.
 
