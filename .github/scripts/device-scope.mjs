@@ -11,6 +11,7 @@ export const DEVICE_PATHS = [
   "*.gradle.kts",
   "gradle.properties",
   ".github/workflows/device-tests.yml",
+  ".github/actions/set-up-device-tests/",
   ".github/scripts/gradle.mjs",
 ];
 

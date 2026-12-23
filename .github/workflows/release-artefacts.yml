@@ -11,6 +11,7 @@ jobs:
   attach:
     if: startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-26.04
+    timeout-minutes: 30
     environment: release
     permissions:
       contents: write

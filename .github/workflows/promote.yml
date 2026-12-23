@@ -21,6 +21,7 @@ permissions:
 jobs:
   promote:
     runs-on: ubuntu-26.04
+    timeout-minutes: 20
     environment: release
     permissions:
       contents: write
