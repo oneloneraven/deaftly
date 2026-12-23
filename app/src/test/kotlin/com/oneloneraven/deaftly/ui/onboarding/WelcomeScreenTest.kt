@@ -37,8 +37,8 @@ class WelcomeScreenTest {
         composeRule.mainClock.advanceTimeByFrame()
 
         listOf(
-            "Hi! I'm deaf. I'm going to use this app to talk to you.",
-            "Amazing! It looks really useful, what's it called?",
+            "Hi! I’m deaf. I’m going to use this app to talk to you.",
+            "Amazing! It looks really useful, what’s it called?",
             "deaftly",
             "Communicate with hearing people quickly and easily.",
             "by One Lone Raven",
