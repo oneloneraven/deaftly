@@ -38,6 +38,7 @@ import com.oneloneraven.deaftly.core.template.TemplateRenderer
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.templates.builtInTemplates
+import com.oneloneraven.deaftly.ui.chat.ChatSave
 import com.oneloneraven.deaftly.ui.chat.ChatScreen
 import com.oneloneraven.deaftly.ui.chat.ChatViewModel
 import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
@@ -295,6 +296,7 @@ open class WebsiteScreenshotTest {
                 ),
                 permissionPrompt = null,
                 actions = TranscribeActions({}, {}, {}, {}, { false }),
+                save = ChatSave(testWriteScope) { false },
             )
         }
 

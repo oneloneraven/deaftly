@@ -18,6 +18,7 @@ import com.oneloneraven.deaftly.storage.ChatScreenKind
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChat
 import com.oneloneraven.deaftly.ui.chat.ChatKeeper
+import com.oneloneraven.deaftly.ui.chat.ChatSave
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoiceTyping
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
@@ -65,6 +66,9 @@ class TranscribeViewModel(
     private val transcript =
         MutableStateFlow(session.resume()?.conversation ?: Conversation(Participant.defaultA(), Participant.defaultB()))
     private val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
+
+    // Saved chats are mostly opened to read or reply, so this one opens on the user's turn.
+    val save = ChatSave(stores.writeScope, session::end) { keeper.keep(asChat().withTurn(ParticipantId.A)) }
     private val heard = transcript.map { chat -> chat.messages.map { Heard(it.plainText, it.marks) } }
 
     val voice =
@@ -149,12 +153,6 @@ class TranscribeViewModel(
     suspend fun continueAsChat() {
         session.continueSideBySide(OpenChat(asChat()))
         voice.close()
-    }
-
-    suspend fun save(): Boolean {
-        val chat = asChat()
-        // Saved chats are mostly opened to read or reply, so this one opens on the user's turn.
-        return keeper.keep(chat.withTurn(ParticipantId.A))
     }
 
     private suspend fun asChat(): Conversation {

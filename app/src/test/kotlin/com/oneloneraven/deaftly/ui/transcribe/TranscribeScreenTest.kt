@@ -20,8 +20,10 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.WordMark
+import com.oneloneraven.deaftly.ui.chat.ChatSave
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.VoiceTypingState
+import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -59,6 +61,11 @@ class TranscribeScreenTest {
         saves: Boolean = true,
     ): Calls {
         val calls = Calls()
+        val save =
+            ChatSave(testWriteScope) {
+                calls.saved++
+                saves
+            }
         composeRule.setContent {
             AppTheme {
                 val state = current.value
@@ -75,11 +82,8 @@ class TranscribeScreenTest {
                         onKeepWord = { id, start -> calls.kept += id to start },
                         onOpenVoiceTyping = { calls.markingOpened++ },
                         onToggleBanner = { calls.bannerToggled++ },
-                        onSave = {
-                            calls.saved++
-                            saves
-                        },
                     ),
+                    save,
                 )
             }
         }

@@ -17,6 +17,7 @@ concurrency:
 jobs:
   scope:
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: read
@@ -49,20 +50,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "21"
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          cache-provider: basic
-          cache-read-only: true  # the check job saves the cache, with the libraries these jobs need
-          validate-wrappers: true
+      - uses: $/.github/actions/set-up-device-tests
       - name: Run the instrumented tests on the managed device
         run: node .github/scripts/gradle.mjs pixel6Api36DebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
       - name: Upload the OCR benchmark reports
@@ -94,20 +82,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "21"
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          cache-provider: basic
-          cache-read-only: true  # the check job saves the cache, with the libraries these jobs need
-          validate-wrappers: true
+      - uses: $/.github/actions/set-up-device-tests
       - name: Run the cold-start benchmark on the managed device
         run: >-
           node .github/scripts/gradle.mjs :baselineprofile:pixel6Api36BenchmarkReleaseAndroidTest
@@ -137,6 +112,7 @@ jobs:
     needs: [scope, instrumented, startup-benchmark]
     if: always()
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions: {}
     steps:
       - name: Check the device jobs
