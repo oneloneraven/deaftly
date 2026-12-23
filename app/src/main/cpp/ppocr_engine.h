@@ -6,22 +6,11 @@
 #include <string>
 #include <vector>
 
+#include "line_text.h"
 #include "net.h"
+#include "text_boxes.h"
 
 namespace ppocr {
-
-struct Word {
-    std::string text;
-    float quad[8] = {};
-    float confidence = 0;
-};
-
-struct Line {
-    std::string text;
-    float quad[8] = {};
-    float confidence = 0;
-    std::vector<Word> words;
-};
 
 struct Timings {
     double prepareMs = 0;
@@ -47,13 +36,8 @@ public:
     const Timings& timings() const { return timings_; }
 
 private:
-    struct Candidate {
-        float quad[8];
-        float score;
-    };
-
-    void detect(const uint8_t* rgb, int width, int height, std::vector<Candidate>& out);
-    void recogniseLine(const uint8_t* rgb, int width, int height, const Candidate& candidate, Line& line) const;
+    std::vector<TextBox> detect(const uint8_t* rgb, int width, int height);
+    Line recogniseLine(const uint8_t* rgb, int width, int height, const TextBox& box) const;
 
     ncnn::Net det_;
     ncnn::Net rec_;

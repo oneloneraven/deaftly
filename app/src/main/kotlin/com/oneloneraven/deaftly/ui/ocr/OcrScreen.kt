@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -47,6 +48,7 @@ fun OcrScreen(
     ) {
         val viewModel = viewModel<OcrViewModel>(factory = viewModelFactory)
         val state by viewModel.state.collectAsStateWithLifecycle()
+        LaunchedEffect(state.unavailable) { if (state.unavailable) unavailable = true }
         OcrCameraContent(
             content =
                 OcrContent(

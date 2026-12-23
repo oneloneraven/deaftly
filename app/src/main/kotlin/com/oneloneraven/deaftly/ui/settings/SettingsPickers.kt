@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
@@ -51,7 +52,7 @@ internal fun ThemePicker(
     val gap = Deaftly.spacing.space8
     val style = MaterialTheme.typography.titleSmall
     val measurer = rememberTextMeasurer()
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth().selectableGroup()) {
         val columnWidth = (maxWidth - gap * (ThemeMode.entries.size - 1)) / ThemeMode.entries.size
         val widest = labels.values.maxOf { measurer.measure(it, style).size.width }
         val fitsInRow = with(LocalDensity.current) { widest.toDp() } <= columnWidth
@@ -90,7 +91,7 @@ internal fun ShowSchemePicker(
 ) {
     val label = { scheme: ShowScheme -> scheme.labelRes() }
     Column(verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space4)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
+        Row(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Deaftly.spacing.space8)) {
             ShowScheme.entries.forEach { scheme ->
                 PictureOption(
                     selected = scheme == selected,

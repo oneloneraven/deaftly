@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.ocr.BoundingBox
 import com.oneloneraven.deaftly.core.ocr.FakeTextRecogniser
 import com.oneloneraven.deaftly.core.ocr.OcrSelection
@@ -17,12 +18,14 @@ import com.oneloneraven.deaftly.core.ocr.TextSelection
 import com.oneloneraven.deaftly.core.ocr.WordRef
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import org.junit.runner.RunWith
 import java.nio.ByteBuffer
 import java.util.concurrent.CountDownLatch
 import kotlin.reflect.KClass
@@ -34,6 +37,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(AndroidJUnit4::class)
 class OcrViewModelTest {
     private val store = ViewModelStore()
     private val box = BoundingBox(10f, 10f, 60f, 20f)
@@ -138,7 +142,7 @@ class OcrViewModelTest {
         store.clear()
         viewModel.analyse(frame(), null)
 
-        assertTrue(fake.isClosed)
+        runBlocking { withTimeout(TIMEOUT_MILLIS) { while (!fake.isClosed) delay(1) } }
         assertFalse(
             viewModel.state.value.phrases
                 .isNotEmpty(),
