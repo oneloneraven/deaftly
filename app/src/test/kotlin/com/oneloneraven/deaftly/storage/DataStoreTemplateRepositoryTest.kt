@@ -1,8 +1,8 @@
 package com.oneloneraven.deaftly.storage
 
 import com.oneloneraven.deaftly.core.template.Template
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
