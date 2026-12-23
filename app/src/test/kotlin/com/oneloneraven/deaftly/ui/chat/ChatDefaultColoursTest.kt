@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Conversation
+import com.oneloneraven.deaftly.storage.ChatStores
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -37,8 +38,7 @@ class ChatDefaultColoursTest {
             SavedStateHandle(),
             ChatOpening(),
             ChatInsertions(),
-            FakeSavedChatStore(),
-            CoroutineScope(UnconfinedTestDispatcher()),
+            ChatStores(FakeSavedChatStore(), openChats(), CoroutineScope(UnconfinedTestDispatcher())),
             ::silentRecogniser,
             silentAudio(),
         )
@@ -64,8 +64,8 @@ class ChatDefaultColoursTest {
             val viewModel = viewModel(settings)
             collect(viewModel)
 
-            viewModel.updateParticipant(viewModel.conversation().participantB.copy(colour = ColourRole.Gold))
-            viewModel.rememberOwnDefaults()
+            viewModel.people.update(viewModel.conversation().participantB.copy(colour = ColourRole.Gold))
+            viewModel.people.rememberOwnDefaults()
 
             assertEquals(ColourRole.Gold, viewModel.conversation().participantB.colour)
             assertEquals(ColourRole.Blue, settings.saved.otherColour)

@@ -30,12 +30,22 @@ processed, and by whom, is in [data protection](data-protection.md).
   until the user pauses it or leaves the screen. The screen shows when it
   is listening.
 - Only the recognised text is kept. In Side by side it is a chat message the
-  user can edit or delete. It is stored only if the user keeps the chat, and a
-  kept chat can reach the user's own Android backup (ADR-0012 (in the vault)).
-  In Transcribe it stays on that screen until the user ends it. It is stored
-  only if the user chooses to save it, as a kept chat; continuing to Side by
-  side carries it into that chat.
+  user can edit or delete. In Transcribe it stays on that screen until the user
+  ends it, and continuing to Side by side carries it into that chat. Until the
+  user ends either, it is held as an unfinished chat (below). After that it is
+  stored only if the user keeps it, and a kept chat can reach the user's own
+  Android backup (ADR-0012 (in the vault)).
 - The app works without the permission: the user can refuse it and type.
+
+## Unfinished chats
+
+- A chat in Side by side, Face to face or Transcribe is held in one encrypted
+  file on the device until the user ends it, so it survives the app closing or
+  crashing or the phone turning off (ADR-0016 (in the vault)).
+- The file is never included in Android backup or device transfer. Each chat
+  has its own key, held by Android, and ending the chat deletes both.
+- The app never deletes an unfinished chat by itself. When it next opens, it
+  asks the user whether to carry on or delete it, without showing any messages.
 
 ## Feedback from the app
 

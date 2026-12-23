@@ -15,6 +15,8 @@ import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.chat.StyleRange
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.settings.PersonalNames
+import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.storage.OpenChats
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -47,17 +49,15 @@ class ChatViewModelTest {
 
     private fun viewModel(
         settings: FakeSettingsRepository = FakeSettingsRepository(),
-        savedState: SavedStateHandle = SavedStateHandle(),
         firstMessage: String? = null,
-        draft: String = "",
+        openChats: OpenChats = openChats(),
         insertions: ChatInsertions = ChatInsertions(),
     ) = ChatViewModel(
         settings,
-        savedState,
-        ChatOpening(listOfNotNull(firstMessage).map { FormattedText(it) }, FormattedText(draft)),
+        SavedStateHandle(),
+        ChatOpening(listOfNotNull(firstMessage).map { FormattedText(it) }),
         insertions,
-        store,
-        CoroutineScope(UnconfinedTestDispatcher()),
+        ChatStores(store, openChats, CoroutineScope(UnconfinedTestDispatcher())),
         ::silentRecogniser,
         silentAudio(),
     )
@@ -125,7 +125,7 @@ class ChatViewModelTest {
             val viewModel = viewModel(settings)
             collect(viewModel)
 
-            viewModel.useDifferentName()
+            viewModel.people.useDifferentName()
 
             assertFalse(settings.savedNames.useFirstNameInChats)
             assertEquals("Mira", viewModel.conversation().participantA.name)
@@ -139,9 +139,9 @@ class ChatViewModelTest {
             val settings = FakeSettingsRepository(ChatProfile("Mira"), names = names)
             val viewModel = viewModel(settings)
             collect(viewModel)
-            viewModel.updateParticipant(viewModel.conversation().participantA.copy(colour = ColourRole.Red))
+            viewModel.people.update(viewModel.conversation().participantA.copy(colour = ColourRole.Red))
 
-            viewModel.rememberOwnDefaults()
+            viewModel.people.rememberOwnDefaults()
 
             assertEquals(ChatProfile("Mira", ColourRole.Red), settings.saved)
         }
@@ -153,9 +153,9 @@ class ChatViewModelTest {
             val viewModel = viewModel(settings)
             collect(viewModel)
             settings.updatePersonalNames { it.copy(useFirstNameInChats = true) }
-            viewModel.updateParticipant(viewModel.conversation().participantA.copy(name = "Kwame"))
+            viewModel.people.update(viewModel.conversation().participantA.copy(name = "Kwame"))
 
-            viewModel.rememberOwnDefaults()
+            viewModel.people.rememberOwnDefaults()
 
             assertEquals("Kwame", settings.saved.name)
         }
@@ -178,7 +178,7 @@ class ChatViewModelTest {
             val viewModel = viewModel()
             collect(viewModel)
 
-            viewModel.updateParticipant(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
+            viewModel.people.update(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
 
             val conversation = viewModel.conversation()
             assertEquals(Participant(ParticipantId.B, ColourRole.Blue, "Sam"), conversation.participantB)
@@ -191,7 +191,7 @@ class ChatViewModelTest {
             val viewModel = viewModel()
             collect(viewModel)
 
-            viewModel.updateParticipant(Participant(ParticipantId.A, ColourRole.Orange))
+            viewModel.people.update(Participant(ParticipantId.A, ColourRole.Orange))
 
             assertEquals(ColourRole.Orange, viewModel.conversation().participantA.colour)
             assertEquals(ColourRole.Orange, viewModel.conversation().participantB.colour)
@@ -204,7 +204,7 @@ class ChatViewModelTest {
             val viewModel = viewModel(settings)
             collect(viewModel)
 
-            viewModel.updateParticipant(Participant(ParticipantId.A, ColourRole.Red, "Alex"))
+            viewModel.people.update(Participant(ParticipantId.A, ColourRole.Red, "Alex"))
 
             assertEquals(ChatProfile(), settings.saved)
         }
@@ -215,10 +215,10 @@ class ChatViewModelTest {
             val settings = FakeSettingsRepository()
             val viewModel = viewModel(settings)
             collect(viewModel)
-            viewModel.updateParticipant(Participant(ParticipantId.A, ColourRole.Red, "Alex"))
-            viewModel.updateParticipant(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
+            viewModel.people.update(Participant(ParticipantId.A, ColourRole.Red, "Alex"))
+            viewModel.people.update(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
 
-            viewModel.rememberOwnDefaults()
+            viewModel.people.rememberOwnDefaults()
 
             assertEquals(ChatProfile("Alex", ColourRole.Red), settings.saved)
         }
@@ -229,8 +229,8 @@ class ChatViewModelTest {
             val settings = FakeSettingsRepository()
             val first = viewModel(settings)
             collect(first)
-            first.updateParticipant(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
-            first.rememberOwnDefaults()
+            first.people.update(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
+            first.people.rememberOwnDefaults()
 
             val second = viewModel(settings)
             collect(second)
@@ -239,28 +239,18 @@ class ChatViewModelTest {
         }
 
     @Test
-    fun theParticipantsSurviveRecreationFromSavedState() =
+    fun theParticipantsSurviveRecreation() =
         runTest {
-            val savedState = SavedStateHandle()
-            val first = viewModel(savedState = savedState)
+            val open = openChats()
+            val first = viewModel(openChats = open)
             collect(first)
-            first.updateParticipant(Participant(ParticipantId.A, ColourRole.Red, "Alex"))
-            first.updateParticipant(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
+            first.people.update(Participant(ParticipantId.A, ColourRole.Red, "Alex"))
+            first.people.update(Participant(ParticipantId.B, ColourRole.Blue, "Sam"))
 
-            val restored = viewModel(FakeSettingsRepository(ChatProfile("Other", ColourRole.Green)), savedState)
+            val restored = viewModel(FakeSettingsRepository(ChatProfile("Other", ColourRole.Green)), openChats = open)
             collect(restored)
 
             assertEquals(first.conversation(), restored.conversation())
-        }
-
-    @Test
-    fun unreadableSavedStateFallsBackToTheDefaults() =
-        runTest {
-            val savedState = SavedStateHandle(mapOf("conversation" to "not json"))
-            val viewModel = viewModel(savedState = savedState)
-            collect(viewModel)
-
-            assertEquals(Participant.defaultA(), viewModel.conversation().participantA)
         }
 
     @Test
@@ -428,11 +418,11 @@ class ChatViewModelTest {
         }
 
     @Test
-    fun messagesTurnAndDraftsSurviveRecreationFromSavedState() =
+    fun messagesTurnAndDraftsSurviveRecreation() =
         runTest {
             val settings = FakeSettingsRepository()
-            val savedState = SavedStateHandle()
-            val first = viewModel(settings, savedState)
+            val open = openChats()
+            val first = viewModel(settings, openChats = open)
             collect(first)
             first.type("one")
             first.send()
@@ -440,7 +430,7 @@ class ChatViewModelTest {
             first.type("typing")
             first.display.setTextSize(ChatTextSize.Large)
 
-            val restored = viewModel(settings, savedState)
+            val restored = viewModel(settings, openChats = open)
             collect(restored)
 
             assertEquals(first.state.value, restored.state.value)
@@ -497,10 +487,10 @@ class ChatViewModelTest {
     @Test
     fun recreatingTheChatDoesNotAddTheFirstMessageAgain() =
         runTest {
-            val savedState = SavedStateHandle()
-            collect(viewModel(savedState = savedState, firstMessage = "Hello"))
+            val open = openChats()
+            collect(viewModel(openChats = open, firstMessage = "Hello"))
 
-            val restored = viewModel(savedState = savedState, firstMessage = "Hello")
+            val restored = viewModel(openChats = open, firstMessage = "Hello")
             collect(restored)
 
             assertEquals(1, restored.conversation().messages.size)
@@ -522,29 +512,19 @@ class ChatViewModelTest {
         }
 
     @Test
-    fun theFormattingOfADraftSurvivesRecreationFromSavedState() =
+    fun theFormattingOfADraftSurvivesRecreation() =
         runTest {
-            val savedState = SavedStateHandle()
-            val first = viewModel(savedState = savedState)
+            val open = openChats()
+            val first = viewModel(openChats = open)
             collect(first)
             first.setDraft(
                 Composition(FormattedText("Hello", listOf(StyleRange(0, 5, SpanStyle.Italic))), 1, 3, setOf(SpanStyle.Bold)),
             )
 
-            val restored = viewModel(savedState = savedState)
+            val restored = viewModel(openChats = open)
             collect(restored)
 
             assertEquals(first.draft(), restored.draft())
-        }
-
-    @Test
-    fun aGarbledSavedDraftBecomesAnEmptyOne() =
-        runTest {
-            val savedState = SavedStateHandle(mapOf("draft_a" to "{\"text\":\"ab\",\"selectionStart\":9}"))
-            val viewModel = viewModel(savedState = savedState)
-            collect(viewModel)
-
-            assertEquals(Draft(), viewModel.draft())
         }
 
     @Test
@@ -737,8 +717,7 @@ class ChatViewModelTest {
                     SavedStateHandle(),
                     ChatOpening(listOf("Hello, I am deaf", "  ", "Could I have a coffee").map { FormattedText(it) }),
                     ChatInsertions(),
-                    store,
-                    CoroutineScope(UnconfinedTestDispatcher()),
+                    ChatStores(store, openChats(), CoroutineScope(UnconfinedTestDispatcher())),
                     ::silentRecogniser,
                     silentAudio(),
                 )
@@ -748,26 +727,5 @@ class ChatViewModelTest {
             assertEquals(listOf("Hello, I am deaf", "Could I have a coffee"), conversation.messages.map { it.plainText })
             assertEquals(listOf(ParticipantId.A, ParticipantId.A), conversation.messages.map { it.author })
             assertEquals(ParticipantId.B, conversation.turn)
-        }
-
-    @Test
-    fun anOpeningDraftGoesIntoTheDeafUsersComposer() =
-        runTest {
-            val viewModel = viewModel(firstMessage = "Hello", draft = "And a tea")
-            collect(viewModel)
-
-            val drafts = assertIs<ChatUiState.Ready>(viewModel.state.value).drafts
-            assertEquals("And a tea", drafts.getValue(ParticipantId.A).composition.text)
-            assertEquals("", drafts.getValue(ParticipantId.B).composition.text)
-        }
-
-    @Test
-    fun anOpeningDraftWithNoMessagesLeavesTheTurnWithTheDeafUser() =
-        runTest {
-            val viewModel = viewModel(draft = "Half a thought")
-            collect(viewModel)
-
-            assertEquals(ParticipantId.A, viewModel.conversation().turn)
-            assertEquals("Half a thought", viewModel.draft().text)
         }
 }

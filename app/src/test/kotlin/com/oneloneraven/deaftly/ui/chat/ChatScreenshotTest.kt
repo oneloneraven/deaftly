@@ -33,6 +33,7 @@ import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.components.SheetBody
 import com.oneloneraven.deaftly.ui.components.SheetHandle
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
@@ -103,16 +104,12 @@ class ChatScreenshotTest {
         dark: Boolean,
         draft: String = "",
     ) {
-        val saved =
-            SavedStateHandle(
-                mapOf("conversation" to ChatCodec.encode(orderingConversation(turn)), "draft_a" to draft, "draft_b" to draft),
-            )
+        val open = openChats(orderingConversation(turn), ParticipantId.entries.associateWith { ChatCodec.decodeDraft(draft) })
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
-                saved,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), open, testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
@@ -120,19 +117,12 @@ class ChatScreenshotTest {
     }
 
     private fun formatted(dark: Boolean) {
-        val saved =
-            SavedStateHandle(
-                mapOf(
-                    "conversation" to ChatCodec.encode(formattingConversation()),
-                    "draft_b" to ChatCodec.encodeDraft(formattingDraft()),
-                ),
-            )
+        val open = openChats(formattingConversation(), mapOf(ParticipantId.B to formattingDraft()))
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
-                saved,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), open, testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
@@ -149,13 +139,12 @@ class ChatScreenshotTest {
         run: Boolean = false,
     ) {
         val conversation = scriptConversation(them, me, turn).let { if (run) it.append(RichText.spans("Thank you!")) else it }
-        val saved = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(conversation)))
+        val open = openChats(conversation)
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(textSize = size, sidesSwapped = swapped),
-                saved,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), open, testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
@@ -169,16 +158,13 @@ class ChatScreenshotTest {
         access: PermissionAccess = PermissionAccess.Granted,
         tapMic: Boolean = false,
     ) {
-        val saved =
-            SavedStateHandle(
-                mapOf("conversation" to ChatCodec.encode(orderingConversation(ParticipantId.B)), "voice_typing" to on),
-            )
+        val saved = SavedStateHandle(mapOf("voice_typing" to on))
+        val open = openChats(orderingConversation(ParticipantId.B))
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
                 saved,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                stores = ChatStores(FakeSavedChatStore(), open, testWriteScope),
                 createSpeechRecogniser = {
                     check(!failing) { "The model would not load" }
                     FakeSpeechRecogniser(listOf(SpeechEvent.Partial("Thursday at six would suit me best")))
@@ -205,13 +191,12 @@ class ChatScreenshotTest {
         speaker: String,
         swapped: Boolean = false,
     ) {
-        val saved = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(scriptConversation(turn = ParticipantId.A))))
+        val open = openChats(scriptConversation(turn = ParticipantId.A))
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(sidesSwapped = swapped),
-                saved,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), open, testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
@@ -228,13 +213,12 @@ class ChatScreenshotTest {
 
     @OptIn(ExperimentalRoborazziApi::class)
     private fun textSizeMenu(dark: Boolean) {
-        val saved = SavedStateHandle(mapOf("conversation" to ChatCodec.encode(scriptConversation(turn = ParticipantId.A))))
+        val open = openChats(scriptConversation(turn = ParticipantId.A))
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
-                saved,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), open, testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )
@@ -267,8 +251,7 @@ class ChatScreenshotTest {
                 FakeSettingsRepository(),
                 SavedStateHandle(),
                 ChatOpening(listOf(FormattedText("Hi! I'm deaf. Could I have a table for two, please?"))),
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                stores = ChatStores(FakeSavedChatStore(), openChats(), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )

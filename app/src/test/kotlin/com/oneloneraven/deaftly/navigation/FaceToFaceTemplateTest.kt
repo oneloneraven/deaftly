@@ -17,7 +17,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
-import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.DeaftlyApplication
 import com.oneloneraven.deaftly.R
@@ -42,13 +41,11 @@ class FaceToFaceTemplateTest {
 
     private fun text(id: Int) = composeRule.activity.getString(id)
 
-    private fun openChatWithAMessage() {
+    private fun openChat() {
         composeRule.onNodeWithText(text(R.string.hub_side_by_side)).performClick()
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.chat_composer_hint)).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNode(isMessageField).performTextInput("Hello there")
-        composeRule.onNodeWithContentDescription(text(R.string.chat_send)).performClick()
     }
 
     @Test
@@ -61,7 +58,7 @@ class FaceToFaceTemplateTest {
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithText(text(R.string.hub_side_by_side)).fetchSemanticsNodes().isNotEmpty()
         }
-        openChatWithAMessage()
+        openChat()
         shortcut = Route.FaceToFace
         composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) {
             composeRule.onAllNodesWithContentDescription(text(R.string.f2f_close)).fetchSemanticsNodes().isNotEmpty()
@@ -80,7 +77,7 @@ class FaceToFaceTemplateTest {
         composeRule.onNode(isMessageField).assert(hasText("Thank you very much."))
         composeRule.onNodeWithContentDescription(text(R.string.f2f_close)).performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription("Me: Hello there").assertExists()
+        composeRule.onNodeWithText(text(R.string.chat_empty)).assertExists()
         composeRule.onNode(isMessageField).assert(!hasText("Thank you very much."))
     }
 }

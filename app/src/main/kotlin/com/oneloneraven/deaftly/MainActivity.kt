@@ -30,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         AppShortcut.publish(this)
         shortcut = if (savedInstanceState == null) AppShortcut.from(intent) else AppShortcut.from(savedInstanceState)
         val container = (application as DeaftlyApplication).container
-        container.startReadingSavedChats()
+        container.startReadingChats()
         if (savedInstanceState == null) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         val highContrastFlow = container.settingsRepository.appearance.map { it.highContrast }
         val rotateFlow = container.settingsRepository.appearance.map { it.rotateWithPhone }

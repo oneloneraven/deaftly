@@ -61,7 +61,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.oneloneraven.deaftly.R
-import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.ui.chat.EndChatWording
 import com.oneloneraven.deaftly.ui.chat.Heard
 import com.oneloneraven.deaftly.ui.chat.KeepChatDialog
@@ -94,11 +93,12 @@ private val CaretWidth = 3.dp
 fun TranscribeScreen(
     viewModel: TranscribeViewModel,
     onEnd: () -> Unit,
-    onContinue: (Route.Chat) -> Unit,
+    onContinue: () -> Unit,
     onOpenVoiceTyping: () -> Unit = {},
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
     val granted = microphone.access == PermissionAccess.Granted
     LifecycleStartEffect(granted) {
         viewModel.setListeningAllowed(granted)
@@ -118,12 +118,20 @@ fun TranscribeScreen(
         permissionPrompt = prompt,
         actions =
             TranscribeActions(
-                onEnd = onEnd,
+                onEnd = {
+                    viewModel.session.end()
+                    onEnd()
+                },
                 onSave = viewModel::save,
                 onFlip = viewModel::flipBanner,
                 onToggleBanner = viewModel::toggleBanner,
                 onToggleListening = viewModel::toggleListening,
-                onContinue = { onContinue(viewModel.continueAsChat()) },
+                onContinue = {
+                    scope.launch {
+                        viewModel.continueAsChat()
+                        onContinue()
+                    }
+                },
                 isEmpty = { viewModel.isEmpty },
                 onCorrectWord = viewModel::correctWord,
                 onKeepWord = viewModel::keepWord,

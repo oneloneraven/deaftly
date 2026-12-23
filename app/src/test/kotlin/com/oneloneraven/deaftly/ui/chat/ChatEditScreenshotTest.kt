@@ -10,6 +10,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -40,9 +41,8 @@ class ChatEditScreenshotTest {
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(),
-                SavedStateHandle(mapOf("conversation" to ChatCodec.encode(conversation))),
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), openChats(conversation), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )

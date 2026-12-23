@@ -12,16 +12,16 @@ import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.chat.StyleRange
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.chat.correctWord
+import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
 class ChatCodecTest {
     @Test
     fun roundTripsParticipantsTurnStyledMessagesAndQuotes() {
         val conversation = orderingConversation()
 
-        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+        assertEquals(conversation, decode(encode(conversation)))
     }
 
     @Test
@@ -31,23 +31,21 @@ class ChatCodecTest {
                 .appendVoiceTyped("I can bouque a nite table", listOf(WordMark(6, 12, listOf("book")), WordMark(15, 19, listOf("night"))))
                 .correctWord(0, 6, "book")
 
-        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+        assertEquals(conversation, decode(encode(conversation)))
     }
 
     @Test
     fun marksOutsideTheTextAreDroppedRatherThanLosingTheChat() {
         val encoded =
-            ChatCodec
-                .encode(Conversation(Participant.defaultA(), Participant.defaultB()).appendVoiceTyped("Hello"))
+            encode(Conversation(Participant.defaultA(), Participant.defaultB()).appendVoiceTyped("Hello"))
                 .replace("\"voiceTyped\":true", "\"voiceTyped\":true,\"marks\":[{\"start\":2,\"end\":40},{\"start\":0,\"end\":5}]")
 
         assertEquals(
             listOf(WordMark(0, 5)),
-            ChatCodec
-                .decode(encoded)
-                ?.messages
-                ?.single()
-                ?.marks,
+            decode(encoded)
+                .messages
+                .single()
+                .marks,
         )
     }
 
@@ -55,7 +53,7 @@ class ChatCodecTest {
     fun roundTripsAnEmptyConversationWithUnnamedParticipants() {
         val conversation = Conversation(Participant.defaultA(), Participant.defaultB())
 
-        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+        assertEquals(conversation, decode(encode(conversation)))
     }
 
     @Test
@@ -63,14 +61,14 @@ class ChatCodecTest {
         val conversation =
             Conversation(Participant(ParticipantId.A, ColourRole.Gold, "Amira"), Participant(ParticipantId.B, ColourRole.Gold))
 
-        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+        assertEquals(conversation, decode(encode(conversation)))
     }
 
     @Test
     fun voiceTypedSurvivesARoundTrip() {
         val conversation = Conversation(Participant.defaultA(), Participant.defaultB()).appendVoiceTyped("Tuesday")
 
-        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+        assertEquals(conversation, decode(encode(conversation)))
     }
 
     @Test
@@ -80,11 +78,10 @@ class ChatCodecTest {
 
         assertEquals(
             false,
-            ChatCodec
-                .decode(encoded)
-                ?.messages
-                ?.single()
-                ?.voiceTyped,
+            decode(encoded)
+                .messages
+                .single()
+                .voiceTyped,
         )
     }
 
@@ -95,14 +92,13 @@ class ChatCodecTest {
                 .append(RichText.spans("Tuesday"))
                 .replaceMessage(0, RichText.spans("Wednesday"), null)
 
-        assertEquals(conversation, ChatCodec.decode(ChatCodec.encode(conversation)))
+        assertEquals(conversation, decode(encode(conversation)))
         assertEquals(
             true,
-            ChatCodec
-                .decode(ChatCodec.encode(conversation))
-                ?.messages
-                ?.single()
-                ?.edited,
+            decode(encode(conversation))
+                .messages
+                .single()
+                .edited,
         )
     }
 
@@ -113,11 +109,10 @@ class ChatCodecTest {
 
         assertEquals(
             false,
-            ChatCodec
-                .decode(encoded)
-                ?.messages
-                ?.single()
-                ?.edited,
+            decode(encoded)
+                .messages
+                .single()
+                .edited,
         )
     }
 
@@ -136,13 +131,6 @@ class ChatCodecTest {
             )
 
         assertEquals(draft, ChatCodec.decodeDraft(ChatCodec.encodeDraft(draft)))
-    }
-
-    @Test
-    fun anythingUnreadableDecodesToNothing() {
-        assertNull(ChatCodec.decode(null))
-        assertNull(ChatCodec.decode("not json"))
-        assertNull(ChatCodec.decode("""{"a":{"colour":"Mauve"}}"""))
     }
 
     @Test
@@ -168,3 +156,9 @@ class ChatCodecTest {
         assertEquals(Draft(), ChatCodec.decodeDraft("""{"text":"ab","ranges":[{"start":0,"end":9,"style":"Bold"}]}"""))
     }
 }
+
+private val json = Json { ignoreUnknownKeys = true }
+
+private fun encode(conversation: Conversation) = json.encodeToString(ConversationDto.serializer(), conversation.toDto())
+
+private fun decode(encoded: String) = json.decodeFromString(ConversationDto.serializer(), encoded).toDomain()

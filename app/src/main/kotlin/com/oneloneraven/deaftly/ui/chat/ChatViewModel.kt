@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.FormattedText
-import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
@@ -15,9 +14,10 @@ import com.oneloneraven.deaftly.core.settings.withChatName
 import com.oneloneraven.deaftly.core.speech.AudioSource
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
-import com.oneloneraven.deaftly.storage.SavedChatStore
+import com.oneloneraven.deaftly.storage.ChatScreenKind
+import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.storage.OpenChat
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,13 +32,14 @@ import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
 private const val STOP_TIMEOUT_MILLIS = 5_000L
-private const val CONVERSATION_KEY = "conversation"
+private const val DRAFT_A_KEY = "draft_a"
+private const val DRAFT_B_KEY = "draft_b"
+private const val LISTENING_STARTED_KEY = "listening_started"
 
 data class ChatOpening(
     val messages: List<FormattedText> = emptyList(),
-    val draft: FormattedText = FormattedText(),
     val savedChatId: String? = null,
-    val heard: List<Heard> = emptyList(),
+    val listening: Boolean = false,
 )
 
 sealed interface ChatUiState {
@@ -63,18 +64,20 @@ class ChatViewModel(
     private val savedState: SavedStateHandle,
     private val opening: ChatOpening = ChatOpening(),
     private val insertions: ChatInsertions = ChatInsertions(),
-    store: SavedChatStore,
-    writeScope: CoroutineScope,
+    stores: ChatStores,
     createSpeechRecogniser: () -> SpeechRecogniser,
     audio: AudioSource,
     speechWork: CoroutineDispatcher = Dispatchers.Default,
     markTranscript: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
     trace: (String, Map<String, Any>) -> Unit = { _, _ -> },
 ) : ViewModel() {
-    private val conversation = MutableStateFlow(ChatCodec.decode(savedState[CONVERSATION_KEY]))
+    val session = stores.open.session(ChatScreenKind.SideBySide)
+    private val resumed = if (opening.savedChatId == null) session.resume() else null
+    private val conversation = MutableStateFlow(resumed?.conversation)
+    private var reopened = false
     val display = ChatDisplay(settings, viewModelScope)
-    val drafts = ChatDrafts(savedState) { conversation.value?.turn }
-    val keeper = ChatKeeper(store, savedState, writeScope)
+    val drafts = ChatDrafts(resumed?.drafts ?: savedState.drafts(), ::persist) { conversation.value?.turn }
+    val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
     val voice =
         VoiceTyping(
             savedState,
@@ -87,6 +90,7 @@ class ChatViewModel(
         ) { heard ->
             change { it.appendVoiceTyped(heard.text, heard.marks) }
         }
+    val people = ChatPeople(settings, viewModelScope, ::change) { conversation.value }
     val words = WordChecks(::change, { conversation.value }, trace)
     val dedede = DededeCheat()
     private val listeningAllowed = MutableStateFlow(false to false)
@@ -130,38 +134,17 @@ class ChatViewModel(
         }
         viewModelScope.launch {
             if (conversation.value == null) {
-                val reopened = opening.savedChatId?.let { keeper.open(it) }
-                val started = reopened ?: opened(opening, settings.startingProfile().startConversation())
+                val saved = opening.savedChatId?.let { keeper.open(it) }
+                val started = saved ?: settings.startingProfile().startConversation().startedWith(opening.messages)
                 if (conversation.compareAndSet(null, started)) {
-                    savedState.saveConversation(started)
-                    if (reopened == null) drafts.restore(ParticipantId.A, opening.draft)
-                    if (reopened == null && opening.heard.isNotEmpty()) voice.turnOn()
+                    reopened = saved != null
+                    persist()
                 }
             }
         }
-    }
-
-    fun updateParticipant(participant: Participant) {
-        change { it.withParticipant(participant) }
-    }
-
-    fun rememberOwnDefaults() {
-        val own = conversation.value?.participantA ?: return
-        viewModelScope.launch {
-            val usingFirstName =
-                settings.personalNames
-                    .first()
-                    .chatName
-                    ?.let { it == own.name } == true
-            settings.updateChatProfile { it.copy(name = if (usingFirstName) it.name else own.name, colour = own.colour) }
-        }
-    }
-
-    fun useDifferentName() {
-        viewModelScope.launch {
-            val stored = settings.chatProfile.first().name
-            change { it.withParticipant(it.participantA.copy(name = stored)) }
-            settings.updatePersonalNames { it.copy(useFirstNameInChats = false) }
+        if (opening.listening && savedState.get<Boolean>(LISTENING_STARTED_KEY) == null) {
+            savedState[LISTENING_STARTED_KEY] = true
+            voice.turnOn()
         }
     }
 
@@ -221,28 +204,39 @@ class ChatViewModel(
     }
 
     private fun change(transform: (Conversation) -> Conversation) {
-        conversation.updateAndGet { current -> current?.let(transform)?.also(savedState::saveConversation) }?.let(keeper::persist)
+        conversation.updateAndGet { current -> current?.let(transform) }?.let(keeper::persist)
+        persist()
+    }
+
+    // A reopened chat saves itself to its own file, so only its drafts are left to look after.
+    private fun persist() {
+        val chat = conversation.value ?: return
+        if (reopened) savedState.saveDrafts(drafts.all.value) else session.update(OpenChat(chat, drafts.all.value))
     }
 }
 
 internal suspend fun SettingsRepository.startingProfile(): ChatProfile = chatProfile.first().withChatName(personalNames.first())
 
-internal fun opened(
-    opening: ChatOpening,
-    conversation: Conversation,
+internal fun Conversation.startedWith(
+    messages: List<FormattedText> = emptyList(),
+    heard: List<Heard> = emptyList(),
 ): Conversation {
-    val sent = opening.messages.map { it.trimmed() }.filterNot { it.isBlank }
-    val heard = opening.heard.filter { it.text.isNotBlank() }
-    return if (sent.isEmpty() && heard.isEmpty()) {
-        conversation
-    } else {
-        val withSent = sent.fold(conversation) { chat, text -> chat.append(text.spans) }
-        heard.fold(withSent.withTurn(ParticipantId.B)) { chat, said -> chat.appendVoiceTyped(said.text, said.marks) }
-    }
+    val sent = messages.map { it.trimmed() }.filterNot { it.isBlank }
+    val said = heard.filter { it.text.isNotBlank() }
+    if (sent.isEmpty() && said.isEmpty()) return this
+    val withSent = sent.fold(this) { chat, text -> chat.append(text.spans) }
+    return said.fold(withSent.withTurn(ParticipantId.B)) { chat, next -> chat.appendVoiceTyped(next.text, next.marks) }
 }
 
-private fun SavedStateHandle.saveConversation(conversation: Conversation) {
-    this[CONVERSATION_KEY] = ChatCodec.encode(conversation)
+private fun SavedStateHandle.drafts(): Map<ParticipantId, Draft> =
+    mapOf(
+        ParticipantId.A to ChatCodec.decodeDraft(this[DRAFT_A_KEY]),
+        ParticipantId.B to ChatCodec.decodeDraft(this[DRAFT_B_KEY]),
+    )
+
+private fun SavedStateHandle.saveDrafts(drafts: Map<ParticipantId, Draft>) {
+    this[DRAFT_A_KEY] = ChatCodec.encodeDraft(drafts.getValue(ParticipantId.A))
+    this[DRAFT_B_KEY] = ChatCodec.encodeDraft(drafts.getValue(ParticipantId.B))
 }
 
 private data class Live(

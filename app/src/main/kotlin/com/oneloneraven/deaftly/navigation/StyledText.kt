@@ -18,8 +18,6 @@ data class StyledRange(
     val style: SpanStyle,
 )
 
-internal fun FormattedText.toStyled(): StyledText = StyledText(text, ranges.map { StyledRange(it.start, it.end, it.style) })
-
 internal fun StyledText.toFormatted(): FormattedText =
     FormattedText(
         text,

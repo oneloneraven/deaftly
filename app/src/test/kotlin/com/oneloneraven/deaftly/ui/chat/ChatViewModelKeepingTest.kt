@@ -7,6 +7,8 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
+import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.storage.OpenChats
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -22,6 +24,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -41,13 +44,13 @@ class ChatViewModelKeepingTest {
     private fun viewModel(
         savedChatId: String? = null,
         savedState: SavedStateHandle = SavedStateHandle(),
+        open: OpenChats = openChats(),
     ) = ChatViewModel(
         FakeSettingsRepository(),
         savedState,
         ChatOpening(savedChatId = savedChatId),
         ChatInsertions(),
-        store,
-        CoroutineScope(UnconfinedTestDispatcher()),
+        ChatStores(store, open, CoroutineScope(UnconfinedTestDispatcher())),
         ::silentRecogniser,
         silentAudio(),
     )
@@ -77,7 +80,7 @@ class ChatViewModelKeepingTest {
             assertEquals(viewModel.conversation(), viewModel.stored())
             viewModel.deleteMessage(0)
             assertEquals(viewModel.conversation(), viewModel.stored())
-            viewModel.updateParticipant(Participant(ParticipantId.B, ColourRole.Blue, "Kwame"))
+            viewModel.people.update(Participant(ParticipantId.B, ColourRole.Blue, "Kwame"))
             assertEquals(viewModel.conversation(), viewModel.stored())
             viewModel.selectTurn(ParticipantId.A)
             assertEquals(viewModel.conversation(), viewModel.stored())
@@ -143,5 +146,44 @@ class ChatViewModelKeepingTest {
             assertEquals(first.conversation(), restored.conversation())
             assertTrue(restored.kept())
             assertEquals(restored.conversation(), restored.stored())
+        }
+
+    @Test
+    fun aReopenedChatIsNotAlsoHeldAsAnUnfinishedOneButItsDraftSurvives() =
+        runTest {
+            val id = store.newId()
+            store.save(id, Conversation(Participant.defaultA(), Participant.defaultB()).append(RichText.spans("See you at 6")))
+            val savedState = SavedStateHandle()
+            val open = openChats()
+            val first = viewModel(savedChatId = id, savedState = savedState, open = open)
+            collect(first)
+            first.type("On my")
+
+            val restored = viewModel(savedChatId = id, savedState = savedState, open = open)
+            collect(restored)
+
+            assertNull(open.unfinished.value)
+            assertEquals("On my", assertIs<ChatUiState.Ready>(restored.state.value).draft.text)
+        }
+
+    @Test
+    fun endingAChatLeavesNothingUnfinishedAndLateChangesAreIgnored() =
+        runTest {
+            val open = openChats()
+            val viewModel = viewModel(open = open)
+            collect(viewModel)
+            viewModel.type("Hello")
+            viewModel.send()
+            assertEquals(
+                viewModel.conversation(),
+                open.unfinished.value
+                    ?.content
+                    ?.conversation,
+            )
+
+            viewModel.session.end()
+            viewModel.type("Too late")
+
+            assertNull(open.unfinished.value)
         }
 }

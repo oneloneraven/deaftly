@@ -22,6 +22,7 @@ import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -55,9 +56,8 @@ class ChatScreenEditTest {
         viewModel =
             ChatViewModel(
                 FakeSettingsRepository(ChatProfile("Alex", ColourRole.Green)),
-                SavedStateHandle(mapOf("conversation" to ChatCodec.encode(conversation))),
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), openChats(conversation), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
                 speechWork = Dispatchers.Unconfined,

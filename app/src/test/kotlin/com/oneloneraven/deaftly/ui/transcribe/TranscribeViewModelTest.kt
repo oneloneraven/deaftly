@@ -5,14 +5,15 @@ import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
-import com.oneloneraven.deaftly.navigation.HeardLine
-import com.oneloneraven.deaftly.navigation.HeardMark
-import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.storage.ChatScreenKind
+import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.storage.OpenChats
 import com.oneloneraven.deaftly.storage.SavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.HangingAudio
 import com.oneloneraven.deaftly.ui.chat.Heard
+import com.oneloneraven.deaftly.ui.chat.openChats
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -53,6 +54,7 @@ class TranscribeViewModelTest {
         savedState: SavedStateHandle = SavedStateHandle(),
         mark: (SpeechEvent.Utterance) -> List<WordMark> = { emptyList() },
         store: SavedChatStore = FakeSavedChatStore(),
+        open: OpenChats = openChats(),
     ): TranscribeViewModel {
         val viewModel =
             TranscribeViewModel(
@@ -60,8 +62,7 @@ class TranscribeViewModelTest {
                 savedState,
                 { FakeSpeechRecogniser(speech) },
                 audio,
-                store,
-                testWriteScope,
+                stores = ChatStores(store, open, testWriteScope),
                 StandardTestDispatcher(testScheduler),
                 mark,
             )
@@ -135,9 +136,20 @@ class TranscribeViewModelTest {
     fun continuingCarriesWhatTheySaidIncludingTheLiveLine() =
         runTest {
             val audio = HangingAudio(2)
-            val viewModel = listening(listOf(SpeechEvent.Utterance("Any allergies?"), SpeechEvent.Partial("We also have")), audio)
+            val open = openChats()
+            val viewModel =
+                listening(listOf(SpeechEvent.Utterance("Any allergies?"), SpeechEvent.Partial("We also have")), audio, open = open)
 
-            assertEquals(Route.Chat(heard = listOf(HeardLine("Any allergies?"), HeardLine("We also have"))), viewModel.continueAsChat())
+            viewModel.continueAsChat()
+
+            val carried = assertNotNull(open.unfinished.value)
+            assertEquals(ChatScreenKind.SideBySide, carried.screen)
+            assertEquals(ParticipantId.B, carried.content.conversation.turn)
+            assertEquals(
+                listOf("Any allergies?", "We also have"),
+                carried.content.conversation.messages
+                    .map { it.plainText },
+            )
             runCurrent()
             assertFalse(audio.isOpen)
         }
@@ -165,10 +177,11 @@ class TranscribeViewModelTest {
     @Test
     fun marksAndCorrectionsSurviveRecreation() =
         runTest {
-            val savedState = SavedStateHandle()
-            listening(listOf(SpeechEvent.Utterance("I can bouque a table")), HangingAudio(1), savedState, bouque).correctWord(0, 6, "book")
+            val open = openChats()
+            listening(listOf(SpeechEvent.Utterance("I can bouque a table")), HangingAudio(1), mark = bouque, open = open)
+                .correctWord(0, 6, "book")
 
-            val recreated = listening(emptyList(), HangingAudio(0), savedState)
+            val recreated = listening(emptyList(), HangingAudio(0), open = open)
 
             assertEquals(
                 listOf(Heard("I can book a table", listOf(WordMark(6, 10, listOf("bouque", "back"), corrected = true)))),
@@ -179,12 +192,16 @@ class TranscribeViewModelTest {
     @Test
     fun continuingCarriesTheMarks() =
         runTest {
-            val viewModel = listening(listOf(SpeechEvent.Utterance("I can bouque a table")), mark = bouque)
+            val open = openChats()
+            val viewModel = listening(listOf(SpeechEvent.Utterance("I can bouque a table")), mark = bouque, open = open)
 
-            assertEquals(
-                Route.Chat(heard = listOf(HeardLine("I can bouque a table", listOf(HeardMark(6, 12, listOf("book", "back")))))),
-                viewModel.continueAsChat(),
-            )
+            viewModel.continueAsChat()
+
+            val message =
+                assertNotNull(open.unfinished.value)
+                    .content.conversation.messages
+                    .single()
+            assertEquals(listOf(WordMark(6, 12, listOf("book", "back"))), message.marks)
         }
 
     @Test

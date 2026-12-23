@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.chat
 
-import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.Message
@@ -10,20 +9,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
-private const val DRAFT_A_KEY = "draft_a"
-private const val DRAFT_B_KEY = "draft_b"
-
 class ChatDrafts(
-    private val savedState: SavedStateHandle,
+    initial: Map<ParticipantId, Draft>,
+    private val onChange: () -> Unit,
     private val turn: () -> ParticipantId?,
 ) {
-    private val drafts =
-        MutableStateFlow(
-            mapOf(
-                ParticipantId.A to ChatCodec.decodeDraft(savedState[DRAFT_A_KEY]),
-                ParticipantId.B to ChatCodec.decodeDraft(savedState[DRAFT_B_KEY]),
-            ),
-        )
+    private val drafts = MutableStateFlow(ParticipantId.entries.associateWith { initial[it] ?: Draft() })
 
     val all: StateFlow<Map<ParticipantId, Draft>> = drafts
 
@@ -32,7 +23,7 @@ class ChatDrafts(
         composition: Composition,
     ) {
         drafts.update { it + (owner to it.getValue(owner).copy(composition = composition)) }
-        persist(owner)
+        onChange()
     }
 
     fun insertText(text: String) {
@@ -49,7 +40,7 @@ class ChatDrafts(
             val loaded = Draft(Composition(FormattedText.of(message.spans)), message.quote, Editing(message.id, resume))
             all + (owner to loaded)
         }
-        persist(owner)
+        onChange()
     }
 
     fun cancelEdit() {
@@ -62,16 +53,7 @@ class ChatDrafts(
 
     fun afterDeleting(messageId: Int) {
         drafts.update { all -> all.mapValues { (_, draft) -> draft.afterDeleting(messageId) } }
-        ParticipantId.entries.forEach(::persist)
-    }
-
-    fun restore(
-        owner: ParticipantId,
-        content: FormattedText,
-    ) {
-        if (content.isBlank) return
-        drafts.update { it + (owner to Draft(Composition(content))) }
-        persist(owner)
+        onChange()
     }
 
     fun clear() {
@@ -81,11 +63,7 @@ class ChatDrafts(
     private fun update(transform: (Draft) -> Draft) {
         val owner = turn() ?: return
         drafts.update { it + (owner to transform(it.getValue(owner))) }
-        persist(owner)
-    }
-
-    private fun persist(owner: ParticipantId) {
-        savedState[if (owner == ParticipantId.A) DRAFT_A_KEY else DRAFT_B_KEY] = ChatCodec.encodeDraft(drafts.value.getValue(owner))
+        onChange()
     }
 }
 

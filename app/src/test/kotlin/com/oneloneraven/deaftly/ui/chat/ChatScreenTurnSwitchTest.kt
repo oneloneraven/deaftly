@@ -41,6 +41,7 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -63,9 +64,8 @@ class ChatScreenTurnSwitchTest {
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(ChatProfile("Sam", ColourRole.Indigo)),
-                SavedStateHandle(mapOf("conversation" to ChatCodec.encode(orderingConversation(turn)))),
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), openChats(orderingConversation(turn)), testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )

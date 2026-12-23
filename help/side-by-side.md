@@ -57,3 +57,9 @@ Tap **End chat**. If the chat has messages, you're asked whether to save it:
 Chats you save appear in **Saved chats** on the home screen, along with anything you save from [Transcribe](transcribe.md). Tap one to open it and carry on where you left off. Changes are saved as you go, and ending a saved chat saves it without asking.
 
 To delete a saved chat, tap the bin next to it. If a saved chat can't be opened, it shows as "This chat cannot be read", and you can still delete it. Saved chats stay on this device and, if you've turned it on, in your Android backup.
+
+## If Deaftly closes before you finish
+
+If Deaftly closes or crashes, or your phone turns off, you don't lose your conversation. The next time you open Deaftly, it asks if you want to carry on where you left off or delete it. This works in Side by side, [Face to face](face-to-face.md) and [Transcribe](transcribe.md).
+
+Until you choose, the conversation stays on this device. It's encrypted, and it isn't included in your Android backup.

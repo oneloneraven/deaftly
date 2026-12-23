@@ -10,6 +10,7 @@ import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.FormattedText
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
+import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -28,19 +29,12 @@ class ComposerRoomTest {
     fun aLongMessageInExtraLargeTextLeavesRoomForTheControlsOnASmallPhoneWithTheKeyboardUp() {
         val text = "Could we have some water for the table too, please? ".repeat(6)
         val draft = Draft(Composition(FormattedText(text, emptyList()), selectionStart = text.length))
-        val saved =
-            SavedStateHandle(
-                mapOf(
-                    "conversation" to ChatCodec.encode(scriptConversation(turn = ParticipantId.A)),
-                    "draft_a" to ChatCodec.encodeDraft(draft),
-                ),
-            )
+        val open = openChats(scriptConversation(turn = ParticipantId.A), mapOf(ParticipantId.A to draft))
         val viewModel =
             ChatViewModel(
                 FakeSettingsRepository(textSize = ChatTextSize.ExtraLarge),
-                saved,
-                store = FakeSavedChatStore(),
-                writeScope = testWriteScope,
+                SavedStateHandle(),
+                stores = ChatStores(FakeSavedChatStore(), open, testWriteScope),
                 createSpeechRecogniser = ::silentRecogniser,
                 audio = silentAudio(),
             )

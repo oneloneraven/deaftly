@@ -751,8 +751,8 @@ class AppNavigationTest {
                 Route.Chat(),
                 Route.Chat(
                     listOf(StyledText("Hello"), StyledText("Could I have a coffee", listOf(StyledRange(15, 21, SpanStyle.Bold)))),
-                    StyledText("And a"),
                 ),
+                Route.Chat(listening = true),
                 Route.FaceToFace,
                 Route.Editor("template-1"),
                 Route.Editor(),
