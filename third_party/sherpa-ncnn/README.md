@@ -1,6 +1,6 @@
 # sherpa-ncnn and the streaming speech model
 
-Used for voice typing in side by side chat and in Transcribe. The model was chosen in the spike at `docs/spikes/287-speech-to-text-models/results.md`.
+Used for voice typing in side by side chat. The plan is `docs/superpowers/plans/2026-11-18-voice-typing.md` (Task 3). The model was chosen in the spike at `docs/spikes/287-speech-to-text-models/results.md`.
 
 ## What this directory is for
 

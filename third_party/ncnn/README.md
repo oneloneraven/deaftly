@@ -4,7 +4,7 @@ Decision: ADR-0010 (in the vault).
 
 ## ncnn runtime
 
-Not vendored in git. `./gradlew` runs `fetchNcnn` (`buildSrc/.../nativelibs/FetchArchiveTask.kt`, registered in `app/build.gradle.kts`) before any CMake step. It downloads the release below, refuses it unless the SHA-256 matches, and extracts the `arm64-v8a`, `armeabi-v7a` and `x86_64` slices into `third_party/ncnn/dist/` (git-ignored). The task is up to date until the URL, checksum or ABI list changes, so CI caches that directory.
+Not vendored in git. `./gradlew` runs `fetchNcnn` (`buildSrc/.../nativelibs/FetchNcnnTask.kt`, registered in `app/build.gradle.kts`) before any CMake step. It downloads the release below, refuses it unless the SHA-256 matches, and extracts the `arm64-v8a`, `armeabi-v7a` and `x86_64` slices into `third_party/ncnn/dist/` (git-ignored). The task is up to date until the URL, checksum or ABI list changes, so CI caches that directory.
 
 | Artefact | Source | Licence | SHA-256 |
 |---|---|---|---|
