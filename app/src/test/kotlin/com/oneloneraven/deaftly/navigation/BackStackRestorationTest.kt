@@ -1,7 +1,6 @@
 package com.oneloneraven.deaftly.navigation
 
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -10,6 +9,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.MainActivity
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.ui.accessibleComposeRuleFor
 import com.oneloneraven.deaftly.ui.chat.isParticipantNameField
 import org.junit.Rule
 import org.junit.Test
@@ -24,7 +24,7 @@ private const val LOAD_TIMEOUT_MILLIS = 10_000L
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class BackStackRestorationTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<MainActivity>()
+    val composeRule = accessibleComposeRuleFor<MainActivity>()
 
     private fun text(id: Int) = composeRule.activity.getString(id)
 

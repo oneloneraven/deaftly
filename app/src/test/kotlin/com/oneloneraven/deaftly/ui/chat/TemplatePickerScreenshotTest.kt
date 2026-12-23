@@ -1,7 +1,6 @@
 package com.oneloneraven.deaftly.ui.chat
 
 import android.content.Context
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
@@ -9,6 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.templates.builtInTemplates
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class TemplatePickerScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val repository
         get() = FakeTemplateRepository(builtInTemplates(ApplicationProvider.getApplicationContext<Context>().resources))

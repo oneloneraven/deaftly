@@ -14,12 +14,12 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -34,7 +34,7 @@ import kotlin.test.assertTrue
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class HintedFieldDecoratorTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val hint = "Type to the person opposite and keep going until it wraps"
     private val caret = Color(0xFFFF00FF)
@@ -50,7 +50,7 @@ class HintedFieldDecoratorTest {
                         modifier = Modifier.focusRequester(focus),
                         textStyle = style,
                         cursorBrush = SolidColor(caret),
-                        decorator = hintedFieldDecorator(true, hint, style, Color.Gray, 48.dp),
+                        decorator = hintedFieldDecorator(true, hint, style, Color.DarkGray, 48.dp),
                     )
                 }
             }

@@ -1,12 +1,12 @@
 package com.oneloneraven.deaftly.ui.show
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.navigation.HighlightRange
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import com.oneloneraven.deaftly.ui.theme.defaultShowScheme
 import org.junit.Rule
@@ -36,7 +36,7 @@ private val MESSAGE_HIGHLIGHTS =
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class ShowScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()

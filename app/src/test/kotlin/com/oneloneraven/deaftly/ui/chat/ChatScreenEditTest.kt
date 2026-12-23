@@ -1,12 +1,9 @@
 package com.oneloneraven.deaftly.ui.chat
 
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -23,11 +20,11 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.storage.ChatStores
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
 import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.Dispatchers
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,17 +37,12 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class ChatScreenEditTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private lateinit var viewModel: ChatViewModel
 
     private val ownMessage = "Sam: Mild please. And no nuts, I'm allergic."
     private val theirMessage = "Waiter: No problem. It will take about 15 minutes."
-
-    @Before
-    fun enableChecks() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun show(conversation: Conversation) {
         viewModel =

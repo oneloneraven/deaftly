@@ -12,8 +12,6 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -23,6 +21,7 @@ import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Before
 import org.junit.Rule
@@ -40,13 +39,12 @@ private val options = listOf("Start typing", "Templates", "Face to face", "Side 
 @Config(qualifiers = "en-rGB-w390dp-h2000dp")
 class HubScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val navigated = mutableListOf<Route>()
 
     @Before
     fun setUp() {
-        composeRule.enableAccessibilityChecks()
         composeRule.setContent { AppTheme { HubScreen(onNavigate = { navigated += it }) } }
         composeRule.waitForIdle()
     }

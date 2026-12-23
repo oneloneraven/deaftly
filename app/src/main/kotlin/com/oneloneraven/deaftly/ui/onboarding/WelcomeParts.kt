@@ -159,6 +159,6 @@ internal fun Byline(modifier: Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(RavenLogo, contentDescription = null, tint = BrandLavender, modifier = Modifier.size(LogoSize))
-        Text(text = stringResource(R.string.welcome_byline), style = MaterialTheme.typography.labelLarge, color = BrandLavender)
+        Text(text = stringResource(R.string.welcome_byline), style = MaterialTheme.typography.labelLarge, color = BrandMist)
     }
 }

@@ -1,8 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
 import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -11,6 +9,7 @@ import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Before
 import org.junit.Rule
@@ -25,13 +24,12 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class TemplatesEmptyScreenTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val navigated = mutableListOf<Route>()
 
     @Before
     fun setUp() {
-        composeRule.enableAccessibilityChecks()
         val viewModel = HomeViewModel(FakeTemplateRepository(emptyList()), SavedStateHandle())
         composeRule.setContent { AppTheme { TemplatesScreen(viewModel, onNavigate = { navigated += it }, onClose = {}) } }
         composeRule.waitForIdle()

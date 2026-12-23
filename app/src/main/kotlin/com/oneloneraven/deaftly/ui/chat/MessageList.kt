@@ -116,7 +116,7 @@ fun Conversation.entryGap(): Dp =
     }
 
 private val RunStartGap = 20.dp
-private val RunContinueGap = 8.dp
+private val RunContinueGap = 12.dp
 
 private enum class Run { First, Start, Continues }
 

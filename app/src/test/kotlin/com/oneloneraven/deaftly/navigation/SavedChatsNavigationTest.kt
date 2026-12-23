@@ -1,8 +1,6 @@
 package com.oneloneraven.deaftly.navigation
 
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -12,6 +10,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.DeaftlyApplication
 import com.oneloneraven.deaftly.R
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -27,7 +26,7 @@ private const val LOAD_TIMEOUT_MILLIS = 10_000L
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class SavedChatsNavigationTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private fun text(id: Int) = composeRule.activity.getString(id)
 

@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.localisation
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -10,6 +9,7 @@ import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.templates.builtInTemplates
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
@@ -33,7 +33,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "en-rUS-w390dp-h844dp")
 class LocalisedScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val templates get() = builtInTemplates(RuntimeEnvironment.getApplication().resources)
 

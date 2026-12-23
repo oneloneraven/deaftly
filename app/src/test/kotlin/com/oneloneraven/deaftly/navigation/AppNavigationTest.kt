@@ -1,7 +1,6 @@
 package com.oneloneraven.deaftly.navigation
 
 import android.content.Intent
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -14,8 +13,6 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -31,6 +28,7 @@ import com.oneloneraven.deaftly.DeaftlyApplication
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.core.chat.SpanStyle
 import com.oneloneraven.deaftly.core.template.Template
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.isMessageField
 import com.oneloneraven.deaftly.ui.ocr.OcrOutcome
 import com.oneloneraven.deaftly.ui.onboarding.TourCard
@@ -56,7 +54,7 @@ private const val EXTRA_TEMPLATES = 12
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class AppNavigationTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private fun appContainer(): AppContainer = (composeRule.activity.application as DeaftlyApplication).container
 
@@ -133,7 +131,6 @@ class AppNavigationTest {
 
     @Test
     fun theFirstLaunchShowsTheWelcomeThenTheTourThenSetupAndSkippingGoesHomeWithoutReturning() {
-        composeRule.enableAccessibilityChecks()
         val container = appContainer()
         showApp(container, firstLaunch = true)
 
@@ -222,7 +219,6 @@ class AppNavigationTest {
 
     @Test
     fun startChatOpensTheChatAndEndingReturnsHome() {
-        composeRule.enableAccessibilityChecks()
         showApp()
 
         composeRule.onNodeWithText(text(R.string.hub_side_by_side)).performClick()
@@ -273,7 +269,6 @@ class AppNavigationTest {
 
     @Test
     fun aFilledTemplateIsInsertedIntoTheComposerAndTheChatIsIntact() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         openChatWithAMessage()
         composeRule.onNode(isMessageField).performTextInput("Please wait. ")
@@ -363,7 +358,6 @@ class AppNavigationTest {
 
     @Test
     fun typeAndShowKeepsTheTextAfterEditingFromShowUntilCleared() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithText(text(R.string.hub_start_typing)).performClick()
 
@@ -409,7 +403,6 @@ class AppNavigationTest {
 
     @Test
     fun continueAsChatFromShowOpensTheChatAndEndingItReturnsToTheHub() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithText(text(R.string.hub_start_typing)).performClick()
         composeRule.onNodeWithContentDescription(text(R.string.type_show_label)).performTextInput("Table for two")
@@ -430,7 +423,6 @@ class AppNavigationTest {
 
     @Test
     fun scanTheMenuExplainsTheCameraAndTypeItInsteadReturnsToTheTypingField() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         openTemplates()
         composeRule.onAllNodesWithText(text(R.string.template_order_food_title))[0].performClick()
@@ -509,7 +501,6 @@ class AppNavigationTest {
 
     @Test
     fun settingsOpensFromHomeAndCloseReturnsHome() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithContentDescription(text(R.string.route_settings)).performClick()
         composeRule.onRoot().tryPerformAccessibilityChecks()
@@ -521,7 +512,6 @@ class AppNavigationTest {
 
     @Test
     fun transcribeOpensFromTheHubAndContinuesSideBySide() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithText(text(R.string.hub_transcribe)).performClick()
         composeRule.waitForIdle()
@@ -549,7 +539,6 @@ class AppNavigationTest {
 
     @Test
     fun faceToFaceContinuesSideBySideWithEachSentMessageFromTheDeafUserAndTheTurnPassedOn() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         composeRule.onNodeWithText(text(R.string.hub_face_to_face)).performClick()
         composeRule.waitForIdle()
@@ -598,7 +587,6 @@ class AppNavigationTest {
 
     @Test
     fun theHubOffersTheFourOptionsAndEachOpensItsScreenAndReturnsToTheHub() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         assertOnHub()
         composeRule.onRoot().tryPerformAccessibilityChecks()
@@ -626,7 +614,6 @@ class AppNavigationTest {
 
     @Test
     fun theTemplatesScreenHasCloseAndNoSettingsAndSystemBackReturnsToTheHub() {
-        composeRule.enableAccessibilityChecks()
         showApp()
         openTemplates()
 
@@ -675,7 +662,6 @@ class AppNavigationTest {
 
     @Test
     fun shareOpensThePageAndCloseReturnsToTheHub() {
-        composeRule.enableAccessibilityChecks()
         showApp()
 
         composeRule.onNodeWithText(text(R.string.hub_share)).performClick()
