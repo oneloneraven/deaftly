@@ -23,7 +23,7 @@ jobs:
       pull-requests: read
     outputs:
       run: ${{ steps.scope.outputs.run || 'true' }}
-      profile: ${{ steps.scope.outputs.profile || github.event_name != 'push' }}
+      profile: ${{ steps.scope.outputs.profile || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
@@ -134,9 +134,7 @@ jobs:
           path: app/src/release/generated/baselineProfiles/
           if-no-files-found: error
           retention-days: 14
-      # Patches may leave it behind until the next minor or major, so the nightly run doesn't ask.
       - name: Check that the committed profile is up to date
-        if: github.event_name == 'pull_request'
         run: |
           profile=app/src/release/generated/baselineProfiles/baseline-prof.txt
           git show "HEAD:$profile" > "$RUNNER_TEMP/committed.txt"
