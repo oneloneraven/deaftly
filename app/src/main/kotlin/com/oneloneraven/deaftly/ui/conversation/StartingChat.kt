@@ -19,5 +19,5 @@ internal fun Conversation.startedWith(
     val said = heard.filter { it.text.isNotBlank() }
     if (sent.isEmpty() && said.isEmpty()) return this
     val withSent = sent.fold(this) { chat, text -> chat.append(text.spans) }
-    return said.fold(withSent.withTurn(ParticipantId.B)) { chat, next -> chat.appendVoiceTyped(next.text, next.marks) }
+    return said.fold(withSent.withTurn(ParticipantId.B)) { chat, next -> chat.appendTranscribed(next.text, next.marks) }
 }

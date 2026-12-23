@@ -18,7 +18,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
-class VoiceTypingSettingsScreenshotTest {
+class TranscribeSettingsScreenshotTest {
     @get:Rule
     val composeRule = accessibleComposeRule()
 
@@ -28,8 +28,8 @@ class VoiceTypingSettingsScreenshotTest {
         keepScreenOn: Boolean = true,
         scrollTo: String? = null,
     ) {
-        val viewModel = VoiceTypingSettingsViewModel(FakeSettingsRepository(marking = level, keepScreenOn = keepScreenOn))
-        composeRule.setContent { AppTheme(darkTheme = dark) { VoiceTypingSettingsScreen(viewModel, onBack = {}) } }
+        val viewModel = TranscribeSettingsViewModel(FakeSettingsRepository(marking = level, keepScreenOn = keepScreenOn))
+        composeRule.setContent { AppTheme(darkTheme = dark) { TranscribeSettingsScreen(viewModel, onBack = {}) } }
         composeRule.waitForIdle()
         scrollTo?.let { composeRule.onNodeWithText(it).performScrollTo() }
         composeRule.onRoot().captureRoboImage()

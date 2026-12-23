@@ -54,7 +54,7 @@ import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.ComposerActions
 import com.oneloneraven.deaftly.ui.conversation.Heard
 import com.oneloneraven.deaftly.ui.conversation.MessageActions
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceActions
 import com.oneloneraven.deaftly.ui.facetoface.FaceToFaceContent
 import com.oneloneraven.deaftly.ui.fill.FillActions
@@ -238,7 +238,7 @@ private fun TranscribeScreen() {
             TranscribeUiState(
                 heard = listOf(Heard(stringResource(R.string.tour_transcribe_example))),
                 textSize = ChatTextSize.Large,
-                voice = VoiceTypingState(on = true, listening = true, hearing = true),
+                voice = TranscriberState(on = true, listening = true, hearing = true),
             ),
         permissionPrompt = null,
         actions =

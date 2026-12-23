@@ -49,13 +49,23 @@ fun ChatScreen(
     onEnd: () -> Unit,
     onInsertTemplate: () -> Unit,
     exit: ChatExit = ChatExit.End,
-    onOpenVoiceTyping: () -> Unit = {},
+    onOpenTranscribeSettings: () -> Unit = {},
     microphone: RuntimePermission = rememberMicrophonePermission(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     when (val current = state) {
-        ChatUiState.Loading -> Surface(modifier = Modifier.fillMaxSize()) {}
-        is ChatUiState.Ready -> ChatContent(current, viewModel, microphone, ChatRoutes(onEnd, exit, onInsertTemplate, onOpenVoiceTyping))
+        ChatUiState.Loading -> {
+            Surface(modifier = Modifier.fillMaxSize()) {}
+        }
+
+        is ChatUiState.Ready -> {
+            ChatContent(
+                current,
+                viewModel,
+                microphone,
+                ChatRoutes(onEnd, exit, onInsertTemplate, onOpenTranscribeSettings),
+            )
+        }
     }
 }
 
@@ -104,7 +114,7 @@ private fun ChatContent(
         ),
     )
     if (editingParticipants) {
-        EditParticipants(current, viewModel, routes.onOpenVoiceTyping) { editingParticipants = false }
+        EditParticipants(current, viewModel, routes.onOpenTranscribeSettings) { editingParticipants = false }
     }
     if (confirmingEnd) {
         KeepChatDialog(
@@ -125,7 +135,7 @@ private fun ChatContent(
 private fun EditParticipants(
     current: ChatUiState.Ready,
     viewModel: ChatViewModel,
-    onOpenVoiceTyping: () -> Unit,
+    onOpenTranscribeSettings: () -> Unit,
     onClose: () -> Unit,
 ) {
     val done = {
@@ -137,9 +147,9 @@ private fun EditParticipants(
         firstNameInChats = current.firstNameInChats,
         onUseDifferentName = viewModel.people::useDifferentName,
         onChange = viewModel.people::update,
-        onOpenVoiceTyping = {
+        onOpenTranscribeSettings = {
             done()
-            onOpenVoiceTyping()
+            onOpenTranscribeSettings()
         },
         onDone = done,
     )
@@ -149,7 +159,7 @@ private class ChatRoutes(
     val onEnd: () -> Unit,
     val exit: ChatExit,
     val onInsertTemplate: () -> Unit,
-    val onOpenVoiceTyping: () -> Unit,
+    val onOpenTranscribeSettings: () -> Unit,
 )
 
 @Composable

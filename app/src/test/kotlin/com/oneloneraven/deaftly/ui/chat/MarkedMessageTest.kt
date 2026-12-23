@@ -69,7 +69,7 @@ class MarkedMessageTest {
 
     private val bouque =
         Conversation(Participant.defaultA(), Participant.defaultB("Sam"))
-            .appendVoiceTyped("Bouque", listOf(WordMark(0, 6, listOf("book", "back", "bug"))))
+            .appendTranscribed("Bouque", listOf(WordMark(0, 6, listOf("book", "back", "bug"))))
 
     @Test
     fun tappingAMarkedWordOffersAlternativesInsteadOfEditing() {
@@ -87,7 +87,7 @@ class MarkedMessageTest {
     fun aTapBesideAShortMarkedWordStillOpensIt() {
         show(
             Conversation(Participant.defaultA(), Participant.defaultB("Sam"))
-                .appendVoiceTyped("I can book a table", listOf(WordMark(11, 12, listOf("at")))),
+                .appendTranscribed("I can book a table", listOf(WordMark(11, 12, listOf("at")))),
         )
         val node = composeRule.onNodeWithText("I can book a table", useUnmergedTree = true)
         val layouts = mutableListOf<TextLayoutResult>()
@@ -130,7 +130,7 @@ class MarkedMessageTest {
 
     @Test
     fun aMessageWithoutMarksStillOpensForEditing() {
-        show(Conversation(Participant.defaultA(), Participant.defaultB("Sam")).appendVoiceTyped("Book"))
+        show(Conversation(Participant.defaultA(), Participant.defaultB("Sam")).appendTranscribed("Book"))
 
         tapStartOf("Book")
 

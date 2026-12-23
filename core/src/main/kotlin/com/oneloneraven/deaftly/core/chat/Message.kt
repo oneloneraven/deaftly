@@ -10,7 +10,7 @@ public data class Message(
     val author: ParticipantId,
     val spans: List<Span>,
     val quote: Quote? = null,
-    val voiceTyped: Boolean = false,
+    val transcribed: Boolean = false,
     val edited: Boolean = false,
     val marks: List<WordMark> = emptyList(),
 ) {

@@ -21,8 +21,8 @@ import com.oneloneraven.deaftly.ui.WhileShown
 import com.oneloneraven.deaftly.ui.conversation.ChatKeeper
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.Heard
-import com.oneloneraven.deaftly.ui.conversation.VoiceTyping
-import com.oneloneraven.deaftly.ui.conversation.VoiceTypingState
+import com.oneloneraven.deaftly.ui.conversation.Transcriber
+import com.oneloneraven.deaftly.ui.conversation.TranscriberState
 import com.oneloneraven.deaftly.ui.conversation.correction
 import com.oneloneraven.deaftly.ui.conversation.startedWith
 import com.oneloneraven.deaftly.ui.conversation.startingProfile
@@ -42,7 +42,7 @@ private const val STARTED_KEY = "listen_started"
 
 data class TranscribeUiState(
     val heard: List<Heard> = emptyList(),
-    val voice: VoiceTypingState = VoiceTypingState(),
+    val voice: TranscriberState = TranscriberState(),
     val textSize: ChatTextSize = ChatTextSize.Default,
     val bannerFacesThem: Boolean = true,
     val bannerHidden: Boolean = false,
@@ -61,7 +61,7 @@ class TranscribeViewModel(
 ) : ViewModel() {
     val session = stores.open.session(ChatScreenKind.Transcribe)
 
-    // What they said is kept as their voice-typed messages, so it corrects and carries into a chat like Side by side.
+    // What they said is kept as their transcribed messages, so it corrects and carries into a chat like Side by side.
     private val transcript =
         MutableStateFlow(session.resume()?.conversation ?: Conversation(Participant.defaultA(), Participant.defaultB()))
     private val keeper = ChatKeeper(stores.kept, savedState, stores.writeScope)
@@ -71,7 +71,7 @@ class TranscribeViewModel(
     private val heard = transcript.map { chat -> chat.messages.map { Heard(it.plainText, it.marks) } }
 
     val voice =
-        VoiceTyping(
+        Transcriber(
             savedState,
             viewModelScope,
             speechWork,
@@ -80,16 +80,16 @@ class TranscribeViewModel(
             markTranscript,
             { trace(it, emptyMap()) },
         ) { said ->
-            change { it.appendVoiceTyped(said.text, said.marks) }
+            change { it.appendTranscribed(said.text, said.marks) }
         }
 
     val state: StateFlow<TranscribeUiState> =
-        combine(heard, voice.state, settings.chatTextSize, settings.transcribeBanner, settings.voiceTyping) {
+        combine(heard, voice.state, settings.chatTextSize, settings.transcribeBanner, settings.transcribeSettings) {
             heard,
             voice,
             size,
             banner,
-            voiceTyping,
+            transcribeSettings,
             ->
             TranscribeUiState(
                 heard,
@@ -98,7 +98,7 @@ class TranscribeViewModel(
                 banner.facesThem,
                 banner.hidden,
                 keepScreenOn =
-                    voice.listening && voiceTyping.keepScreenOn,
+                    voice.listening && transcribeSettings.keepScreenOn,
             )
         }.stateIn(viewModelScope, WhileShown, TranscribeUiState())
 

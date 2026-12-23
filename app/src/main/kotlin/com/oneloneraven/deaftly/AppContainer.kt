@@ -57,7 +57,7 @@ import com.oneloneraven.deaftly.ui.ocr.OcrViewModel
 import com.oneloneraven.deaftly.ui.onboarding.SetupViewModel
 import com.oneloneraven.deaftly.ui.savedchats.SavedChatsViewModel
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
-import com.oneloneraven.deaftly.ui.settings.VoiceTypingSettingsViewModel
+import com.oneloneraven.deaftly.ui.settings.TranscribeSettingsViewModel
 import com.oneloneraven.deaftly.ui.show.ShowViewModel
 import com.oneloneraven.deaftly.ui.transcribe.TranscribeViewModel
 import kotlinx.coroutines.Dispatchers
@@ -183,9 +183,9 @@ class AppContainer(
             initializer { SettingsViewModel(settingsRepository, templateRepository) }
         }
 
-    val voiceTypingSettingsViewModelFactory =
+    val transcribeSettingsViewModelFactory =
         viewModelFactory {
-            initializer { VoiceTypingSettingsViewModel(settingsRepository) }
+            initializer { TranscribeSettingsViewModel(settingsRepository) }
         }
 
     val savedChatsViewModelFactory =
@@ -221,11 +221,11 @@ class AppContainer(
 
     // Read on the speech worker, which can't suspend, so the level is kept current here.
     private val markingLevel by lazy {
-        settingsRepository.voiceTyping.map { it.markingLevel }.stateIn(appScope, SharingStarted.Eagerly, MarkingLevel.Default)
+        settingsRepository.transcribeSettings.map { it.markingLevel }.stateIn(appScope, SharingStarted.Eagerly, MarkingLevel.Default)
     }
 
     private val hideFillerWords by lazy {
-        settingsRepository.voiceTyping.map { it.hideFillerWords }.stateIn(appScope, SharingStarted.Eagerly, true)
+        settingsRepository.transcribeSettings.map { it.hideFillerWords }.stateIn(appScope, SharingStarted.Eagerly, true)
     }
 
     private fun speechRecogniser(): SpeechRecogniser {

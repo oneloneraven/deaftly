@@ -12,7 +12,7 @@ import com.oneloneraven.deaftly.core.settings.ShowScheme
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.settings.ThemeMode
 import com.oneloneraven.deaftly.core.settings.TranscribeBanner
-import com.oneloneraven.deaftly.core.settings.VoiceTypingSettings
+import com.oneloneraven.deaftly.core.settings.TranscribeSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -60,8 +60,8 @@ class DataStoreSettingsRepository(
                 it.settings.personalNames()
             }.distinctUntilChanged()
 
-    override val voiceTyping: Flow<VoiceTypingSettings> =
-        documents.map { it.settings.voiceTyping() }.distinctUntilChanged()
+    override val transcribeSettings: Flow<TranscribeSettings> =
+        documents.map { it.settings.transcribeSettings() }.distinctUntilChanged()
 
     override suspend fun setShowScheme(scheme: ShowScheme): Boolean =
         store.save(notices) { document -> document.copy(settings = document.settings.copy(showScheme = scheme.toDto())) }
@@ -118,9 +118,9 @@ class DataStoreSettingsRepository(
             )
         }
 
-    override suspend fun updateVoiceTyping(change: (VoiceTypingSettings) -> VoiceTypingSettings): Boolean =
+    override suspend fun updateTranscribeSettings(change: (TranscribeSettings) -> TranscribeSettings): Boolean =
         store.save(notices) { document ->
-            val changed = change(document.settings.voiceTyping())
+            val changed = change(document.settings.transcribeSettings())
             document.copy(
                 settings =
                     document.settings.copy(
@@ -153,4 +153,5 @@ private fun SettingsDto.personalNames() = PersonalNames(firstName, lastName, leg
 private fun SettingsDto.appearance() =
     AppearanceSettings(themeMode?.toDomain() ?: ThemeMode.System, hubWelcomeHidden, highContrast, rotateWithPhone)
 
-private fun SettingsDto.voiceTyping() = VoiceTypingSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn, hideFillerWords)
+private fun SettingsDto.transcribeSettings() =
+    TranscribeSettings(markingLevel?.toDomain() ?: MarkingLevel.Default, keepScreenOn, hideFillerWords)

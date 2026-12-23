@@ -3,7 +3,7 @@
 # Reading text with the camera.
 android.permission.CAMERA
 
-# Voice typing in side by side chat.
+# Transcribe, on its own screen and in Side by side.
 android.permission.RECORD_AUDIO
 
 # Sending feedback and issue reports the user writes in the app, and nothing else.

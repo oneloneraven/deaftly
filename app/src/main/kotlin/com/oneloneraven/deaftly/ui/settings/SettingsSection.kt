@@ -13,7 +13,7 @@ enum class SettingsSection(
     Templates(R.string.settings_names_heading),
     Chat(R.string.settings_chat_heading),
     Show(R.string.settings_scheme_heading),
-    VoiceTyping(R.string.settings_voice_heading),
+    Transcribe(R.string.settings_voice_heading),
     Appearance(R.string.settings_appearance_heading),
     ;
 
@@ -23,7 +23,7 @@ enum class SettingsSection(
                 Templates -> DeaftlyIcons.Template
                 Chat -> DeaftlyIcons.Chat
                 Show -> DeaftlyIcons.Expand
-                VoiceTyping -> DeaftlyIcons.Mic
+                Transcribe -> DeaftlyIcons.Mic
                 Appearance -> DeaftlyIcons.Contrast
             }
 }
