@@ -5,6 +5,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.rules.TemporaryFolder
@@ -49,6 +51,24 @@ class DataStoreTemplateRepositoryTest {
             val reopened = repository(backgroundScope)
 
             assertEquals(builtIns + mine, reopened.all())
+        }
+
+    @Test
+    fun aSettingsChangeDoesNotSendTheTemplatesAgain() =
+        runTest {
+            val store = createTemplateStore(File(folder.root, "templates.json"), builtIns, backgroundScope)
+            val repository = DataStoreTemplateRepository(store, { builtIns })
+            val sent = mutableListOf<List<Template>>()
+            backgroundScope.launch { repository.templates.collect { sent += it } }
+            advanceUntilIdle()
+
+            store.updateData { it.copy(settings = it.settings.copy(firstName = "Amara")) }
+            advanceUntilIdle()
+            assertEquals(listOf(builtIns), sent)
+
+            repository.add(mine)
+            advanceUntilIdle()
+            assertEquals(listOf(builtIns, builtIns + mine), sent)
         }
 
     @Test

@@ -5,14 +5,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -70,30 +71,35 @@ fun SavedChatsScreen(
                 navigationIcon = DeaftlyIcons.Close,
                 navigationLabel = stringResource(R.string.close),
             )
-            Column(
-                modifier =
-                    Modifier
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
+            LazyColumn(
+                contentPadding = PaddingValues(horizontal = Deaftly.spacing.space20, vertical = Deaftly.spacing.space8),
                 verticalArrangement = Arrangement.spacedBy(Deaftly.spacing.space12),
             ) {
-                Box(modifier = Modifier.padding(bottom = Deaftly.spacing.space12)) { PageTitle(stringResource(R.string.hub_saved_chats)) }
+                item {
+                    Box(modifier = Modifier.padding(bottom = Deaftly.spacing.space12)) {
+                        PageTitle(stringResource(R.string.hub_saved_chats))
+                    }
+                }
                 if (couldNotOpen) {
-                    Text(
-                        text = stringResource(R.string.saved_chats_could_not_open),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = Deaftly.colors.ink,
-                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    )
+                    item {
+                        Text(
+                            text = stringResource(R.string.saved_chats_could_not_open),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = Deaftly.colors.ink,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        )
+                    }
                 }
                 if (loaded && chats.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.saved_chats_empty),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = Deaftly.colors.inkSecondary,
-                    )
+                    item {
+                        Text(
+                            text = stringResource(R.string.saved_chats_empty),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = Deaftly.colors.inkSecondary,
+                        )
+                    }
                 }
-                chats.forEach { chat ->
+                items(chats, key = { it.id }) { chat ->
                     SavedChatRow(chat, dates, onOpen = { viewModel.open(chat.id, onOpen) }, onDelete = { deleting = chat.id })
                 }
             }
