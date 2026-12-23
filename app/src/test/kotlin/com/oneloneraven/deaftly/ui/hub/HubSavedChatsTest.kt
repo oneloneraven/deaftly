@@ -1,11 +1,11 @@
 package com.oneloneraven.deaftly.ui.hub
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.Route
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -19,7 +19,7 @@ import kotlin.test.assertEquals
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class HubSavedChatsTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val navigated = mutableListOf<Route>()
 

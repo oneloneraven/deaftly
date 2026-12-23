@@ -1,12 +1,10 @@
 package com.oneloneraven.deaftly.ui.chat
 
-import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.click
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -18,6 +16,7 @@ import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.settings.ChatTextSize
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -32,7 +31,7 @@ import kotlin.test.assertTrue
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class MarkedMessageTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private val edits = mutableListOf<Int>()
     private val corrections = mutableListOf<Triple<Int, Int, String>>()

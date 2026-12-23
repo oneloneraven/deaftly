@@ -1,6 +1,5 @@
 package com.oneloneraven.deaftly.ui.savedchats
 
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -10,6 +9,7 @@ import com.oneloneraven.deaftly.core.chat.Participant
 import com.oneloneraven.deaftly.core.chat.ParticipantId
 import com.oneloneraven.deaftly.core.chat.RichText
 import com.oneloneraven.deaftly.storage.SavedChat
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.theme.AppTheme
@@ -33,7 +33,7 @@ private const val DAY = 86_400_000L
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class SavedChatsScreenshotTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     @get:Rule
     val testName = TestName()

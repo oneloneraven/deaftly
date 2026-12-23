@@ -256,6 +256,8 @@ internal fun LabelledTextField(
                 unfocusedBorderColor = c.outline,
                 focusedLabelColor = c.accentStrong,
                 unfocusedLabelColor = c.inkMuted,
+                focusedPlaceholderColor = c.inkMuted,
+                unfocusedPlaceholderColor = c.inkMuted,
                 focusedSupportingTextColor = c.inkSecondary,
                 unfocusedSupportingTextColor = c.inkSecondary,
                 cursorColor = c.accent,

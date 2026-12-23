@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -103,6 +104,7 @@ internal fun DededeOverlay(
     onClear: () -> Unit,
 ) {
     BackHandler(onBack = onClear)
+    val clear = stringResource(R.string.dedede_clear)
     var shards by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(show.broken) {
         if (show.broken && snapshot.size != IntSize.Zero) shards = snapshot.toImageBitmap()
@@ -114,9 +116,9 @@ internal fun DededeOverlay(
                 .clickable(
                     interactionSource = null,
                     indication = null,
-                    onClickLabel = stringResource(R.string.dedede_clear),
+                    onClickLabel = clear,
                     onClick = onClear,
-                ),
+                ).semantics { contentDescription = clear },
         contentAlignment = Alignment.Center,
     ) {
         shards?.let { Shatter(it, still = reducedMotion()) }

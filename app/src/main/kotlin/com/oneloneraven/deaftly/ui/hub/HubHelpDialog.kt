@@ -45,7 +45,7 @@ internal fun HubHelpDialog(
     BasicAlertDialog(onDismissRequest = onDismiss) {
         Surface(shape = MaterialTheme.shapes.extraLarge, color = c.surface) {
             Column {
-                Column(modifier = Modifier.padding(start = s.space24, end = s.space24, top = s.space24, bottom = s.space24)) {
+                Column(modifier = Modifier.weight(1f, fill = false).padding(s.space24)) {
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(s.space12)) {
                             HubIconDisc(icon)

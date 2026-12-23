@@ -11,8 +11,6 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsAtLeast
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -21,6 +19,7 @@ import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Before
 import org.junit.Rule
@@ -41,7 +40,7 @@ private const val BODY =
 @Config(qualifiers = "en-rGB-w390dp-h844dp")
 class PatreonFooterTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private val opened = mutableListOf<String>()
     private var failToOpen = false
@@ -56,7 +55,6 @@ class PatreonFooterTest {
 
     @Before
     fun setUp() {
-        composeRule.enableAccessibilityChecks()
         composeRule.setContent {
             CompositionLocalProvider(LocalUriHandler provides uriHandler) { AppTheme { HubScreen(onNavigate = {}) } }
         }

@@ -2,10 +2,10 @@ package com.oneloneraven.deaftly.ui.settings
 
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.settings.ThemeMode
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Rule
 import org.junit.Test
@@ -19,7 +19,7 @@ import kotlin.test.assertTrue
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SettingsPickersTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = accessibleComposeRule()
 
     private fun showThemePicker() {
         composeRule.setContent { AppTheme { ThemePicker(selected = ThemeMode.System, highContrast = false, onSelect = {}) } }

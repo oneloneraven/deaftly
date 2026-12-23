@@ -1,9 +1,6 @@
 package com.oneloneraven.deaftly.ui.chat
 
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -14,8 +11,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.core.chat.Conversation
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.storage.OpenChats
+import com.oneloneraven.deaftly.ui.accessibleComposeRule
 import kotlinx.coroutines.runBlocking
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,17 +26,12 @@ import kotlin.test.assertNotNull
 @Config(qualifiers = "en-rGB-w390dp-h1600dp")
 class ChatEndTest {
     @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    val composeRule = accessibleComposeRule()
 
     private var store = FakeSavedChatStore()
     private var ended = 0
     private lateinit var viewModel: ChatViewModel
     private lateinit var open: OpenChats
-
-    @Before
-    fun enableChecks() {
-        composeRule.enableAccessibilityChecks()
-    }
 
     private fun show(
         conversation: Conversation? = orderingConversation(),

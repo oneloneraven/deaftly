@@ -1,12 +1,14 @@
 package com.oneloneraven.deaftly.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +26,7 @@ import com.oneloneraven.deaftly.ui.theme.Deaftly
 
 private val HandleWidth = 40.dp
 private val HandleHeight = 5.dp
+private val HandleTarget = 48.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,11 +53,13 @@ fun DeaftlyBottomSheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SheetHandle(color: Color = Deaftly.colors.lineStrong) {
-    BottomSheetDefaults.DragHandle(
-        width = HandleWidth,
-        height = HandleHeight,
-        color = color,
-    )
+    Box(modifier = Modifier.widthIn(min = HandleTarget), contentAlignment = Alignment.Center) {
+        BottomSheetDefaults.DragHandle(
+            width = HandleWidth,
+            height = HandleHeight,
+            color = color,
+        )
+    }
 }
 
 @Composable
