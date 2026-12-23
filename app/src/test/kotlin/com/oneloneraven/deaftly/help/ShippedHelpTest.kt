@@ -43,4 +43,9 @@ class ShippedHelpTest {
             }
         }
     }
+
+    @Test
+    fun turningSpeechIntoTextIsAlwaysCalledTranscribe() {
+        topics.forEach { assertTrue(!it.body.contains(Regex("voice.typ", RegexOption.IGNORE_CASE)), it.slug) }
+    }
 }
