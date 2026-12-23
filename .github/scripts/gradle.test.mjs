@@ -82,7 +82,10 @@ test("the retry waits, and says how long", async () => {
 });
 
 test("a passing run or a real build failure doesn't wait", async () => {
-  for (const result of [{ code: 0, output: "" }, { code: 1, output: TEST_FAILURE }]) {
+  for (const result of [
+    { code: 0, output: "" },
+    { code: 1, output: TEST_FAILURE },
+  ]) {
     const { runner } = runnerOf(result);
     const { wait, seconds } = waits();
     await gradleWithRetry(["check"], runner, () => {}, wait);

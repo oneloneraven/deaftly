@@ -17,7 +17,7 @@ export function problems(results) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const files = globSync(`${process.argv[2]}/**/*-benchmarkData.json`);
   const found = problems(files.map(file => JSON.parse(readFileSync(file, "utf8"))));
-  found.forEach(problem => console.log(`::error::${problem}`));
+  for (const problem of found) console.log(`::error::${problem}`);
   if (found.length > 0) process.exit(1);
   console.log("Cold start is within its limit.");
 }

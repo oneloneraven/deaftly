@@ -58,6 +58,9 @@ jobs:
         with:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+      - name: Lint the CI scripts
+        working-directory: .github/scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm run lint
       - name: Test the CI scripts
         run: node --test ".github/scripts/*.test.mjs"
       - name: Check the help pages
@@ -66,7 +69,28 @@ jobs:
         run: node .github/scripts/check-docs.mjs
       - name: Run the Gradle check
         if: steps.scope.outputs.docs-only != 'true'
-        run: node .github/scripts/gradle.mjs check
+        run: node .github/scripts/gradle.mjs check koverXmlReportTested koverHtmlReportTested -Pcoverage
+      - name: Show which code the tests don't run
+        if: steps.scope.outputs.docs-only != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          changes=()
+          if [ -n "$PR_NUMBER" ]; then
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" > "$RUNNER_TEMP/changes.json"
+            changes=("$RUNNER_TEMP/changes.json")
+          fi
+          node .github/scripts/coverage-summary.mjs build/reports/kover/reportTested.xml "${changes[@]}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the coverage report
+        if: steps.scope.outputs.docs-only != 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: build/reports/kover/htmlTested/
+          retention-days: 7
       - name: Upload the reports when the check fails
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

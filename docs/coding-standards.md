@@ -155,6 +155,13 @@ and the APK's size and startup.
   pushing. A pull request that only changes `docs/`, `.claude/` or Markdown at
   the repo root skips it (`.github/scripts/docs-only.mjs`); pushes to `main`
   always run it.
+- **Coverage is information, not a target.** Kover measures which code the
+  tests run. On a pull request, the summary of the `Test` run lists the added
+  or changed lines that no test runs, and the `coverage` artifact has the
+  whole report. For the same report locally, run
+  `./gradlew koverHtmlReportTested -Pcoverage`.
+- **The CI scripts in `.github/scripts` are linted and formatted with Biome.**
+  Run `npm ci` once there, then `npm run format` and `npm run lint`.
 - **Versions live in `gradle/libs.versions.toml`**, and the Gradle wrapper
   pins its distribution by checksum. Dependabot updates both. Build scripts
   never hard-code a version, and every repository is declared once in
