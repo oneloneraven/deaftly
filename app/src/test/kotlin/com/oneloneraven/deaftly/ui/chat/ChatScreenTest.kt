@@ -239,7 +239,7 @@ class ChatScreenTest {
 
     @Test
     fun switchedSidesAreRememberedByTheNextChat() {
-        settings.apply { runBlocking { setChatSidesSwapped(true) } }
+        settings.apply { runBlocking { updateChatSidesSwapped { true } } }
         showOrdering()
 
         assertEquals(false, isOnRight("Sam"))

@@ -242,12 +242,22 @@ class DataStoreSettingsRepositoryTest {
             val firstRun = Job()
             val before = repository(CoroutineScope(firstRun))
             before.setChatTextSize(ChatTextSize.ExtraLarge)
-            before.setChatSidesSwapped(true)
+            before.updateChatSidesSwapped { true }
             firstRun.cancelAndJoin()
 
             val after = repository(backgroundScope)
             assertEquals(ChatTextSize.ExtraLarge, after.chatTextSize.first())
             assertEquals(true, after.chatSidesSwapped.first())
+        }
+
+    @Test
+    fun switchingSidesTwiceAtOnceEndsWhereItStarted() =
+        runTest {
+            val repository = repository(backgroundScope)
+
+            listOf(launch { repository.updateChatSidesSwapped { !it } }, launch { repository.updateChatSidesSwapped { !it } }).joinAll()
+
+            assertEquals(false, repository.chatSidesSwapped.first())
         }
 
     @Test
@@ -257,7 +267,7 @@ class DataStoreSettingsRepositoryTest {
 
             repository.updateChatProfile { ChatProfile("Alex", ColourRole.Blue) }
             repository.setChatTextSize(ChatTextSize.Small)
-            repository.setChatSidesSwapped(true)
+            repository.updateChatSidesSwapped { true }
 
             assertEquals(ChatProfile("Alex", ColourRole.Blue), repository.chatProfile.first())
         }

@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -32,7 +33,7 @@ class TemplatesScreenshotTest {
     ) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val templates = if (empty) emptyList() else builtInTemplates(context.resources)
-        val viewModel = HomeViewModel(FakeTemplateRepository(templates))
+        val viewModel = HomeViewModel(FakeTemplateRepository(templates), SavedStateHandle())
         composeRule.setContent { AppTheme(darkTheme = dark) { TemplatesScreen(viewModel, onNavigate = {}, onClose = {}) } }
         composeRule.waitForIdle()
         if (scrolledToEnd) {

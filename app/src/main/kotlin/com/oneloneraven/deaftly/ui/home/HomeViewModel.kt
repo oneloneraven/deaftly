@@ -1,5 +1,6 @@
 package com.oneloneraven.deaftly.ui.home
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.oneloneraven.deaftly.core.template.RenderedPart
@@ -8,7 +9,6 @@ import com.oneloneraven.deaftly.core.template.TemplateFill
 import com.oneloneraven.deaftly.core.template.TemplateRenderer
 import com.oneloneraven.deaftly.core.template.TemplateRepository
 import com.oneloneraven.deaftly.core.template.TemplateSearch
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 private const val STOP_TIMEOUT_MILLIS = 5_000L
+private const val QUERY_KEY = "query"
+private const val CATEGORY_KEY = "category"
 
 data class HomeTemplate(
     val id: String,
@@ -38,24 +40,25 @@ data class HomeUiState(
 
 class HomeViewModel(
     private val repository: TemplateRepository,
+    private val savedState: SavedStateHandle,
 ) : ViewModel() {
-    private val query = MutableStateFlow("")
-    private val selectedCategory = MutableStateFlow<String?>(null)
+    private val query = savedState.getStateFlow(QUERY_KEY, "")
+    private val selectedCategory = savedState.getStateFlow<String?>(CATEGORY_KEY, null)
 
     val state: StateFlow<HomeUiState> =
         combine(repository.templates, repository.pinnedOrder, query, selectedCategory, ::buildState)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
 
     fun onQueryChange(value: String) {
-        query.value = value
+        savedState[QUERY_KEY] = value
     }
 
     fun onClearSearch() {
-        query.value = ""
+        savedState[QUERY_KEY] = ""
     }
 
     fun onCategorySelected(category: String?) {
-        selectedCategory.value = category
+        savedState[CATEGORY_KEY] = category
     }
 
     fun setPinned(

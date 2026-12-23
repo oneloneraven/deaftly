@@ -140,7 +140,7 @@ class AppContainer(
 
     val homeViewModelFactory =
         viewModelFactory {
-            initializer { HomeViewModel(templateRepository) }
+            initializer { HomeViewModel(templateRepository, createSavedStateHandle()) }
         }
 
     fun editorViewModelFactory(templateId: String?) =
@@ -195,7 +195,7 @@ class AppContainer(
 
     val setupViewModelFactory =
         viewModelFactory {
-            initializer { SetupViewModel(settingsRepository) }
+            initializer { SetupViewModel(settingsRepository, createSavedStateHandle()) }
         }
 
     fun chatViewModelFactory(opening: ChatOpening) =
