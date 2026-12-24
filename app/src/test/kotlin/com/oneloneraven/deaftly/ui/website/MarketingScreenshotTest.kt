@@ -1,5 +1,8 @@
 package com.oneloneraven.deaftly.ui.website
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -7,6 +10,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.fill.FillScreen
@@ -39,6 +43,37 @@ class MarketingScreenshotTest : WebsiteScreenshotTest() {
         composeRule.waitForIdle()
         composeRule.onNodeWithText("how to reply").performClick()
         composeRule.onNodeWithText("type here").performClick()
+        composeRule.waitForIdle()
+        capture()
+    }
+
+    @Test
+    fun fillEmpty() {
+        val viewModel = orderFood()
+        shot { OrderFood(viewModel) }
+    }
+
+    @Test
+    fun fillCameraOrType() {
+        val viewModel = orderFood()
+        composeRule.setContent { AppTheme(darkTheme = false) { OrderFood(viewModel) } }
+        composeRule.onNodeWithText("menu item").performClick()
+        composeRule.waitForIdle()
+        capture(wholeScreen = true)
+    }
+
+    @Test
+    fun showOrder() {
+        val viewModel = orderFood()
+        var shown by mutableStateOf<Route.Show?>(null)
+        composeRule.setContent {
+            AppTheme(darkTheme = false) {
+                shown?.let { ShowMessage(it.text, it.highlights) } ?: OrderFood(viewModel, onNavigate = { shown = it as Route.Show })
+            }
+        }
+        composeRule.waitForIdle()
+        fillInOrder()
+        composeRule.onNodeWithText("Show").performClick()
         composeRule.waitForIdle()
         capture()
     }

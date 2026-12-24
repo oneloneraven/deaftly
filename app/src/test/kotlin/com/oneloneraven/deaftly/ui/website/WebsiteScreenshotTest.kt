@@ -15,7 +15,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.Composition
 import com.oneloneraven.deaftly.core.chat.Conversation
@@ -34,6 +36,8 @@ import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.template.TemplateFill
 import com.oneloneraven.deaftly.core.template.TemplateRenderer
+import com.oneloneraven.deaftly.navigation.HighlightRange
+import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.templates.builtInTemplates
@@ -166,7 +170,8 @@ open class WebsiteScreenshotTest {
 
     protected fun screenName(method: String) = method.replace(CAMEL_BOUNDARY, "-").lowercase()
 
-    protected fun capture() {
+    @OptIn(ExperimentalRoborazziApi::class)
+    protected fun capture(wholeScreen: Boolean = false) {
         val method = testName.methodName
         val dir = System.getProperty(CAPTURE_DIR_PROPERTY)
         val path =
@@ -175,7 +180,7 @@ open class WebsiteScreenshotTest {
             } else {
                 "$dir/${captureName(method) ?: return}.png"
             }
-        composeRule.onRoot().captureRoboImage(path)
+        if (wholeScreen) captureScreenRoboImage(path) else composeRule.onRoot().captureRoboImage(path)
     }
 
     private fun camera(
@@ -220,17 +225,20 @@ open class WebsiteScreenshotTest {
     fun typeAndShow() = shot { TypeShowContent(TextFieldState(MESSAGE), onShow = {}, onClose = {}) }
 
     @Test
-    fun show() =
-        shot {
-            ShowContent(
-                MESSAGE,
-                defaultShowScheme(false),
-                onCycleScheme = {},
-                actions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {}),
-                highlights = emptyList(),
-                textSize = ShowTextSize.Large,
-            )
-        }
+    fun show() = shot { ShowMessage(MESSAGE) }
+
+    @Composable
+    protected fun ShowMessage(
+        message: String,
+        highlights: List<HighlightRange> = emptyList(),
+    ) = ShowContent(
+        message,
+        defaultShowScheme(false),
+        onCycleScheme = {},
+        actions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {}),
+        highlights = highlights,
+        textSize = ShowTextSize.Large,
+    )
 
     @Test
     fun faceToFace() {
@@ -241,17 +249,30 @@ open class WebsiteScreenshotTest {
 
     @Test
     fun fill() {
-        val viewModel = FillViewModel(BuiltInIds.ORDER_FOOD, FakeTemplateRepository(builtIns), FakeSettingsRepository(), SavedStateHandle())
+        val viewModel = orderFood()
         composeRule.setContent {
-            AppTheme(darkTheme = darkTheme) { FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate = {}, onBack = {}) }
+            AppTheme(darkTheme = darkTheme) { OrderFood(viewModel) }
         }
         composeRule.waitForIdle()
+        fillInOrder()
+        capture()
+    }
+
+    protected fun orderFood() =
+        FillViewModel(BuiltInIds.ORDER_FOOD, FakeTemplateRepository(builtIns), FakeSettingsRepository(), SavedStateHandle())
+
+    @Composable
+    protected fun OrderFood(
+        viewModel: FillViewModel,
+        onNavigate: (Route) -> Unit = {},
+    ) = FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate, onBack = {})
+
+    protected fun fillInOrder() {
         composeRule.onNodeWithText("menu item").performClick()
         composeRule.onNodeWithText("Type it").performClick()
         composeRule.onNode(hasSetTextAction()).performTextInput("Pasta arrabbiata")
         composeRule.onNode(hasSetTextAction()).performImeAction()
         composeRule.waitForIdle()
-        capture()
     }
 
     @Test
