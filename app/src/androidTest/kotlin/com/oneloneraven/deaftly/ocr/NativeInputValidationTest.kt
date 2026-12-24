@@ -19,11 +19,11 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 class NativeInputValidationTest {
     private val native = NativePaddleOcr()
+    private val assets = InstrumentationRegistry.getInstrumentation().targetContext.assets
     private var handle = 0L
 
     @Before
     fun load() {
-        val assets = InstrumentationRegistry.getInstrumentation().targetContext.assets
         handle =
             native.create(
                 assets,
@@ -83,6 +83,47 @@ class NativeInputValidationTest {
         }
     }
 
+    @Test
+    fun releasedZeroAndMadeUpHandlesAreRefused() {
+        val released = native.create(assets, "ocr", SIDE, 1, true)
+        native.release(released)
+        native.release(released)
+        for (bad in listOf(released, 0L, 1L)) {
+            assertEquals(-1, native.recognise(bad, whiteSquare(), SQUARE))
+            assertEquals(0, native.geometry(bad).size)
+            assertEquals(0, native.texts(bad).size)
+            assertEquals(listOf(0.0, 0.0, 0.0, 0.0), native.timings(bad).toList())
+            native.release(bad)
+        }
+    }
+
+    @Test
+    fun aRunThatFailsIsReportedAndLeavesNoLines() {
+        // These models load, but have no output to read: one fails finding lines, the other fails reading them.
+        val testAssets = InstrumentationRegistry.getInstrumentation().context.assets
+        for (models in listOf("ocr-detection-fails", "ocr-recognition-fails")) {
+            val failing = native.create(testAssets, models, SIDE, 1, false)
+            assertTrue(failing != 0L, models)
+            try {
+                assertEquals(-1, native.recognise(failing, whiteSquare(), SQUARE), models)
+                assertEquals(0, native.texts(failing).size, models)
+            } finally {
+                native.release(failing)
+            }
+        }
+    }
+
+    @Test
+    fun missingModelsAreRefused() = assertEquals(0L, native.create(assets, "no-such-models", SIDE, 1, true))
+
+    private fun whiteSquare(): ByteBuffer {
+        val pixels = ByteBuffer.allocateDirect(NOISE * NOISE * 4)
+        for (y in NOISE / 4 until NOISE / 2) {
+            for (x in NOISE / 4 until NOISE * 3 / 4) pixels.putInt((y * NOISE + x) * 4, -1)
+        }
+        return pixels
+    }
+
     private data class Geometry(
         val width: Int,
         val height: Int,
@@ -96,5 +137,6 @@ class NativeInputValidationTest {
         const val NOISE = 320
         const val MAX_SIDE = 16384
         const val SEED = 26
+        val SQUARE = intArrayOf(NOISE, NOISE, NOISE * 4, 0)
     }
 }

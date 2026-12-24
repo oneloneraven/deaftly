@@ -3,6 +3,7 @@
 #include <android/asset_manager.h>
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -30,14 +31,15 @@ class Engine {
 public:
     bool load(AAssetManager* assets, const Config& config);
 
-    void run(const uint8_t* rgba, int width, int height, int strideBytes, int rotationDegrees);
+    // False when recognition failed, which leaves no lines.
+    bool run(const uint8_t* rgba, int width, int height, int strideBytes, int rotationDegrees);
 
     const std::vector<Line>& lines() const { return lines_; }
     const Timings& timings() const { return timings_; }
 
 private:
-    std::vector<TextBox> detect(const uint8_t* rgb, int width, int height);
-    Line recogniseLine(const uint8_t* rgb, int width, int height, const TextBox& box) const;
+    std::optional<std::vector<TextBox>> detect(const uint8_t* rgb, int width, int height);
+    std::optional<Line> recogniseLine(const uint8_t* rgb, int width, int height, const TextBox& box) const;
 
     ncnn::Net det_;
     ncnn::Net rec_;

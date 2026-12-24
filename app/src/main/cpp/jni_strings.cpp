@@ -4,8 +4,10 @@
 #include <vector>
 
 std::string toUtf8(JNIEnv* env, jstring value) {
+    if (value == nullptr) return {};
     const jsize length = env->GetStringLength(value);
     const jchar* chars = env->GetStringChars(value, nullptr);
+    if (chars == nullptr) return {};
     std::string out;
     for (jsize i = 0; i < length; i++) {
         uint32_t cp = chars[i];
@@ -64,4 +66,18 @@ jstring toJString(JNIEnv* env, const std::string& utf8) {
         }
     }
     return env->NewString(units.data(), (jsize)units.size());
+}
+
+jobjectArray toJStrings(JNIEnv* env, const std::vector<std::string>& values) {
+    jclass type = env->FindClass("java/lang/String");
+    if (type == nullptr) return nullptr;
+    jobjectArray out = env->NewObjectArray((jsize)values.size(), type, nullptr);
+    if (out == nullptr) return nullptr;
+    for (size_t i = 0; i < values.size(); ++i) {
+        jstring text = toJString(env, values[i]);
+        if (text == nullptr) return nullptr;
+        env->SetObjectArrayElement(out, (jsize)i, text);
+        env->DeleteLocalRef(text);
+    }
+    return out;
 }

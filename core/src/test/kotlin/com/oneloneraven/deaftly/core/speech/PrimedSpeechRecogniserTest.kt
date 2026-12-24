@@ -2,14 +2,18 @@ package com.oneloneraven.deaftly.core.speech
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class PrimedSpeechRecogniserTest {
-    private class Recording : SpeechRecogniser {
+    private class Recording(
+        private val failure: Exception? = null,
+    ) : SpeechRecogniser {
         val chunks = mutableListOf<FloatArray>()
         var closed = false
 
         override fun accept(samples: FloatArray): SpeechEvent? {
+            failure?.let { throw it }
             chunks += samples
             return SpeechEvent.Partial("heard ${chunks.size}")
         }
@@ -46,6 +50,15 @@ class PrimedSpeechRecogniserTest {
         val inner = Recording()
 
         PrimedSpeechRecogniser(inner).close()
+
+        assertTrue(inner.closed)
+    }
+
+    @Test
+    fun `closes the recogniser it wraps when priming fails`() {
+        val inner = Recording(failure = IllegalStateException("The speech encoder failed"))
+
+        assertFailsWith<IllegalStateException> { PrimedSpeechRecogniser(inner) }
 
         assertTrue(inner.closed)
     }

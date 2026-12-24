@@ -62,7 +62,9 @@ list(TRANSFORM fbank_srcs PREPEND "${fbank_csrc}/")
 set(our_srcs jni_strings.cpp line_text.cpp ppocr_engine.cpp ppocr_jni.cpp speech_jni.cpp text_boxes.cpp)
 add_library(deaftly_native SHARED ${our_srcs} ${sherpa_srcs} ${fbank_srcs}
     "${KISSFFT_SRC}/kiss_fft.c" "${KISSFFT_SRC}/kiss_fftr.c")
-set_source_files_properties(${our_srcs} PROPERTIES COMPILE_OPTIONS "-Wall;-Wextra;-Werror")
+# ncnn turns exceptions off for everything that links to it, but a failure has to unwind to our JNI entry points.
+set_source_files_properties(${our_srcs} PROPERTIES COMPILE_OPTIONS "-fexceptions;-Wall;-Wextra;-Werror")
+set_source_files_properties(${sherpa_srcs} ${fbank_srcs} PROPERTIES COMPILE_OPTIONS "-fexceptions")
 set_source_files_properties("${KISSFFT_SRC}/kiss_fft.c" "${KISSFFT_SRC}/kiss_fftr.c" PROPERTIES COMPILE_DEFINITIONS kiss_fft_scalar=float)
 target_include_directories(deaftly_native SYSTEM PRIVATE "${SHERPA_NCNN_SRC}" "${KALDI_FBANK_SRC}" "${KISSFFT_SRC}")
 target_compile_options(deaftly_native PRIVATE -O3 -fvisibility=hidden)
