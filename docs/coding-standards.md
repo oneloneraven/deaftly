@@ -166,6 +166,21 @@ and the APK's size and startup.
   pins its distribution by checksum. Dependabot updates both. Build scripts
   never hard-code a version, and every repository is declared once in
   `settings.gradle.kts`.
+- **Every download is checked against `gradle/verification-metadata.xml`**,
+  and the build stops if a checksum is missing or different. After changing a
+  version, run this, then check that the file gained only what you expected
+  and delete the old versions' entries:
+
+  ```bash
+  ./gradlew -g build/fresh-gradle --write-verification-metadata sha256 spotlessCheck detekt :app:processDebugResources :app:processReleaseResources :app:compileDebugUnitTestKotlin :core:test -Pcoverage
+  ```
+
+  It downloads everything again, which takes about 20 minutes, because Gradle
+  leaves out some files it already has. A release build starts with no cache
+  and would stop on them.
+
+  Dependabot can't update the file, so its Gradle PRs fail until this is run
+  on their branch.
 - **Native libraries are pinned in `NativeLibraries.kt`**, by version and
   checksum. Dependabot can't see them, so `native-libraries.yml` checks every
   Monday and raises an issue for a new release or advisory. Close one to say
