@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 20
     environment: release
     permissions:
+      actions: read
       contents: write
     env:
       TAG: ${{ inputs.tag }}
@@ -44,11 +45,21 @@ jobs:
       - name: Warn that Google Play is left as it is
         if: vars.PLAY_PRODUCTION_ENABLED != 'true'
         run: echo "::warning::PLAY_PRODUCTION_ENABLED isn't 'true', so $TAG wasn't released to production on Google Play."
+      # Not finding one only matters when Google Play doesn't have this version yet, which the next step checks.
+      - name: Fetch the bundle built when this release was approved
+        if: vars.PLAY_PRODUCTION_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release-artefacts.yml --branch "$TAG" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$run" ] || ! gh run download "$run" --repo "$GITHUB_REPOSITORY" --name play-bundle --dir "$RUNNER_TEMP/bundle"; then
+            echo "::warning::Couldn't fetch the bundle built for $TAG"
+          fi
       - name: Release to production on Google Play
         if: vars.PLAY_PRODUCTION_ENABLED == 'true'
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: node .github/scripts/promote.mjs play "$TAG"
+        run: node .github/scripts/promote.mjs play "$TAG" "$RUNNER_TEMP/bundle/deaftly-${TAG#v}.aab"
       - name: Mark the GitHub Release as released and the latest
         env:
           GH_TOKEN: ${{ github.token }}

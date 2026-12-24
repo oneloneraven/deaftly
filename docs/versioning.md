@@ -81,9 +81,12 @@ name, `Promote vX.Y.Z`. Each run uses Promote as it was at that tag:
    everyone, keeping each change once, and refuses a tag that isn't newer
    than that release;
 2. it releases the same build to production on Google Play when
-   `PLAY_PRODUCTION_ENABLED` is `true`, with those notes. The build must have
-   been to the closed test first. Play allows 500 characters, so longer notes
-   become a link to deaftly.com/whats-new;
+   `PLAY_PRODUCTION_ENABLED` is `true`, with those notes. An urgent fix that
+   hasn't been to the closed test has its bundle uploaded first, from the
+   `play-bundle` artifact kept for 90 days. If Google is still reviewing an
+   earlier change, this restarts that review with both changes in it. Play
+   allows 500 characters, so longer notes become a link to
+   deaftly.com/whats-new;
 3. it gives the tag's GitHub Release those notes and marks it as the latest
    release. Earlier betas stay pre-releases;
 4. it asks deaftly.com to rebuild, so the download and What's new show the
