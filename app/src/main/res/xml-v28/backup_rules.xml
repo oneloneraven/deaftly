@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listed twice because an include needs all of its flags: backed up if it's encrypted, or going straight to another device. -->
+<full-backup-content>
+    <include domain="file" path="datastore/templates.json" requireFlags="clientSideEncryption" />
+    <include domain="file" path="chats/" requireFlags="clientSideEncryption" />
+    <include domain="file" path="datastore/templates.json" requireFlags="deviceToDeviceTransfer" />
+    <include domain="file" path="chats/" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

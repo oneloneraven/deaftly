@@ -8,7 +8,7 @@ updates it in the same PR.
 
 One Lone Raven's feedback system receives feedback and issue reports that the user chooses to send from the app (see Processing activities). It's the same system the website's feedback form uses, run by One Lone Raven itself. No other part of the app uses the network. The `INTERNET` permission is on the allowlist for this alone (ADR-0011 (in the vault)).
 
-The user's own Android backup can copy the template and settings store and kept chats off the device (ADR-0012 (in the vault)). That is a service the user chooses and controls in system settings; the app neither configures nor reads it.
+The user's own Android backup can copy the template and settings store and kept chats off the device (ADR-0012 (in the vault)). That is a service the user chooses and controls in system settings; the app never reads it. The app allows a cloud backup only when Android can encrypt it with the phone's screen lock, so a phone with no screen lock, or running Android 8, makes no cloud backup. Moving straight to a new phone doesn't use the cloud and still works on Android 9 and later (ADR-0017 (in the vault)).
 
 ## Distribution through Google Play
 
