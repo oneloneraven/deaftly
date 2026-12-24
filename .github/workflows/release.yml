@@ -62,7 +62,6 @@ jobs:
       - name: Create and push the tags, oldest first
         if: steps.plan.outputs.count != '0'
         env:
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name "github-actions[bot]"
@@ -70,7 +69,8 @@ jobs:
           jq -c '.[]' "$RUNNER_TEMP/plan.json" | while read -r release; do
             version=$(jq -r .version <<< "$release")
             git tag -a "$version" -m "$version" "$(jq -r .sha <<< "$release")"
-            git push "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$version"
+            git -c credential.helper= -c credential.helper='!gh auth git-credential' \
+              push "https://github.com/${GITHUB_REPOSITORY}.git" "$version"
             notes=$(jq -r .notes <<< "$release")
             gh release create "$version" --repo "$GITHUB_REPOSITORY" --title "$version" --notes "$notes" --prerelease \
               || echo "::warning::Tag $version pushed, but its GitHub Release wasn't created."
