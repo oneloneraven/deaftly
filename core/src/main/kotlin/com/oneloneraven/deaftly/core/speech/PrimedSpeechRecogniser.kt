@@ -9,7 +9,13 @@ public class PrimedSpeechRecogniser(
 ) : SpeechRecogniser {
     init {
         val samples = (seconds * SPEECH_SAMPLE_RATE).toInt()
-        if (samples > 0) recogniser.accept(FloatArray(samples))
+        if (samples > 0) {
+            // Nobody else can close it yet, because a constructor that fails returns nothing.
+            runCatching { recogniser.accept(FloatArray(samples)) }.onFailure {
+                recogniser.close()
+                throw it
+            }
+        }
     }
 
     override fun accept(samples: FloatArray): SpeechEvent? = recogniser.accept(samples)
