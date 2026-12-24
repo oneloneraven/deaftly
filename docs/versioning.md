@@ -48,14 +48,26 @@ When a labelled PR merges, `release.yml`:
    "- Behind-the-scenes improvements and security updates."
 
 Once the owner approves the release, `release-artefacts.yml` attaches the
-signed APK and sends the build to Google Play's testing tracks, with that
-version's What's new. That makes every release a beta: testers get it, and the
-website doesn't.
+signed APK and keeps the Google Play bundle for 90 days. That makes every
+release a beta anyone can install from GitHub. Nothing goes to Google Play or
+the website yet. Several releases can be approved together.
 
-Several releases can be approved together. They build at the same time and
-upload to Google Play one at a time, lowest version first. If a newer version
-has already gone to Google Play, an older one keeps its APK on GitHub and
-skips the upload.
+## Sending a beta to the closed test
+
+Running `promote-alpha.yml` with an approved release's tag sends its bundle to
+Google Play's closed test (its Alpha track), after the owner approves it. Like
+Promote, it runs on the tag itself: `gh workflow run promote-alpha.yml --ref
+vX.Y.Z -f tag=vX.Y.Z`. It:
+
+1. gathers What's new from every approved release since the one testers have,
+   and refuses a tag that isn't newer than that;
+2. uploads the bundle with those notes, newest first, leaving out any that
+   don't fit in Play's 500 characters;
+3. sends it for Google's review, or stops without changing anything if Google
+   is still reviewing an earlier change. Sending another would start that
+   review again;
+4. keeps the full list as the `alpha-release` artifact, for Engage's email to
+   the testers.
 
 ## Releasing to everyone
 
@@ -69,8 +81,9 @@ name, `Promote vX.Y.Z`. Each run uses Promote as it was at that tag:
    everyone, keeping each change once, and refuses a tag that isn't newer
    than that release;
 2. it releases the same build to production on Google Play when
-   `PLAY_PRODUCTION_ENABLED` is `true`, with those notes. Play allows 500
-   characters, so longer notes become a link to deaftly.com/whats-new;
+   `PLAY_PRODUCTION_ENABLED` is `true`, with those notes. The build must have
+   been to the closed test first. Play allows 500 characters, so longer notes
+   become a link to deaftly.com/whats-new;
 3. it gives the tag's GitHub Release those notes and marks it as the latest
    release. Earlier betas stay pre-releases;
 4. it asks deaftly.com to rebuild, so the download and What's new show the
