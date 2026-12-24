@@ -166,6 +166,10 @@ and the APK's size and startup.
   pins its distribution by checksum. Dependabot updates both. Build scripts
   never hard-code a version, and every repository is declared once in
   `settings.gradle.kts`.
+- **Native libraries are pinned in `NativeLibraries.kt`**, by version and
+  checksum. Dependabot can't see them, so `native-libraries.yml` checks every
+  Monday and raises an issue for a new release or advisory. Close one to say
+  no to it: the same one isn't raised again.
 - **JDK 21 toolchain.** Gradle compiles with a JDK 21 toolchain whatever JDK
   runs it, so CI and development produce the same bytecode.
 - **Two modules.** `:core` is pure Kotlin with no Android dependency: put
