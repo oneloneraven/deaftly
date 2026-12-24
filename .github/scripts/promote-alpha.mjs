@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { openEdit } from "./google-play.mjs";
 import { testerNotes } from "./play-notes.mjs";
-import { changesIn, hasApk, parts, versionCode } from "./promote.mjs";
+import { changesIn, ensureBundle, hasApk, parts, versionCode } from "./promote.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
 const TRACK = "alpha";
@@ -31,10 +31,7 @@ export function planAlpha(releases, tag, latestCode) {
 export async function promoteToAlpha({ account, releases, tag, bundle, fetchImpl }) {
   const edit = await openEdit(account, fetchImpl);
   const { code, changes } = planAlpha(releases, tag, await edit.latestPublished(TRACK));
-  if (!(await edit.hasBundle(code))) {
-    const uploaded = await edit.uploadBundle(bundle);
-    if (uploaded !== code) throw new Error(`The bundle has version code ${uploaded}, but ${tag} should have ${code}`);
-  }
+  await ensureBundle(edit, tag, bundle);
   const text = testerNotes(changes) || GENERIC_NOTE;
   await edit.release(TRACK, { name: tag, code, text });
   await edit.commitUnlessInReview();

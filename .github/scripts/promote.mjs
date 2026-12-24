@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { openEdit } from "./google-play.mjs";
 import { playNotes } from "./play-notes.mjs";
@@ -57,17 +57,26 @@ export function mergeNotes(bodies) {
   return (changes.length ? changes : [GENERIC_NOTE]).map(change => `- ${change}`).join("\n");
 }
 
-export async function releaseToProduction({ account, tag, text, fetchImpl }) {
-  const edit = await openEdit(account, fetchImpl);
+/** Uploads the bundle built when a release was approved, unless Google Play already has it. */
+export async function ensureBundle(edit, tag, bundle) {
   const code = versionCode(tag);
-  if (!(await edit.hasBundle(code))) throw new Error(`${tag} isn't on Google Play. Promote it to Alpha first.`);
-  await edit.release("production", { name: tag, code, text });
+  if (await edit.hasBundle(code)) return;
+  if (!existsSync(bundle))
+    throw new Error(`${tag} isn't on Google Play, and the bundle built when it was approved wasn't found. It's kept for 90 days.`);
+  const uploaded = await edit.uploadBundle(bundle);
+  if (uploaded !== code) throw new Error(`The bundle has version code ${uploaded}, but ${tag} should have ${code}`);
+}
+
+export async function releaseToProduction({ account, tag, text, bundle, fetchImpl }) {
+  const edit = await openEdit(account, fetchImpl);
+  await ensureBundle(edit, tag, bundle);
+  await edit.release("production", { name: tag, code: versionCode(tag), text });
   await edit.commit();
 }
 
-async function main([command, tag, releasesFile]) {
+async function main([command, tag, file]) {
   if (command === "plan") {
-    const releases = JSON.parse(readFileSync(releasesFile, "utf8"));
+    const releases = JSON.parse(readFileSync(file, "utf8"));
     const plan = planPromotion(releases, tag);
     writeFileSync(process.env.NOTES_FILE, `${plan.notes}\n`);
     console.log(`Promoting ${plan.tag} over ${plan.production ?? "no earlier release"}, with notes from ${plan.betas.join(", ")}`);
@@ -76,11 +85,11 @@ async function main([command, tag, releasesFile]) {
   if (command === "play") {
     const account = JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON);
     const text = playNotes(readFileSync(process.env.NOTES_FILE, "utf8"));
-    await releaseToProduction({ account, tag, text });
+    await releaseToProduction({ account, tag, text, bundle: file });
     console.log(`${tag} (version code ${versionCode(tag)}) is released to production on Google Play`);
     return;
   }
-  throw new Error("Usage: promote.mjs plan vX.Y.Z <releases.json> | play vX.Y.Z");
+  throw new Error("Usage: promote.mjs plan vX.Y.Z <releases.json> | play vX.Y.Z <bundle.aab>");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

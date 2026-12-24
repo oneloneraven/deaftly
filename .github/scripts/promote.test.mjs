@@ -70,10 +70,29 @@ test("releasing to everyone reuses the build testers had", async () => {
   ]);
 });
 
-test("a build Google Play has never had can't go to everyone", async () => {
-  const play = fakePlay();
-  await assert.rejects(releaseToProduction({ account, tag: "v1.25.0", text: "• A", fetchImpl: play.fetchImpl }), /Promote it to Alpha first/);
-  assert.ok(!play.names().includes("POST :commit"));
+test("a build Google Play has never had is uploaded first", async () => {
+  const bundle = join(mkdtempSync(join(tmpdir(), "promote-")), "deaftly-1.25.0.aab");
+  writeFileSync(bundle, "bundle");
+  const play = fakePlay({ uploaded: 1_025_000 });
+
+  await releaseToProduction({ account, tag: "v1.25.0", text: "• A", bundle, fetchImpl: play.fetchImpl });
+
+  const upload = play.names().findIndex(name => name.includes("uploadType=media"));
+  assert.ok(upload > 0);
+  assert.deepEqual(play.names().slice(upload + 1), ["PUT /tracks/production", "POST :commit"]);
+});
+
+test("nothing goes to everyone when the build is missing or isn't this version", async () => {
+  const bundle = join(mkdtempSync(join(tmpdir(), "promote-")), "deaftly-1.25.0.aab");
+  const attempt = play => releaseToProduction({ account, tag: "v1.25.0", text: "• A", bundle, fetchImpl: play.fetchImpl });
+
+  const missing = fakePlay();
+  await assert.rejects(attempt(missing), /isn't on Google Play, and the bundle .* wasn't found/);
+  writeFileSync(bundle, "bundle");
+  const wrong = fakePlay({ uploaded: 1_024_000 });
+  await assert.rejects(attempt(wrong), /version code 1024000, but v1.25.0 should have 1025000/);
+
+  for (const play of [missing, wrong]) assert.ok(!play.names().includes("POST :commit"));
 });
 
 test("a Play error stops before committing", async () => {
