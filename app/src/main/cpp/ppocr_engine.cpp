@@ -4,6 +4,7 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <exception>
 #include <thread>
 
 namespace ppocr {
@@ -38,6 +39,7 @@ ncnn::Mat straightened(const uint8_t* rgb, int width, int height, const TextBox&
     const int cropWidth = std::min(kRecMaxWidth, std::max(kRecMinWidth, (int)std::ceil(kRecHeight * srcWidth / srcHeight)));
 
     ncnn::Mat in(cropWidth, kRecHeight, 3);
+    if (in.empty()) return in;
     for (int c = 0; c < 3; c++) {
         float* out = in.channel(2 - c);
         for (int j = 0; j < kRecHeight; j++) {
@@ -75,7 +77,7 @@ bool Engine::load(AAssetManager* assets, const Config& config) {
     AAsset* asset = AAssetManager_open(assets, config.dictPath.c_str(), AASSET_MODE_BUFFER);
     if (!asset) return false;
     const char* data = static_cast<const char*>(AAsset_getBuffer(asset));
-    const size_t size = AAsset_getLength(asset);
+    const size_t size = data ? AAsset_getLength(asset) : 0;
     dict_.clear();
     size_t start = 0;
     for (size_t i = 0; i <= size; i++) {
@@ -89,8 +91,9 @@ bool Engine::load(AAssetManager* assets, const Config& config) {
     return !dict_.empty();
 }
 
-void Engine::run(const uint8_t* rgba, int width, int height, int strideBytes, int rotationDegrees) {
+bool Engine::run(const uint8_t* rgba, int width, int height, int strideBytes, int rotationDegrees) {
     const double t0 = nowMs();
+    lines_.clear();
     const bool quarter = rotationDegrees == 90 || rotationDegrees == 270;
     const int uw = quarter ? height : width;
     const int uh = quarter ? width : height;
@@ -116,7 +119,9 @@ void Engine::run(const uint8_t* rgba, int width, int height, int strideBytes, in
     timings_ = Timings();
     timings_.prepareMs = t1 - t0;
 
-    std::vector<TextBox> boxes = detect(rgb.data(), uw, uh);
+    std::optional<std::vector<TextBox>> detected = detect(rgb.data(), uw, uh);
+    if (!detected) return false;
+    std::vector<TextBox>& boxes = *detected;
     const double t2 = nowMs();
 
     std::sort(boxes.begin(), boxes.end(), [](const TextBox& a, const TextBox& b) {
@@ -133,28 +138,49 @@ void Engine::run(const uint8_t* rgba, int width, int height, int strideBytes, in
     }
     std::sort(order.begin(), order.end(), [&](size_t a, size_t b) { return widths[a] > widths[b]; });
     std::atomic<size_t> next{0};
+    std::atomic<bool> failed{false};
     auto worker = [&]() {
-        for (size_t i = next++; i < order.size(); i = next++) {
-            lines_[order[i]] = recogniseLine(rgb.data(), uw, uh, boxes[order[i]]);
+        try {
+            for (size_t i = next++; i < order.size() && !failed; i = next++) {
+                std::optional<Line> line = recogniseLine(rgb.data(), uw, uh, boxes[order[i]]);
+                if (line) {
+                    lines_[order[i]] = std::move(*line);
+                } else {
+                    failed = true;
+                }
+            }
+        } catch (...) {
+            failed = true;
         }
     };
     const int workers = std::max(1, std::min<int>(config_.threads, (int)boxes.size()));
     std::vector<std::thread> pool;
-    for (int i = 1; i < workers; i++) pool.emplace_back(worker);
+    pool.reserve((size_t)workers);
+    try {
+        for (int i = 1; i < workers; i++) pool.emplace_back(worker);
+    } catch (const std::exception&) {
+        // The phone can't start another thread, so the ones already running do the work.
+    }
     worker();
     for (auto& t : pool) t.join();
+    if (failed) {
+        lines_.clear();
+        return false;
+    }
     lines_.erase(std::remove_if(lines_.begin(), lines_.end(), [](const Line& l) { return l.text.empty(); }), lines_.end());
     const double t3 = nowMs();
     timings_.recogniseMs = t3 - t2;
+    return true;
 }
 
-std::vector<TextBox> Engine::detect(const uint8_t* rgb, int width, int height) {
+std::optional<std::vector<TextBox>> Engine::detect(const uint8_t* rgb, int width, int height) {
     const double t0 = nowMs();
     const float scale = std::min(1.f, (float)config_.detSide / (float)std::max(width, height));
     const int nw = std::max(kDetStride, (int)std::lround(width * scale / kDetStride) * kDetStride);
     const int nh = std::max(kDetStride, (int)std::lround(height * scale / kDetStride) * kDetStride);
 
     ncnn::Mat in = ncnn::Mat::from_pixels_resize(rgb, ncnn::Mat::PIXEL_RGB2BGR, width, height, nw, nh);
+    if (in.empty()) return std::nullopt;
     const float mean[3] = {0.485f * 255.f, 0.456f * 255.f, 0.406f * 255.f};
     const float norm[3] = {1.f / 0.229f / 255.f, 1.f / 0.224f / 255.f, 1.f / 0.225f / 255.f};
     in.substract_mean_normalize(mean, norm);
@@ -162,8 +188,7 @@ std::vector<TextBox> Engine::detect(const uint8_t* rgb, int width, int height) {
     ncnn::Mat prob;
     {
         ncnn::Extractor ex = det_.create_extractor();
-        ex.input("in0", in);
-        ex.extract("out0", prob);
+        if (ex.input("in0", in) != 0 || ex.extract("out0", prob) != 0 || prob.empty()) return std::nullopt;
     }
     const double t1 = nowMs();
     timings_.detectMs = t1 - t0;
@@ -174,13 +199,13 @@ std::vector<TextBox> Engine::detect(const uint8_t* rgb, int width, int height) {
     return boxes;
 }
 
-Line Engine::recogniseLine(const uint8_t* rgb, int width, int height, const TextBox& box) const {
+std::optional<Line> Engine::recogniseLine(const uint8_t* rgb, int width, int height, const TextBox& box) const {
     const ncnn::Mat in = straightened(rgb, width, height, box);
+    if (in.empty()) return std::nullopt;
     ncnn::Mat out;
     {
         ncnn::Extractor ex = rec_.create_extractor();
-        ex.input("in0", in);
-        ex.extract("out0", out);
+        if (ex.input("in0", in) != 0 || ex.extract("out0", out) != 0 || out.empty()) return std::nullopt;
     }
     return lineFrom(bestTokens(out, out.h, out.w), dict_, box.quad, (float)in.w, out.h);
 }

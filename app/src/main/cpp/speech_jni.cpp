@@ -6,12 +6,12 @@
 #include <cstdlib>
 #include <limits>
 #include <memory>
-#include <mutex>
-#include <set>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 #include "jni_strings.h"
+#include "native_guard.h"
 #include "sherpa-ncnn/csrc/endpoint.h"
 #include "sherpa-ncnn/csrc/features.h"
 #include "sherpa-ncnn/csrc/greedy-search-decoder.h"
@@ -50,14 +50,7 @@ struct Engine {
     std::vector<float> hypothesisScores;
 };
 
-std::mutex registryLock;
-std::set<Engine*> registry;
-
-Engine* lookup(jlong handle) {
-    auto* engine = reinterpret_cast<Engine*>(handle);
-    std::lock_guard<std::mutex> guard(registryLock);
-    return registry.count(engine) ? engine : nullptr;
-}
+LiveEngines<Engine> engines;
 
 std::string textOf(const Engine* engine, const std::vector<int32_t>& tokens, size_t from, size_t to) {
     std::string text;
@@ -95,6 +88,7 @@ void decode(Engine* engine) {
         ncnn::Mat features = stream->GetFrames(stream->GetNumProcessedFrames(), segment);
         stream->GetNumProcessedFrames() += engine->model->Offset();
         auto [encoderOut, states] = engine->model->RunEncoder(features, stream->GetStates());
+        if (encoderOut.empty()) throw std::runtime_error("The speech encoder failed");
         // The encoder carries its state forward forever, so one non-finite value would garble everything after it.
         if (!isFinite(encoderOut) || !std::all_of(states.begin(), states.end(), isFinite)) {
             restart(engine);
@@ -209,12 +203,7 @@ void reset(Engine* engine) {
     if (engine->beam) engine->beamResult = restarted(*engine->beam, engine->beamResult);
 }
 
-}  // namespace
-
-extern "C" {
-
-JNIEXPORT jlong JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_create(
-    JNIEnv* env, jobject, jobject assetManager, jstring dir, jint threads, jfloat trailingSilence, jint paths) {
+jlong create(JNIEnv* env, jobject assetManager, jstring dir, jint threads, jfloat trailingSilence, jint paths) {
     if (assetManager == nullptr || dir == nullptr || threads < 1 || threads > 8 || !(trailingSilence > 0.0f)) return 0;
     if (paths < 1 || paths > kMaxPaths) return 0;
     AAssetManager* assets = AAssetManager_fromJava(env, assetManager);
@@ -262,15 +251,11 @@ JNIEXPORT jlong JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_create
     engine->stream->SetStates(engine->model->GetEncoderInitStates());
     engine->symbols = sherpa_ncnn::SymbolTable(assets, model.tokens);
     engine->paths = paths;
-    Engine* raw = engine.release();
-    std::lock_guard<std::mutex> guard(registryLock);
-    registry.insert(raw);
-    return reinterpret_cast<jlong>(raw);
+    return engines.add(std::move(engine));
 }
 
-JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_accept(
-    JNIEnv* env, jobject, jlong handle, jfloatArray samples) {
-    Engine* engine = lookup(handle);
+jint accept(JNIEnv* env, jlong handle, jfloatArray samples) {
+    Engine* engine = engines.find(handle);
     if (engine == nullptr || samples == nullptr) return kNoChange;
     const jsize count = env->GetArrayLength(samples);
     if (count <= 0 || count > kMaxSamples) return kNoChange;
@@ -297,54 +282,62 @@ JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_accept(
     return kPartial;
 }
 
+jstring text(JNIEnv* env, jlong handle) {
+    const Engine* engine = engines.find(handle);
+    return toJString(env, engine == nullptr ? std::string() : engine->current);
+}
+
+jobjectArray hypothesisTexts(JNIEnv* env, jlong handle) {
+    const Engine* engine = engines.find(handle);
+    return toJStrings(env, engine == nullptr ? std::vector<std::string>() : engine->hypothesisTexts);
+}
+
+jfloatArray hypothesisScores(JNIEnv* env, jlong handle) {
+    const Engine* engine = engines.find(handle);
+    const std::vector<float> scores = engine == nullptr ? std::vector<float>() : engine->hypothesisScores;
+    jfloatArray out = env->NewFloatArray((jsize)scores.size());
+    if (out != nullptr) env->SetFloatArrayRegion(out, 0, (jsize)scores.size(), scores.data());
+    return out;
+}
+
+}  // namespace
+
+extern "C" {
+
+JNIEXPORT jlong JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_create(
+    JNIEnv* env, jobject, jobject assetManager, jstring dir, jint threads, jfloat trailingSilence, jint paths) {
+    return guarded(env, jlong{0}, [&] { return create(env, assetManager, dir, threads, trailingSilence, paths); });
+}
+
+JNIEXPORT jint JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_accept(
+    JNIEnv* env, jobject, jlong handle, jfloatArray samples) {
+    return guarded(env, kNoChange, [&] { return accept(env, handle, samples); });
+}
+
 JNIEXPORT jboolean JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_splitAfter(
     JNIEnv*, jobject, jlong handle, jfloat seconds) {
-    Engine* engine = lookup(handle);
+    Engine* engine = engines.find(handle);
     if (engine == nullptr || !(seconds > 0.0f)) return JNI_FALSE;
     engine->longMessageSeconds = seconds;
     return JNI_TRUE;
 }
 
 JNIEXPORT jstring JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_text(JNIEnv* env, jobject, jlong handle) {
-    Engine* engine = lookup(handle);
-    return toJString(env, engine == nullptr ? std::string() : engine->current);
+    return guarded(env, jstring{}, [&] { return text(env, handle); });
 }
 
 JNIEXPORT jobjectArray JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_hypothesisTexts(
     JNIEnv* env, jobject, jlong handle) {
-    Engine* engine = lookup(handle);
-    const std::vector<std::string> empty;
-    const auto& texts = engine == nullptr ? empty : engine->hypothesisTexts;
-    jobjectArray out = env->NewObjectArray((jsize)texts.size(), env->FindClass("java/lang/String"), nullptr);
-    if (out == nullptr) return nullptr;
-    for (size_t i = 0; i < texts.size(); ++i) {
-        jstring text = toJString(env, texts[i]);
-        env->SetObjectArrayElement(out, (jsize)i, text);
-        env->DeleteLocalRef(text);
-    }
-    return out;
+    return guarded(env, jobjectArray{}, [&] { return hypothesisTexts(env, handle); });
 }
 
 JNIEXPORT jfloatArray JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_hypothesisScores(
     JNIEnv* env, jobject, jlong handle) {
-    Engine* engine = lookup(handle);
-    const std::vector<float> empty;
-    const auto& scores = engine == nullptr ? empty : engine->hypothesisScores;
-    jfloatArray out = env->NewFloatArray((jsize)scores.size());
-    if (out != nullptr) env->SetFloatArrayRegion(out, 0, (jsize)scores.size(), scores.data());
-    return out;
+    return guarded(env, jfloatArray{}, [&] { return hypothesisScores(env, handle); });
 }
 
 JNIEXPORT void JNICALL Java_com_oneloneraven_deaftly_speech_NativeSherpa_release(JNIEnv*, jobject, jlong handle) {
-    Engine* engine;
-    {
-        std::lock_guard<std::mutex> guard(registryLock);
-        auto found = registry.find(reinterpret_cast<Engine*>(handle));
-        if (found == registry.end()) return;
-        engine = *found;
-        registry.erase(found);
-    }
-    delete engine;
+    engines.remove(handle);
 }
 
 }  // extern "C"
