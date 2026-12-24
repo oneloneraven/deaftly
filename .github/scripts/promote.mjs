@@ -1,14 +1,12 @@
-import { createSign } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { PLAY_NOTES_LANGUAGE, playNotes } from "./play-notes.mjs";
+import { openEdit } from "./google-play.mjs";
+import { playNotes } from "./play-notes.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
 const VERSION = /^v(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
-const PLAY = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
-export const PACKAGE = "com.oneloneraven.deaftly";
 
-function parts(tag) {
+export function parts(tag) {
   const match = VERSION.exec(tag);
   return match?.slice(1).map(Number);
 }
@@ -23,7 +21,7 @@ export function versionCode(tag) {
   return Math.max(major * 1_000_000 + minor * 1_000 + patch, 1);
 }
 
-const hasApk = release => release.assets.some(asset => asset.name.endsWith(".apk"));
+export const hasApk = release => release.assets.some(asset => asset.name.endsWith(".apk"));
 
 export function planPromotion(releases, tag) {
   if (!parts(tag)) throw new Error(`${tag} isn't a vX.Y.Z tag`);
@@ -48,59 +46,23 @@ export function planPromotion(releases, tag) {
   return { tag, production, betas: betas.map(release => release.tag_name), notes: mergeNotes(betas.map(release => release.body)) };
 }
 
+export function changesIn(bodies) {
+  const lines = bodies.flatMap(body => (body ?? "").replace(/\r\n/g, "\n").split("\n"));
+  const changes = lines.map(line => line.trim().replace(/^[-*]\s+/, "")).filter(change => change && change !== GENERIC_NOTE);
+  return [...new Set(changes)];
+}
+
 export function mergeNotes(bodies) {
-  const lines = [];
-  for (const body of bodies) {
-    for (const line of (body ?? "").replace(/\r\n/g, "\n").split("\n")) {
-      const change = line.trim().replace(/^[-*]\s+/, "");
-      if (change && change !== GENERIC_NOTE && !lines.includes(change)) lines.push(change);
-    }
-  }
-  return (lines.length ? lines : [GENERIC_NOTE]).map(change => `- ${change}`).join("\n");
+  const changes = changesIn(bodies);
+  return (changes.length ? changes : [GENERIC_NOTE]).map(change => `- ${change}`).join("\n");
 }
 
-const base64url = value => Buffer.from(value).toString("base64url");
-
-export function serviceAccountAssertion(account, now = Math.floor(Date.now() / 1000)) {
-  const header = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claims = base64url(
-    JSON.stringify({
-      iss: account.client_email,
-      scope: "https://www.googleapis.com/auth/androidpublisher",
-      aud: account.token_uri,
-      iat: now,
-      exp: now + 600,
-    }),
-  );
-  const signature = createSign("RSA-SHA256").update(`${header}.${claims}`).sign(account.private_key, "base64url");
-  return `${header}.${claims}.${signature}`;
-}
-
-async function call(fetchImpl, url, init) {
-  const response = await fetchImpl(url, init);
-  const text = await response.text();
-  if (!response.ok) throw new Error(`${init.method} ${url.replace(/\?.*/, "")} returned ${response.status}: ${text}`);
-  return text ? JSON.parse(text) : {};
-}
-
-export async function releaseToProduction({ account, code, text, fetchImpl = fetch }) {
-  const { access_token: token } = await call(fetchImpl, account.token_uri, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: serviceAccountAssertion(account) }),
-  });
-  const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
-  const edits = `${PLAY}/${PACKAGE}/edits`;
-  const { id } = await call(fetchImpl, edits, { method: "POST", headers, body: "{}" });
-  await call(fetchImpl, `${edits}/${id}/tracks/production`, {
-    method: "PUT",
-    headers,
-    body: JSON.stringify({
-      track: "production",
-      releases: [{ versionCodes: [String(code)], status: "completed", releaseNotes: [{ language: PLAY_NOTES_LANGUAGE, text }] }],
-    }),
-  });
-  await call(fetchImpl, `${edits}/${id}:commit`, { method: "POST", headers });
+export async function releaseToProduction({ account, tag, text, fetchImpl }) {
+  const edit = await openEdit(account, fetchImpl);
+  const code = versionCode(tag);
+  if (!(await edit.hasBundle(code))) throw new Error(`${tag} isn't on Google Play. Promote it to Alpha first.`);
+  await edit.release("production", { name: tag, code, text });
+  await edit.commit();
 }
 
 async function main([command, tag, releasesFile]) {
@@ -114,7 +76,7 @@ async function main([command, tag, releasesFile]) {
   if (command === "play") {
     const account = JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON);
     const text = playNotes(readFileSync(process.env.NOTES_FILE, "utf8"));
-    await releaseToProduction({ account, code: versionCode(tag), text });
+    await releaseToProduction({ account, tag, text });
     console.log(`${tag} (version code ${versionCode(tag)}) is released to production on Google Play`);
     return;
   }

@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import { generateKeyPairSync, createVerify } from "node:crypto";
 import { test } from "node:test";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeNotes, planPromotion, releaseToProduction, serviceAccountAssertion, versionCode } from "./promote.mjs";
+import { account, fakePlay } from "./fake-google-play.mjs";
+import { mergeNotes, planPromotion, releaseToProduction, versionCode } from "./promote.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
 const apk = tag => [{ name: `deaftly-${tag.slice(1)}.apk` }];
@@ -59,55 +59,27 @@ test("the version code matches the app's build", () => {
   assert.equal(versionCode("v0.0.0"), 1);
 });
 
-const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
-const account = {
-  client_email: "uploader@example.iam.gserviceaccount.com",
-  token_uri: "https://oauth2.example/token",
-  private_key: privateKey.export({ type: "pkcs8", format: "pem" }),
-};
+test("releasing to everyone reuses the build testers had", async () => {
+  const play = fakePlay({ bundles: [1_025_000] });
 
-test("the service account assertion is a signed JWT for the publisher scope", () => {
-  const [header, claims, signature] = serviceAccountAssertion(account, 1000).split(".");
-  const payload = JSON.parse(Buffer.from(claims, "base64url"));
+  await releaseToProduction({ account, tag: "v1.25.0", text: "• A", fetchImpl: play.fetchImpl });
 
-  assert.deepEqual(payload, {
-    iss: account.client_email,
-    scope: "https://www.googleapis.com/auth/androidpublisher",
-    aud: account.token_uri,
-    iat: 1000,
-    exp: 1600,
-  });
-  assert.ok(createVerify("RSA-SHA256").update(`${header}.${claims}`).verify(publicKey, signature, "base64url"));
-});
-
-test("releasing to production edits the production track and commits", async () => {
-  const calls = [];
-  const fetchImpl = async (url, init) => {
-    calls.push({ url, method: init.method, body: init.body });
-    const reply = url === account.token_uri ? { access_token: "t" } : url.endsWith("/edits") ? { id: "e1" } : {};
-    return { ok: true, status: 200, text: async () => JSON.stringify(reply) };
-  };
-
-  await releaseToProduction({ account, code: 1_025_000, text: "• A", fetchImpl });
-
-  const edits = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.oneloneraven.deaftly/edits";
-  assert.deepEqual(
-    calls.map(({ url, method }) => `${method} ${url}`),
-    [`POST ${account.token_uri}`, `POST ${edits}`, `PUT ${edits}/e1/tracks/production`, `POST ${edits}/e1:commit`],
-  );
-  assert.deepEqual(JSON.parse(calls[2].body).releases, [
-    { versionCodes: ["1025000"], status: "completed", releaseNotes: [{ language: "en-GB", text: "• A" }] },
+  assert.deepEqual(play.names(), ["POST token", "POST edits", "GET /bundles", "PUT /tracks/production", "POST :commit"]);
+  assert.deepEqual(play.sent("PUT /tracks/production").releases, [
+    { name: "v1.25.0", versionCodes: ["1025000"], status: "completed", releaseNotes: [{ language: "en-GB", text: "• A" }] },
   ]);
 });
 
-test("a Play error stops before committing", async () => {
-  const fetchImpl = async url => ({
-    ok: !url.includes("/tracks/"),
-    status: url.includes("/tracks/") ? 403 : 200,
-    text: async () => JSON.stringify(url === account.token_uri ? { access_token: "t" } : { id: "e1" }),
-  });
+test("a build Google Play has never had can't go to everyone", async () => {
+  const play = fakePlay();
+  await assert.rejects(releaseToProduction({ account, tag: "v1.25.0", text: "• A", fetchImpl: play.fetchImpl }), /Promote it to Alpha first/);
+  assert.ok(!play.names().includes("POST :commit"));
+});
 
-  await assert.rejects(releaseToProduction({ account, code: 1, text: "• A", fetchImpl }), /tracks\/production returned 403/);
+test("a Play error stops before committing", async () => {
+  const play = fakePlay({ bundles: [1_025_000], failing: { "PUT /tracks/production": "no" } });
+  await assert.rejects(releaseToProduction({ account, tag: "v1.25.0", text: "• A", fetchImpl: play.fetchImpl }), /tracks\/production returned 400/);
+  assert.ok(!play.names().includes("POST :commit"));
 });
 
 test("the plan writes the notes in full, however long they are", () => {

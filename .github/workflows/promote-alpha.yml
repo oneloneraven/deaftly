@@ -1,0 +1,57 @@
+name: Promote to Alpha
+run-name: Promote ${{ inputs.tag }} to Alpha
+
+# Runs on the tag it promotes, because the release environment only admits v* tags (docs/versioning.md).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The approved release to send to the closed test, such as v1.34.0"
+        required: true
+        type: string
+
+concurrency:
+  group: promote-alpha
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      actions: read
+      contents: read
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Check the run is on the tag it promotes
+        env:
+          REF: ${{ github.ref }}
+        run: '[ "$REF" = "refs/tags/$TAG" ] || { echo "::error::Run Promote to Alpha on the tag itself: gh workflow run promote-alpha.yml --ref $TAG -f tag=$TAG"; exit 1; }'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the releases and the bundle built when this one was approved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq 'add' > "$RUNNER_TEMP/releases.json"
+          run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release-artefacts.yml --branch "$TAG" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          [ -n "$run" ] || { echo "::error::$TAG hasn't been approved and built yet"; exit 1; }
+          gh run download "$run" --repo "$GITHUB_REPOSITORY" --name play-bundle --dir "$RUNNER_TEMP/bundle"
+      - name: Send it to the closed test on Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: node .github/scripts/promote-alpha.mjs "$TAG" "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/bundle/deaftly-${TAG#v}.aab" "$RUNNER_TEMP/alpha.json"
+      # Engage reads this to email the testers.
+      - name: Keep the list of changes for the testers' email
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: alpha-release
+          path: ${{ runner.temp }}/alpha.json
+          if-no-files-found: error
+          retention-days: 90
