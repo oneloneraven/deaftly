@@ -30,7 +30,7 @@ export function planAlpha(releases, tag, latestCode) {
 
 export async function promoteToAlpha({ account, releases, tag, bundle, fetchImpl }) {
   const edit = await openEdit(account, fetchImpl);
-  const { code, changes } = planAlpha(releases, tag, await edit.latestOn(TRACK));
+  const { code, changes } = planAlpha(releases, tag, await edit.latestPublished(TRACK));
   if (!(await edit.hasBundle(code))) {
     const uploaded = await edit.uploadBundle(bundle);
     if (uploaded !== code) throw new Error(`The bundle has version code ${uploaded}, but ${tag} should have ${code}`);

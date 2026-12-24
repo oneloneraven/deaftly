@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createVerify } from "node:crypto";
 import { test } from "node:test";
-import { account, fakePlay, publicKey } from "./fake-google-play.mjs";
+import { account, fakePlay, onTrack, publicKey } from "./fake-google-play.mjs";
 import { openEdit, serviceAccountAssertion } from "./google-play.mjs";
 
 test("the service account assertion is a signed JWT for the publisher scope", () => {
@@ -17,15 +17,10 @@ test("the service account assertion is a signed JWT for the publisher scope", ()
   assert.ok(createVerify("RSA-SHA256").update(`${header}.${claims}`).verify(publicKey, signature, "base64url"));
 });
 
-test("the latest version on a track leaves out drafts, which testers don't have", async () => {
-  const track = {
-    releases: [
-      { status: "draft", versionCodes: ["1035000"] },
-      { status: "completed", versionCodes: ["1033010"] },
-    ],
-  };
-  assert.equal(await (await openEdit(account, fakePlay({ track }).fetchImpl)).latestOn("alpha"), 1_033_010);
-  assert.equal(await (await openEdit(account, fakePlay().fetchImpl)).latestOn("alpha"), 0);
+test("the latest version leaves out any that people can't install yet", async () => {
+  const published = [onTrack(1_033_010), onTrack(1_034_000, "NOT_APPROVED"), onTrack(1_034_001, "IN_REVIEW")];
+  assert.equal(await (await openEdit(account, fakePlay({ published }).fetchImpl)).latestPublished("alpha"), 1_033_010);
+  assert.equal(await (await openEdit(account, fakePlay().fetchImpl)).latestPublished("alpha"), 0);
 });
 
 test("an error from Google Play names the request that failed", async () => {

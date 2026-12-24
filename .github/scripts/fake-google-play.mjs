@@ -8,18 +8,23 @@ export const account = {
   private_key: privateKey.export({ type: "pkcs8", format: "pem" }),
 };
 
+export const onTrack = (versionCode, state = "PUBLISHED") => ({
+  releaseLifecycleState: `RELEASE_LIFECYCLE_STATE_${state}`,
+  activeArtifacts: [{ versionCode }],
+});
+
 /** Stands in for Google Play and records each request as "METHOD last/part/of/the/path". */
-export function fakePlay({ track = {}, bundles = [], uploaded, failing = {} } = {}) {
+export function fakePlay({ published = [], bundles = [], uploaded, failing = {} } = {}) {
   const calls = [];
   const replies = [
     [/\/token$/, { access_token: "t" }],
     [/\/edits$/, { id: "e1" }],
     [/\/upload\/.*\/bundles\?/, { versionCode: uploaded }],
     [/\/bundles$/, { bundles: bundles.map(versionCode => ({ versionCode })) }],
-    [/\/tracks\//, track],
+    [/\/tracks\/\w+\/releases$/, { releases: published }],
   ];
   const fetchImpl = async (url, { method, body }) => {
-    const call = `${method} ${url.replace(/^.*\/edits\/e1/, "").replace(/^https.*\//, "")}`;
+    const call = `${method} ${url.replace(/^.*\/edits\/e1/, "").replace(/^https.*?\/(?=tracks\/|[^/]+$)/, "")}`;
     calls.push({ call, body });
     const failure = failing[call];
     const reply = replies.find(([pattern]) => pattern.test(url))?.[1] ?? {};

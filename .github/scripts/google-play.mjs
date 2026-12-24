@@ -44,9 +44,11 @@ export async function openEdit(account, fetchImpl = fetch) {
   const edit = `${HOST}/${APP}/edits/${id}`;
 
   return {
-    async latestOn(track) {
-      const { releases = [] } = await request("GET", `${edit}/tracks/${track}`);
-      return Math.max(0, ...releases.filter(({ status }) => status !== "draft").flatMap(({ versionCodes = [] }) => versionCodes.map(Number)));
+    /** The newest version people on a track can install, which leaves out any that Google is reviewing or has rejected. */
+    async latestPublished(track) {
+      const { releases = [] } = await request("GET", `${HOST}/${APP}/tracks/${track}/releases`);
+      const published = releases.filter(({ releaseLifecycleState }) => releaseLifecycleState === "RELEASE_LIFECYCLE_STATE_PUBLISHED");
+      return Math.max(0, ...published.flatMap(({ activeArtifacts = [] }) => activeArtifacts.map(({ versionCode }) => versionCode)));
     },
     async hasBundle(code) {
       const { bundles = [] } = await request("GET", `${edit}/bundles`);

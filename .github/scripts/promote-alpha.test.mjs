@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { account, fakePlay } from "./fake-google-play.mjs";
+import { account, fakePlay, onTrack } from "./fake-google-play.mjs";
 import { planAlpha, promoteToAlpha } from "./promote-alpha.mjs";
 import { GENERIC_NOTE } from "./whats-new.mjs";
 
@@ -25,7 +25,6 @@ const releases = [
 
 const COMMIT = "POST :commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW";
 const UPLOAD = "POST /bundles?uploadType=media";
-const onAlpha = code => ({ releases: [{ status: "completed", versionCodes: [String(code)] }] });
 
 function bundle() {
   const path = join(mkdtempSync(join(tmpdir(), "alpha-")), "app.aab");
@@ -55,11 +54,11 @@ test("releases that can't go to testers are refused", () => {
 });
 
 test("promoting uploads the bundle, sets the notes and commits without cancelling a review", async () => {
-  const play = fakePlay({ track: onAlpha(1_033_010), uploaded: 1_034_003 });
+  const play = fakePlay({ published: [onTrack(1_033_010)], uploaded: 1_034_003 });
 
   const result = await promoteToAlpha({ account, releases, tag: "v1.34.3", bundle: bundle(), fetchImpl: play.fetchImpl });
 
-  assert.deepEqual(play.names(), ["POST token", "POST edits", "GET /tracks/alpha", "GET /bundles", UPLOAD, "PUT /tracks/alpha", COMMIT]);
+  assert.deepEqual(play.names(), ["POST token", "POST edits", "GET tracks/alpha/releases", "GET /bundles", UPLOAD, "PUT /tracks/alpha", COMMIT]);
   assert.deepEqual(play.sent("PUT /tracks/alpha"), {
     track: "alpha",
     releases: [
@@ -75,7 +74,7 @@ test("promoting uploads the bundle, sets the notes and commits without cancellin
 });
 
 test("a bundle Google Play already has isn't uploaded again", async () => {
-  const play = fakePlay({ track: onAlpha(1_033_010), bundles: [1_034_003] });
+  const play = fakePlay({ published: [onTrack(1_033_010)], bundles: [1_034_003] });
   await promoteToAlpha({ account, releases, tag: "v1.34.3", bundle: "missing.aab", fetchImpl: play.fetchImpl });
   assert.ok(!play.names().includes(UPLOAD));
   assert.ok(play.names().includes(COMMIT));
@@ -88,7 +87,7 @@ test("a bundle for another version stops the run before anything changes", async
 });
 
 test("a release with nothing testers would notice still gets a note", async () => {
-  const play = fakePlay({ track: onAlpha(1_034_000), bundles: [1_034_001] });
+  const play = fakePlay({ published: [onTrack(1_034_000)], bundles: [1_034_001] });
   const result = await promoteToAlpha({ account, releases, tag: "v1.34.1", fetchImpl: play.fetchImpl });
   assert.equal(result.text, GENERIC_NOTE);
   assert.deepEqual(result.changes, []);
@@ -97,4 +96,11 @@ test("a release with nothing testers would notice still gets a note", async () =
 test("a review already under way is left alone, with a clear message", async () => {
   const play = fakePlay({ bundles: [1_034_003], failing: { [COMMIT]: '{"reason":"CHANGES_ALREADY_IN_REVIEW"}' } });
   await assert.rejects(promoteToAlpha({ account, releases, tag: "v1.34.3", fetchImpl: play.fetchImpl }), /still reviewing an earlier change/);
+});
+
+test("a build Google rejected can be sent again, and its changes aren't lost", async () => {
+  const published = [onTrack(1_033_010), onTrack(1_034_003, "NOT_APPROVED")];
+  const play = fakePlay({ published, bundles: [1_034_003] });
+  const result = await promoteToAlpha({ account, releases, tag: "v1.34.3", fetchImpl: play.fetchImpl });
+  assert.deepEqual(result.changes, ["First", "Second", "Third"]);
 });
