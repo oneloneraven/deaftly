@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8 can't encrypt a backup, so this includes only a file that never exists: with no include, Android backs up everything. -->
 <full-backup-content>
-    <include domain="file" path="datastore/templates.json" />
-    <include domain="file" path="chats/" />
+    <include domain="file" path="nothing-is-backed-up" />
 </full-backup-content>

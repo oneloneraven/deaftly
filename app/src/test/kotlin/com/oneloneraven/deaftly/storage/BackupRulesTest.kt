@@ -14,26 +14,48 @@ class BackupRulesTest {
     private fun children(element: Element): List<Element> =
         (0 until element.childNodes.length).mapNotNull { element.childNodes.item(it) as? Element }
 
-    private fun rules(element: Element) = children(element).map { it.tagName to (it.getAttribute("domain") to it.getAttribute("path")) }
+    private fun rule(element: Element) = element.tagName to (element.getAttribute("domain") to element.getAttribute("path"))
+
+    private fun rules(element: Element) = children(element).map(::rule)
 
     private fun parse(name: String): Element =
         DocumentBuilderFactory
             .newInstance()
             .newDocumentBuilder()
-            .parse(File("src/main/res/xml", name))
+            .parse(File("src/main/res", name))
             .documentElement
 
     @Test
-    fun fullBackupIncludesOnlyTheTemplateStoreAndKeptChats() {
-        assertEquals(listOf(storeRule, chatsRule), rules(parse("backup_rules.xml")))
+    fun fullBackupIsOnlyEncryptedOrStraightToAnotherDevice() {
+        val includes = children(parse("xml-v28/backup_rules.xml"))
+
+        assertEquals(
+            mapOf(
+                "clientSideEncryption" to listOf(storeRule, chatsRule),
+                "deviceToDeviceTransfer" to listOf(storeRule, chatsRule),
+            ),
+            includes.groupBy({ it.getAttribute("requireFlags") }, ::rule),
+        )
+    }
+
+    @Test
+    fun androidEightBacksUpNothingBecauseItCannotEncrypt() {
+        assertEquals(listOf("include" to ("file" to "nothing-is-backed-up")), rules(parse("xml/backup_rules.xml")))
     }
 
     @Test
     fun cloudBackupAndDeviceTransferIncludeOnlyTheTemplateStoreAndKeptChats() {
-        val sections = children(parse("data_extraction_rules.xml"))
+        val sections = children(parse("xml/data_extraction_rules.xml"))
 
         assertEquals(listOf("cloud-backup", "device-transfer"), sections.map { it.tagName })
         sections.forEach { assertEquals(listOf(storeRule, chatsRule), rules(it)) }
+    }
+
+    @Test
+    fun cloudBackupHappensOnlyWhenItCanBeEncrypted() {
+        val cloud = children(parse("xml/data_extraction_rules.xml")).first()
+
+        assertEquals("true", cloud.getAttribute("disableIfNoEncryptionCapabilities"))
     }
 
     @Test
