@@ -172,8 +172,12 @@ and the APK's size and startup.
   and delete the old versions' entries:
 
   ```bash
-  ./gradlew --write-verification-metadata sha256 spotlessCheck detekt :app:processDebugResources :app:processReleaseResources :app:compileDebugUnitTestKotlin :core:test -Pcoverage
+  ./gradlew -g build/fresh-gradle --write-verification-metadata sha256 spotlessCheck detekt :app:processDebugResources :app:processReleaseResources :app:compileDebugUnitTestKotlin :core:test -Pcoverage
   ```
+
+  It downloads everything again, which takes about 20 minutes, because Gradle
+  leaves out some files it already has. A release build starts with no cache
+  and would stop on them.
 
   Dependabot can't update the file, so its Gradle PRs fail until this is run
   on their branch.
