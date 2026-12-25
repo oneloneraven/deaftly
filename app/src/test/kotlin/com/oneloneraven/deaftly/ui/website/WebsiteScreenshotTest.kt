@@ -93,7 +93,14 @@ private const val FIXTURES = "src/androidTest/assets/ocr-fixtures"
 private const val MESSAGE = "Could I have a table for two by the window, please?"
 private const val VIEWPORT_WIDTH = 390f
 private const val VIEWPORT_HEIGHT = 600f
-internal val EXAMPLE_NAMES = PersonalNames(firstName = "Keisha", lastName = "Grant", useFirstNameInChats = true)
+internal val EXAMPLE_NAMES =
+    PersonalNames(
+        firstName = "Keisha",
+        lastName = "Grant",
+        legalNameDiffers = true,
+        legalName = "Lakeisha Marie Grant",
+        useFirstNameInChats = true,
+    )
 private val CAMEL_BOUNDARY = Regex("(?<=[a-z0-9])(?=[A-Z])")
 private val PRICE = Regex("^£\\d+(\\.\\d{2})?$")
 
