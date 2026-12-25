@@ -236,13 +236,14 @@ open class WebsiteScreenshotTest {
     protected fun ShowMessage(
         message: String,
         highlights: List<HighlightRange> = emptyList(),
+        textSize: ShowTextSize = ShowTextSize.Large,
     ) = ShowContent(
         message,
         defaultShowScheme(false),
         onCycleScheme = {},
         actions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {}),
         highlights = highlights,
-        textSize = ShowTextSize.Large,
+        textSize = textSize,
     )
 
     @Test
