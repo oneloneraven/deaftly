@@ -34,6 +34,9 @@ import com.oneloneraven.deaftly.core.ocr.Quad
 import com.oneloneraven.deaftly.core.ocr.ViewportMapping
 import com.oneloneraven.deaftly.core.settings.PersonalNames
 import com.oneloneraven.deaftly.core.settings.ShowTextSize
+import com.oneloneraven.deaftly.core.speech.AudioSource
+import com.oneloneraven.deaftly.core.speech.FakeSpeechRecogniser
+import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.template.TemplateFill
 import com.oneloneraven.deaftly.core.template.TemplateRenderer
 import com.oneloneraven.deaftly.navigation.HighlightRange
@@ -48,7 +51,6 @@ import com.oneloneraven.deaftly.ui.chat.FakeSavedChatStore
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.openChats
 import com.oneloneraven.deaftly.ui.chat.silentAudio
-import com.oneloneraven.deaftly.ui.chat.silentRecogniser
 import com.oneloneraven.deaftly.ui.chat.testWriteScope
 import com.oneloneraven.deaftly.ui.conversation.ChatSave
 import com.oneloneraven.deaftly.ui.conversation.Heard
@@ -62,6 +64,8 @@ import com.oneloneraven.deaftly.ui.hub.HubScreen
 import com.oneloneraven.deaftly.ui.ocr.OcrActions
 import com.oneloneraven.deaftly.ui.ocr.OcrCameraContent
 import com.oneloneraven.deaftly.ui.ocr.OcrContent
+import com.oneloneraven.deaftly.ui.permissions.PermissionAccess
+import com.oneloneraven.deaftly.ui.permissions.RuntimePermission
 import com.oneloneraven.deaftly.ui.settings.SettingsScreen
 import com.oneloneraven.deaftly.ui.show.ShowActions
 import com.oneloneraven.deaftly.ui.show.ShowContent
@@ -71,6 +75,7 @@ import com.oneloneraven.deaftly.ui.transcribe.TranscribeActions
 import com.oneloneraven.deaftly.ui.transcribe.TranscribeContent
 import com.oneloneraven.deaftly.ui.transcribe.TranscribeUiState
 import com.oneloneraven.deaftly.ui.typeshow.TypeShowContent
+import kotlinx.coroutines.Dispatchers
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Rule
@@ -280,6 +285,15 @@ open class WebsiteScreenshotTest {
 
     @Test
     fun sideBySide() {
+        val viewModel = waiterChat()
+        shot { SideBySide(viewModel) }
+    }
+
+    protected fun waiterChat(
+        turn: ParticipantId = ParticipantId.B,
+        speech: List<SpeechEvent?> = emptyList(),
+        audio: AudioSource = silentAudio(),
+    ): ChatViewModel {
         val conversation =
             Conversation(
                 Participant(ParticipantId.A, ColourRole.Blue, "Me"),
@@ -292,16 +306,25 @@ open class WebsiteScreenshotTest {
                 .append(RichText.spans("Yes, I'm allergic to peanuts."))
                 .withTurn(ParticipantId.B)
                 .append(RichText.spans("Got it, thanks. I'll make sure the kitchen is aware."))
-        val viewModel =
-            ChatViewModel(
-                FakeSettingsRepository(),
-                SavedStateHandle(),
-                stores = ChatStores(FakeSavedChatStore(), openChats(conversation), testWriteScope),
-                createSpeechRecogniser = ::silentRecogniser,
-                audio = silentAudio(),
-            )
-        shot { ChatScreen(viewModel, onEnd = {}, onInsertTemplate = {}) }
+                .withTurn(turn)
+        return ChatViewModel(
+            FakeSettingsRepository(),
+            SavedStateHandle(),
+            stores = ChatStores(FakeSavedChatStore(), openChats(conversation), testWriteScope),
+            createSpeechRecogniser = { FakeSpeechRecogniser(speech) },
+            audio = audio,
+            speechWork = Dispatchers.Unconfined,
+        )
     }
+
+    @Composable
+    protected fun SideBySide(viewModel: ChatViewModel) =
+        ChatScreen(
+            viewModel,
+            onEnd = {},
+            onInsertTemplate = {},
+            microphone = RuntimePermission(PermissionAccess.Granted, {}, {}),
+        )
 
     @Test
     fun transcribe() =

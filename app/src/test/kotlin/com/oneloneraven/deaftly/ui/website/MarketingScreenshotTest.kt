@@ -10,9 +10,13 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
+import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.templates.BuiltInIds
+import com.oneloneraven.deaftly.ui.chat.ChatViewModel
 import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
+import com.oneloneraven.deaftly.ui.chat.HangingAudio
 import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
@@ -74,6 +78,32 @@ class MarketingScreenshotTest : WebsiteScreenshotTest() {
         composeRule.waitForIdle()
         fillInOrder()
         composeRule.onNodeWithText("Show").performClick()
+        composeRule.waitForIdle()
+        capture()
+    }
+
+    @Test
+    fun sideBySideMyTurn() {
+        val viewModel = waiterChat(turn = ParticipantId.A)
+        shot { SideBySide(viewModel) }
+    }
+
+    @Test
+    fun sideBySideSwitched() = sideBySideAfterTapping("Switch sides", waiterChat(turn = ParticipantId.A))
+
+    @Test
+    fun sideBySideTranscribe() =
+        sideBySideAfterTapping(
+            "Start Transcribe",
+            waiterChat(speech = listOf(SpeechEvent.Partial("Can I get you any drinks while")), audio = HangingAudio(1)),
+        )
+
+    private fun sideBySideAfterTapping(
+        button: String,
+        viewModel: ChatViewModel,
+    ) {
+        composeRule.setContent { AppTheme(darkTheme = false) { SideBySide(viewModel) } }
+        composeRule.onNodeWithContentDescription(button).performClick()
         composeRule.waitForIdle()
         capture()
     }
