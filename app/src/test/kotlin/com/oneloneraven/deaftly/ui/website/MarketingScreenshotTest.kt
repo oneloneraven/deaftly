@@ -109,6 +109,9 @@ class MarketingScreenshotTest : WebsiteScreenshotTest() {
     }
 
     @Test
+    fun transcribeTurned() = shot { Listening(bannerFacesThem = false) }
+
+    @Test
     fun names() {
         val settings = FakeSettingsRepository(ChatProfile("Me", ColourRole.Blue), names = EXAMPLE_NAMES)
         val viewModel = SettingsViewModel(settings, FakeTemplateRepository(emptyList(), emptyList()))

@@ -327,22 +327,24 @@ open class WebsiteScreenshotTest {
         )
 
     @Test
-    fun transcribe() =
-        shot {
-            TranscribeContent(
-                TranscribeUiState(
-                    heard =
-                        listOf(
-                            Heard("Hi, welcome in. A table for two by the window?"),
-                            Heard("Of course. Follow me, it's just over here."),
-                        ),
-                    voice = TranscriberState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while"),
-                ),
-                permissionPrompt = null,
-                actions = TranscribeActions({}, {}, {}, {}, { false }),
-                save = ChatSave(testWriteScope) { false },
-            )
-        }
+    fun transcribe() = shot { Listening() }
+
+    @Composable
+    protected fun Listening(bannerFacesThem: Boolean = true) =
+        TranscribeContent(
+            TranscribeUiState(
+                heard =
+                    listOf(
+                        Heard("Hi, welcome in. A table for two by the window?"),
+                        Heard("Of course. Follow me, it's just over here."),
+                    ),
+                voice = TranscriberState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while"),
+                bannerFacesThem = bannerFacesThem,
+            ),
+            permissionPrompt = null,
+            actions = TranscribeActions({}, {}, {}, {}, { false }),
+            save = ChatSave(testWriteScope) { false },
+        )
 
     @Test
     fun settings() = shot { SettingsScreen(version = null, onClose = {}, onOpen = {}) }
