@@ -63,6 +63,12 @@ class TranscriptMarkerTest {
     }
 
     @Test
+    fun initialismsArentMarked() {
+        assertTrue(marked("GCHQ the TVs the TV's", MarkingLevel.UnknownWords).isEmpty())
+        assertEquals(listOf("Gchq"), marked("Gchq the book", MarkingLevel.UnknownWords))
+    }
+
+    @Test
     fun offMarksNothing() {
         assertTrue(marked("I can bouque a table", MarkingLevel.Off, "i can book a table" to -1f).isEmpty())
     }

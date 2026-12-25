@@ -5,6 +5,7 @@ import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
 import com.oneloneraven.deaftly.core.spelling.WordList
 
 private val WORD = Regex("[\\p{L}\\p{N}']+")
+private val INITIALISM = Regex("\\p{Lu}{2,}('?s)?")
 
 public class TranscriptMarker(
     private val words: WordList,
@@ -49,7 +50,7 @@ public class TranscriptMarker(
         val best = heard.joinToString(" ")
         val unsure =
             heard.indices
-                .filter { level.marksUnknownWords && !isWord(heard[it]) }
+                .filter { level.marksUnknownWords && !isWord(tokens[it].value) }
                 .map { it..it }
                 .toMutableList()
         val found = ArrayList<Difference>()
@@ -62,7 +63,7 @@ public class TranscriptMarker(
         return Reading(tokens, heard, merged(unsure), found)
     }
 
-    private fun isWord(word: String): Boolean = word.any(Char::isDigit) || words.isWord(word, REAL_WORD_LEVEL)
+    private fun isWord(word: String): Boolean = word.any(Char::isDigit) || INITIALISM.matches(word) || words.isWord(word, REAL_WORD_LEVEL)
 }
 
 private class Reading(

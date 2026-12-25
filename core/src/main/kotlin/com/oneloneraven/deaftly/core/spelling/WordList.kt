@@ -2,6 +2,8 @@ package com.oneloneraven.deaftly.core.spelling
 
 private val CLITICS = listOf("'d", "'ll", "'m", "'re", "'s", "'ve")
 
+internal fun cliticOf(lower: String): String? = CLITICS.firstOrNull { lower.endsWith(it) && lower.length > it.length }
+
 public class WordList(
     private val levels: Map<String, Int>,
 ) {
@@ -15,7 +17,7 @@ public class WordList(
         maxLevel: Int,
     ): Boolean {
         val lower = word.lowercase()
-        val clitic = CLITICS.firstOrNull { lower.endsWith(it) && lower.length > it.length }
+        val clitic = cliticOf(lower)
         return isListed(lower, maxLevel) || (clitic != null && isListed(lower.dropLast(clitic.length), maxLevel))
     }
 

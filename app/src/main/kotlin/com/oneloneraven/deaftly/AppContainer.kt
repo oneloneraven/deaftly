@@ -13,6 +13,7 @@ import com.oneloneraven.deaftly.core.speech.FillerSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.PrimedSpeechRecogniser
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.speech.SpeechRecogniser
+import com.oneloneraven.deaftly.core.spelling.CasingSpeechRecogniser
 import com.oneloneraven.deaftly.core.spelling.SpellingSpeechRecogniser
 import com.oneloneraven.deaftly.core.template.TemplateRepository
 import com.oneloneraven.deaftly.feedback.ENGAGE_SUBMISSIONS
@@ -27,6 +28,7 @@ import com.oneloneraven.deaftly.speech.Markers
 import com.oneloneraven.deaftly.speech.MicrophoneAudioSource
 import com.oneloneraven.deaftly.speech.SherpaConfig
 import com.oneloneraven.deaftly.speech.SherpaSpeechRecogniser
+import com.oneloneraven.deaftly.speech.loadCasing
 import com.oneloneraven.deaftly.speech.loadSpelling
 import com.oneloneraven.deaftly.speech.speechTrace
 import com.oneloneraven.deaftly.speech.speechTuning
@@ -217,7 +219,9 @@ class AppContainer(
 
     private val speechTrace = speechTrace()
 
-    private val markers by lazy { Markers(context.applicationContext) }
+    private val markers by lazy { Markers(context.applicationContext, casing) }
+
+    private val casing by lazy { loadCasing(context.applicationContext) }
 
     // Read on the speech worker, which can't suspend, so the level is kept current here.
     private val markingLevel by lazy {
@@ -236,9 +240,8 @@ class AppContainer(
         appScope.launch(Dispatchers.Default) { correction.prepare() }
         // Corrected before fillers are hidden, as the correction model was trained on text that kept them.
         val spelled = SpellingSpeechRecogniser(speechTrace.raw(PrimedSpeechRecogniser(engine, tuning.primingSeconds)), spelling)
-        return speechTrace.cleaned(
-            FillerSpeechRecogniser(CorrectingSpeechRecogniser(spelled, correction::correct)) { hideFillerWords.value },
-        )
+        val filtered = FillerSpeechRecogniser(CorrectingSpeechRecogniser(spelled, correction::correct)) { hideFillerWords.value }
+        return speechTrace.cleaned(CasingSpeechRecogniser(filtered, casing))
     }
 
     private val correction by lazy { Correction(context.applicationContext, markers) }

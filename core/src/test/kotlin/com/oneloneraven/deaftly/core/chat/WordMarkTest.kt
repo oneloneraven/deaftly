@@ -91,4 +91,20 @@ class WordMarkTest {
                 .isEmpty(),
         )
     }
+
+    @Test
+    fun aNameOrInitialismKeepsItsOwnCapitals() {
+        val chat = empty.appendTranscribed("GCHQ in Britain", listOf(WordMark(0, 4, listOf("iPhone")), WordMark(8, 15, listOf("written"))))
+        val corrected = chat.correctWord(0, 8, "written").correctWord(0, 0, "iPhone")
+        assertEquals("iPhone in written", corrected.messages.single().plainText)
+        val undone = corrected.correctWord(0, 0, "GCHQ").correctWord(0, 8, "Britain")
+        assertEquals("GCHQ in Britain", undone.messages.single().plainText)
+        assertEquals(
+            listOf("GCHQ", "Britain"),
+            corrected.messages
+                .single()
+                .marks
+                .map { it.alternatives.first() },
+        )
+    }
 }
