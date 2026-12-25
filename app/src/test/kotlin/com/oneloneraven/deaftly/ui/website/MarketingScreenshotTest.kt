@@ -11,7 +11,13 @@ import androidx.lifecycle.SavedStateHandle
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.ParticipantId
+import com.oneloneraven.deaftly.core.settings.PersonalNames
+import com.oneloneraven.deaftly.core.settings.ShowTextSize
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
+import com.oneloneraven.deaftly.core.template.PersonalField
+import com.oneloneraven.deaftly.core.template.Placeholder
+import com.oneloneraven.deaftly.core.template.PlaceholderType
+import com.oneloneraven.deaftly.core.template.Template
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.ui.chat.ChatViewModel
@@ -27,6 +33,24 @@ import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Test
 import org.robolectric.annotation.Config
+
+private val PRESCRIPTION =
+    Template(
+        id = "prescription",
+        title = "Prescription",
+        category = "Health",
+        body = "Hi! I’m deaf. I’m collecting a prescription for {name}. It’s for {medicine}.",
+        placeholders =
+            listOf(
+                Placeholder("name", "Your name", PlaceholderType.Typing, fillsWith = PersonalField.LegalName),
+                Placeholder(
+                    "medicine",
+                    "Which medicine?",
+                    PlaceholderType.Choices,
+                    listOf("Hydroxychloroquine", "Levothyroxine", "Amitriptyline", "Esomeprazole"),
+                ),
+            ).associateBy { it.key },
+    )
 
 @Config(qualifiers = "en-rGB-w390dp-h844dp-xhdpi")
 class MarketingScreenshotTest : WebsiteScreenshotTest() {
@@ -68,18 +92,69 @@ class MarketingScreenshotTest : WebsiteScreenshotTest() {
 
     @Test
     fun showOrder() {
-        val viewModel = orderFood()
-        var shown by mutableStateOf<Route.Show?>(null)
-        composeRule.setContent {
-            AppTheme(darkTheme = false) {
-                shown?.let { ShowMessage(it.text, it.highlights) } ?: OrderFood(viewModel, onNavigate = { shown = it as Route.Show })
-            }
-        }
-        composeRule.waitForIdle()
+        fillThenShow(BuiltInIds.ORDER_FOOD, orderFood())
         fillInOrder()
         composeRule.onNodeWithText("Show").performClick()
         composeRule.waitForIdle()
         capture()
+    }
+
+    private fun fillThenShow(
+        templateId: String,
+        viewModel: FillViewModel,
+        textSize: ShowTextSize = ShowTextSize.Large,
+    ) {
+        var shown by mutableStateOf<Route.Show?>(null)
+        composeRule.setContent {
+            AppTheme(darkTheme = false) {
+                shown?.let { ShowMessage(it.text, it.highlights, textSize) }
+                    ?: FillScreen(templateId, viewModel, onNavigate = { shown = it as Route.Show }, onBack = {})
+            }
+        }
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun ownTemplateEmpty() {
+        openPrescription()
+        capture()
+    }
+
+    @Test
+    fun ownTemplateChoices() {
+        openPrescription()
+        composeRule.onNodeWithText("medicine").performClick()
+        composeRule.waitForIdle()
+        capture(wholeScreen = true)
+    }
+
+    @Test
+    fun ownTemplateFilled() {
+        openPrescription()
+        pickMedicine()
+        capture()
+    }
+
+    @Test
+    fun ownTemplateShow() {
+        openPrescription()
+        pickMedicine()
+        composeRule.onNodeWithText("Show").performClick()
+        composeRule.waitForIdle()
+        capture()
+    }
+
+    private fun openPrescription() {
+        val templates = FakeTemplateRepository(listOf(PRESCRIPTION))
+        val settings = FakeSettingsRepository(names = PersonalNames(firstName = "Tomasz", lastName = "Kowalczyk"))
+        val viewModel = FillViewModel(PRESCRIPTION.id, templates, settings, SavedStateHandle())
+        fillThenShow(PRESCRIPTION.id, viewModel, ShowTextSize.Default)
+    }
+
+    private fun pickMedicine() {
+        composeRule.onNodeWithText("medicine").performClick()
+        composeRule.onNodeWithText("Levothyroxine").performClick()
+        composeRule.waitForIdle()
     }
 
     @Test

@@ -40,7 +40,6 @@ import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.template.TemplateFill
 import com.oneloneraven.deaftly.core.template.TemplateRenderer
 import com.oneloneraven.deaftly.navigation.HighlightRange
-import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.storage.ChatStores
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.templates.builtInTemplates
@@ -236,13 +235,14 @@ open class WebsiteScreenshotTest {
     protected fun ShowMessage(
         message: String,
         highlights: List<HighlightRange> = emptyList(),
+        textSize: ShowTextSize = ShowTextSize.Large,
     ) = ShowContent(
         message,
         defaultShowScheme(false),
         onCycleScheme = {},
         actions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {}),
         highlights = highlights,
-        textSize = ShowTextSize.Large,
+        textSize = textSize,
     )
 
     @Test
@@ -267,10 +267,7 @@ open class WebsiteScreenshotTest {
         FillViewModel(BuiltInIds.ORDER_FOOD, FakeTemplateRepository(builtIns), FakeSettingsRepository(), SavedStateHandle())
 
     @Composable
-    protected fun OrderFood(
-        viewModel: FillViewModel,
-        onNavigate: (Route) -> Unit = {},
-    ) = FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate, onBack = {})
+    protected fun OrderFood(viewModel: FillViewModel) = FillScreen(BuiltInIds.ORDER_FOOD, viewModel, onNavigate = {}, onBack = {})
 
     protected fun fillInOrder() {
         composeRule.onNodeWithText("menu item").performClick()
