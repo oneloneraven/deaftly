@@ -3,9 +3,9 @@ package com.oneloneraven.deaftly.core.marking
 import com.oneloneraven.deaftly.core.chat.WordMark
 import com.oneloneraven.deaftly.core.speech.SpeechHypothesis
 import com.oneloneraven.deaftly.core.spelling.WordList
+import com.oneloneraven.deaftly.core.spelling.isInitialism
 
 private val WORD = Regex("[\\p{L}\\p{N}']+")
-private val INITIALISM = Regex("\\p{Lu}{2,}('?s)?")
 
 public class TranscriptMarker(
     private val words: WordList,
@@ -21,11 +21,11 @@ public class TranscriptMarker(
         level: MarkingLevel,
     ): List<WordMark> {
         val reading = read(text, hypotheses, level) ?: return emptyList()
-        val heard = reading.heard
+        val shown = reading.tokens.map { it.value }
         return reading.spans.map { span ->
             val alternatives =
-                reading.found.filter { it.heard.first >= span.first && it.heard.last <= span.last }.map { phrase(heard, span, it) }
-            WordMark(reading.start(span), reading.end(span), suggester.suggest(phrase(heard, span), alternatives))
+                reading.found.filter { it.heard.first >= span.first && it.heard.last <= span.last }.map { phrase(shown, span, it) }
+            WordMark(reading.start(span), reading.end(span), suggester.suggest(phrase(shown, span), alternatives))
         }
     }
 
@@ -63,7 +63,7 @@ public class TranscriptMarker(
         return Reading(tokens, heard, merged(unsure), found)
     }
 
-    private fun isWord(word: String): Boolean = word.any(Char::isDigit) || INITIALISM.matches(word) || words.isWord(word, REAL_WORD_LEVEL)
+    private fun isWord(word: String): Boolean = word.any(Char::isDigit) || isInitialism(word) || words.isWord(word, REAL_WORD_LEVEL)
 }
 
 private class Reading(

@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 class WordCasingTest {
     private val casing =
         WordCasing.parse(
-            sequenceOf("TV", "CPD", "Britain", "Hollywood", "iPhone", ""),
+            sequenceOf("TV", "CPD", "HQ", "Britain", "Hollywood", "iPhone", ""),
             sequenceOf("AI", "CA", "CPD", "IT", "TV", "UK", ""),
         )
 
@@ -73,5 +73,33 @@ class WordCasingTest {
         assertEquals(null, recogniser.accept(FloatArray(0)))
         recogniser.close()
         assertEquals(true, closed)
+    }
+
+    @Test
+    fun anInitialismTheEngineSplitInTwoIsJoined() {
+        assertEquals("At GCHQ", casing.convert("At g c hq"))
+        assertEquals("A UK TV show", casing.convert("A u k tv show"))
+        assertEquals("I a TV", casing.convert("I a tv"))
+    }
+
+    @Test
+    fun aWordTheEnginesBestAlternativeSpellsOutIsAnInitialism() {
+        fun shown(
+            text: String,
+            vararg hypotheses: Pair<String, Float>,
+        ): String {
+            val heard = SpeechEvent.Utterance(text, hypotheses.map { SpeechHypothesis(it.first, it.second) })
+            val source =
+                object : SpeechRecogniser {
+                    override fun accept(samples: FloatArray): SpeechEvent = heard
+
+                    override fun close() = Unit
+                }
+            return (CasingSpeechRecogniser(source, casing).accept(FloatArray(0)) as SpeechEvent.Utterance).text
+        }
+        assertEquals("I work in IT at GCHQ", shown("I work in it at g c hq", "i work in i t at g c hq" to -2f))
+        assertEquals("I read it", shown("I read it", "i read it" to -1f, "i read i t" to -3f))
+        assertEquals("I read it", shown("I read it"))
+        assertEquals("Sing along", shown("Sing along", "sing a long" to -1f))
     }
 }
