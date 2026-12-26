@@ -35,6 +35,8 @@ abstract class BuildWordListsTask : DefaultTask() {
                 withHouseSpellings(spellingConversions(varconLines, variety.varconColumn, words.keys)),
             )
         }
+        writeLines(out.resolve("cased-words.txt"), casedWords(scowl.resolve("final")))
+        writeLines(out.resolve("initialisms.txt"), initialisms(scowl.resolve("final")))
         scowl.resolve("Copyright").copyTo(out.resolve("SCOWL-NOTICE.txt"))
         varcon.resolve("README").copyTo(out.resolve("VARCON-NOTICE.txt"))
     }

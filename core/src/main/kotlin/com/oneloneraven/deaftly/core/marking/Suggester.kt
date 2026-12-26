@@ -1,6 +1,7 @@
 package com.oneloneraven.deaftly.core.marking
 
 import com.oneloneraven.deaftly.core.spelling.WordList
+import com.oneloneraven.deaftly.core.spelling.isInitialism
 import org.apache.commons.codec.language.DoubleMetaphone
 import kotlin.math.abs
 
@@ -29,13 +30,14 @@ public class Suggester(
         alternatives: List<String> = emptyList(),
         count: Int = DEFAULT_COUNT,
     ): List<String> {
-        val heard = word.lowercase()
+        val heard = lowercased(word)
         val fromEngine =
             alternatives
-                .map(String::lowercase)
+                .map(::lowercased)
                 .filter { it.isNotBlank() && it != heard && it.split(' ').all(::isReal) }
         val fallback =
             when {
+                isInitialism(heard) -> emptyList()
                 ' ' !in heard -> soundAlikes(heard)
                 fromEngine.isEmpty() -> phrasesLike(heard, count)
                 else -> emptyList()
@@ -51,7 +53,9 @@ public class Suggester(
         return List(count) { choice -> options.joinToString(" ") { it.getOrElse(choice) { _ -> it.first() } } }.filter { it != heard }
     }
 
-    private fun isReal(word: String): Boolean = word.any(Char::isDigit) || words.isWord(word, REAL_WORD_LEVEL)
+    private fun lowercased(phrase: String): String = phrase.split(' ').joinToString(" ") { if (isInitialism(it)) it else it.lowercase() }
+
+    private fun isReal(word: String): Boolean = word.any(Char::isDigit) || isInitialism(word) || words.isWord(word, REAL_WORD_LEVEL)
 
     private fun soundAlikes(heard: String): List<String> {
         val sound = codes(heard).flatMap { bySound[it].orEmpty() }.toSet()

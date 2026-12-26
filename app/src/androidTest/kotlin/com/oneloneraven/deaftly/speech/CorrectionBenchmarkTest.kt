@@ -60,7 +60,7 @@ class CorrectionBenchmarkTest {
         val corrector = loadCorrector(context)
         val loadMillis = (System.nanoTime() - loadStart) / NANOS_PER_MILLI
         val pssAfter = Debug.getPss()
-        val markers = Markers(context).also { it.prepare() }
+        val markers = Markers(context, loadCasing(context)).also { it.prepare() }
         val correcting = ArrayList<Long>()
         val marking = ArrayList<Long>()
         var changed = 0

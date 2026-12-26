@@ -55,6 +55,16 @@ class ShippedWordListsTest {
     }
 
     @Test
+    fun namesAndInitialismsAreCasedAndOrdinaryWordsAreNot() {
+        assertEquals(
+            "In Britain and Hollywood the TV and CPD people from GCHQ mark the gray, ok",
+            loadCasing(
+                context,
+            ).convert("In britain and hollywood the tv and cpd people from g c h q mark the gray, ok"),
+        )
+    }
+
+    @Test
     fun theNoticesShip() {
         listOf("SCOWL-NOTICE.txt", "VARCON-NOTICE.txt").forEach { name ->
             assertTrue(context.assets.open("$WORD_LIST_DIR/$name").use { it.available() } > 0, name)

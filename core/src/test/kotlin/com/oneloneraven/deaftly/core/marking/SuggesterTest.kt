@@ -38,4 +38,10 @@ class SuggesterTest {
         assertEquals(emptyList(), suggester.suggest("book bug"))
         assertEquals(emptyList(), suggester.suggest("zzyzx 42"))
     }
+
+    @Test
+    fun anInitialismIsNeverReplacedBySoundAlikes() {
+        assertEquals(emptyList(), suggester.suggest("GCHQ"))
+        assertEquals(listOf("GCHQ book", "GCHQ back", "GCHQ bike"), suggester.suggest("GCHQ bouque"))
+    }
 }

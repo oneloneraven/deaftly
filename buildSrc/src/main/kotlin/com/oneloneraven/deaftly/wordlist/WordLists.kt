@@ -2,11 +2,11 @@ package com.oneloneraven.deaftly.wordlist
 
 import java.io.File
 
-private val SCOWL_TYPES = listOf("words", "contractions", "upper", "proper-names")
+internal val SCOWL_TYPES = listOf("words", "contractions", "upper", "proper-names")
 private const val MAX_LEVEL = 70
 
 // House spellings override every variety: the replaced form is never shown, marked or suggested.
-private val HOUSE_SPELLINGS = mapOf("okay" to "ok")
+internal val HOUSE_SPELLINGS = mapOf("okay" to "ok")
 
 fun withoutHouseReplaced(words: Map<String, Int>): Map<String, Int> = (words - HOUSE_SPELLINGS.keys).toSortedMap()
 
@@ -17,16 +17,27 @@ fun wordLevels(
     categories: List<String>,
 ): Map<String, Int> {
     val levels = sortedMapOf<String, Int>()
+    listedWords(finalDir, categories, SCOWL_TYPES) { word, level -> levels.merge(word.lowercase(), level, ::minOf) }
+    return levels
+}
+
+internal fun listedWords(
+    finalDir: File,
+    categories: List<String>,
+    types: List<String>,
+    each: (String, Int) -> Unit,
+) {
     finalDir.listFiles().orEmpty().forEach { file ->
         val category = file.name.substringBefore('-')
         val type = file.name.substringAfter('-').substringBefore('.')
         val level = file.name.substringAfterLast('.').toIntOrNull() ?: return@forEach
-        if (category !in categories || type !in SCOWL_TYPES || level > MAX_LEVEL) return@forEach
-        file.readLines(Charsets.ISO_8859_1).map { it.trim().lowercase() }.filter { it.isNotEmpty() }.forEach { word ->
-            levels.merge(word, level, ::minOf)
-        }
+        if (category !in categories || type !in types || level > MAX_LEVEL) return@forEach
+        file
+            .readLines(Charsets.ISO_8859_1)
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .forEach { each(it, level) }
     }
-    return levels
 }
 
 fun spellingConversions(
@@ -96,4 +107,12 @@ fun writeTable(
 ) {
     file.parentFile.mkdirs()
     file.bufferedWriter(Charsets.UTF_8).use { out -> rows.forEach { (key, value) -> out.write("$key\t$value\n") } }
+}
+
+fun writeLines(
+    file: File,
+    lines: Collection<String>,
+) {
+    file.parentFile.mkdirs()
+    file.writeText(lines.joinToString("\n", postfix = "\n"))
 }

@@ -6,9 +6,11 @@ import com.oneloneraven.deaftly.core.marking.MarkingLevel
 import com.oneloneraven.deaftly.core.marking.TranscriptMarker
 import com.oneloneraven.deaftly.core.speech.SpeechEvent
 import com.oneloneraven.deaftly.core.spelling.EnglishVariety
+import com.oneloneraven.deaftly.core.spelling.WordCasing
 
 internal class Markers(
     private val context: Context,
+    private val casing: WordCasing,
 ) {
     private var cached: Pair<EnglishVariety, TranscriptMarker>? = null
 
@@ -21,7 +23,10 @@ internal class Markers(
     fun mark(
         utterance: SpeechEvent.Utterance,
         level: MarkingLevel = MarkingLevel.Default,
-    ): List<WordMark> = marker().mark(utterance.text, utterance.hypotheses, level)
+    ): List<WordMark> =
+        marker()
+            .mark(utterance.text, utterance.hypotheses, level)
+            .map { mark -> mark.copy(alternatives = mark.alternatives.map(casing::convert)) }
 
     @Synchronized
     fun spans(

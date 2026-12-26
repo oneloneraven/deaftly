@@ -106,4 +106,17 @@ class WordListsTest {
         assertEquals(mapOf("hello" to 10, "ok" to 35), withoutHouseReplaced(mapOf("hello" to 10, "ok" to 35, "okay" to 35)))
         assertEquals(mapOf("color" to "colour", "okay" to "ok"), withHouseSpellings(mapOf("color" to "colour")))
     }
+
+    @Test
+    fun casedWordsAreThoseHeldInOnlyOneCapitalisedForm() {
+        val final = work.resolve("final").apply { mkdirs() }
+        final.resolve("english-words.10").writeText("mark\nin\n")
+        final.resolve("american-words.10").writeText("gray\n")
+        final.resolve("english-upper.35").writeText("OK\nBritain\nMark\nCd\niPhone\n")
+        final.resolve("english-proper-names.50").writeText("Gray\nHollywood\n")
+        final.resolve("english-abbreviations.35").writeText("TV\nTVs\nIN\nCD\nMr\ncpd\n")
+        final.resolve("english-upper.80").writeText("Obscura\n")
+        assertEquals(setOf("Britain", "CPD", "Hollywood", "TV", "TVs", "iPhone"), casedWords(final))
+        assertEquals(setOf("CD", "CPD", "IN", "OK", "TV"), initialisms(final))
+    }
 }

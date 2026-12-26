@@ -13,7 +13,12 @@ public fun Conversation.correctWord(
     val content = FormattedText.of(message.spans).replace(mark.start, mark.end, word)
     val shift = word.length - (mark.end - mark.start)
     val corrected =
-        WordMark(mark.start, mark.start + word.length, listOf(heard.lowercase()) + (mark.alternatives - replacement), corrected = true)
+        WordMark(
+            mark.start,
+            mark.start + word.length,
+            listOf(uncasedAt(message.plainText, mark.start, heard)) + (mark.alternatives - replacement),
+            corrected = true,
+        )
     val marks =
         message.marks.map {
             when {
@@ -36,14 +41,30 @@ public fun Conversation.keepWord(
 
 private val SENTENCE_END = charArrayOf('.', '!', '?')
 
-// Transcripts are lowercase apart from what the formatter capitalises, so casing follows position, not the heard word.
+// The first word's capital follows its position; any other capital belongs to the word itself.
 public fun casedAt(
     text: String,
     start: Int,
     word: String,
 ): String {
-    val before = text.substring(0, start).trimEnd()
     val pronoun = word == "i" || word.startsWith("i ") || word.startsWith("i'")
-    val capital = pronoun || before.isEmpty() || before.last() in SENTENCE_END
-    return if (capital) word.replaceFirstChar(Char::uppercaseChar) else word
+    val ownCapitals = word.substringBefore(' ').any(Char::isUpperCase)
+    return if (pronoun || (startsSentence(text, start) && !ownCapitals)) word.replaceFirstChar(Char::uppercaseChar) else word
+}
+
+private fun uncasedAt(
+    text: String,
+    start: Int,
+    heard: String,
+): String {
+    val onlyFirstIsCapital = heard.substringBefore(' ').drop(1).none(Char::isUpperCase)
+    return if (startsSentence(text, start) && onlyFirstIsCapital) heard.replaceFirstChar(Char::lowercaseChar) else heard
+}
+
+private fun startsSentence(
+    text: String,
+    start: Int,
+): Boolean {
+    val before = text.substring(0, start).trimEnd()
+    return before.isEmpty() || before.last() in SENTENCE_END
 }

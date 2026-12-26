@@ -21,7 +21,7 @@ class MarkersTest {
 
     @Test
     fun marksWithTheShippedWordListFastEnoughToKeepUp() {
-        val markers = Markers(context)
+        val markers = Markers(context, loadCasing(context))
         val prepareStart = System.nanoTime()
         markers.prepare()
         val prepareMillis = (System.nanoTime() - prepareStart) / NANOS_PER_MILLI
