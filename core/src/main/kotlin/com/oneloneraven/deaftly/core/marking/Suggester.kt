@@ -33,8 +33,27 @@ public class Suggester(
         val fromEngine =
             alternatives
                 .map(String::lowercase)
-                .filter { it.isNotBlank() && it != heard && it.split(' ').all { part -> words.isWord(part, REAL_WORD_LEVEL) } }
-        if (' ' in heard) return fromEngine.distinct().take(count)
+                .filter { it.isNotBlank() && it != heard && it.split(' ').all(::isReal) }
+        val fallback =
+            when {
+                ' ' !in heard -> soundAlikes(heard)
+                fromEngine.isEmpty() -> phrasesLike(heard, count)
+                else -> emptyList()
+            }
+        return (fromEngine + fallback).distinct().take(count)
+    }
+
+    private fun phrasesLike(
+        heard: String,
+        count: Int,
+    ): List<String> {
+        val options = heard.split(' ').map { word -> if (isReal(word)) listOf(word) else soundAlikes(word).ifEmpty { listOf(word) } }
+        return List(count) { choice -> options.joinToString(" ") { it.getOrElse(choice) { _ -> it.first() } } }.filter { it != heard }
+    }
+
+    private fun isReal(word: String): Boolean = word.any(Char::isDigit) || words.isWord(word, REAL_WORD_LEVEL)
+
+    private fun soundAlikes(heard: String): List<String> {
         val sound = codes(heard).flatMap { bySound[it].orEmpty() }.toSet()
         val near =
             if (heard.length < MIN_EDITABLE_LENGTH) {
@@ -42,11 +61,9 @@ public class Suggester(
             } else {
                 sound + pool.filter { abs(it.length - heard.length) <= MAX_EDITS && editDistance(it, heard) <= MAX_EDITS }
             }
-        val ranked =
-            (near - heard).sortedWith(
-                compareBy<String>({ it !in sound }, { words.level(it) ?: Int.MAX_VALUE }, { editDistance(it, heard) }, { it }),
-            )
-        return (fromEngine + ranked).distinct().take(count)
+        return (near - heard).sortedWith(
+            compareBy<String>({ it !in sound }, { words.level(it) ?: Int.MAX_VALUE }, { editDistance(it, heard) }, { it }),
+        )
     }
 
     private fun codes(word: String): Set<String> =
