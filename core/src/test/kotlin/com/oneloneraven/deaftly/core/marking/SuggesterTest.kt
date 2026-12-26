@@ -17,4 +17,25 @@ class SuggesterTest {
     fun theEnginesRealAlternativesLeadAndInventedOnesAreDropped() {
         assertEquals(listOf("brook", "book", "back"), suggester.suggest("bouque", listOf("brook", "brouk", "bouque")))
     }
+
+    @Test
+    fun aMadeUpWordInAPhraseIsReplacedAndTheRestKept() {
+        assertEquals(listOf("book bug", "back bug", "bike bug"), suggester.suggest("bouque bug"))
+    }
+
+    @Test
+    fun everyMadeUpWordInAPhraseIsReplaced() {
+        assertEquals(listOf("book book", "back back", "bike bike"), suggester.suggest("bouque bouque"))
+    }
+
+    @Test
+    fun aPhraseKeepsToTheEnginesAlternativesWhenItHasAny() {
+        assertEquals(listOf("brook bug"), suggester.suggest("bouque bug", listOf("brook bug")))
+    }
+
+    @Test
+    fun aPhraseWithNothingToReplaceOffersNothing() {
+        assertEquals(emptyList(), suggester.suggest("book bug"))
+        assertEquals(emptyList(), suggester.suggest("zzyzx 42"))
+    }
 }
