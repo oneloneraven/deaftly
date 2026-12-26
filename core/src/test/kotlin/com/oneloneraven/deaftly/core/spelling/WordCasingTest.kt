@@ -100,6 +100,7 @@ class WordCasingTest {
         assertEquals("I work in IT at GCHQ", shown("I work in it at g c hq", "i work in i t at g c hq" to -2f))
         assertEquals("I read it", shown("I read it", "i read it" to -1f, "i read i t" to -3f))
         assertEquals("I read it", shown("I read it"))
+        assertEquals("I use AI", shown("I use ai", "i use a i" to -1f))
         assertEquals("Sing along", shown("Sing along", "sing a long" to -1f))
     }
 }

@@ -44,6 +44,6 @@ private fun spelledOut(utterance: SpeechEvent.Utterance): String {
             .flatMap { differences(heard, it.text.split(' ').filter(String::isNotEmpty)) }
             .filter { it.said.size > 1 && it.said.all { letter -> letter.length == 1 } }
             .filter { it.heard.first == it.heard.last && it.said.joinToString("") == heard[it.heard.first] }
-            .associate { it.heard.first to it.said.joinToString(" ") }
+            .associate { it.heard.first to it.said.joinToString("").uppercase() }
     return words.mapIndexed { index, word -> spelled[index] ?: word }.joinToString(" ")
 }
