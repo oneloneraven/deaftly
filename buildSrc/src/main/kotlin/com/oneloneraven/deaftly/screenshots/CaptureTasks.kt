@@ -14,10 +14,11 @@ fun Project.registerCaptureTasks() {
 
     registerCapture(
         "captureMarketingScreens",
-        "Renders the marketing screens, and the website's as website-*.png, to -PoutDir; not part of check.",
+        "Renders the marketing screens, and the website's in light and dark as website-*.png, to -PoutDir; not part of check.",
         requestedOutDir.map { File(it).absolutePath },
         "$WEBSITE_PACKAGE.MarketingScreenshotTest",
         "$WEBSITE_PACKAGE.WebsiteScreenshotTest",
+        "$WEBSITE_PACKAGE.DarkWebsiteScreenshotTest",
     )
 
     registerCapture(

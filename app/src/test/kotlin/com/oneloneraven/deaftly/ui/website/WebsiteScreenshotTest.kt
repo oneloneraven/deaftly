@@ -245,7 +245,7 @@ open class WebsiteScreenshotTest {
         textSize: ShowTextSize = ShowTextSize.Large,
     ) = ShowContent(
         message,
-        defaultShowScheme(false),
+        defaultShowScheme(darkTheme),
         onCycleScheme = {},
         actions = ShowActions(onClose = {}, onEdit = {}, onContinueAsChat = {}),
         highlights = highlights,

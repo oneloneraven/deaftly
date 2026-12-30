@@ -121,7 +121,9 @@ android {
         unitTests.isIncludeAndroidResources = true
         // Robolectric reaches into JDK internals: https://robolectric.org/getting-started/
         unitTests.all {
-            if (it.name == "testDebugUnitTest") it.exclude("**/MarketingScreenshotTest*", "**/PlayScreenshotTest*")
+            if (it.name == "testDebugUnitTest") {
+                it.exclude("**/MarketingScreenshotTest*", "**/DarkWebsiteScreenshotTest*", "**/PlayScreenshotTest*")
+            }
             it.jvmArgs(
                 "--add-opens=java.base/java.lang=ALL-UNNAMED",
                 "--add-opens=java.base/java.util=ALL-UNNAMED",
