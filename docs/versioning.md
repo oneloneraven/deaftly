@@ -100,11 +100,12 @@ unaffected. `workflow_dispatch` remains as a manual override.
 ## Changing only the marketing screenshots
 
 A PR that only adds or changes captures in
-`app/src/test/kotlin/com/oneloneraven/deaftly/ui/website/` is `release: none`. When it merges, `screenshots-changed.yml` asks the brand
-repository to take the screens from that commit, with no tag, approval or
-Promote. The brand repository then opens a PR on deaftly-website. The captures
-show the app as it is on `main`, so before merging that PR, check that they
-don't show anything still in beta.
+`app/src/test/kotlin/com/oneloneraven/deaftly/ui/website/` is `release: none`.
+When it merges, `screenshots-changed.yml` asks the brand repository to take
+the screens from that commit, with no tag, approval or Promote. The brand
+repository then opens a PR on deaftly-website. The captures show the app as it
+is on `main`, so before merging that PR, check that they don't show anything
+still in beta.
 
 ## Database migrations: expand and contract
 
