@@ -1,6 +1,7 @@
-package com.oneloneraven.deaftly.ui.website
+package com.oneloneraven.deaftly.ui.website.play
 
 import com.oneloneraven.deaftly.ui.hub.HubScreen
+import com.oneloneraven.deaftly.ui.website.WebsiteScreenshotTest
 import org.junit.Test
 import org.robolectric.annotation.Config
 
