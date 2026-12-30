@@ -339,8 +339,8 @@ open class WebsiteScreenshotTest {
             TranscribeUiState(
                 heard =
                     listOf(
-                        Heard("Hi, welcome in. A table for two by the window?"),
-                        Heard("Of course. Follow me, it's just over here."),
+                        Heard("Hi welcome in a table for two by the window"),
+                        Heard("Of course follow me it's just over here"),
                     ),
                 voice = TranscriberState(on = true, listening = true, hearing = true, live = "Can I get you any drinks while"),
                 bannerFacesThem = bannerFacesThem,
