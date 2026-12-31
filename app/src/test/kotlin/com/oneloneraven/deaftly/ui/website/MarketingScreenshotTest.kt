@@ -1,13 +1,20 @@
 package com.oneloneraven.deaftly.ui.website
 
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.lifecycle.SavedStateHandle
+import androidx.test.core.app.ApplicationProvider
 import com.oneloneraven.deaftly.core.chat.ChatProfile
 import com.oneloneraven.deaftly.core.chat.ColourRole
 import com.oneloneraven.deaftly.core.chat.ParticipantId
@@ -18,6 +25,7 @@ import com.oneloneraven.deaftly.core.template.PersonalField
 import com.oneloneraven.deaftly.core.template.Placeholder
 import com.oneloneraven.deaftly.core.template.PlaceholderType
 import com.oneloneraven.deaftly.core.template.Template
+import com.oneloneraven.deaftly.help.HelpRepository
 import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.templates.BuiltInIds
 import com.oneloneraven.deaftly.ui.chat.ChatViewModel
@@ -25,6 +33,7 @@ import com.oneloneraven.deaftly.ui.chat.FakeSettingsRepository
 import com.oneloneraven.deaftly.ui.chat.HangingAudio
 import com.oneloneraven.deaftly.ui.fill.FillScreen
 import com.oneloneraven.deaftly.ui.fill.FillViewModel
+import com.oneloneraven.deaftly.ui.help.HelpTopicsScreen
 import com.oneloneraven.deaftly.ui.home.FakeTemplateRepository
 import com.oneloneraven.deaftly.ui.hub.HubScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
@@ -33,6 +42,8 @@ import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.theme.AppTheme
 import org.junit.Test
 import org.robolectric.annotation.Config
+
+private const val LOAD_TIMEOUT_MILLIS = 10_000L
 
 private val PRESCRIPTION =
     Template(
@@ -198,6 +209,19 @@ class MarketingScreenshotTest : WebsiteScreenshotTest() {
         composeRule.setContent { AppTheme(darkTheme = false) { HubScreen(onNavigate = {}, addToHomeScreen = {}) } }
         composeRule.onNodeWithContentDescription("About Transcribe").performScrollTo().performClick()
         composeRule.waitForIdle()
+        capture()
+    }
+
+    @Test
+    fun helpFeedback() {
+        val repository = HelpRepository(ApplicationProvider.getApplicationContext<Context>().assets)
+        composeRule.setContent { AppTheme(darkTheme = false) { HelpTopicsScreen(repository, onOpen = {}, onClose = {}) } }
+        composeRule.waitUntil(LOAD_TIMEOUT_MILLIS) { composeRule.onAllNodesWithText("Quick start").fetchSemanticsNodes().isNotEmpty() }
+        composeRule.onNodeWithText("Tell us what you think").performScrollTo()
+        composeRule.onRoot().performTouchInput { swipeUp() }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Report an issue").assertIsDisplayed()
+        composeRule.onNodeWithText("Tell us what you think").assertIsDisplayed()
         capture()
     }
 }
