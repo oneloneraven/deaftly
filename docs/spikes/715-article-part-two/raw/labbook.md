@@ -18,5 +18,6 @@ Times are UTC. Where a step was not stamped when it ran, its time is the modific
 | 2027-01-01 19:29:52 UTC to 2027-01-01 19:30:06 UTC | `article_part2.py final` run once. It completed without error (rescoring.json). No setting or rule changed afterwards. |
 | 2027-01-01 19:30 to 19:31 UTC | Checks: caches cover every text; the base and instruct tie on the tuning clips is a coincidence (75 of 1,000 choices differ); the marking count repeated on the phone's recorded marks; the two ways of model scoring compared again (260 scores, largest difference 0.00000). |
 | 2027-01-01 19:33:08 UTC | results.md written, with examples read from the cached scores. ruff is not installed, so the Python was not linted. |
+| 2027-01-01 19:34:57 UTC | Found that tuning() read untracked work files, so a clean checkout could not recompute the tuning. Published the tuning clips' context (raw/tuning-context.json) and changed tuning() to read published files only. Its rows are identical to before and all seven tuning grids came out unchanged. final was not run again. |
 
 Nothing was downloaded. The models, corpora and phone runs were those already used by #448 and #487.

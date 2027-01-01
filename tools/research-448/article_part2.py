@@ -12,6 +12,7 @@ import collections
 import contextlib
 import gzip
 import json
+import random
 import re
 import sys
 import time
@@ -21,9 +22,9 @@ import numpy as np
 
 import harm
 import rescore
-from article_part1 import CORRECTIONS, FIRST, ROOT, paired, rate, rows_of, shown
+from article_part1 import CORRECTIONS, FIRST, ROOT, lines, paired, rate, rows_of, shown
 from article_part1 import RAW as RUN
-from common import SEED, WORK, counts, words
+from common import SEED, WORK, conversation, counts, words
 
 RAW = ROOT / "docs/spikes/715-article-part-two/raw"
 CACHE = WORK / "715"
@@ -47,14 +48,15 @@ def held_out(name):
 
 
 def tuning():
-    """#448's 1,000 tuning clips, with #487's phone results and #448's desktop context."""
-    import os
-
-    import dataset
-
-    os.environ["CORR_RUN"] = "lead"
-    rows = [r for r in dataset.load(("edacc-results.jsonl",)) if r["part"] == "dev"]
-    return rescore.subsample(rows, 1000)
+    """#448's 1,000 tuning clips: #487's phone results, with the desktop transcript #448 used as the previous message."""
+    split = json.loads((FIRST / "split.json").read_text())
+    rows = rows_of(FIRST / "meta.jsonl.gz", RUN / "lead-edacc-dev.jsonl.gz", RUN / "lead-edacc-train.jsonl.gz")
+    dev = sorted(m["clip"] for m in lines(FIRST / "meta.jsonl.gz")
+                 if m["set"] == "edacc" and split[conversation(m)] == "dev")
+    random.Random(SEED).shuffle(dev)
+    chosen = set(dev[:1000])
+    context = json.loads((RAW / "tuning-context.json").read_text())
+    return [{**r, "context": context[r["clip"]]} for r in rows if r["clip"] in chosen]
 
 
 # Marking

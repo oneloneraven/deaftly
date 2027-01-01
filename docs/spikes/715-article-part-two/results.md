@@ -179,7 +179,7 @@ If rescoring is taken up again, the untested cases are λ above 1 and rescoring 
 
 ## Recompute
 
-From `tools/research-448`, with the Python environment of `tools/stt-spike`, jiwer, numpy, the published runs and work files of #448 and #487, SCOWL, the built word lists, and the models in `work/models`:
+The runs, references, data split and correction model changes are the published files of #448 and #487. The tuning clips' context is `raw/tuning-context.json`. Also needed are jiwer, numpy, SCOWL, the app's built word lists, llama.cpp for the two models (see `fastlm.py`), the models listed in #448 in `work/models`, and the LibriSpeech trigram. From `tools/research-448`:
 
 ```
 article_part2.py export val val.tsv          # and vctk
@@ -190,4 +190,4 @@ article_part2.py tune engine                 # and trigram, base, instruct, G, K
 article_part2.py final
 ```
 
-The score caches (`work/715/`) are not tracked. `raw/` holds the lab book, the replays, the tuning grids, `marking.json`, `rescoring.json` and checksums. Nothing was downloaded.
+The score caches (`work/715/`) are not tracked. `raw/` holds the lab book, the replays, the tuning clips' context, the tuning grids, `marking.json`, `rescoring.json` and checksums. Nothing was downloaded.
