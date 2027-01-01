@@ -122,7 +122,7 @@ android {
         // Robolectric reaches into JDK internals: https://robolectric.org/getting-started/
         unitTests.all {
             if (it.name == "testDebugUnitTest") {
-                it.exclude("**/MarketingScreenshotTest*", "**/DarkWebsiteScreenshotTest*", "**/PlayScreenshotTest*")
+                it.exclude("**/ui/website/marketing/**", "**/ui/website/play/**")
             }
             it.jvmArgs(
                 "--add-opens=java.base/java.lang=ALL-UNNAMED",

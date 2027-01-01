@@ -16,16 +16,15 @@ fun Project.registerCaptureTasks() {
         "captureMarketingScreens",
         "Renders the marketing screens, and the website's in light and dark as website-*.png, to -PoutDir; not part of check.",
         requestedOutDir.map { File(it).absolutePath },
-        "$WEBSITE_PACKAGE.MarketingScreenshotTest",
         "$WEBSITE_PACKAGE.WebsiteScreenshotTest",
-        "$WEBSITE_PACKAGE.DarkWebsiteScreenshotTest",
+        "$WEBSITE_PACKAGE.marketing.*",
     )
 
     registerCapture(
         "capturePlayScreens",
         "Renders the Google Play screenshots to -PoutDir/play for the brand kit; not part of check.",
         requestedOutDir.map { File(it, "play").absolutePath },
-        "$WEBSITE_PACKAGE.PlayScreenshotTest",
+        "$WEBSITE_PACKAGE.play.*",
     )
 }
 

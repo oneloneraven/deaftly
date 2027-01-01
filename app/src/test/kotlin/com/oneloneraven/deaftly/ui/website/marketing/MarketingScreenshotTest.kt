@@ -1,4 +1,4 @@
-package com.oneloneraven.deaftly.ui.website
+package com.oneloneraven.deaftly.ui.website.marketing
 
 import android.content.Context
 import androidx.compose.runtime.getValue
@@ -40,6 +40,8 @@ import com.oneloneraven.deaftly.ui.settings.SettingsPageScreen
 import com.oneloneraven.deaftly.ui.settings.SettingsSection
 import com.oneloneraven.deaftly.ui.settings.SettingsViewModel
 import com.oneloneraven.deaftly.ui.theme.AppTheme
+import com.oneloneraven.deaftly.ui.website.EXAMPLE_NAMES
+import com.oneloneraven.deaftly.ui.website.WebsiteScreenshotTest
 import org.junit.Test
 import org.robolectric.annotation.Config
 
