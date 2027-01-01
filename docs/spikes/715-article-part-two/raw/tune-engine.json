@@ -1,0 +1,21 @@
+{
+ "name": "engine",
+ "clips": 1000,
+ "before": 0.2531279508970727,
+ "chosen": {
+  "lam": 0,
+  "beta": 0,
+  "delta": null,
+  "everyday_wer": 0.2537771482530689,
+  "harm": 0.024
+ },
+ "grid": [
+  {
+   "lam": 0,
+   "beta": 0,
+   "delta": null,
+   "everyday_wer": 0.2537771482530689,
+   "harm": 0.024
+  }
+ ]
+}
