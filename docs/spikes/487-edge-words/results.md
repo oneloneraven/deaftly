@@ -60,6 +60,7 @@ Nothing was added to the app by this spike. The silence the app feeds at the sta
 - the shown-text comparison with and without silence (`lead-baseline.log`);
 - candidate counts (`features-lead.log`) and insertion candidates by position (`edge-cands.log`);
 - #481 re-measured on development (`dev-481-lead.log`) and held out (`final-481-lead.log`), with applied edits by position (`where-481-lead.log`);
+- the data behind the article "Part I: The Engine and Model" (deaftly.com), added later: EdAcc validation's references (`meta-edacc-val.jsonl.gz`), the earlier run over it without silence first (`no-lead-edacc-val.jsonl.gz`), the messages the correction model changed (`article-corrections.jsonl`) and the scores (`article-part1.json`), from `tools/research-448/article_part1.py`. The article leaves filler words out of scoring, so its error rates are lower than those here;
 - checksums (`checksums.txt`). This spike downloaded nothing (`downloads.tsv` is empty).
 
 The code is in `tools/research-448/`: `edge_start.py`, `lead_baseline.py`, `dev_481_lead.py`, `where_481_lead.py`, and the `CORR_RUN=lead` option in `common.py`. The harness change is `SpeechCorpusTest` and `run_phone_corpus.sh` on the spike branch.

@@ -1,0 +1,1294 @@
+{
+ "VCTK": {
+  "clips": 819,
+  "clusters": 20,
+  "hours": 0.7912703993055556,
+  "words": 6538,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.2490842490842491,
+  "wer": {
+   "value": 0.04542673600489446,
+   "low": 0.03404990025992867,
+   "high": 0.05783853789800481
+  },
+  "everyday_wer": {
+   "value": 0.04542673600489446,
+   "low": 0.03404990025992867,
+   "high": 0.05783853789800481
+  },
+  "corrected_wer": {
+   "value": 0.04512083205873356,
+   "low": 0.03386203858989345,
+   "high": 0.05757174102115098
+  },
+  "corrected_everyday_wer": {
+   "value": 0.04512083205873356,
+   "low": 0.03386203858989345,
+   "high": 0.05757174102115098
+  },
+  "corrected_clips": 1,
+  "correction": {
+   "diff": -0.00030590394616090283,
+   "ci": [
+    -0.0009598464245720655,
+    0.0
+   ],
+   "better": 1,
+   "worse": 0,
+   "p": 1.0,
+   "net": -2
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.05720403793208932,
+   "low": 0.04699607303407293,
+   "high": 0.06894912343930533
+  },
+  "beam_everyday_wer": {
+   "value": 0.05720403793208932,
+   "low": 0.04699607303407293,
+   "high": 0.06894912343930533
+  },
+  "beam_vs_shown": {
+   "diff": 0.01177730192719486,
+   "ci": [
+    0.0047823455676943875,
+    0.019386817371977477
+   ],
+   "better": 15,
+   "worse": 90,
+   "p": 3.276492294212061e-14,
+   "net": 77
+  },
+  "no_message": {
+   "clips": 1,
+   "median_s": 2.904,
+   "one_word_or_none": 0,
+   "share_of_words": 0.001223615784643622
+  },
+  "rtf_mean": 0.12510839860564818,
+  "rtf_p95": 0.1286532242403386,
+  "slowest_chunk_ms": 60.998,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 285.087744,
+  "load_ms": 1040.0,
+  "after_audio_s": 2.2580625000000003
+ },
+ "VCTK clean": {
+  "clips": 117,
+  "clusters": 20,
+  "hours": 0.11303862847222222,
+  "words": 934,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.20512820512820518,
+  "wer": {
+   "value": 0.0417558886509636,
+   "low": 0.02631578947368421,
+   "high": 0.060545567248089946
+  },
+  "everyday_wer": {
+   "value": 0.0417558886509636,
+   "low": 0.02631578947368421,
+   "high": 0.060545567248089946
+  },
+  "corrected_wer": {
+   "value": 0.0417558886509636,
+   "low": 0.02631578947368421,
+   "high": 0.060545567248089946
+  },
+  "corrected_everyday_wer": {
+   "value": 0.0417558886509636,
+   "low": 0.02631578947368421,
+   "high": 0.060545567248089946
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.05246252676659529,
+   "low": 0.03753910323253389,
+   "high": 0.07085736782902137
+  },
+  "beam_everyday_wer": {
+   "value": 0.05246252676659529,
+   "low": 0.03753910323253389,
+   "high": 0.07085736782902137
+  },
+  "beam_vs_shown": {
+   "diff": 0.01070663811563169,
+   "ci": [
+    0.00309909359568099,
+    0.019348433085868203
+   ],
+   "better": 1,
+   "worse": 11,
+   "p": 0.00634765625,
+   "net": 10
+  },
+  "no_message": {
+   "clips": 1,
+   "median_s": 2.904,
+   "one_word_or_none": 0,
+   "share_of_words": 0.008565310492505354
+  },
+  "rtf_mean": 0.12651152739512025,
+  "rtf_p95": 0.13696743647671716,
+  "slowest_chunk_ms": 49.966,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 284.155904,
+  "load_ms": 1041.0,
+  "after_audio_s": 2.3991875
+ },
+ "VCTK pcafeter-10db": {
+  "clips": 117,
+  "clusters": 20,
+  "hours": 0.11303862847222222,
+  "words": 934,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.23931623931623935,
+  "wer": {
+   "value": 0.044967880085653104,
+   "low": 0.03247462224225942,
+   "high": 0.05937524854188759
+  },
+  "everyday_wer": {
+   "value": 0.044967880085653104,
+   "low": 0.03247462224225942,
+   "high": 0.05937524854188759
+  },
+  "corrected_wer": {
+   "value": 0.042826552462526764,
+   "low": 0.03134796238244514,
+   "high": 0.05662563502813985
+  },
+  "corrected_everyday_wer": {
+   "value": 0.042826552462526764,
+   "low": 0.03134796238244514,
+   "high": 0.05662563502813985
+  },
+  "corrected_clips": 1,
+  "correction": {
+   "diff": -0.0021413276231263406,
+   "ci": [
+    -0.006718924972004478,
+    0.0
+   ],
+   "better": 1,
+   "worse": 0,
+   "p": 1.0,
+   "net": -2
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.05460385438972163,
+   "low": 0.04171120206543135,
+   "high": 0.06862745098039216
+  },
+  "beam_everyday_wer": {
+   "value": 0.05460385438972163,
+   "low": 0.04171120206543135,
+   "high": 0.06862745098039216
+  },
+  "beam_vs_shown": {
+   "diff": 0.009635974304068526,
+   "ci": [
+    -0.002162279289039851,
+    0.020682889380042487
+   ],
+   "better": 4,
+   "worse": 14,
+   "p": 0.0308837890625,
+   "net": 9
+  },
+  "no_message": {
+   "clips": 0,
+   "median_s": null,
+   "one_word_or_none": 0,
+   "share_of_words": 0.0
+  },
+  "rtf_mean": 0.12511499310789226,
+  "rtf_p95": 0.12766863420073918,
+  "slowest_chunk_ms": 50.0,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 285.087744,
+  "load_ms": 1041.0,
+  "after_audio_s": 2.2229375000000005
+ },
+ "VCTK pcafeter-5db": {
+  "clips": 117,
+  "clusters": 20,
+  "hours": 0.11303862847222222,
+  "words": 934,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.3504273504273504,
+  "wer": {
+   "value": 0.07173447537473233,
+   "low": 0.0477694341814645,
+   "high": 0.10160427807486631
+  },
+  "everyday_wer": {
+   "value": 0.07173447537473233,
+   "low": 0.0477694341814645,
+   "high": 0.10160427807486631
+  },
+  "corrected_wer": {
+   "value": 0.07173447537473233,
+   "low": 0.0477694341814645,
+   "high": 0.10160427807486631
+  },
+  "corrected_everyday_wer": {
+   "value": 0.07173447537473233,
+   "low": 0.0477694341814645,
+   "high": 0.10160427807486631
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.08565310492505353,
+   "low": 0.06303270901194354,
+   "high": 0.11383044427177365
+  },
+  "beam_everyday_wer": {
+   "value": 0.08565310492505353,
+   "low": 0.06303270901194354,
+   "high": 0.11383044427177365
+  },
+  "beam_vs_shown": {
+   "diff": 0.013918629550321193,
+   "ci": [
+    0.0010904236404153432,
+    0.027586206896551724
+   ],
+   "better": 5,
+   "worse": 15,
+   "p": 0.04138946533203125,
+   "net": 13
+  },
+  "no_message": {
+   "clips": 0,
+   "median_s": null,
+   "one_word_or_none": 0,
+   "share_of_words": 0.0
+  },
+  "rtf_mean": 0.12463577617336499,
+  "rtf_p95": 0.12738440562304973,
+  "slowest_chunk_ms": 49.953,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 283.922432,
+  "load_ms": 1040.0,
+  "after_audio_s": 2.2093125000000002
+ },
+ "VCTK pstation-10db": {
+  "clips": 117,
+  "clusters": 20,
+  "hours": 0.11303862847222222,
+  "words": 934,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.18803418803418803,
+  "wer": {
+   "value": 0.034261241970021415,
+   "low": 0.021810250817884406,
+   "high": 0.04815298502988985
+  },
+  "everyday_wer": {
+   "value": 0.034261241970021415,
+   "low": 0.021810250817884406,
+   "high": 0.04815298502988985
+  },
+  "corrected_wer": {
+   "value": 0.034261241970021415,
+   "low": 0.021810250817884406,
+   "high": 0.04815298502988985
+  },
+  "corrected_everyday_wer": {
+   "value": 0.034261241970021415,
+   "low": 0.021810250817884406,
+   "high": 0.04815298502988985
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.048179871520342615,
+   "low": 0.03657262277951933,
+   "high": 0.061016949152542375
+  },
+  "beam_everyday_wer": {
+   "value": 0.048179871520342615,
+   "low": 0.03657262277951933,
+   "high": 0.061016949152542375
+  },
+  "beam_vs_shown": {
+   "diff": 0.0139186295503212,
+   "ci": [
+    0.006382978723404258,
+    0.022727272727272728
+   ],
+   "better": 0,
+   "worse": 13,
+   "p": 0.000244140625,
+   "net": 13
+  },
+  "no_message": {
+   "clips": 0,
+   "median_s": null,
+   "one_word_or_none": 0,
+   "share_of_words": 0.0
+  },
+  "rtf_mean": 0.12485407849911771,
+  "rtf_p95": 0.1279108610055973,
+  "slowest_chunk_ms": 60.998,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 283.7248,
+  "load_ms": 1038.0,
+  "after_audio_s": 2.2696875000000003
+ },
+ "VCTK pstation-5db": {
+  "clips": 117,
+  "clusters": 20,
+  "hours": 0.11303862847222222,
+  "words": 934,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.28205128205128205,
+  "wer": {
+   "value": 0.048179871520342615,
+   "low": 0.033805514515792855,
+   "high": 0.0640176600441501
+  },
+  "everyday_wer": {
+   "value": 0.048179871520342615,
+   "low": 0.033805514515792855,
+   "high": 0.0640176600441501
+  },
+  "corrected_wer": {
+   "value": 0.048179871520342615,
+   "low": 0.033805514515792855,
+   "high": 0.0640176600441501
+  },
+  "corrected_everyday_wer": {
+   "value": 0.048179871520342615,
+   "low": 0.033805514515792855,
+   "high": 0.0640176600441501
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.059957173447537475,
+   "low": 0.04737384140061792,
+   "high": 0.07370763518659558
+  },
+  "beam_everyday_wer": {
+   "value": 0.059957173447537475,
+   "low": 0.04737384140061792,
+   "high": 0.07370763518659558
+  },
+  "beam_vs_shown": {
+   "diff": 0.01177730192719486,
+   "ci": [
+    0.0031217481789802405,
+    0.021322530509519783
+   ],
+   "better": 1,
+   "worse": 12,
+   "p": 0.00341796875,
+   "net": 11
+  },
+  "no_message": {
+   "clips": 0,
+   "median_s": null,
+   "one_word_or_none": 0,
+   "share_of_words": 0.0
+  },
+  "rtf_mean": 0.12498969063173233,
+  "rtf_p95": 0.12779762823793483,
+  "slowest_chunk_ms": 45.7,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 284.59008,
+  "load_ms": 1041.0,
+  "after_audio_s": 2.23375
+ },
+ "VCTK straffic-10db": {
+  "clips": 117,
+  "clusters": 20,
+  "hours": 0.11303862847222222,
+  "words": 934,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.23931623931623935,
+  "wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02821627583572859,
+   "high": 0.048672566371681415
+  },
+  "everyday_wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02821627583572859,
+   "high": 0.048672566371681415
+  },
+  "corrected_wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02821627583572859,
+   "high": 0.048672566371681415
+  },
+  "corrected_everyday_wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02821627583572859,
+   "high": 0.048672566371681415
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.048179871520342615,
+   "low": 0.038502673796791446,
+   "high": 0.05982905982905983
+  },
+  "beam_everyday_wer": {
+   "value": 0.048179871520342615,
+   "low": 0.038502673796791446,
+   "high": 0.05982905982905983
+  },
+  "beam_vs_shown": {
+   "diff": 0.009635974304068526,
+   "ci": [
+    0.002036659877800405,
+    0.018038540896219753
+   ],
+   "better": 2,
+   "worse": 11,
+   "p": 0.0224609375,
+   "net": 9
+  },
+  "no_message": {
+   "clips": 0,
+   "median_s": null,
+   "one_word_or_none": 0,
+   "share_of_words": 0.0
+  },
+  "rtf_mean": 0.12470137173651773,
+  "rtf_p95": 0.12752059040701372,
+  "slowest_chunk_ms": 45.6,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 283.773952,
+  "load_ms": 1041.0,
+  "after_audio_s": 2.3049999999999997
+ },
+ "VCTK straffic-5db": {
+  "clips": 117,
+  "clusters": 20,
+  "hours": 0.11303862847222222,
+  "words": 934,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.23931623931623935,
+  "wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02799530977088876,
+   "high": 0.049948193411264594
+  },
+  "everyday_wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02799530977088876,
+   "high": 0.049948193411264594
+  },
+  "corrected_wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02799530977088876,
+   "high": 0.049948193411264594
+  },
+  "corrected_everyday_wer": {
+   "value": 0.03854389721627409,
+   "low": 0.02799530977088876,
+   "high": 0.049948193411264594
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.05139186295503212,
+   "low": 0.0383418861427933,
+   "high": 0.06630434782608696
+  },
+  "beam_everyday_wer": {
+   "value": 0.05139186295503212,
+   "low": 0.0383418861427933,
+   "high": 0.06630434782608696
+  },
+  "beam_vs_shown": {
+   "diff": 0.01284796573875803,
+   "ci": [
+    0.004210415628977804,
+    0.022580645161290318
+   ],
+   "better": 2,
+   "worse": 14,
+   "p": 0.004180908203125,
+   "net": 12
+  },
+  "no_message": {
+   "clips": 0,
+   "median_s": null,
+   "one_word_or_none": 0,
+   "share_of_words": 0.0
+  },
+  "rtf_mean": 0.12495135269579191,
+  "rtf_p95": 0.12780571022657228,
+  "slowest_chunk_ms": 48.789,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 283.48416,
+  "load_ms": 1041.0,
+  "after_audio_s": 2.2436249999999998
+ },
+ "EdAcc validation": {
+  "clips": 9786,
+  "clusters": 31,
+  "hours": 15.279916909722223,
+  "words": 147852,
+  "rare": 1103,
+  "unlisted": 522,
+  "clips_with_error": 0.794400163498876,
+  "wer": {
+   "value": 0.23580337093850606,
+   "low": 0.2135779553137427,
+   "high": 0.259446707365598
+  },
+  "everyday_wer": {
+   "value": 0.23029262721658791,
+   "low": 0.2085473546337055,
+   "high": 0.2535076629027328
+  },
+  "corrected_wer": {
+   "value": 0.2340042745448151,
+   "low": 0.21185561058933963,
+   "high": 0.25755932487414424
+  },
+  "corrected_everyday_wer": {
+   "value": 0.22847353771875234,
+   "low": 0.206867690129618,
+   "high": 0.2516097754137963
+  },
+  "corrected_clips": 421,
+  "correction": {
+   "diff": -0.0017990963936909687,
+   "ci": [
+    -0.0021899176568700466,
+    -0.001438751484527064
+   ],
+   "better": 280,
+   "worse": 65,
+   "p": 6.344217840063424e-33,
+   "net": -266
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.24055136217298378,
+   "low": 0.21839352720551403,
+   "high": 0.2638307456814361
+  },
+  "beam_everyday_wer": {
+   "value": 0.23515493034802054,
+   "low": 0.21335438175889682,
+   "high": 0.25809772428217775
+  },
+  "beam_vs_shown": {
+   "diff": 0.004862303131432627,
+   "ci": [
+    0.0025766215651271246,
+    0.007274928039903913
+   ],
+   "better": 1350,
+   "worse": 2245,
+   "p": 8.716402069541045e-51,
+   "net": 702
+  },
+  "no_message": {
+   "clips": 1361,
+   "median_s": 0.22,
+   "one_word_or_none": 1036,
+   "share_of_words": 0.018112707301896493
+  },
+  "rtf_mean": 0.1372927313659833,
+  "rtf_p95": 0.25660405368165784,
+  "slowest_chunk_ms": 1331.01,
+  "clips_with_chunk_over_100_ms": 835,
+  "pss_mb": 431.62112,
+  "load_ms": 1043.0,
+  "after_audio_s": 2.4499999999999997
+ },
+ "EdAcc test, Africa speakers": {
+  "clips": 1926,
+  "clusters": 5,
+  "hours": 2.928751545138889,
+  "words": 31167,
+  "rare": 173,
+  "unlisted": 97,
+  "clips_with_error": 0.8613707165109035,
+  "wer": {
+   "value": 0.31026406134693746,
+   "low": 0.23709853615905616,
+   "high": 0.34286525513101324
+  },
+  "everyday_wer": {
+   "value": 0.30630805579829756,
+   "low": 0.23086436111479175,
+   "high": 0.33985939671380694
+  },
+  "corrected_wer": {
+   "value": 0.31026406134693746,
+   "low": 0.23709853615905616,
+   "high": 0.34286525513101324
+  },
+  "corrected_everyday_wer": {
+   "value": 0.30630805579829756,
+   "low": 0.23086436111479175,
+   "high": 0.33985939671380694
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.31459556582282544,
+   "low": 0.24719455301979573,
+   "high": 0.34279096699478867
+  },
+  "beam_everyday_wer": {
+   "value": 0.3107745088519921,
+   "low": 0.24246279099351228,
+   "high": 0.33996218752188223
+  },
+  "beam_vs_shown": {
+   "diff": 0.00446645305369453,
+   "ci": [
+    -0.0026297847472484537,
+    0.013284588847124246
+   ],
+   "better": 287,
+   "worse": 451,
+   "p": 1.6989017558355023e-09,
+   "net": 135
+  },
+  "no_message": {
+   "clips": 356,
+   "median_s": 0.19003124999999998,
+   "one_word_or_none": 273,
+   "share_of_words": 0.01915487534892675
+  },
+  "rtf_mean": 0.164522669181089,
+  "rtf_p95": 0.25211283896232856,
+  "slowest_chunk_ms": 432.612,
+  "clips_with_chunk_over_100_ms": 211,
+  "pss_mb": 483.185664,
+  "load_ms": 1450.0,
+  "after_audio_s": 2.4499999999999997
+ },
+ "EdAcc test, Caribbean speakers": {
+  "clips": 204,
+  "clusters": 2,
+  "hours": 0.47530279513888885,
+  "words": 4777,
+  "rare": 27,
+  "unlisted": 26,
+  "clips_with_error": 0.8431372549019608,
+  "wer": {
+   "value": 0.26334519572953735,
+   "low": 0.20434192672998644,
+   "high": 0.4624542124542125
+  },
+  "everyday_wer": {
+   "value": 0.2595258255715495,
+   "low": 0.2032231630701994,
+   "high": 0.45343367826904984
+  },
+  "corrected_wer": {
+   "value": 0.26334519572953735,
+   "low": 0.20434192672998644,
+   "high": 0.4624542124542125
+  },
+  "corrected_everyday_wer": {
+   "value": 0.2595258255715495,
+   "low": 0.2032231630701994,
+   "high": 0.45343367826904984
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.2627171865187356,
+   "low": 0.2016282225237449,
+   "high": 0.46886446886446886
+  },
+  "beam_everyday_wer": {
+   "value": 0.25910245554614736,
+   "low": 0.20049166894291176,
+   "high": 0.4609595484477893
+  },
+  "beam_vs_shown": {
+   "diff": -0.00042337002540215884,
+   "ci": [
+    -0.002731494127287626,
+    0.007525870178739458
+   ],
+   "better": 41,
+   "worse": 53,
+   "p": 0.25644234893296924,
+   "net": -3
+  },
+  "no_message": {
+   "clips": 22,
+   "median_s": 0.385,
+   "one_word_or_none": 19,
+   "share_of_words": 0.003977391668411137
+  },
+  "rtf_mean": 0.16759520525691501,
+  "rtf_p95": 0.2659877857105721,
+  "slowest_chunk_ms": 233.148,
+  "clips_with_chunk_over_100_ms": 41,
+  "pss_mb": 400.22016,
+  "load_ms": 1196.5,
+  "after_audio_s": 2.4200000000000004
+ },
+ "EdAcc test, East and South East Asia speakers": {
+  "clips": 708,
+  "clusters": 6,
+  "hours": 1.511715607638889,
+  "words": 11933,
+  "rare": 61,
+  "unlisted": 59,
+  "clips_with_error": 0.8545197740112994,
+  "wer": {
+   "value": 0.32053967987932624,
+   "low": 0.20589535740604273,
+   "high": 0.4367936375052323
+  },
+  "everyday_wer": {
+   "value": 0.3142300854990265,
+   "low": 0.1964605734767025,
+   "high": 0.43363856436164616
+  },
+  "corrected_wer": {
+   "value": 0.32053967987932624,
+   "low": 0.20589535740604273,
+   "high": 0.4367936375052323
+  },
+  "corrected_everyday_wer": {
+   "value": 0.3142300854990265,
+   "low": 0.1964605734767025,
+   "high": 0.43363856436164616
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.3296740132405933,
+   "low": 0.2103168754605748,
+   "high": 0.44976977814985347
+  },
+  "beam_everyday_wer": {
+   "value": 0.32362651316346397,
+   "low": 0.20125539427226363,
+   "high": 0.4467950742027155
+  },
+  "beam_vs_shown": {
+   "diff": 0.00939642766443749,
+   "ci": [
+    0.004704301075268813,
+    0.014877789585547252
+   ],
+   "better": 105,
+   "worse": 183,
+   "p": 5.02664437084472e-06,
+   "net": 109
+  },
+  "no_message": {
+   "clips": 112,
+   "median_s": 0.25,
+   "one_word_or_none": 83,
+   "share_of_words": 0.01768205815804911
+  },
+  "rtf_mean": 0.16723088980487993,
+  "rtf_p95": 0.2532503746242852,
+  "slowest_chunk_ms": 1064.335,
+  "clips_with_chunk_over_100_ms": 83,
+  "pss_mb": 482.755584,
+  "load_ms": 1490.0,
+  "after_audio_s": 2.42
+ },
+ "EdAcc test, Europe, US and other speakers": {
+  "clips": 2284,
+  "clusters": 17,
+  "hours": 4.336669322916666,
+  "words": 41445,
+  "rare": 210,
+  "unlisted": 139,
+  "clips_with_error": 0.7981611208406305,
+  "wer": {
+   "value": 0.20016889854023404,
+   "low": 0.19075997851875795,
+   "high": 0.21115425993045636
+  },
+  "everyday_wer": {
+   "value": 0.19561514502627994,
+   "low": 0.1860131562031243,
+   "high": 0.20627471219090598
+  },
+  "corrected_wer": {
+   "value": 0.20016889854023404,
+   "low": 0.19075997851875795,
+   "high": 0.21115425993045636
+  },
+  "corrected_everyday_wer": {
+   "value": 0.19561514502627994,
+   "low": 0.1860131562031243,
+   "high": 0.20627471219090598
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.20559778019061406,
+   "low": 0.19463404322654518,
+   "high": 0.2171791240877806
+  },
+  "beam_everyday_wer": {
+   "value": 0.2013091298423204,
+   "low": 0.1904278612804018,
+   "high": 0.2123970819175161
+  },
+  "beam_vs_shown": {
+   "diff": 0.0056939848160404705,
+   "ci": [
+    0.0031502712861052424,
+    0.008063309590332976
+   ],
+   "better": 319,
+   "worse": 551,
+   "p": 3.3243366224631686e-15,
+   "net": 225
+  },
+  "no_message": {
+   "clips": 290,
+   "median_s": 0.22,
+   "one_word_or_none": 220,
+   "share_of_words": 0.01452527446012788
+  },
+  "rtf_mean": 0.16650181480491252,
+  "rtf_p95": 0.24922580785468423,
+  "slowest_chunk_ms": 824.794,
+  "clips_with_chunk_over_100_ms": 311,
+  "pss_mb": 478.434304,
+  "load_ms": 1433.5,
+  "after_audio_s": 2.4400000000000004
+ },
+ "EdAcc test, South Asia speakers": {
+  "clips": 454,
+  "clusters": 3,
+  "hours": 0.894257829861111,
+  "words": 9439,
+  "rare": 41,
+  "unlisted": 32,
+  "clips_with_error": 0.7533039647577092,
+  "wer": {
+   "value": 0.16400042377370483,
+   "low": 0.08278737343656939,
+   "high": 0.2697318007662835
+  },
+  "everyday_wer": {
+   "value": 0.15929959427717275,
+   "low": 0.07805463824677274,
+   "high": 0.26640926640926643
+  },
+  "corrected_wer": {
+   "value": 0.16400042377370483,
+   "low": 0.08278737343656939,
+   "high": 0.2697318007662835
+  },
+  "corrected_everyday_wer": {
+   "value": 0.15929959427717275,
+   "low": 0.07805463824677274,
+   "high": 0.26640926640926643
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.1750185400995868,
+   "low": 0.08129839189994044,
+   "high": 0.2827586206896552
+  },
+  "beam_everyday_wer": {
+   "value": 0.17051035660901132,
+   "low": 0.07655358751125788,
+   "high": 0.27953667953667954
+  },
+  "beam_vs_shown": {
+   "diff": 0.01121076233183857,
+   "ci": [
+    -0.0015010507355148611,
+    0.019620253164556956
+   ],
+   "better": 44,
+   "worse": 153,
+   "p": 2.6040081691888678e-15,
+   "net": 104
+  },
+  "no_message": {
+   "clips": 37,
+   "median_s": 2.11,
+   "one_word_or_none": 9,
+   "share_of_words": 0.04311897446763428
+  },
+  "rtf_mean": 0.16462061368428446,
+  "rtf_p95": 0.2592343282184217,
+  "slowest_chunk_ms": 400.534,
+  "clips_with_chunk_over_100_ms": 44,
+  "pss_mb": 456.474624,
+  "load_ms": 1461.0,
+  "after_audio_s": 2.460000000000001
+ },
+ "EdAcc test, UK and Ireland speakers": {
+  "clips": 455,
+  "clusters": 5,
+  "hours": 0.7925111979166666,
+  "words": 8220,
+  "rare": 54,
+  "unlisted": 48,
+  "clips_with_error": 0.8021978021978022,
+  "wer": {
+   "value": 0.23637469586374696,
+   "low": 0.1807563316757257,
+   "high": 0.29690669371196754
+  },
+  "everyday_wer": {
+   "value": 0.2307218526730722,
+   "low": 0.17543859649122806,
+   "high": 0.2928388746803069
+  },
+  "corrected_wer": {
+   "value": 0.23637469586374696,
+   "low": 0.1807563316757257,
+   "high": 0.29690669371196754
+  },
+  "corrected_everyday_wer": {
+   "value": 0.2307218526730722,
+   "low": 0.17543859649122806,
+   "high": 0.2928388746803069
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.23613138686131388,
+   "low": 0.18005033173186913,
+   "high": 0.2933569979716024
+  },
+  "beam_everyday_wer": {
+   "value": 0.2307218526730722,
+   "low": 0.17660818713450294,
+   "high": 0.2892583120204604
+  },
+  "beam_vs_shown": {
+   "diff": 0.0,
+   "ci": [
+    -0.008768267223382059,
+    0.004692165505474188
+   ],
+   "better": 82,
+   "worse": 102,
+   "p": 0.16112227096097972,
+   "net": -2
+  },
+  "no_message": {
+   "clips": 40,
+   "median_s": 0.265,
+   "one_word_or_none": 23,
+   "share_of_words": 0.016666666666666666
+  },
+  "rtf_mean": 0.1662013117681894,
+  "rtf_p95": 0.24846666712121204,
+  "slowest_chunk_ms": 351.733,
+  "clips_with_chunk_over_100_ms": 60,
+  "pss_mb": 460.637184,
+  "load_ms": 1456.0,
+  "after_audio_s": 2.4400000000000004
+ },
+ "First run, VCTK": {
+  "clips": 819,
+  "clusters": 20,
+  "hours": 0.7912703993055556,
+  "words": 6538,
+  "rare": 0,
+  "unlisted": 0,
+  "clips_with_error": 0.2490842490842491,
+  "wer": {
+   "value": 0.04435607219333129,
+   "low": 0.033785715892728586,
+   "high": 0.055184384778260306
+  },
+  "everyday_wer": {
+   "value": 0.04435607219333129,
+   "low": 0.033785715892728586,
+   "high": 0.055184384778260306
+  },
+  "corrected_wer": {
+   "value": 0.04435607219333129,
+   "low": 0.033785715892728586,
+   "high": 0.055184384778260306
+  },
+  "corrected_everyday_wer": {
+   "value": 0.04435607219333129,
+   "low": 0.033785715892728586,
+   "high": 0.055184384778260306
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.052615478739675745,
+   "low": 0.04336440715238108,
+   "high": 0.06285073803671042
+  },
+  "beam_everyday_wer": {
+   "value": 0.052615478739675745,
+   "low": 0.04336440715238108,
+   "high": 0.06285073803671042
+  },
+  "beam_vs_shown": {
+   "diff": 0.008259406546344453,
+   "ci": [
+    0.0020468143554895485,
+    0.01541861372453612
+   ],
+   "better": 13,
+   "worse": 71,
+   "p": 7.863919065998752e-11,
+   "net": 54
+  },
+  "no_message": {
+   "clips": 1,
+   "median_s": 2.904,
+   "one_word_or_none": 0,
+   "share_of_words": 0.001223615784643622
+  },
+  "rtf_mean": 0.11632222532698679,
+  "rtf_p95": 0.13225775898354034,
+  "slowest_chunk_ms": 57.086,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 362.072064,
+  "load_ms": 781.0,
+  "after_audio_s": 2.2725625000000003
+ },
+ "First run, EdAcc validation": {
+  "clips": 9786,
+  "clusters": 31,
+  "hours": 15.279916909722223,
+  "words": 147852,
+  "rare": 1103,
+  "unlisted": 522,
+  "clips_with_error": 0.8127937870427141,
+  "wer": {
+   "value": 0.24180261342423504,
+   "low": 0.21812796873293855,
+   "high": 0.26645259533220816
+  },
+  "everyday_wer": {
+   "value": 0.23630382897823246,
+   "low": 0.21312650682513865,
+   "high": 0.26067680022640166
+  },
+  "corrected_wer": {
+   "value": 0.24180261342423504,
+   "low": 0.21812796873293855,
+   "high": 0.26645259533220816
+  },
+  "corrected_everyday_wer": {
+   "value": 0.23630382897823246,
+   "low": 0.21312650682513865,
+   "high": 0.26067680022640166
+  },
+  "corrected_clips": 0,
+  "correction": {
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "better": 0,
+   "worse": 0,
+   "p": 1.0,
+   "net": 0
+  },
+  "correction_input_mismatches": 0,
+  "beam_wer": {
+   "value": 0.24329735140545952,
+   "low": 0.22005692567387283,
+   "high": 0.267456344786877
+  },
+  "beam_everyday_wer": {
+   "value": 0.23792459668871002,
+   "low": 0.21529506649642183,
+   "high": 0.26181122456650185
+  },
+  "beam_vs_shown": {
+   "diff": 0.0016207677104775609,
+   "ci": [
+    -0.0006003787789616202,
+    0.0038557684915184014
+   ],
+   "better": 1457,
+   "worse": 2028,
+   "p": 3.7773622823283245e-22,
+   "net": 221
+  },
+  "no_message": {
+   "clips": 1982,
+   "median_s": 0.25,
+   "one_word_or_none": 1507,
+   "share_of_words": 0.023171820469117765
+  },
+  "rtf_mean": 0.12090123624534434,
+  "rtf_p95": 0.12716590157704083,
+  "slowest_chunk_ms": 86.254,
+  "clips_with_chunk_over_100_ms": 0,
+  "pss_mb": 383.859712,
+  "load_ms": 1029.0,
+  "after_audio_s": 2.43
+ }
+}
