@@ -25,6 +25,7 @@ fun Project.registerWordLists(): TaskProvider<BuildWordListsTask> {
     return tasks.register<BuildWordListsTask>("buildWordLists") {
         scowlDir.set(fetchScowl.flatMap { it.outputDir })
         varconDir.set(fetchVarcon.flatMap { it.outputDir })
+        extraWords.set(layout.projectDirectory.file("wordlists/extra-words.tsv"))
         outputDir.set(layout.buildDirectory.dir("generated/wordLists"))
     }
 }

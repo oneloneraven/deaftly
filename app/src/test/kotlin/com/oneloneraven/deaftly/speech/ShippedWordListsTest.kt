@@ -10,6 +10,8 @@ import org.junit.runner.RunWith
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
+private const val EVERYDAY_LEVEL = 60
+
 @RunWith(AndroidJUnit4::class)
 class ShippedWordListsTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
@@ -61,6 +63,21 @@ class ShippedWordListsTest {
             loadCasing(
                 context,
             ).convert("In britain and hollywood the tv and cpd people from g c h q mark the gray, ok"),
+        )
+    }
+
+    @Test
+    fun modernAndEverydayWordsAreKnown() {
+        val everywhere =
+            listOf("app", "tech", "admin", "Mr", "Dr", "cafe", "lockdown", "influencer", "neurodiversity", "WhatsApp", "TikTok")
+        EnglishVariety.entries.forEach { variety ->
+            val words = words(variety)
+            everywhere.forEach { assertTrue(words.isWord(it, EVERYDAY_LEVEL), "${variety.assetName}: $it") }
+        }
+        assertTrue(words(EnglishVariety.BRITISH).isWord("maths", EVERYDAY_LEVEL))
+        assertEquals(
+            "Mr and Mrs who sent the app to the Dr on WhatsApp and TikTok",
+            loadCasing(context).convert("mr and mrs who sent the app to the dr on whatsapp and tiktok"),
         )
     }
 

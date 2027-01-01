@@ -269,6 +269,10 @@ module: sh.calvin.reorderable:reorderable-android
 licence: SCOWL
 source: https://wordlist.aspell.net/
 
+# SCOWL 2026 dictionaries
+licence: SCOWL-2026
+source: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
+
 # sherpa-ncnn
 licence: Apache-2.0
 source: https://github.com/k2-fsa/sherpa-ncnn
