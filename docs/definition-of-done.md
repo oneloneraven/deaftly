@@ -31,9 +31,11 @@ which their plans and results must meet: [research spikes](spikes/README.md).
    oneloneraven-brand issue for the Play listing and, where they're
    affected, the posts. The Play listing's text and framed screenshots live
    in the brand kit.
-   deaftly.com pulls only help, the version and What's new from releases;
-   its other copy and its screenshots are copied by hand. When a shown
-   screen changes, the brand kit re-renders the Play screenshots with
+   deaftly.com pulls help, the version and What's new from releases, and the
+   brand repository opens a deaftly-website PR when its screenshots change
+   ([versioning](versioning.md#changing-only-the-marketing-screenshots)). Its
+   other copy is changed by hand. When a shown screen changes, the brand kit
+   re-renders the Play screenshots with
    `./gradlew capturePlayScreens -PoutDir=<folder>`.
 8. **Clean.** Nothing the change replaced is left behind: no unused exports,
    styles, fixtures, scripts or tests.
