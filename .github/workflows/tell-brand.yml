@@ -1,0 +1,52 @@
+name: Tell the brand repository
+run-name: Tell the brand repository about ${{ inputs.tag || inputs.commit }}
+
+# Signs in to the App without a stored key: the App trusts this file on main only, so start it with --ref main.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release whose screens to take, such as v1.25.0"
+        required: false
+        type: string
+      commit:
+        description: "Or the full SHA of a commit on main"
+        required: false
+        type: string
+
+permissions: {}
+
+jobs:
+  tell-brand:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Mint a token that can only start workflows in oneloneraven-brand
+        id: brand-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.BRAND_SCREENS_APP_CLIENT_ID }}
+          owner: oneloneraven
+          repositories: oneloneraven-brand
+          permission-actions: write
+      - name: Ask oneloneraven-brand to take the screens
+        env:
+          GH_TOKEN: ${{ steps.brand-token.outputs.token }}
+          TAG: ${{ inputs.tag }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TAG" ] && [ -z "$COMMIT" ]; then
+            SOURCE="inputs[tag]=$TAG"
+          elif [ -n "$COMMIT" ] && [ -z "$TAG" ]; then
+            SOURCE="inputs[commit]=$COMMIT"
+          else
+            echo "::error::Give either a tag or a commit."
+            exit 1
+          fi
+          gh api repos/oneloneraven/oneloneraven-brand/actions/workflows/screens-intake.yml/dispatches \
+            -f ref=main \
+            -f 'inputs[product]=deaftly' \
+            -f "$SOURCE"
