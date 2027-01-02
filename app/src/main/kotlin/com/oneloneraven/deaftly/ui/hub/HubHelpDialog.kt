@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import com.oneloneraven.deaftly.R
 import com.oneloneraven.deaftly.ui.components.ActionLink
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
@@ -34,7 +35,7 @@ import com.oneloneraven.deaftly.ui.theme.Deaftly
 @Composable
 internal fun HubHelpDialog(
     title: String,
-    help: String,
+    help: AnnotatedString,
     icon: ImageVector,
     onStart: () -> Unit,
     onDismiss: () -> Unit,

@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.oneloneraven.deaftly.navigation.Route
@@ -185,6 +186,36 @@ class HubScreenTest {
             composeRule.onNode(isDialog()).assertDoesNotExist()
         }
         assertEquals(emptyList(), navigated)
+    }
+
+    @Test
+    fun theHelpPutsTheNamesOfOtherFeaturesInBold() {
+        val bold =
+            mapOf(
+                "Start typing" to emptyList(),
+                "Templates" to emptyList(),
+                "Face to face" to listOf("Side by side"),
+                "Side by side" to emptyList(),
+                "Transcribe" to listOf("Side by side"),
+                "Help" to listOf("templates", "Show", "Face to face", "Side by side", "Transcribe"),
+                "Share" to emptyList(),
+            )
+        options.forEach { option ->
+            info(option).performClick()
+
+            assertEquals(bold.getValue(option), boldParts(help.getValue(option)), option)
+            composeRule.onNodeWithContentDescription("Close").performClick()
+        }
+    }
+
+    private fun boldParts(text: String): List<String> {
+        val shown =
+            composeRule
+                .onNodeWithText(text)
+                .fetchSemanticsNode()
+                .config[SemanticsProperties.Text]
+                .single()
+        return shown.spanStyles.filter { it.item.fontWeight == FontWeight.Bold }.map { shown.text.substring(it.start, it.end) }
     }
 
     @Test

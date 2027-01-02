@@ -35,6 +35,7 @@ import com.oneloneraven.deaftly.navigation.Route
 import com.oneloneraven.deaftly.ui.components.DeaftlyIconButton
 import com.oneloneraven.deaftly.ui.components.HubCard
 import com.oneloneraven.deaftly.ui.components.Wordmark
+import com.oneloneraven.deaftly.ui.components.boldStringResource
 import com.oneloneraven.deaftly.ui.components.spoken
 import com.oneloneraven.deaftly.ui.icons.DeaftlyIcons
 import com.oneloneraven.deaftly.ui.theme.Deaftly
@@ -110,7 +111,7 @@ fun HubScreen(
     helpOption?.let { option ->
         HubHelpDialog(
             title = stringResource(option.label),
-            help = stringResource(option.help),
+            help = boldStringResource(option.help),
             icon = option.icon,
             onStart = {
                 helpLabel = null
